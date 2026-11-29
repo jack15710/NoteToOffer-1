@@ -43,7 +43,14 @@ func nowISO() string { return time.Now().UTC().Format(time.RFC3339) }
 //  3. roundtable_opinions 旧行按所属方向首版回填 history_id（first-version = 该 dig 的 original 行）
 //
 // claims 旧行不动（04 §3：M1 迁移合并，v4.5 不动旧行——新行走新口径）。
+const legacyMigrationMarker = "migration.v45_legacy.v1"
+
 func (s *Store) migrateLegacyData() error {
+	// 一次性数据迁移：首次成功后打 marker，之后冷启动不再扫描大表（interact_segments/career_facts）。
+	var done string
+	if err := s.DB.QueryRow(`SELECT value FROM kv WHERE key=?`, legacyMigrationMarker).Scan(&done); err == nil && done == "1" {
+		return nil
+	}
 	// v4.5.0 QA2（F-A12）：三步回填包单事务——崩溃全有或全无（叠加幂等键双保险：
 	// source_ref / history_id='' 预筛——事务回滚后重跑也不重复写入）。
 	tx, err := s.DB.Begin()
@@ -61,6 +68,11 @@ func (s *Store) migrateLegacyData() error {
 	if err := s.migrateLegacyOpinions(tx); err != nil {
 		tx.Rollback()
 		return fmt.Errorf("opinions: %w", err)
+	}
+	if _, err := tx.Exec(`INSERT INTO kv(key,value) VALUES(?,?)
+		ON CONFLICT(key) DO UPDATE SET value=excluded.value`, legacyMigrationMarker, "1"); err != nil {
+		tx.Rollback()
+		return err
 	}
 	return tx.Commit()
 }
