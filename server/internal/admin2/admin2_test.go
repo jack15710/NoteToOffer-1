@@ -303,3 +303,38 @@ func itoa(i int) string {
 }
 
 var _ = time.Now
+
+func TestSeedAllMarkerFastPath(t *testing.T) {
+	svc, st := testSvc(t) // 首次 SeedAll 已写 marker
+	// 删掉一条 seed 数据，第二次若走 marker fast path 不会回填；验证 marker 生效。
+	if _, err := st.DB.Exec(`DELETE FROM config_parameters WHERE key='free.template_count'`); err != nil {
+		t.Fatal(err)
+	}
+	out, err := svc.SeedAll()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if out["skipped"] != true {
+		t.Fatalf("已种库第二次 SeedAll 应 skipped，实际 %v", out)
+	}
+	var n int
+	_ = st.DB.QueryRow(`SELECT COUNT(*) FROM config_parameters WHERE key='free.template_count'`).Scan(&n)
+	if n != 0 {
+		t.Fatalf("marker fast path 不应重新 upsert，n=%d", n)
+	}
+	// marker 版本变化 → 必须重新种。
+	if _, err := st.DB.Exec(`UPDATE kv SET value='old-version' WHERE key=?`, adminSeedMarkerKey); err != nil {
+		t.Fatal(err)
+	}
+	out, err = svc.SeedAll()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if out["skipped"] == true {
+		t.Fatalf("marker 版本变化不应跳过：%v", out)
+	}
+	_ = st.DB.QueryRow(`SELECT COUNT(*) FROM config_parameters WHERE key='free.template_count'`).Scan(&n)
+	if n != 1 {
+		t.Fatalf("版本变化后应重新 upsert，n=%d", n)
+	}
+}
