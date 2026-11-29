@@ -2,7 +2,8 @@
 //
 // 口径：
 //   - 输出 text/html，内联 CSS；无 JS、无图片、无外部字体/资源、无网络请求；
-//   - 6 个模板；@page A4/Letter；默认 1 页，内容自然溢出到第 2 页，条目不截断；
+//   - 9 个基础模板（含 r125 的 modern_split / minimal_rule / timeline_dots）；
+//     @page A4/Letter；默认 1 页，内容自然溢出到第 2 页，条目不截断；
 //   - 黑白打印可读：不使用大面积深色实心底，只用浅灰/细线/一个低饱和强调色；
 //   - 语言跟简历（en/zh），字体用系统通用族 + PingFang/Songti 回退；
 //   - 缺字段的区块直接跳过（Parse 已过滤空 section/entry）。
@@ -21,7 +22,9 @@ type VisualTemplate struct {
 	NameZH string `json:"name_zh"`
 }
 
-// VisualTemplates 固定 6 个视觉模板（顺序 = iOS 横向卡片顺序）。
+// VisualTemplates 视觉模板的基础版式列表（顺序 = iOS 横向卡片顺序）。
+// 6 个 r70 版式 + 3 个 r125 新增模板；后者的 id 与
+// onekey/config/print-templates/<id>.{json,css} 完全一致，同一 id 两条渲染路径都能出图。
 func VisualTemplates() []VisualTemplate {
 	return []VisualTemplate{
 		{ID: "classic_serif", NameEN: "Bookman", NameZH: "书卷"},
@@ -30,6 +33,9 @@ func VisualTemplates() []VisualTemplate {
 		{ID: "timeline", NameEN: "Timeline", NameZH: "竖向时间轴"},
 		{ID: "bold_header", NameEN: "Bold Header", NameZH: "大标题"},
 		{ID: "modern_grid", NameEN: "Swiss Grid", NameZH: "瑞士网格"},
+		{ID: "modern_split", NameEN: "Modern Split", NameZH: "现代分栏"},
+		{ID: "minimal_rule", NameEN: "Minimal Rule", NameZH: "极简细线"},
+		{ID: "timeline_dots", NameEN: "Timeline Dots", NameZH: "时间轴圆点"},
 	}
 }
 
@@ -178,6 +184,12 @@ func RenderVisualHTML(r *Resume, templateID, paper, langHint string) string {
 		writeBoldHeader(&b, r, secs)
 	case "modern_grid":
 		writeModernGrid(&b, r, secs)
+	case "modern_split":
+		writeModernSplit(&b, r, secs)
+	case "minimal_rule":
+		writeMinimalRule(&b, r, secs)
+	case "timeline_dots":
+		writeTimelineDots(&b, r, secs)
 	default:
 		writeClassic(&b, r, secs)
 	}
@@ -342,6 +354,12 @@ func writeVisualTemplateCSS(b *strings.Builder, tpl string) {
 .tpl-bold_header .entry-role{font-weight:500}
 .tpl-bold_header .page-foot{border-top-color:var(--line)}
 `)
+	case "modern_split":
+		b.WriteString(visualModernSplitCSS)
+	case "minimal_rule":
+		b.WriteString(visualMinimalRuleCSS)
+	case "timeline_dots":
+		b.WriteString(visualTimelineDotsCSS)
 	case "modern_grid":
 		b.WriteString(`
 .tpl-modern_grid{--accent:#333333;--soft:#f7f7f5;--line:#d7d7d5;font-family:Helvetica,Arial,"PingFang SC",sans-serif}
@@ -613,6 +631,11 @@ func writeEntry(b *strings.Builder, e Entry) {
 	}
 	b.WriteString(esc(strings.Join(meta, " · ")))
 	b.WriteString(`</div></div>`)
+	writeEntryBody(b, e)
+}
+
+// writeEntryBody 条目头之后的正文（摘要段 / 要点 / 详情）。供两段式条目头复用。
+func writeEntryBody(b *strings.Builder, e Entry) {
 	for _, p := range e.Summary {
 		b.WriteString(`<div class="entry-sub">` + esc(p) + `</div>`)
 	}
