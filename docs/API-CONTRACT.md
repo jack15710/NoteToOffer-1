@@ -636,16 +636,33 @@ GET  /api/resume/rewrites/{id}/export?format=pdf|docx&template_id=tXX
 
 ---
 
-## DRAFT: Student resume units（Web 学生线）
+## GET /api/student/resume/v2/reviews/{id}/units（r131 已实现）
+- **status**: STABLE
+- auth: 学生线守卫（同 `GET /api/student/resume/v2/reviews/{id}`）
+- res: `{"units":[{"id","kind","section","text"}]}`，字段与专业线一致
+- 数据源：`student_review_runs.snapshot_id` → `student_resume_snapshots.units_json`
+- 非 owner / 不存在 → **404**
+- Web：可接学生线三栏编辑器（与专业线同构）
 
-**status: DRAFT**（待后端实现）
+---
 
-```
-GET /api/student/resume/v2/reviews/{id}/units
-auth: Bearer
-res 200: {"data":{"units":[{"id":"R001","kind":"paragraph","section":"summary","text":"..."}]}}
-```
+## POST /api/resume/rewrites/{id}/edit（手改持久化）
+- **status**: STABLE
+- auth: Bearer
+- req: `{"edits":[{"from":"原文精确片段","to":"新文本"}]}`（≤20 条，每条 ≤600 字符）
+- res: `{"full_text":"..."}`；`from` 匹配不到 → 422
+- 作用：更新 `rewrite_runs.p2_output_json` 与 `resume_history.full_text`，**导出 PDF/DOCX 会包含手改内容**
+- 用途：编辑器里对**已生成简历**的手动修改必须走这里（units 只读）
 
-- 用途：学生线三栏编辑器与专业线同构；专业线已有 `GET /api/resume/reviews/{id}/units`，学生线目前只从 review/parse 响应里带 units。
-- 校验：review 必须属于当前账号；仅返回该学生 review 的只读 units，不改变服务端评审/重写状态。
-- Web 现状：学生线未接入；`/app` 学生/0–2 年入口仍标记为 Soon，等此接口落地后再接。专业线不受影响。
+### 手改 vs user_text
+| 场景 | 接口 | key |
+|---|---|---|
+| 生成**前**、针对某条建议的措辞 | `POST /reviews/{id}/submit` 的 `user_text` | revision_id（如 E001） |
+| 生成**后**、编辑器里改已生成文本 | `POST /rewrites/{id}/edit` | 原文精确片段 |
+
+---
+
+## POST /api/promo/claim/post 上传限制
+- ACA 入口硬限制 **64KB**；服务端 60KB 直接返回 **413 `PAYLOAD_TOO_LARGE`**
+- message：「截图过大（上限 60KB），请压缩后重试」
+- 前端必须先压到 60KB 以内；`ParseMultipartForm` 失败返回 400「上传失败：请确认图片已压缩到 60KB 以内」
