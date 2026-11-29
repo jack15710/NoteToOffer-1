@@ -31,6 +31,8 @@ const nextConfig = {
           return [
             { source: "/quick-check", destination: "/ats-resume-checker", permanent: true },
             { source: "/quick-check/", destination: "/ats-resume-checker", permanent: true },
+            { source: "/resume-keywords", destination: "/resume/keywords", permanent: true },
+            { source: "/resume-keywords/", destination: "/resume/keywords", permanent: true },
           ];
         },
         async rewrites() {

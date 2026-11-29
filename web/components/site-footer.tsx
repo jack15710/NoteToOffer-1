@@ -10,6 +10,7 @@ const columns = [
     title: "Product",
     links: [
       { href: "/ats-resume-checker", label: "Free resume check" },
+      { href: "/resume/keywords", label: "Resume keywords" },
       { href: "/#how", label: "How it works" },
       { href: "/pricing", label: "Pricing" },
       { href: "/app", label: "Workspace" },

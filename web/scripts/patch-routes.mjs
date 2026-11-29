@@ -24,7 +24,6 @@ const exclude = new Set([
   "/favicon.ico",
   "/pdf.worker.min.mjs",
   "/*.txt",
-  "/*.xml",
   "/manifest.webmanifest",
   "/cdn-cgi/*",
 ]);
