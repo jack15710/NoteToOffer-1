@@ -20,8 +20,8 @@ func visualSample(t *testing.T) *Resume {
 func TestVisualTemplatesRenderIndependently(t *testing.T) {
 	r := visualSample(t)
 	templates := VisualTemplates()
-	if len(templates) != 6 {
-		t.Fatalf("模板数=%d，期望 6", len(templates))
+	if len(templates) != 9 {
+		t.Fatalf("模板数=%d，期望 9（6 个 r70 版式 + 3 个 r125 打印模板同 id 版式）", len(templates))
 	}
 	seen := map[string]bool{}
 	for _, tpl := range templates {
@@ -112,8 +112,8 @@ func TestVisualVariantsUsePaletteOnly(t *testing.T) {
 
 func TestAllVisualTemplatesRegistry(t *testing.T) {
 	all := allVisualTemplates()
-	if len(all) != 20 {
-		t.Fatalf("注册表应有 20 个（6 基础 + 4 变体 + 10 Kimi），实际 %d", len(all))
+	if len(all) != 23 {
+		t.Fatalf("注册表应有 23 个（9 基础 + 4 变体 + 10 Kimi），实际 %d", len(all))
 	}
 	seen := map[string]bool{}
 	var doc map[string]any
