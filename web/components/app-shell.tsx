@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Logo } from "@/components/logo";
 import { useAuth } from "@/components/auth/auth-provider";
+import { useI18n } from "@/components/i18n/i18n-provider";
+import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { cn } from "@/lib/cn";
 import { Menu, X, ArrowRight, User, Layers, Quote, FileText, Target } from "@/components/icons";
 
@@ -26,6 +28,7 @@ export function AppShell({
   actions?: ReactNode;
 }) {
   const { account, signOut } = useAuth();
+  const { t } = useI18n();
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -45,7 +48,7 @@ export function AppShell({
         >
           <div className="flex items-center gap-6">
             <Logo href="/app" />
-            <nav className="hidden items-center gap-1 md:flex" aria-label="Workspace">
+            <nav className="hidden items-center gap-1 md:flex" aria-label={t("Workspace")}>
               {nav.map((item) => {
                 const Icon = item.icon;
                 const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -61,7 +64,7 @@ export function AppShell({
                     )}
                   >
                     <Icon size={15} />
-                    {item.label}
+                    {t(item.label)}
                   </Link>
                 );
               })}
@@ -70,10 +73,11 @@ export function AppShell({
 
           <div className="hidden items-center gap-3 md:flex">
             {actions}
+            <LanguageSwitcher />
             <Link
               href="/account"
               className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-xs font-semibold text-paper"
-              aria-label="Account"
+              aria-label={t("Account")}
             >
               {initial}
             </Link>
@@ -85,14 +89,14 @@ export function AppShell({
               }}
               className="rounded-full px-3 py-2 text-sm font-medium text-ink-low transition hover:bg-paper-sunk hover:text-ink"
             >
-              Sign out
+              {t("Sign out")}
             </button>
           </div>
 
           <button
             type="button"
             className="rounded-full p-2.5 text-ink md:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? t("Close menu") : t("Open menu")}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
           >
@@ -101,7 +105,7 @@ export function AppShell({
         </div>
 
         <div className={cn("border-t border-line bg-paper px-5 pb-5 pt-2 md:hidden", open ? "block" : "hidden")}>
-          <nav className="flex flex-col" aria-label="Mobile workspace">
+          <nav className="flex flex-col" aria-label={t("Mobile workspace")}>
             {nav.map((item) => (
               <Link
                 key={item.href}
@@ -109,7 +113,7 @@ export function AppShell({
                 className="flex items-center gap-2 rounded-lg px-3 py-3 text-[15px] font-medium text-ink-mid hover:bg-paper-sunk hover:text-ink"
               >
                 <item.icon size={16} />
-                {item.label}
+                {t(item.label)}
               </Link>
             ))}
             <Link
@@ -117,10 +121,11 @@ export function AppShell({
               className="flex items-center gap-2 rounded-lg px-3 py-3 text-[15px] font-medium text-ink-mid hover:bg-paper-sunk hover:text-ink"
             >
               <ArrowRight size={16} />
-              Pricing
+              {t("Pricing")}
             </Link>
           </nav>
           <div className="mt-2 border-t border-line pt-3">
+            <LanguageSwitcher className="mx-3 mb-2" />
             <p className="px-3 pb-2 text-xs text-ink-low">{account?.email}</p>
             <button
               type="button"
@@ -130,7 +135,7 @@ export function AppShell({
               }}
               className="w-full rounded-lg px-3 py-3 text-left text-sm font-medium text-danger hover:bg-danger-soft"
             >
-              Sign out
+              {t("Sign out")}
             </button>
           </div>
         </div>

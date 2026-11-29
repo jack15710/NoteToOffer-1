@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AuthProvider } from "@/components/auth/auth-provider";
 import { AuthShell } from "@/components/auth/auth-shell";
+import { AuthLoading } from "@/components/auth/auth-loading";
 import { LoginForm } from "@/components/auth/login-form";
-import { Spinner } from "@/components/ui/spinner";
 
 export const metadata: Metadata = {
   title: "Sign in",
@@ -20,13 +20,7 @@ export default function LoginPage() {
       subtitle="Sign in to continue a review, open the editor, or check your remaining credits."
       footer={null}
     >
-      <Suspense
-        fallback={
-          <div className="flex items-center gap-2 py-8 text-sm text-ink-mid">
-            <Spinner size={16} /> Loading sign-in…
-          </div>
-        }
-      >
+      <Suspense fallback={<AuthLoading label="Loading sign-in…" />}>
         <LoginForm />
       </Suspense>
       </AuthShell>

@@ -1,4 +1,7 @@
+"use client";
+
 import { Check, Lock, Sparkles, Target, Undo } from "@/components/icons";
+import { useI18n } from "@/components/i18n/i18n-provider";
 
 const suggestions = [
   {
@@ -22,14 +25,16 @@ const suggestions = [
 ];
 
 export function EditorMock() {
+  const { t } = useI18n();
+
   return (
     <div className="card-surface overflow-hidden rounded-hero">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
         <div className="flex items-center gap-2 text-xs font-semibold text-ink">
           <Sparkles size={14} className="text-accent" />
-          Review editor
+          {t("Review editor")}
           <span className="rounded-full bg-paper-sunk px-2 py-0.5 text-[10px] font-medium text-ink-low">
-            Senior Software Engineer
+            {t("Senior Software Engineer")}
           </span>
         </div>
         <div className="flex items-center gap-2">
@@ -39,7 +44,7 @@ export function EditorMock() {
           </span>
           <span className="chip">
             <Lock size={12} />
-            Export locked
+            {t("Export locked")}
           </span>
         </div>
       </div>
@@ -48,21 +53,21 @@ export function EditorMock() {
         <div className="p-3.5">
           <div className="flex items-center justify-between">
             <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-low">
-              Suggestions
+              {t("Suggestions")}
             </p>
-            <span className="text-[10px] font-medium text-accent">3 ready · 1 confirm</span>
+            <span className="text-[10px] font-medium text-accent">{t("3 ready · 1 confirm")}</span>
           </div>
           <div className="mt-3 space-y-2">
             {suggestions.map((item) => (
               <div key={item.title} className="rounded-tile border border-line bg-paper p-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className={`rounded-full px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide ${item.tone}`}>
-                    {item.status}
+                    {t(item.status)}
                   </span>
                   <span className="text-[9px] text-ink-faint">P1</span>
                 </div>
-                <p className="mt-1.5 text-[11px] font-semibold text-ink">{item.title}</p>
-                <p className="mt-0.5 text-[10px] leading-4 text-ink-mid">{item.body}</p>
+                <p className="mt-1.5 text-[11px] font-semibold text-ink">{t(item.title)}</p>
+                <p className="mt-0.5 text-[10px] leading-4 text-ink-mid">{t(item.body)}</p>
               </div>
             ))}
           </div>
@@ -71,53 +76,54 @@ export function EditorMock() {
         <div className="bg-white p-4">
           <div className="flex items-center justify-between border-b border-line pb-2">
             <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-low">
-              Resume blocks
+              {t("Resume blocks")}
             </p>
             <span className="flex items-center gap-1 text-[9px] text-ink-faint">
-              <Undo size={10} /> Undo available
+              <Undo size={10} /> {t("Undo available")}
             </span>
           </div>
           <div className="mt-3 space-y-2.5 text-[10px] leading-5 text-ink-mid">
             <p className="text-[11px] font-bold uppercase tracking-wide text-ink">Alex Chen</p>
             <p className="border-l-2 border-accent pl-2">
               <span className="block text-[9px] font-semibold uppercase tracking-wide text-accent">
-                Summary
+                {t("Summary")}
               </span>
-              Software engineer who builds reliable payment systems and partners with product to
-              ship measurable outcomes.
+              {t(
+                "Software engineer who builds reliable payment systems and partners with product to ship measurable outcomes.",
+              )}
             </p>
-            <p className="text-[10px] font-bold uppercase tracking-wide text-ink">Experience</p>
+            <p className="text-[10px] font-bold uppercase tracking-wide text-ink">{t("Experience")}</p>
             <p>
               <span className="font-semibold text-ink">Acme Corp</span> · 2021–2024
             </p>
             <div className="space-y-1.5">
               <p className="rounded bg-success-soft/60 px-1.5 py-0.5">
-                Built payment reconciliation processing 50K transactions/day; cut failures from 2%
-                to 0.5%.
+                {t("Built payment reconciliation processing 50K transactions/day; cut failures from 2% to 0.5%.")}
               </p>
               <p className="rounded bg-warning-soft/70 px-1.5 py-0.5">
-                Reduced close time by <span className="rounded bg-warning/15 px-1 font-semibold text-warning">[CONFIRM: %]</span>{" "}
-                by automating checks.
+                {t("Reduced close time by")}{" "}
+                <span className="rounded bg-warning/15 px-1 font-semibold text-warning">[CONFIRM: %]</span>{" "}
+                {t("by automating checks.")}
               </p>
-              <p>Partnered with product and design on three launches.</p>
+              <p>{t("Partnered with product and design on three launches.")}</p>
             </div>
-            <p className="text-[10px] font-bold uppercase tracking-wide text-ink">Skills</p>
+            <p className="text-[10px] font-bold uppercase tracking-wide text-ink">{t("Skills")}</p>
             <p>Python · SQL · React · AWS · A/B testing</p>
           </div>
         </div>
 
         <div className="p-3.5">
           <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-low">
-            Score & gaps
+            {t("Score & gaps")}
           </p>
           <div className="mt-3 rounded-tile border border-line bg-paper p-3">
             <div className="flex items-end justify-between">
               <div>
-                <p className="text-[10px] text-ink-low">Original</p>
+                <p className="text-[10px] text-ink-low">{t("Original")}</p>
                 <p className="font-serif text-2xl font-semibold text-ink">62</p>
               </div>
               <div className="text-right">
-                <p className="text-[10px] text-ink-low">Projected</p>
+                <p className="text-[10px] text-ink-low">{t("Projected")}</p>
                 <p className="font-serif text-2xl font-semibold text-success">74</p>
               </div>
             </div>
@@ -127,7 +133,7 @@ export function EditorMock() {
           </div>
           <div className="mt-3">
             <div className="flex items-center justify-between text-[10px]">
-              <span className="font-semibold text-ink">Keyword coverage</span>
+              <span className="font-semibold text-ink">{t("Keyword coverage")}</span>
               <span className="font-semibold text-accent">38%</span>
             </div>
             <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-paper-deep">
@@ -145,9 +151,9 @@ export function EditorMock() {
             </ul>
           </div>
           <div className="mt-3 rounded-tile border border-warning/20 bg-warning-soft p-2.5">
-            <p className="text-[9px] font-semibold text-warning">1 placeholder blocks export</p>
+            <p className="text-[9px] font-semibold text-warning">{t("1 placeholder blocks export")}</p>
             <p className="mt-0.5 text-[9px] leading-4 text-warning/90">
-              Fill [CONFIRM: %] to unlock preview.
+              {t("Fill [CONFIRM: %] to unlock preview.")}
             </p>
           </div>
         </div>

@@ -6,6 +6,7 @@ import { quickCheck, ApiError } from "@/lib/api";
 import type { QuickCheckResult } from "@/lib/types";
 import { extractResumeFile, formatFileSize, MAX_RESUME_FILE_BYTES, ResumeFileError } from "@/lib/extract";
 import { cn } from "@/lib/cn";
+import { useI18n } from "@/components/i18n/i18n-provider";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Field, Textarea } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
@@ -64,6 +65,7 @@ function collectIssues(result: QuickCheckResult): Array<{ severity: "warning" | 
 }
 
 export function QuickCheckClient() {
+  const { t } = useI18n();
   const [mode, setMode] = useState<"paste" | "upload">("paste");
   const [resumeText, setResumeText] = useState("");
   const [jd, setJd] = useState("");
@@ -166,7 +168,11 @@ export function QuickCheckClient() {
   return (
     <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
       <div className="card-surface p-5 sm:p-7">
-        <div className="inline-flex rounded-full border border-line bg-paper p-1" role="tablist" aria-label="Resume input method">
+        <div
+          className="inline-flex rounded-full border border-line bg-paper p-1"
+          role="tablist"
+          aria-label={t("Resume input method")}
+        >
           {(["paste", "upload"] as const).map((item) => (
             <button
               key={item}
@@ -179,7 +185,7 @@ export function QuickCheckClient() {
                 mode === item ? "bg-white text-ink shadow-card" : "text-ink-low hover:text-ink",
               )}
             >
-              {item === "paste" ? "Paste text" : "Upload file"}
+              {item === "paste" ? t("Paste text") : t("Upload file")}
             </button>
           ))}
         </div>
@@ -215,8 +221,8 @@ export function QuickCheckClient() {
                 {extracting ? (
                   <>
                     <Spinner size={24} className="text-accent" />
-                    <p className="mt-3 text-sm font-semibold text-ink">Reading your file…</p>
-                    <p className="mt-1 text-xs text-ink-low">This happens on your device.</p>
+                    <p className="mt-3 text-sm font-semibold text-ink">{t("Reading your file…")}</p>
+                    <p className="mt-1 text-xs text-ink-low">{t("This happens on your device.")}</p>
                   </>
                 ) : (
                   <>
@@ -224,9 +230,9 @@ export function QuickCheckClient() {
                       <Upload size={21} />
                     </span>
                     <p className="mt-4 text-sm font-semibold text-ink">
-                      Drop a PDF or DOCX here, or choose a file
+                      {t("Drop a PDF or DOCX here, or choose a file")}
                     </p>
-                    <p className="mt-1 text-xs text-ink-low">Up to 5 MB · parsed in your browser</p>
+                    <p className="mt-1 text-xs text-ink-low">{t("Up to 5 MB · parsed in your browser")}</p>
                   </>
                 )}
               </div>
@@ -251,13 +257,15 @@ export function QuickCheckClient() {
                     <p className="truncate text-sm font-semibold text-ink">{fileState.name}</p>
                     <p className="mt-0.5 text-xs text-ink-low">
                       {formatFileSize(fileState.size)}
-                      {fileState.pages ? ` · ${fileState.pages} page${fileState.pages === 1 ? "" : "s"}` : ""}
+                      {fileState.pages
+                        ? ` · ${t(fileState.pages === 1 ? "{0} page" : "{0} pages", fileState.pages)}`
+                        : ""}
                       {" · "}
-                      {charCount.toLocaleString()} characters extracted
+                      {t("{0} characters extracted", charCount.toLocaleString())}
                     </p>
                     {fileState.warnings.map((warning) => (
                       <p key={warning} className="mt-1 text-xs text-warning">
-                        {warning}
+                        {t(warning)}
                       </p>
                     ))}
                   </div>
@@ -268,7 +276,7 @@ export function QuickCheckClient() {
                       setResumeText("");
                     }}
                     className="rounded-full p-1.5 text-ink-faint hover:bg-paper-sunk hover:text-ink"
-                    aria-label="Remove file"
+                    aria-label={t("Remove file")}
                   >
                     <X size={15} />
                   </button>
@@ -277,14 +285,14 @@ export function QuickCheckClient() {
 
               <details className="mt-4">
                 <summary className="cursor-pointer text-xs font-medium text-ink-low hover:text-ink">
-                  Or paste the text instead
+                  {t("Or paste the text instead")}
                 </summary>
                 <div className="mt-3">
                   <Textarea
                     value={resumeText}
                     onChange={(event) => setResumeText(event.target.value)}
-                    placeholder="Paste the full resume text here…"
-                    aria-label="Resume text"
+                    placeholder={t("Paste the full resume text here…")}
+                    aria-label={t("Resume text")}
                     className="min-h-[220px] text-[13px]"
                   />
                 </div>
@@ -292,8 +300,8 @@ export function QuickCheckClient() {
             </div>
           ) : (
             <Field
-              label="Resume text"
-              hint="Paste the full resume. We check the text, not the design file."
+              label={t("Resume text")}
+              hint={t("Paste the full resume. We check the text, not the design file.")}
             >
               <Textarea
                 value={resumeText}
@@ -301,13 +309,17 @@ export function QuickCheckClient() {
                   setResumeText(event.target.value);
                   setFileState(null);
                 }}
-                placeholder="Paste your resume here — experience, education, skills, and the bullets you already have."
-                aria-label="Resume text"
+                placeholder={t(
+                  "Paste your resume here — experience, education, skills, and the bullets you already have.",
+                )}
+                aria-label={t("Resume text")}
                 className="min-h-[280px] text-[13px] leading-6"
               />
               <div className="mt-1.5 flex items-center justify-between gap-3">
                 <span className="text-xs text-ink-low">
-                  {charCount < 80 ? `At least 80 characters (${charCount}/80)` : `${charCount.toLocaleString()} characters`}
+                  {charCount < 80
+                    ? t("At least 80 characters ({0}/80)", charCount)
+                    : t("{0} characters", charCount.toLocaleString())}
                 </span>
                 <button
                   type="button"
@@ -318,7 +330,7 @@ export function QuickCheckClient() {
                   }}
                   className="text-xs font-medium text-accent hover:underline"
                 >
-                  Use a sample resume
+                  {t("Use a sample resume")}
                 </button>
               </div>
             </Field>
@@ -335,14 +347,15 @@ export function QuickCheckClient() {
             />
             <span>
               <span className="block text-sm font-semibold text-ink">
-                Add a job description
+                {t("Add a job description")}
                 <span className="ml-2 rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent">
-                  Recommended
+                  {t("Recommended")}
                 </span>
               </span>
               <span className="mt-0.5 block text-xs leading-5 text-ink-low">
-                We extract the important terms and show your keyword coverage. Without a JD, the
-                score uses structure and bullet quality only.
+                {t(
+                  "We extract the important terms and show your keyword coverage. Without a JD, the score uses structure and bullet quality only.",
+                )}
               </span>
             </span>
           </label>
@@ -351,11 +364,13 @@ export function QuickCheckClient() {
               <Textarea
                 value={jd}
                 onChange={(event) => setJd(event.target.value)}
-                placeholder="Paste the job description here…"
-                aria-label="Job description"
+                placeholder={t("Paste the job description here…")}
+                aria-label={t("Job description")}
                 className="min-h-[150px] bg-white text-[13px]"
               />
-              <p className="mt-1 text-xs text-ink-low">{Array.from(jd).length.toLocaleString()} characters</p>
+              <p className="mt-1 text-xs text-ink-low">
+                {t("{0} characters", Array.from(jd).length.toLocaleString())}
+              </p>
             </div>
           ) : null}
         </div>
@@ -363,7 +378,7 @@ export function QuickCheckClient() {
         {error ? (
           <div className="mt-4 flex items-start gap-2.5 rounded-tile border border-danger/20 bg-danger-soft px-3.5 py-3 text-sm text-danger" role="alert">
             <AlertTriangle size={17} className="mt-0.5 shrink-0" />
-            <p>{error}</p>
+            <p>{t(error)}</p>
           </div>
         ) : null}
 
@@ -377,11 +392,11 @@ export function QuickCheckClient() {
             iconLeft={!submitting ? <Sparkles size={17} /> : undefined}
             iconRight={!submitting ? <ArrowRight size={17} /> : undefined}
           >
-            {submitting ? "Checking your resume…" : "Run the free check"}
+            {submitting ? t("Checking your resume…") : t("Run the free check")}
           </Button>
           <p className="mt-3 flex items-start justify-center gap-1.5 text-center text-[11px] leading-5 text-ink-low">
             <Lock size={12} className="mt-0.5 shrink-0" />
-            Anonymous text is not stored. PDF/DOCX text is extracted on this device.
+            {t("Anonymous text is not stored. PDF/DOCX text is extracted on this device.")}
           </p>
         </div>
       </div>
@@ -398,18 +413,21 @@ export function QuickCheckClient() {
 }
 
 function EmptyResult() {
+  const { t } = useI18n();
+
   return (
     <div className="card-surface p-6 sm:p-7">
       <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink-low">
         <Target size={14} className="text-accent" />
-        What you get
+        {t("What you get")}
       </div>
       <h2 className="display mt-4 text-2xl font-semibold leading-tight text-ink">
-        A plain-language screen in seconds.
+        {t("A plain-language screen in seconds.")}
       </h2>
       <p className="mt-2 text-sm leading-6 text-ink-mid">
-        No account, no model call, and no upload of your file. Just the checks that most often
-        decide whether a resume survives the first scan.
+        {t(
+          "No account, no model call, and no upload of your file. Just the checks that most often decide whether a resume survives the first scan.",
+        )}
       </p>
       <ul className="mt-5 space-y-3">
         {[
@@ -423,8 +441,8 @@ function EmptyResult() {
               <Check size={12} />
             </span>
             <div>
-              <p className="text-sm font-semibold text-ink">{title}</p>
-              <p className="text-xs leading-5 text-ink-low">{body}</p>
+              <p className="text-sm font-semibold text-ink">{t(title)}</p>
+              <p className="text-xs leading-5 text-ink-low">{t(body)}</p>
             </div>
           </li>
         ))}
@@ -432,11 +450,12 @@ function EmptyResult() {
       <div className="mt-6 rounded-card border border-line bg-paper p-4">
         <p className="flex items-center gap-2 text-xs font-semibold text-ink">
           <Info size={14} className="text-accent" />
-          Rule-based, not a hiring decision
+          {t("Rule-based, not a hiring decision")}
         </p>
         <p className="mt-1.5 text-xs leading-5 text-ink-low">
-          This check measures parseability, structure, and keyword coverage. The full review adds
-          the five-seat panel, evidence findings, and the editable rewrite plan.
+          {t(
+            "This check measures parseability, structure, and keyword coverage. The full review adds the five-seat panel, evidence findings, and the editable rewrite plan.",
+          )}
         </p>
       </div>
     </div>
@@ -454,6 +473,7 @@ function QuickCheckResultCard({
   hasJd: boolean;
   onReset: () => void;
 }) {
+  const { t } = useI18n();
   const tone = scoreTone(result.score);
   const coverage = Math.round((result.keywords?.coverage || 0) * 100);
   const missing = result.keywords?.missing_top || [];
@@ -464,10 +484,10 @@ function QuickCheckResultCard({
       <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
         <p className="flex items-center gap-2 text-xs font-semibold text-ink">
           <Sparkles size={14} className="text-accent" />
-          Your anonymous screening
+          {t("Your anonymous screening")}
         </p>
         <button type="button" onClick={onReset} className="text-xs font-medium text-accent hover:underline">
-          Run another
+          {t("Run another")}
         </button>
       </div>
 
@@ -475,19 +495,23 @@ function QuickCheckResultCard({
         <div className="flex flex-wrap items-center gap-5">
           <ScoreRing score={result.score} size={120} showBand />
           <div className="min-w-0 flex-1">
-            <p className={`text-sm font-semibold ${tone.text}`}>{tone.band}</p>
-            <p className="mt-1 text-sm leading-6 text-ink-mid">{tone.description}</p>
+            <p className={`text-sm font-semibold ${tone.text}`}>{t(tone.band)}</p>
+            <p className="mt-1 text-sm leading-6 text-ink-mid">{t(tone.description)}</p>
             <div className="mt-3 flex flex-wrap gap-2 text-[11px] text-ink-low">
-              {result.parse?.words ? <span className="chip">{result.parse.words.toLocaleString()} words</span> : null}
+              {result.parse?.words ? (
+                <span className="chip">{t("{0} words", result.parse.words.toLocaleString())}</span>
+              ) : null}
               {typeof result.parse?.pages === "number" ? (
                 <span className="chip">
-                  {result.parse.pages} page{result.parse.pages === 1 ? "" : "s"}
+                  {t(result.parse.pages === 1 ? "{0} page" : "{0} pages", result.parse.pages)}
                 </span>
               ) : null}
               {typeof result.structure?.bullets === "number" ? (
-                <span className="chip">{result.structure.bullets} bullets</span>
+                <span className="chip">{t("{0} bullets", result.structure.bullets)}</span>
               ) : null}
-              <span className="chip">{result.structure?.sections_found ?? 0} standard sections</span>
+              <span className="chip">
+                {t("{0} standard sections", result.structure?.sections_found ?? 0)}
+              </span>
             </div>
           </div>
         </div>
@@ -495,10 +519,12 @@ function QuickCheckResultCard({
         <div className="mt-6">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-ink">
-              {topIssues.length ? "Fix these first" : "No structural blockers found"}
+              {topIssues.length ? t("Fix these first") : t("No structural blockers found")}
             </h3>
             <span className="text-[11px] text-ink-low">
-              {topIssues.length ? `${issues.length} issue${issues.length === 1 ? "" : "s"} detected` : "Keep going"}
+              {topIssues.length
+                ? t(issues.length === 1 ? "{0} issue detected" : "{0} issues detected", issues.length)
+                : t("Keep going")}
             </span>
           </div>
           {topIssues.length ? (
@@ -520,8 +546,9 @@ function QuickCheckResultCard({
             <div className="mt-3 flex gap-2.5 rounded-tile border border-success/15 bg-success-soft px-3 py-2.5">
               <CheckCircle size={16} className="mt-0.5 shrink-0 text-success" />
               <p className="text-[13px] leading-5 text-success">
-                The parser and structure checks passed. Add a job description to test keyword
-                coverage — that is where most tailored applications still lose points.
+                {t(
+                  "The parser and structure checks passed. Add a job description to test keyword coverage — that is where most tailored applications still lose points.",
+                )}
               </p>
             </div>
           )}
@@ -530,7 +557,7 @@ function QuickCheckResultCard({
         {hasJd ? (
           <div className="mt-6 border-t border-line pt-5">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-ink">Keyword coverage</h3>
+              <h3 className="text-sm font-semibold text-ink">{t("Keyword coverage")}</h3>
               <span className={`text-sm font-semibold ${coverage >= 60 ? "text-success" : coverage >= 35 ? "text-accent" : "text-danger"}`}>
                 {coverage}%
               </span>
@@ -544,7 +571,7 @@ function QuickCheckResultCard({
             {missing.length ? (
               <>
                 <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-low">
-                  Missing from your resume
+                  {t("Missing from your resume")}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {missing.map((term) => (
@@ -554,13 +581,14 @@ function QuickCheckResultCard({
                   ))}
                 </div>
                 <p className="mt-2 text-[11px] leading-5 text-ink-low">
-                  Only add a term where you have real evidence. The full review shows where it is
-                  already supported.
+                  {t(
+                    "Only add a term where you have real evidence. The full review shows where it is already supported.",
+                  )}
                 </p>
               </>
             ) : (
               <p className="mt-2 flex items-center gap-1.5 text-[13px] text-success">
-                <Check size={14} /> Every extracted keyword appears in the resume.
+                <Check size={14} /> {t("Every extracted keyword appears in the resume.")}
               </p>
             )}
           </div>
@@ -568,17 +596,19 @@ function QuickCheckResultCard({
           <div className="mt-6 border-t border-line pt-5">
             <p className="flex items-start gap-2 text-[13px] leading-6 text-ink-mid">
               <Target size={15} className="mt-1 shrink-0 text-accent" />
-              Add the job description next time to see keyword coverage and the terms your resume
-              is missing.
+              {t(
+                "Add the job description next time to see keyword coverage and the terms your resume is missing.",
+              )}
             </p>
           </div>
         )}
 
         <div className="mt-6 rounded-card border border-accent/15 bg-accent-soft/60 p-4">
-          <p className="text-sm font-semibold text-accent-ink">This is the screen, not the review.</p>
+          <p className="text-sm font-semibold text-accent-ink">{t("This is the screen, not the review.")}</p>
           <p className="mt-1 text-xs leading-5 text-accent-ink">
-            A free account unlocks the five-seat review, evidence findings, keyword plan, and the
-            three-pane editor.
+            {t(
+              "A free account unlocks the five-seat review, evidence findings, keyword plan, and the three-pane editor.",
+            )}
           </p>
           <ButtonLink
             href="/register"
@@ -587,12 +617,12 @@ function QuickCheckResultCard({
             className="mt-3"
             iconRight={<ArrowRight size={16} />}
           >
-            Go deeper — create a free account
+            {t("Go deeper — create a free account")}
           </ButtonLink>
           <p className="mt-2 text-center text-[11px] text-accent-ink">
-            Already have an account?{" "}
+            {t("Already have an account?")}{" "}
             <Link href="/login" className="font-semibold underline underline-offset-2">
-              Sign in
+              {t("Sign in")}
             </Link>
           </p>
         </div>

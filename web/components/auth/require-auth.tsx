@@ -3,10 +3,12 @@
 import { useEffect, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "./auth-provider";
+import { useI18n } from "@/components/i18n/i18n-provider";
 import { Spinner } from "@/components/ui/spinner";
 
 export function RequireAuth({ children }: { children: ReactNode }) {
   const { account, loading } = useAuth();
+  const { t } = useI18n();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -21,7 +23,7 @@ export function RequireAuth({ children }: { children: ReactNode }) {
       <div className="flex min-h-[60vh] items-center justify-center" role="status" aria-live="polite">
         <div className="flex items-center gap-3 text-sm text-ink-mid">
           <Spinner />
-          Loading your workspace…
+          {t("Loading your workspace…")}
         </div>
       </div>
     );

@@ -1,4 +1,7 @@
+"use client";
+
 import { cn } from "@/lib/cn";
+import { useI18n } from "@/components/i18n/i18n-provider";
 
 export function scoreTone(score: number | null): {
   stroke: string;
@@ -51,6 +54,7 @@ export function ScoreRing({
   showBand?: boolean;
   className?: string;
 }) {
+  const { t } = useI18n();
   const value = score === null ? 0 : Math.max(0, Math.min(100, score));
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -62,7 +66,7 @@ export function ScoreRing({
       className={cn("relative inline-flex items-center justify-center", className)}
       style={{ width: size, height: size }}
       role="img"
-      aria-label={score === null ? "Score unavailable" : `Score ${score} out of 100`}
+      aria-label={score === null ? t("Score unavailable") : t("Score {0} out of 100", score)}
     >
       <svg width={size} height={size} className="-rotate-90" aria-hidden="true">
         <circle
@@ -95,7 +99,7 @@ export function ScoreRing({
         </span>
         {showBand ? (
           <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-low">
-            {tone.band}
+            {t(tone.band)}
           </span>
         ) : null}
       </div>

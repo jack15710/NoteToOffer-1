@@ -7,6 +7,7 @@ import { useToast } from "@/components/ui/toast";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
+import { useI18n } from "@/components/i18n/i18n-provider";
 import {
   ApiError,
   createInterviewSession,
@@ -58,6 +59,7 @@ function quotaValue(value: unknown): number | null {
 
 export function InterviewHome() {
   const router = useRouter();
+  const { t } = useI18n();
   const { toast } = useToast();
   const [quota, setQuota] = useState<InterviewQuota | null>(null);
   const [sessions, setSessions] = useState<InterviewSession[]>([]);
@@ -92,7 +94,7 @@ export function InterviewHome() {
         }
       }
       if (quotaResult.status === "rejected" && sessionResult.status === "rejected") {
-        setError("Interview is not available on this deployment yet.");
+        setError(t("Interview is not available on this deployment yet."));
       }
     } finally {
       setLoading(false);
@@ -119,15 +121,15 @@ export function InterviewHome() {
   async function create() {
     setError("");
     if (!position.trim()) {
-      setError("Enter the role you are interviewing for.");
+      setError(t("Enter the role you are interviewing for."));
       return;
     }
     if (mode === "full" && !resumeId) {
-      setError("A full interview needs a resume. Run a full review first, or use the quick interview.");
+      setError(t("A full interview needs a resume. Run a full review first, or use the quick interview."));
       return;
     }
     if (blocked) {
-      setError("No interview quota left on this account. Check the pricing page or your credits.");
+      setError(t("No interview quota left on this account. Check the pricing page or your credits."));
       return;
     }
     setCreating(true);
@@ -151,20 +153,20 @@ export function InterviewHome() {
       const result = await createInterviewSession(body);
       const session = result.session;
       if (!session?.id) {
-        throw new Error("The server did not return an interview session.");
+        throw new Error(t("The server did not return an interview session."));
       }
       router.push(`/interview/session?id=${encodeURIComponent(session.id)}`);
     } catch (createError) {
       if (createError instanceof ApiError) {
         if (createError.code === "QUOTA_EXCEEDED" || createError.code === "PAYWALL_REQUIRED" || createError.status === 402) {
-          setError("Interview quota is used up. Check pricing or redeem an invite code.");
+          setError(t("Interview quota is used up. Check pricing or redeem an invite code."));
         } else if (createError.status === 404) {
-          setError("The interview API is not available on this deployment yet.");
+          setError(t("The interview API is not available on this deployment yet."));
         } else {
           setError(createError.message);
         }
       } else {
-        setError(createError instanceof Error ? createError.message : "The interview could not start.");
+        setError(createError instanceof Error ? createError.message : t("The interview could not start."));
       }
     } finally {
       setCreating(false);
@@ -175,23 +177,24 @@ export function InterviewHome() {
     <div className="mx-auto max-w-5xl space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="eyebrow">Interview practice</p>
+          <p className="eyebrow">{t("Interview practice")}</p>
           <h1 className="display mt-1 text-3xl font-semibold leading-tight text-ink">
-            Rehearse the conversation.
+            {t("Rehearse the conversation.")}
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-mid">
-            A one-interviewer text rehearsal built on your resume and target role. Type your answers;
-            the panel scores the evidence, not your speaking voice.
+            {t(
+              "A one-interviewer text rehearsal built on your resume and target role. Type your answers; the panel scores the evidence, not your speaking voice.",
+            )}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <span className="chip">
             <Quote size={13} className="text-accent" />
-            Quick {quickLeft ?? "—"} left
+            {t("Quick {0} left", quickLeft ?? "—")}
           </span>
           <span className="chip">
             <User size={13} className="text-accent" />
-            Full {fullLeft ?? "—"} left
+            {t("Full {0} left", fullLeft ?? "—")}
           </span>
         </div>
       </div>
@@ -200,9 +203,10 @@ export function InterviewHome() {
         <p className="flex items-start gap-2 text-xs leading-5 text-accent-ink">
           <Lock size={15} className="mt-0.5 shrink-0" />
           <span>
-            <strong className="font-semibold">Text only.</strong> Web interviews never record,
-            upload, or transcribe audio. There is no microphone permission and no audio endpoint.
-            Voice interviews stay in the iOS app.
+            <strong className="font-semibold">{t("Text only.")}</strong>{" "}
+            {t(
+              "Web interviews never record, upload, or transcribe audio. There is no microphone permission and no audio endpoint. Voice interviews stay in the iOS app.",
+            )}
           </span>
         </p>
       </div>
@@ -216,7 +220,7 @@ export function InterviewHome() {
 
       <div className="card-surface p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-sm font-semibold text-ink">Start a session</h2>
+          <h2 className="text-sm font-semibold text-ink">{t("Start a session")}</h2>
           <div className="inline-flex rounded-full border border-line bg-paper p-1">
             {(["quick", "full"] as const).map((item) => (
               <button
@@ -228,27 +232,27 @@ export function InterviewHome() {
                   mode === item ? "bg-white text-ink shadow-card" : "text-ink-low hover:text-ink",
                 )}
               >
-                {item === "quick" ? "Quick · 3 min" : "Full round"}
+                {item === "quick" ? t("Quick · 3 min") : t("Full round")}
               </button>
             ))}
           </div>
         </div>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <Field label="Target role" htmlFor="iv-position">
+          <Field label={t("Target role")} htmlFor="iv-position">
             <Input
               id="iv-position"
               value={position}
               onChange={(event) => setPosition(event.target.value)}
-              placeholder="e.g. Senior Backend Engineer"
+              placeholder={t("e.g. Senior Backend Engineer")}
             />
           </Field>
-          <Field label="Company" htmlFor="iv-company" optional>
+          <Field label={t("Company")} htmlFor="iv-company" optional>
             <Input
               id="iv-company"
               value={company}
               onChange={(event) => setCompany(event.target.value)}
-              placeholder="e.g. Stripe"
+              placeholder={t("e.g. Stripe")}
             />
           </Field>
         </div>
@@ -256,9 +260,9 @@ export function InterviewHome() {
         {mode === "full" ? (
           <>
             <Field
-              label="Resume to practise from"
+              label={t("Resume to practise from")}
               htmlFor="iv-resume"
-              hint="A full interview needs a saved resume version. Quick interviews do not."
+              hint={t("A full interview needs a saved resume version. Quick interviews do not.")}
               className="mt-4"
             >
               <Select
@@ -274,22 +278,22 @@ export function InterviewHome() {
                     </option>
                   ))
                 ) : (
-                  <option value="">No resume versions yet</option>
+                  <option value="">{t("No resume versions yet")}</option>
                 )}
               </Select>
             </Field>
             {!versions.length ? (
               <p className="mt-2 text-xs leading-5 text-warning">
-                Run a full review or upload a resume first.{" "}
+                {t("Run a full review or upload a resume first.")}{" "}
                 <Link href="/app" className="font-semibold underline">
-                  Go to workspace
+                  {t("Go to workspace")}
                 </Link>
-                .
+                {t(".")}
               </p>
             ) : null}
 
             <div className="mt-4">
-              <p className="label">Round</p>
+              <p className="label">{t("Round")}</p>
               <div className="grid gap-2 sm:grid-cols-4">
                 {ROUNDS.map((item) => (
                   <button
@@ -303,15 +307,15 @@ export function InterviewHome() {
                         : "border-line bg-paper hover:border-accent/30",
                     )}
                   >
-                    <p className="text-xs font-semibold text-ink">{item.title}</p>
-                    <p className="mt-1 text-[10px] leading-4 text-ink-low">{item.focus}</p>
+                    <p className="text-xs font-semibold text-ink">{t(item.title)}</p>
+                    <p className="mt-1 text-[10px] leading-4 text-ink-low">{t(item.focus)}</p>
                   </button>
                 ))}
               </div>
             </div>
 
             <div className="mt-4">
-              <p className="label">Follow-up intensity</p>
+              <p className="label">{t("Follow-up intensity")}</p>
               <div className="grid gap-2 sm:grid-cols-3">
                 {TIERS.map((item) => (
                   <button
@@ -325,8 +329,8 @@ export function InterviewHome() {
                         : "border-line bg-paper hover:border-accent/30",
                     )}
                   >
-                    <p className="text-xs font-semibold text-ink">{item.title}</p>
-                    <p className="mt-1 text-[10px] leading-4 text-ink-low">{item.detail}</p>
+                    <p className="text-xs font-semibold text-ink">{t(item.title)}</p>
+                    <p className="mt-1 text-[10px] leading-4 text-ink-low">{t(item.detail)}</p>
                   </button>
                 ))}
               </div>
@@ -334,8 +338,8 @@ export function InterviewHome() {
           </>
         ) : (
           <div className="mt-4 rounded-tile border border-line bg-paper px-3.5 py-3 text-xs leading-5 text-ink-mid">
-            <strong className="font-semibold text-ink">Quick interview:</strong> four questions, about
-            three minutes, no resume required. Best for a first rehearsal.
+            <strong className="font-semibold text-ink">{t("Quick interview:")}</strong>{" "}
+            {t("four questions, about three minutes, no resume required. Best for a first rehearsal.")}
           </div>
         )}
 
@@ -344,30 +348,30 @@ export function InterviewHome() {
             {selectedResume && mode === "full" ? (
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle size={12} className="text-success" />
-                Using {historyLabel(selectedResume)}
+                {t("Using {0}", historyLabel(selectedResume))}
               </span>
             ) : (
               <span className="inline-flex items-center gap-1.5">
-                <Info size={12} /> Answers are typed text. No audio is recorded.
+                <Info size={12} /> {t("Answers are typed text. No audio is recorded.")}
               </span>
             )}
           </div>
           <Button onClick={() => void create()} loading={creating} disabled={blocked} size="lg" iconRight={<ArrowRight size={17} />}>
-            {blocked ? "No quota left" : mode === "quick" ? "Start quick interview" : "Start full interview"}
+            {blocked ? t("No quota left") : mode === "quick" ? t("Start quick interview") : t("Start full interview")}
           </Button>
         </div>
       </div>
 
       <div className="card-surface p-5 sm:p-6">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-sm font-semibold text-ink">Your sessions</h2>
+          <h2 className="text-sm font-semibold text-ink">{t("Your sessions")}</h2>
           <button type="button" onClick={() => void load()} className="text-xs font-medium text-accent hover:underline">
-            Refresh
+            {t("Refresh")}
           </button>
         </div>
         {loading ? (
           <div className="mt-5 flex items-center gap-2 text-sm text-ink-mid">
-            <Spinner size={16} /> Loading sessions…
+            <Spinner size={16} /> {t("Loading sessions…")}
           </div>
         ) : sessions.length ? (
           <ul className="mt-4 space-y-2">
@@ -377,12 +381,12 @@ export function InterviewHome() {
                 <li key={session.id} className="flex flex-col gap-2 rounded-tile border border-line bg-paper px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-ink">
-                      {(session as Record<string, unknown>).position as string || "Interview session"}
+                      {(session as Record<string, unknown>).position as string || t("Interview session")}
                     </p>
                     <p className="mt-0.5 text-[11px] text-ink-low">
                       {String(session.mode || "drill")} · {String(session.state || "asking")} ·{" "}
                       {session.q_total ? `${session.q_index ?? 0}/${session.q_total}` : "—"}
-                      {session.remaining_sec ? ` · ${Math.max(0, session.remaining_sec)}s` : ""}
+                      {session.remaining_sec ? " · " + t("{0}s", Math.max(0, session.remaining_sec)) : ""}
                     </p>
                   </div>
                   <ButtonLink
@@ -390,23 +394,23 @@ export function InterviewHome() {
                     variant="secondary"
                     size="sm"
                   >
-                    {hasReport ? "View report" : "Continue"}
+                    {hasReport ? t("View report") : t("Continue")}
                   </ButtonLink>
                 </li>
               );
             })}
           </ul>
         ) : (
-          <p className="mt-4 text-sm text-ink-mid">No sessions yet. Start with a quick interview.</p>
+          <p className="mt-4 text-sm text-ink-mid">{t("No sessions yet. Start with a quick interview.")}</p>
         )}
       </div>
 
       <div className="flex items-start gap-2.5 rounded-card border border-line bg-paper px-4 py-3 text-xs leading-5 text-ink-low">
         <Info size={15} className="mt-0.5 shrink-0 text-accent" />
         <p>
-          The server opens the interview when you start and closes it when you finish. The report is
-          based on your typed answers. If a session fails, the interview credit is handled by the
-          server.
+          {t(
+            "The server opens the interview when you start and closes it when you finish. The report is based on your typed answers. If a session fails, the interview credit is handled by the server.",
+          )}
         </p>
       </div>
     </div>

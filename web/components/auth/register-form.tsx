@@ -8,6 +8,7 @@ import { ApiError, sendEmailCode } from "@/lib/api";
 import { safeNextPath } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
+import { useI18n } from "@/components/i18n/i18n-provider";
 import { Turnstile, turnstileEnabled } from "./turnstile";
 import { AlertTriangle, CheckCircle, Eye, EyeOff, Lock, Mail, User } from "@/components/icons";
 
@@ -17,6 +18,7 @@ function passwordIsStrong(value: string): boolean {
 
 export function RegisterForm() {
   const { signUp, account, loading: authLoading } = useAuth();
+  const { t } = useI18n();
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = safeNextPath(searchParams.get("next"));
@@ -50,7 +52,7 @@ export function RegisterForm() {
     setError("");
     setDevCode("");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError("Enter a valid email first.");
+      setError(t("Enter a valid email first."));
       return;
     }
     setSending(true);
@@ -60,9 +62,9 @@ export function RegisterForm() {
       if (result?.debug_code) setDevCode(result.debug_code);
     } catch (sendError) {
       if (sendError instanceof ApiError && sendError.status === 429) {
-        setError("A code was sent recently. Wait a minute before requesting another.");
+        setError(t("A code was sent recently. Wait a minute before requesting another."));
       } else {
-        setError(sendError instanceof ApiError ? sendError.message : "We couldn't send the code.");
+        setError(sendError instanceof ApiError ? sendError.message : t("We couldn't send the code."));
       }
     } finally {
       setSending(false);
@@ -73,31 +75,31 @@ export function RegisterForm() {
     event.preventDefault();
     setError("");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError("Enter a valid email address.");
+      setError(t("Enter a valid email address."));
       return;
     }
     if (!/^\d{4,8}$/.test(code.trim())) {
-      setError("Enter the code from your email.");
+      setError(t("Enter the code from your email."));
       return;
     }
     if (!/^[A-Za-z0-9_]{3,24}$/.test(username.trim())) {
-      setError("Username must be 3–24 characters: letters, numbers, or underscores.");
+      setError(t("Username must be 3–24 characters: letters, numbers, or underscores."));
       return;
     }
     if (!passwordIsStrong(password)) {
-      setError("Password must be at least 8 characters and include an uppercase letter, a lowercase letter, and a number.");
+      setError(t("Password must be at least 8 characters and include an uppercase letter, a lowercase letter, and a number."));
       return;
     }
     if (password !== confirm) {
-      setError("Passwords do not match.");
+      setError(t("Passwords do not match."));
       return;
     }
     if (!agreed) {
-      setError("Please agree to the Terms and Privacy Policy.");
+      setError(t("Please agree to the Terms and Privacy Policy."));
       return;
     }
     if (turnstileEnabled() && !turnstileToken) {
-      setError("Complete the human check before creating the account.");
+      setError(t("Complete the human check before creating the account."));
       return;
     }
 
@@ -113,7 +115,7 @@ export function RegisterForm() {
       router.replace("/app?welcome=1");
     } catch (registerError) {
       if (registerError instanceof ApiError) {
-        const messages: Record<string, string> = {
+        const errorKeys: Record<string, string> = {
           EMAIL_TAKEN: "This email is already registered. Try signing in instead.",
           USERNAME_TAKEN: "That username is taken. Pick another one.",
           USERNAME_INVALID: "Username must be 3–24 characters: letters, numbers, or underscores.",
@@ -122,9 +124,10 @@ export function RegisterForm() {
           CODE_EXPIRED: "The verification code expired. Request a new one.",
           RATE_LIMITED: "Too many attempts. Wait a minute and try again.",
         };
-        setError(messages[registerError.code] || registerError.message);
+        const key = errorKeys[registerError.code];
+        setError(key ? t(key) : registerError.message);
       } else {
-        setError("We couldn't create the account. Please try again.");
+        setError(t("We couldn't create the account. Please try again."));
       }
       setTurnstileToken("");
       setTurnstileReset((value) => value + 1);
@@ -135,7 +138,7 @@ export function RegisterForm() {
 
   return (
     <form onSubmit={submit} className="space-y-4" noValidate>
-      <Field label="Email" htmlFor="register-email">
+      <Field label={t("Email")} htmlFor="register-email">
         <div className="relative">
           <Mail size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-faint" />
           <Input
@@ -144,14 +147,14 @@ export function RegisterForm() {
             autoComplete="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            placeholder="you@example.com"
+            placeholder={t("you@example.com")}
             className="pl-10"
             required
           />
         </div>
       </Field>
 
-      <Field label="Verification code" htmlFor="register-code" hint="Send a code to your email, then enter it here.">
+      <Field label={t("Verification code")} htmlFor="register-code" hint={t("Send a code to your email, then enter it here.")}>
         <div className="flex gap-2">
           <Input
             id="register-code"
@@ -159,7 +162,7 @@ export function RegisterForm() {
             autoComplete="one-time-code"
             value={code}
             onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 8))}
-            placeholder="6-digit code"
+            placeholder={t("6-digit code")}
             className="flex-1"
             required
           />
@@ -170,13 +173,13 @@ export function RegisterForm() {
             disabled={cooldown > 0}
             className="shrink-0 whitespace-nowrap"
           >
-            {cooldown > 0 ? `Resend in ${cooldown}s` : "Send code"}
+            {cooldown > 0 ? t("Resend in {0}s", cooldown) : t("Send code")}
           </Button>
         </div>
         {devCode ? (
           <p className="mt-2 flex items-center gap-1.5 rounded-tile border border-info/20 bg-info-soft px-2.5 py-1.5 text-xs text-info">
             <CheckCircle size={13} />
-            Local development code:{" "}
+            {t("Local development code:")}{" "}
             <button type="button" onClick={() => setCode(devCode)} className="font-semibold underline">
               {devCode}
             </button>
@@ -184,7 +187,7 @@ export function RegisterForm() {
         ) : null}
       </Field>
 
-      <Field label="Username" htmlFor="register-username" hint="3–24 characters. Letters, numbers, and underscores.">
+      <Field label={t("Username")} htmlFor="register-username" hint={t("3–24 characters. Letters, numbers, and underscores.")}>
         <div className="relative">
           <User size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-faint" />
           <Input
@@ -192,7 +195,7 @@ export function RegisterForm() {
             autoComplete="username"
             value={username}
             onChange={(event) => setUsername(event.target.value)}
-            placeholder="alex_chen"
+            placeholder={t("alex_chen")}
             className="pl-10"
             required
           />
@@ -200,9 +203,9 @@ export function RegisterForm() {
       </Field>
 
       <Field
-        label="Password"
+        label={t("Password")}
         htmlFor="register-password"
-        hint="At least 8 characters, with an uppercase letter, a lowercase letter, and a number."
+        hint={t("At least 8 characters, with an uppercase letter, a lowercase letter, and a number.")}
       >
         <div className="relative">
           <Lock size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-faint" />
@@ -212,7 +215,7 @@ export function RegisterForm() {
             autoComplete="new-password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            placeholder="Create a password"
+            placeholder={t("Create a password")}
             className="px-10"
             required
           />
@@ -220,21 +223,21 @@ export function RegisterForm() {
             type="button"
             onClick={() => setShowPassword((value) => !value)}
             className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-2 text-ink-faint hover:text-ink"
-            aria-label={showPassword ? "Hide password" : "Show password"}
+            aria-label={t(showPassword ? "Hide password" : "Show password")}
           >
             {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>
         </div>
       </Field>
 
-      <Field label="Confirm password" htmlFor="register-confirm">
+      <Field label={t("Confirm password")} htmlFor="register-confirm">
         <Input
           id="register-confirm"
           type={showPassword ? "text" : "password"}
           autoComplete="new-password"
           value={confirm}
           onChange={(event) => setConfirm(event.target.value)}
-          placeholder="Repeat the password"
+          placeholder={t("Repeat the password")}
           required
         />
       </Field>
@@ -247,15 +250,15 @@ export function RegisterForm() {
           className="mt-0.5 h-4 w-4 rounded border-line-strong text-accent focus:ring-accent"
         />
         <span>
-          I agree to the{" "}
+          {t("I agree to the")}{" "}
           <Link href="https://www.notetooffer.com/terms.html" className="font-medium text-accent hover:underline" target="_blank">
-            Terms of Service
+            {t("Terms of Service")}
           </Link>{" "}
-          and{" "}
+          {t("and")}{" "}
           <Link href="https://www.notetooffer.com/privacy.html" className="font-medium text-accent hover:underline" target="_blank">
-            Privacy Policy
+            {t("Privacy Policy")}
           </Link>
-          .
+          {t(".")}
         </span>
       </label>
 
@@ -269,16 +272,16 @@ export function RegisterForm() {
       ) : null}
 
       <Button type="submit" loading={loading} fullWidth size="lg">
-        {loading ? "Creating your account…" : "Create free account"}
+        {loading ? t("Creating your account…") : t("Create free account")}
       </Button>
 
       <p className="text-center text-xs leading-5 text-ink-low">
-        Already have an account?{" "}
+        {t("Already have an account?")}{" "}
         <Link
           href={`/login${next !== "/app" ? `?next=${encodeURIComponent(next)}` : ""}`}
           className="font-semibold text-accent hover:underline"
         >
-          Sign in
+          {t("Sign in")}
         </Link>
       </p>
     </form>

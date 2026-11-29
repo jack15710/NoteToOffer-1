@@ -633,3 +633,19 @@ GET  /api/resume/rewrites/{id}/export?format=pdf|docx&template_id=tXX
 - 推广：邀请码/兑换复用账户页；截图 claim 走 multipart，前端压缩 ≤1600px / JPEG 0.75。
 - Creem：契约 DRAFT；UI 占位，不伪造支付。
 - 未解决：线上后端仍为旧版、注册赠礼未实现、邮箱 verification bug、review 导出/units 持久化 DRAFT、Creem 未接入。
+
+---
+
+## DRAFT: Student resume units（Web 学生线）
+
+**status: DRAFT**（待后端实现）
+
+```
+GET /api/student/resume/v2/reviews/{id}/units
+auth: Bearer
+res 200: {"data":{"units":[{"id":"R001","kind":"paragraph","section":"summary","text":"..."}]}}
+```
+
+- 用途：学生线三栏编辑器与专业线同构；专业线已有 `GET /api/resume/reviews/{id}/units`，学生线目前只从 review/parse 响应里带 units。
+- 校验：review 必须属于当前账号；仅返回该学生 review 的只读 units，不改变服务端评审/重写状态。
+- Web 现状：学生线未接入；`/app` 学生/0–2 年入口仍标记为 Soon，等此接口落地后再接。专业线不受影响。

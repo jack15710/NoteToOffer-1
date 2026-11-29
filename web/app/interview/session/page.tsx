@@ -5,6 +5,7 @@ import { RequireAuth } from "@/components/auth/require-auth";
 import { AppProviders } from "@/components/app-providers";
 import { InterviewSessionView } from "@/components/interview/interview-session";
 import { Spinner } from "@/components/ui/spinner";
+import { LoadingLabel } from "@/components/i18n/loading-label";
 
 export const metadata: Metadata = {
   title: "Interview session",
@@ -19,7 +20,7 @@ export default function InterviewSessionPage() {
           <Suspense
             fallback={
               <div className="flex min-h-[50vh] items-center justify-center gap-2 text-sm text-ink-mid">
-                <Spinner /> Loading interview…
+                <Spinner /> <LoadingLabel label="Loading interview…" />
               </div>
             }
           >

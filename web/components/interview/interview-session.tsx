@@ -7,6 +7,7 @@ import { useToast } from "@/components/ui/toast";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
+import { useI18n } from "@/components/i18n/i18n-provider";
 import {
   ApiError,
   answerInterview,
@@ -55,6 +56,7 @@ export function InterviewSessionView() {
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
   const reportRequested = searchParams.get("report") === "1";
+  const { t } = useI18n();
   const { toast } = useToast();
 
   const [session, setSession] = useState<InterviewSession | null>(null);
@@ -78,7 +80,7 @@ export function InterviewSessionView() {
       setError(
         reportError instanceof ApiError
           ? reportError.message
-          : "The report could not be loaded.",
+          : t("The report could not be loaded."),
       );
     }
   }, [id]);
@@ -105,9 +107,9 @@ export function InterviewSessionView() {
       setError(
         loadError instanceof ApiError
           ? loadError.status === 404
-            ? "This interview session was not found."
+            ? t("This interview session was not found.")
             : loadError.message
-          : "The interview could not be loaded.",
+          : t("The interview could not be loaded."),
       );
     } finally {
       setLoading(false);
@@ -131,7 +133,7 @@ export function InterviewSessionView() {
     if (!id || !question?.question) return;
     const text = answer.trim();
     if (text.length < 2) {
-      setError("Write at least a sentence before submitting.");
+      setError(t("Write at least a sentence before submitting."));
       return;
     }
     setSubmitting(true);
@@ -154,7 +156,7 @@ export function InterviewSessionView() {
       }
     } catch (answerError) {
       setError(
-        answerError instanceof ApiError ? answerError.message : "The answer could not be submitted.",
+        answerError instanceof ApiError ? answerError.message : t("The answer could not be submitted."),
       );
     } finally {
       setSubmitting(false);
@@ -168,10 +170,10 @@ export function InterviewSessionView() {
     try {
       const result = await finishInterview(id, "completed");
       setReport(result);
-      toast("Interview finished. Report ready.", "success");
+      toast(t("Interview finished. Report ready."), "success");
     } catch (finishError) {
       setError(
-        finishError instanceof ApiError ? finishError.message : "The interview could not be finished.",
+        finishError instanceof ApiError ? finishError.message : t("The interview could not be finished."),
       );
     } finally {
       setFinishing(false);
@@ -182,10 +184,10 @@ export function InterviewSessionView() {
     return (
       <div className="mx-auto max-w-lg card-surface p-8 text-center">
         <AlertTriangle size={26} className="mx-auto text-warning" />
-        <h1 className="mt-3 text-lg font-semibold text-ink">No interview selected</h1>
-        <p className="mt-2 text-sm text-ink-mid">Start a session from the interview page.</p>
+        <h1 className="mt-3 text-lg font-semibold text-ink">{t("No interview selected")}</h1>
+        <p className="mt-2 text-sm text-ink-mid">{t("Start a session from the interview page.")}</p>
         <ButtonLink href="/interview" variant="primary" className="mt-5">
-          Interview home
+          {t("Interview home")}
         </ButtonLink>
       </div>
     );
@@ -194,7 +196,7 @@ export function InterviewSessionView() {
   if (loading) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center gap-2 text-sm text-ink-mid">
-        <Spinner /> Loading interview…
+        <Spinner /> {t("Loading interview…")}
       </div>
     );
   }
@@ -203,14 +205,14 @@ export function InterviewSessionView() {
     return (
       <div className="mx-auto max-w-lg card-surface p-8 text-center">
         <AlertTriangle size={26} className="mx-auto text-danger" />
-        <h1 className="mt-3 text-lg font-semibold text-ink">We couldn't open this interview</h1>
+        <h1 className="mt-3 text-lg font-semibold text-ink">{t("We couldn't open this interview")}</h1>
         <p className="mt-2 text-sm leading-6 text-ink-mid">{error}</p>
         <div className="mt-5 flex flex-col justify-center gap-2 sm:flex-row">
           <Button variant="secondary" onClick={() => void load()}>
-            Try again
+            {t("Try again")}
           </Button>
           <ButtonLink href="/interview" variant="primary">
-            Interview home
+            {t("Interview home")}
           </ButtonLink>
         </div>
       </div>
@@ -237,26 +239,28 @@ export function InterviewSessionView() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <Link href="/interview" className="inline-flex items-center gap-1 text-xs font-medium text-ink-low hover:text-ink">
-            <ArrowLeft size={14} /> Interview home
+            <ArrowLeft size={14} /> {t("Interview home")}
           </Link>
           <h1 className="display mt-2 text-2xl font-semibold text-ink">
-            {String(session?.round || "Interview")} · {String(session?.mode || "drill")}
+            {String(session?.round || t("Interview"))} · {String(session?.mode || "drill")}
           </h1>
           <p className="mt-1 text-xs text-ink-low">
-            {String(session?.seat_name || session?.main_interviewer || "Interviewer")} · text only · no audio
+            {String(session?.seat_name || session?.main_interviewer || t("Interviewer"))}
+            {" · "}
+            {t("text only · no audio")}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {remaining !== null ? (
             <span className={`chip ${remaining < 60 ? "border-danger/20 bg-danger-soft text-danger" : ""}`}>
-              {Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, "0")} left
+              {t("{0}:{1} left", Math.floor(remaining / 60), String(remaining % 60).padStart(2, "0"))}
             </span>
           ) : null}
           <span className="chip">
-            <Target size={13} /> {answered}/{total || "—"} answered
+            <Target size={13} /> {t("{0}/{1} answered", answered, total || "—")}
           </span>
           <Button variant="secondary" size="sm" onClick={() => void finish()} loading={finishing}>
-            Finish & report
+            {t("Finish & report")}
           </Button>
         </div>
       </div>
@@ -274,12 +278,12 @@ export function InterviewSessionView() {
 
       {turns.length ? (
         <div className="card-surface p-4">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-low">Transcript</p>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-low">{t("Transcript")}</p>
           <ul className="mt-2 space-y-3">
             {turns.map((turn, index) => (
               <li key={`${turn.question}-${index}`} className="rounded-tile border border-line bg-paper px-3 py-2.5">
-                <p className="text-[11px] font-semibold text-ink">Q: {turn.question}</p>
-                <p className="mt-1 text-[12px] leading-5 text-ink-mid">A: {turn.answer}</p>
+                <p className="text-[11px] font-semibold text-ink">{t("Q: {0}", turn.question)}</p>
+                <p className="mt-1 text-[12px] leading-5 text-ink-mid">{t("A: {0}", turn.answer)}</p>
               </li>
             ))}
           </ul>
@@ -291,7 +295,7 @@ export function InterviewSessionView() {
           <div className="border-b border-line bg-paper px-5 py-3">
             <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-low">
               <Quote size={13} className="text-accent" />
-              Question {answered + 1}
+              {t("Question {0}", answered + 1)}
               {question.intent ? <span className="text-ink-faint">· {question.intent}</span> : null}
             </p>
           </div>
@@ -308,23 +312,23 @@ export function InterviewSessionView() {
               <Textarea
                 value={answer}
                 onChange={(event) => setAnswer(event.target.value)}
-                placeholder="Answer as you would out loud. Use a concrete situation, what you did, and the result."
+                placeholder={t("Answer as you would out loud. Use a concrete situation, what you did, and the result.")}
                 className="min-h-[190px]"
-                aria-label="Your answer"
+                aria-label={t("Your answer")}
               />
               <div className="mt-1.5 flex items-center justify-between gap-3 text-[11px] text-ink-low">
-                <span>{answer.length.toLocaleString()} characters · typed answer</span>
+                <span>{t("{0} characters · typed answer", answer.length.toLocaleString())}</span>
                 <span className="inline-flex items-center gap-1">
-                  <Lock size={11} /> No audio is recorded
+                  <Lock size={11} /> {t("No audio is recorded")}
                 </span>
               </div>
             </div>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
               <p className="text-[11px] leading-5 text-ink-low">
-                The server advances automatically after each answer. Use Finish when you are done.
+                {t("The server advances automatically after each answer. Use Finish when you are done.")}
               </p>
               <Button onClick={() => void submitAnswer()} loading={submitting} iconRight={<ArrowRight size={16} />}>
-                Submit answer
+                {t("Submit answer")}
               </Button>
             </div>
           </div>
@@ -332,13 +336,12 @@ export function InterviewSessionView() {
       ) : (
         <div className="card-surface p-8 text-center">
           <CheckCircle size={28} className="mx-auto text-success" />
-          <h2 className="mt-3 text-lg font-semibold text-ink">All questions answered.</h2>
+          <h2 className="mt-3 text-lg font-semibold text-ink">{t("All questions answered.")}</h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-ink-mid">
-            Finish the session to generate the report. The report is based on the typed answers in
-            this session.
+            {t("Finish the session to generate the report. The report is based on the typed answers in this session.")}
           </p>
           <Button onClick={() => void finish()} loading={finishing} className="mt-5" size="lg">
-            Generate report
+            {t("Generate report")}
           </Button>
         </div>
       )}
@@ -346,8 +349,9 @@ export function InterviewSessionView() {
       <div className="flex items-start gap-2.5 rounded-card border border-line bg-paper px-4 py-3 text-xs leading-5 text-ink-low">
         <Info size={15} className="mt-0.5 shrink-0 text-accent" />
         <p>
-          This is a text interview. The Web app does not request microphone access, record audio, or
-          call audio upload endpoints. If you want voice practice, use the iOS app.
+          {t(
+            "This is a text interview. The Web app does not request microphone access, record audio, or call audio upload endpoints. If you want voice practice, use the iOS app.",
+          )}
         </p>
       </div>
     </div>
@@ -355,6 +359,7 @@ export function InterviewSessionView() {
 }
 
 function InterviewReportView({ report, onNew }: { report: InterviewReport; onNew: () => void }) {
+  const { t } = useI18n();
   const dimensions = Array.isArray(report.dimensions) ? report.dimensions : [];
   const answers = Array.isArray(report.answers) ? report.answers : [];
   const warnings = Array.isArray(report.warnings) ? report.warnings : [];
@@ -365,49 +370,50 @@ function InterviewReportView({ report, onNew }: { report: InterviewReport; onNew
     <div className="mx-auto max-w-4xl space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="eyebrow">Interview report</p>
+          <p className="eyebrow">{t("Interview report")}</p>
           <h1 className="display mt-1 text-3xl font-semibold text-ink">
-            {report.verdict || "Session complete"}
+            {report.verdict || t("Session complete")}
           </h1>
           <p className="mt-1 text-xs text-ink-low">
-            {report.seat_name || report.main_interviewer || "Interviewer"} ·{" "}
+            {report.seat_name || report.main_interviewer || t("Interviewer")}
+            {" · "}
             {formatDateTime(report.generated_at)}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="secondary" onClick={onNew}>
-            New interview
+            {t("New interview")}
           </Button>
           <ButtonLink href="/journal" variant="primary" iconRight={<ArrowRight size={15} />}>
-            Journal this
+            {t("Journal this")}
           </ButtonLink>
         </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-[auto_1fr]">
         <div className="card-surface flex min-w-[160px] flex-col items-center justify-center p-5">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-low">Overall</p>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-low">{t("Overall")}</p>
           <p className="mt-1 font-serif text-5xl font-semibold text-accent">{scoreLabel(score)}</p>
-          <p className="mt-1 text-[10px] text-ink-low">evidence score</p>
+          <p className="mt-1 text-[10px] text-ink-low">{t("evidence score")}</p>
         </div>
         <div className="card-surface p-5">
-          <p className="text-sm leading-6 text-ink-mid">{report.summary || "No summary returned."}</p>
+          <p className="text-sm leading-6 text-ink-mid">{report.summary || t("No summary returned.")}</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            {pressure ? <span className="chip"><Sparkles size={12} /> Pressure: {pressure}</span> : null}
-            <span className="chip">{answers.length} answers</span>
-            <span className="chip">{dimensions.length} dimensions</span>
+            {pressure ? <span className="chip"><Sparkles size={12} /> {t("Pressure: {0}", pressure)}</span> : null}
+            <span className="chip">{t("{0} answers", answers.length)}</span>
+            <span className="chip">{t("{0} dimensions", dimensions.length)}</span>
           </div>
         </div>
       </div>
 
       {dimensions.length ? (
         <div className="card-surface p-5">
-          <h2 className="text-sm font-semibold text-ink">Dimensions</h2>
+          <h2 className="text-sm font-semibold text-ink">{t("Dimensions")}</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {dimensions.map((dimension) => (
               <div key={String(dimension.dim || dimension.name)} className="rounded-tile border border-line bg-paper px-3 py-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs font-semibold text-ink">{dimension.name || dimension.dim || "Dimension"}</p>
+                  <p className="text-xs font-semibold text-ink">{dimension.name || dimension.dim || t("Dimension")}</p>
                   <span className="text-[11px] font-semibold text-accent">{scoreLabel(dimension.score)}</span>
                 </div>
                 <p className="mt-1 text-[10px] uppercase tracking-wide text-ink-low">
@@ -420,26 +426,26 @@ function InterviewReportView({ report, onNew }: { report: InterviewReport; onNew
       ) : null}
 
       <div className="card-surface p-5">
-        <h2 className="text-sm font-semibold text-ink">Question-by-question</h2>
+        <h2 className="text-sm font-semibold text-ink">{t("Question-by-question")}</h2>
         <ul className="mt-3 space-y-3">
           {answers.map((item: InterviewAnswer, index) => (
             <li key={String(item.qid || index)} className="rounded-card border border-line bg-paper p-4">
               <div className="flex items-start justify-between gap-3">
                 <p className="text-[13px] font-semibold leading-6 text-ink">
-                  {index + 1}. {item.question || "Question"}
+                  {index + 1}. {item.question || t("Question")}
                 </p>
                 <span className="shrink-0 text-xs font-semibold text-accent">{scoreLabel(item.score)}</span>
               </div>
-              <p className="mt-2 text-[12px] leading-6 text-ink-mid">{item.answer || "No answer recorded."}</p>
+              <p className="mt-2 text-[12px] leading-6 text-ink-mid">{item.answer || t("No answer recorded.")}</p>
               {item.comment ? (
                 <p className="mt-2 rounded-tile bg-white px-3 py-2 text-[11px] leading-5 text-ink-mid">
-                  <strong className="font-semibold text-ink">Feedback:</strong> {item.comment}
+                  <strong className="font-semibold text-ink">{t("Feedback:")}</strong> {item.comment}
                 </p>
               ) : null}
               {item.reference_answer ? (
                 <details className="mt-2">
                   <summary className="cursor-pointer text-[11px] font-semibold text-accent">
-                    Reference answer
+                    {t("Reference answer")}
                   </summary>
                   <p className="mt-1 rounded-tile bg-white px-3 py-2 text-[11px] leading-5 text-ink-mid">
                     {item.reference_answer}
@@ -448,7 +454,7 @@ function InterviewReportView({ report, onNew }: { report: InterviewReport; onNew
               ) : null}
               {item.growth_advice ? (
                 <p className="mt-2 text-[11px] leading-5 text-success">
-                  <strong className="font-semibold">Next time:</strong> {item.growth_advice}
+                  <strong className="font-semibold">{t("Next time:")}</strong> {item.growth_advice}
                 </p>
               ) : null}
             </li>
@@ -467,8 +473,9 @@ function InterviewReportView({ report, onNew }: { report: InterviewReport; onNew
       <div className="flex items-start gap-2.5 rounded-card border border-line bg-paper px-4 py-3 text-xs leading-5 text-ink-low">
         <Info size={15} className="mt-0.5 shrink-0 text-accent" />
         <p>
-          The report scores evidence in your typed answers. It is not a prediction of the employer's
-          decision. Use the journal to keep the facts that are worth reusing.
+          {t(
+            "The report scores evidence in your typed answers. It is not a prediction of the employer's decision. Use the journal to keep the facts that are worth reusing.",
+          )}
         </p>
       </div>
     </div>

@@ -7,6 +7,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/field";
 import { Modal } from "@/components/ui/modal";
 import { Spinner } from "@/components/ui/spinner";
+import { useI18n } from "@/components/i18n/i18n-provider";
 import {
   createCapture,
   deleteCapture,
@@ -49,6 +50,7 @@ function captureId(event: TimelineEvent): string {
 }
 
 export function JournalView() {
+  const { t } = useI18n();
   const { toast } = useToast();
   const [events, setEvents] = useState<TimelineEvent[]>([]);
   const [nextCursor, setNextCursor] = useState<string | null>(null);
@@ -91,9 +93,9 @@ export function JournalView() {
         setError(
           loadError instanceof ApiError
             ? loadError.status === 404
-              ? "The journal is not enabled on this deployment yet."
+              ? t("The journal is not enabled on this deployment yet.")
               : loadError.message
-            : "The journal could not be loaded.",
+            : t("The journal could not be loaded."),
         );
       } finally {
         if (alive) setLoading(false);
@@ -110,7 +112,7 @@ export function JournalView() {
     try {
       await load(nextCursor);
     } catch (loadError) {
-      toast(loadError instanceof ApiError ? loadError.message : "Could not load more entries.", "error");
+      toast(loadError instanceof ApiError ? loadError.message : t("Could not load more entries."), "error");
     } finally {
       setLoadingMore(false);
     }
@@ -120,7 +122,7 @@ export function JournalView() {
     event.preventDefault();
     const text = draft.trim();
     if (!text) {
-      setError("Write one concrete thing you did, shipped, or learned.");
+      setError(t("Write one concrete thing you did, shipped, or learned."));
       return;
     }
     setSaving(true);
@@ -132,9 +134,9 @@ export function JournalView() {
       });
       setDraft("");
       await load();
-      toast(result.reused ? "This entry already existed — loaded the timeline." : "Entry added.", "success");
+      toast(result.reused ? t("This entry already existed — loaded the timeline.") : t("Entry added."), "success");
     } catch (createError) {
-      setError(createError instanceof ApiError ? createError.message : "The entry could not be saved.");
+      setError(createError instanceof ApiError ? createError.message : t("The entry could not be saved."));
     } finally {
       setSaving(false);
     }
@@ -148,14 +150,14 @@ export function JournalView() {
       setEditText(capture.transcript_text);
       setEditDate((capture.occurred_at || new Date().toISOString()).slice(0, 10));
     } catch (editError) {
-      toast(editError instanceof ApiError ? editError.message : "Could not open that entry.", "error");
+      toast(editError instanceof ApiError ? editError.message : t("Could not open that entry."), "error");
     }
   }
 
   async function saveEdit() {
     if (!editing) return;
     if (!editText.trim()) {
-      toast("The entry cannot be empty.", "error");
+      toast(t("The entry cannot be empty."), "error");
       return;
     }
     setSavingEdit(true);
@@ -166,9 +168,9 @@ export function JournalView() {
       });
       setEditing(null);
       await load();
-      toast("Entry updated.", "success");
+      toast(t("Entry updated."), "success");
     } catch (editError) {
-      toast(editError instanceof ApiError ? editError.message : "The entry could not be updated.", "error");
+      toast(editError instanceof ApiError ? editError.message : t("The entry could not be updated."), "error");
     } finally {
       setSavingEdit(false);
     }
@@ -181,9 +183,9 @@ export function JournalView() {
       await deleteCapture(captureId(deleting));
       setDeleting(null);
       await load();
-      toast("Entry removed.", "success");
+      toast(t("Entry removed."), "success");
     } catch (deleteError) {
-      toast(deleteError instanceof ApiError ? deleteError.message : "The entry could not be removed.", "error");
+      toast(deleteError instanceof ApiError ? deleteError.message : t("The entry could not be removed."), "error");
     } finally {
       setDeleteBusy(false);
     }
@@ -193,19 +195,20 @@ export function JournalView() {
     <div className="mx-auto max-w-4xl space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="eyebrow">Career journal</p>
-          <h1 className="display mt-1 text-3xl font-semibold leading-tight text-ink">Keep the receipts.</h1>
+          <p className="eyebrow">{t("Career journal")}</p>
+          <h1 className="display mt-1 text-3xl font-semibold leading-tight text-ink">{t("Keep the receipts.")}</h1>
           <p className="mt-2 max-w-xl text-sm leading-6 text-ink-mid">
-            Capture one concrete win, decision, or lesson while it is fresh. Later, AVA turns it into
-            evidence you can use in a resume or interview.
+            {t(
+              "Capture one concrete win, decision, or lesson while it is fresh. Later, AVA turns it into evidence you can use in a resume or interview.",
+            )}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <ButtonLink href="/coach" variant="secondary">
-            <Quote size={15} /> Open AVA coach
+            <Quote size={15} /> {t("Open AVA coach")}
           </ButtonLink>
           <ButtonLink href="/interview" variant="primary" iconRight={<ArrowRight size={15} />}>
-            Practice interview
+            {t("Practice interview")}
           </ButtonLink>
         </div>
       </div>
@@ -213,24 +216,26 @@ export function JournalView() {
       <div className="rounded-card border border-line bg-white p-5 sm:p-6">
         <form onSubmit={submitEntry}>
           <Field
-            label="What happened?"
+            label={t("What happened?")}
             htmlFor="journal-draft"
-            hint="One concrete thing. Numbers, scope, and the outcome help — but do not invent them."
+            hint={t("One concrete thing. Numbers, scope, and the outcome help — but do not invent them.")}
           >
             <Textarea
               id="journal-draft"
               value={draft}
               onChange={(event) => setDraft(event.target.value.slice(0, MAX_CAPTURE_CHARS))}
-              placeholder="Example: Rebuilt the reconciliation check and cut manual review from 6 hours to 45 minutes per week."
+              placeholder={t(
+                "Example: Rebuilt the reconciliation check and cut manual review from 6 hours to 45 minutes per week.",
+              )}
               className="min-h-[150px]"
             />
             <div className="mt-1.5 flex items-center justify-between gap-3 text-xs text-ink-low">
               <span>{draft.length}/{MAX_CAPTURE_CHARS}</span>
-              <span>Text only — no audio recording.</span>
+              <span>{t("Text only — no audio recording.")}</span>
             </div>
           </Field>
           <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
-            <Field label="When" htmlFor="journal-date" className="sm:max-w-[220px]">
+            <Field label={t("When")} htmlFor="journal-date" className="sm:max-w-[220px]">
               <Input
                 id="journal-date"
                 type="date"
@@ -239,7 +244,7 @@ export function JournalView() {
               />
             </Field>
             <Button type="submit" loading={saving} disabled={!draft.trim()} className="sm:ml-auto">
-              Add entry
+              {t("Add entry")}
             </Button>
           </div>
         </form>
@@ -254,15 +259,19 @@ export function JournalView() {
 
       <div className="card-surface p-5 sm:p-6">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-sm font-semibold text-ink">Timeline</h2>
+          <h2 className="text-sm font-semibold text-ink">{t("Timeline")}</h2>
           <span className="text-[11px] text-ink-low">
-            {loading ? "Loading…" : `${events.length} capture${events.length === 1 ? "" : "s"}`}
+            {loading
+              ? t("Loading…")
+              : events.length === 1
+                ? t("{0} capture", events.length)
+                : t("{0} captures", events.length)}
           </span>
         </div>
 
         {loading ? (
           <div className="flex items-center gap-2 py-10 text-sm text-ink-mid">
-            <Spinner size={16} /> Loading your journal…
+            <Spinner size={16} /> {t("Loading your journal…")}
           </div>
         ) : events.length ? (
           <ol className="mt-4 space-y-3">
@@ -281,20 +290,20 @@ export function JournalView() {
                   <div className="flex shrink-0 flex-wrap items-center gap-1.5">
                     {event.has_coach ? (
                       <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-[10px] font-semibold text-success">
-                        <CheckCircle size={10} /> AVA reviewed
+                        <CheckCircle size={10} /> {t("AVA reviewed")}
                       </span>
                     ) : null}
                     <Link
                       href={`/coach?note=${encodeURIComponent(captureId(event))}`}
                       className="inline-flex items-center gap-1 rounded-full border border-accent/20 bg-accent-soft px-2 py-0.5 text-[10px] font-semibold text-accent hover:bg-accent-wash"
                     >
-                      <Quote size={10} /> Ask AVA
+                      <Quote size={10} /> {t("Ask AVA")}
                     </Link>
                   </div>
                 </div>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   <Button size="sm" variant="secondary" onClick={() => void startEdit(event)}>
-                    Edit
+                    {t("Edit")}
                   </Button>
                   <Button
                     size="sm"
@@ -302,7 +311,7 @@ export function JournalView() {
                     onClick={() => setDeleting(event)}
                     className="text-danger hover:bg-danger-soft"
                   >
-                    <Trash size={13} /> Delete
+                    <Trash size={13} /> {t("Delete")}
                   </Button>
                   <ButtonLink
                     href={`/coach?note=${encodeURIComponent(captureId(event))}`}
@@ -310,7 +319,7 @@ export function JournalView() {
                     variant="ghost"
                     className="text-accent"
                   >
-                    Turn this into evidence <ArrowRight size={13} />
+                    {t("Turn this into evidence")} <ArrowRight size={13} />
                   </ButtonLink>
                 </div>
               </li>
@@ -319,9 +328,9 @@ export function JournalView() {
         ) : (
           <div className="py-10 text-center">
             <FileText size={26} className="mx-auto text-ink-faint" />
-            <p className="mt-3 text-sm font-semibold text-ink">No entries yet.</p>
+            <p className="mt-3 text-sm font-semibold text-ink">{t("No entries yet.")}</p>
             <p className="mt-1 text-xs leading-5 text-ink-low">
-              Start with one thing you shipped this week. The first entry is the hardest.
+              {t("Start with one thing you shipped this week. The first entry is the hardest.")}
             </p>
           </div>
         )}
@@ -329,7 +338,7 @@ export function JournalView() {
         {nextCursor ? (
           <div className="mt-4 text-center">
             <Button variant="secondary" size="sm" onClick={() => void loadMore()} loading={loadingMore}>
-              Load more
+              {t("Load more")}
             </Button>
           </div>
         ) : null}
@@ -338,29 +347,30 @@ export function JournalView() {
       <div className="flex items-start gap-2.5 rounded-card border border-line bg-paper px-4 py-3 text-xs leading-5 text-ink-low">
         <Info size={15} className="mt-0.5 shrink-0 text-accent" />
         <p>
-          Journal entries are text. Do not upload audio; the Web app does not record, upload, or
-          transcribe voice. AVA works from the text you write here.
+          {t(
+            "Journal entries are text. Do not upload audio; the Web app does not record, upload, or transcribe voice. AVA works from the text you write here.",
+          )}
         </p>
       </div>
 
       <Modal
         open={Boolean(editing)}
         onClose={() => setEditing(null)}
-        title="Edit journal entry"
-        description="Update the text or the date. This changes the source entry; coach versions are kept separately."
+        title={t("Edit journal entry")}
+        description={t("Update the text or the date. This changes the source entry; coach versions are kept separately.")}
         size="lg"
         footer={
           <>
             <Button variant="secondary" onClick={() => setEditing(null)}>
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button onClick={() => void saveEdit()} loading={savingEdit} disabled={!editText.trim()}>
-              Save entry
+              {t("Save entry")}
             </Button>
           </>
         }
       >
-        <Field label="Entry" htmlFor="journal-edit-text">
+        <Field label={t("Entry")} htmlFor="journal-edit-text">
           <Textarea
             id="journal-edit-text"
             value={editText}
@@ -369,7 +379,7 @@ export function JournalView() {
           />
         </Field>
         <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
-          <Field label="When" htmlFor="journal-edit-date" className="sm:max-w-[220px]">
+          <Field label={t("When")} htmlFor="journal-edit-date" className="sm:max-w-[220px]">
             <Input
               id="journal-edit-date"
               type="date"
@@ -384,22 +394,23 @@ export function JournalView() {
       <Modal
         open={Boolean(deleting)}
         onClose={() => setDeleting(null)}
-        title="Delete this entry?"
-        description="The source entry is removed from the timeline. Coach versions for it are no longer shown."
+        title={t("Delete this entry?")}
+        description={t("The source entry is removed from the timeline. Coach versions for it are no longer shown.")}
         footer={
           <>
             <Button variant="secondary" onClick={() => setDeleting(null)}>
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button variant="danger" onClick={() => void confirmDelete()} loading={deleteBusy}>
-              Delete entry
+              {t("Delete entry")}
             </Button>
           </>
         }
       >
         <p className="rounded-tile border border-danger/20 bg-danger-soft px-3.5 py-3 text-sm text-danger">
-          This cannot be undone from the Web app. If you use this entry in a resume, keep a copy
-          elsewhere first.
+          {t(
+            "This cannot be undone from the Web app. If you use this entry in a resume, keep a copy elsewhere first.",
+          )}
         </p>
       </Modal>
     </div>
