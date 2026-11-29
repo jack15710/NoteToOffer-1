@@ -30,6 +30,7 @@ func (s *Server) routesStudentResumeV2() {
 	m.HandleFunc("POST /api/student/resume/v2/parse", s.requireStudentV2(s.handleSRVParse)) // r43b：LLM 解析（学生表）
 	m.HandleFunc("POST /api/student/resume/v2/reviews", s.requireStudentV2(s.handleSRVReviewCreate))
 	m.HandleFunc("GET /api/student/resume/v2/reviews/{id}", s.requireStudentV2(s.handleSRVReviewGet))
+	m.HandleFunc("GET /api/student/resume/v2/reviews/{id}/units", s.requireStudentV2(s.handleSRVUnits))
 	m.HandleFunc("GET /api/student/resume/v2/reviews/{id}/roundtable-view", s.requireStudentV2(s.handleSRVRoundtableRetired)) // r53 retired
 	m.HandleFunc("POST /api/student/resume/v2/reviews/{id}/submit", s.requireStudentV2(s.handleSRVSubmit))
 	m.HandleFunc("POST /api/student/resume/v2/reviews/{id}/generate", s.requireStudentV2(s.handleSRVGenerate))
@@ -209,6 +210,24 @@ func (s *Server) handleSRVReviewGet(w http.ResponseWriter, r *http.Request, acc 
 		return
 	}
 	WriteJSON(w, http.StatusOK, out)
+}
+
+// handleSRVUnits GET /api/student/resume/v2/reviews/{id}/units —— 学生线三栏编辑器数据源。
+// 学生评审行没有 units_json，units 存在对应 student_resume_snapshots 行；
+// owner 不匹配/评审不存在一律 404（不泄露存在性）。
+func (s *Server) handleSRVUnits(w http.ResponseWriter, r *http.Request, acc *account.Account) {
+	var unitsJSON string
+	err := s.Store.DB.QueryRow(`
+		SELECT COALESCE(s.units_json,'[]')
+		FROM student_review_runs r
+		JOIN student_resume_snapshots s ON s.id = r.snapshot_id AND s.account_id = r.account_id
+		WHERE r.id = ? AND r.account_id = ?`,
+		r.PathValue("id"), acc.ID).Scan(&unitsJSON)
+	if err != nil {
+		WriteErr(w, http.StatusNotFound, CodeNotFound, "评审不存在")
+		return
+	}
+	WriteJSON(w, http.StatusOK, map[string]any{"units": reviewUnitsView(unitsJSON)})
 }
 
 func (s *Server) handleSRVSubmit(w http.ResponseWriter, r *http.Request, acc *account.Account) {
