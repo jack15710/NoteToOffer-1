@@ -98,44 +98,53 @@ func main() {
 
 	bootMark("seed.demo")
 
-	// v6.0 Sprint 0：后台 2.0 契约种子（配置参数/指标与事件字典/LLM 档案/示例实验），幂等
+	// v6.0 Sprint 0：后台 2.0 契约种子（配置参数/指标与事件字典/LLM 档案/示例实验），幂等。
+	// PIVOTPATH_SEED=off 是生产明确关闭 seed 的模式：跳过 admin2 种子（数据已存在；Web/后台读不受影响）。
 	adminSvc := admin2.New(st.DB)
-	if seeded, serr := adminSvc.SeedAll(); serr != nil {
-		log.Printf("[seed] admin2 失败（不影响启动）: %v", serr)
+	if *seedMode != "off" {
+		if seeded, serr := adminSvc.SeedAll(); serr != nil {
+			log.Printf("[seed] admin2 失败（不影响启动）: %v", serr)
+		} else {
+			log.Printf("[seed] admin2: params=%v metrics=%v events=%v profiles=%v experiments=%v",
+				seeded["params"], seeded["metrics"], seeded["events"], seeded["llm_profiles"], seeded["experiments"])
+		}
 	} else {
-		log.Printf("[seed] admin2: params=%v metrics=%v events=%v profiles=%v experiments=%v",
-			seeded["params"], seeded["metrics"], seeded["events"], seeded["llm_profiles"], seeded["experiments"])
+		log.Printf("[seed] admin2 skipped (PIVOTPATH_SEED=off)")
 	}
 
 	bootMark("seed.admin2")
 
 	// v6.0 Sprint 0：Growth OS demo 种子（仅演示模式；生产默认不种）
 	if seedDemo {
+		_, _ = st.DB.Exec(`DELETE FROM kv WHERE key=?`, "demo.cleanup.v1")
 		if err := growthos.New(st.DB, nil).SeedDemo(); err != nil {
 			log.Printf("[seed] growth demo 失败（不影响启动）: %v", err)
 		} else {
 			log.Printf("[seed] growth demo ok")
 		}
-	} else {
+	} else if *seedMode != "off" {
 		// 清掉可能残留的 demo 行（生产列表不得混 demo；只删明确 demo 前缀）。
-		for _, q := range []string{
-			`DELETE FROM ops_tasks WHERE id LIKE 'demo\_%' ESCAPE '\' OR campaign_id LIKE 'demo\_%' ESCAPE '\'`,
-			`DELETE FROM growth_campaigns WHERE id LIKE 'demo\_%' ESCAPE '\'`,
-			`DELETE FROM growth_contacts WHERE id LIKE 'demo\_%' ESCAPE '\'`,
-			`DELETE FROM content_candidates WHERE id LIKE 'demo\_cv\_%' ESCAPE '\'`,
-		} {
-			_, _ = st.DB.Exec(q)
+		// PIVOTPATH_SEED=off 是运维明确关闭 seed 的模式，不再跑 4 条 DELETE。
+		// 成功后打 marker，后续冷启动不再跑 4 条 DELETE（Neon 上每条都是一次 RTT）。
+		var cleaned string
+		_ = st.DB.QueryRow(`SELECT value FROM kv WHERE key=?`, "demo.cleanup.v1").Scan(&cleaned)
+		if cleaned != "1" {
+			for _, q := range []string{
+				`DELETE FROM ops_tasks WHERE id LIKE 'demo\_%' ESCAPE '\' OR campaign_id LIKE 'demo\_%' ESCAPE '\'`,
+				`DELETE FROM growth_campaigns WHERE id LIKE 'demo\_%' ESCAPE '\'`,
+				`DELETE FROM growth_contacts WHERE id LIKE 'demo\_%' ESCAPE '\'`,
+				`DELETE FROM content_candidates WHERE id LIKE 'demo\_cv\_%' ESCAPE '\'`,
+			} {
+				_, _ = st.DB.Exec(q)
+			}
+			_, _ = st.DB.Exec(`INSERT INTO kv(key,value) VALUES(?,?)
+				ON CONFLICT(key) DO UPDATE SET value=excluded.value`, "demo.cleanup.v1", "1")
 		}
 	}
 
 	bootMark("seed.growth")
 
-	// v6.0 Sprint 0：prompt 版本注册（槽位/版本/校验和；改一处必须同步两处）
-	if n, perr := adminSvc.SeedPromptVersions(filepath.Join(*cfgDir, "prompts")); perr != nil {
-		log.Printf("[seed] prompt 版本注册失败: %v", perr)
-	} else {
-		log.Printf("[seed] prompt 版本注册 %d 条", n)
-	}
+	// prompt 版本注册（65 个文件）移到 listen 后 warmup；运行时读取有 embed fallback。
 
 	bootMark("seed.prompts")
 
