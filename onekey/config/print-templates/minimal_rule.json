@@ -1,0 +1,46 @@
+{
+  "id": "minimal_rule",
+  "name_en": "Minimal Rule",
+  "name_zh": "极简细线",
+  "group": "minimal",
+  "lineage": "Archival minimalism: one column, no colour fields, section labels tracked wide in caps and closed by a hairline that runs to the right margin, dates set flush right, a single desaturated slate accent used three times only. Built for long reading and for scholars and senior practitioners. Drawn from scratch for PivotPath (no third-party code, no pixel replication).",
+  "slots": {
+    "rail": null,
+    "spine": null,
+    "header": "main"
+  },
+  "map": {
+    "summary": "main",
+    "highlights": "main",
+    "experience": "main",
+    "projects": "main",
+    "education": "main",
+    "skills": "main",
+    "certs": "main",
+    "awards": "main",
+    "other": "main"
+  },
+  "palette": {
+    "accent": "#4C5B6A",
+    "ink": "#191B1D",
+    "muted": "#70767C",
+    "line": "#DEE0E2",
+    "soft": "#F6F6F4"
+  },
+  "density": {
+    "body": "10pt",
+    "lead": 1.48,
+    "sec_gap": "7.6mm",
+    "entry_gap": "4.8mm",
+    "margin": "16mm",
+    "pages": {
+      "1": {
+        "body": "9.9pt",
+        "lead": 1.4,
+        "sec_gap": "7.6mm",
+        "entry_gap": "4.6mm",
+        "margin": "14mm"
+      }
+    }
+  }
+}
