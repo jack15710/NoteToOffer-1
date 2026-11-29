@@ -7,6 +7,11 @@ import (
 	"time"
 )
 
+const (
+	adminSeedMarkerKey = "admin2.seed.version"
+	adminSeedVersion   = "r134.1"
+)
+
 type metricDef struct {
 	Key, Scope, Label, Definition, Formula, Source, Refresh, SampleRule string
 }
@@ -189,6 +194,23 @@ func (s *Service) Events() ([]map[string]any, error) {
 
 // SeedAll 一次种全（参数 + 字典 + LLM profile/路由 + demo 实验）。
 func (s *Service) SeedAll() (map[string]any, error) {
+	// 快路径：生产库已种过，冷启动不应再逐条 upsert（Neon 每条 50–150ms）。
+	var marker string
+	_ = s.DB.QueryRow(`SELECT value FROM kv WHERE key=?`, adminSeedMarkerKey).Scan(&marker)
+	if marker == adminSeedVersion {
+		return map[string]any{"skipped": true, "params": 0, "metrics": 0, "events": 0,
+			"llm_profiles": 0, "experiments": 0, "config_version": s.Version(),
+			"at": time.Now().UTC().Format(time.RFC3339)}, nil
+	}
+	// 升级兼容：旧库没有 marker 但数据已完整（本段代码上线前已种过）→ 一次计数查询后补 marker，直接跳过。
+	if marker == "" && s.seedDataPresent() {
+		if err := s.writeSeedMarker(); err != nil {
+			return nil, err
+		}
+		return map[string]any{"skipped": true, "params": 0, "metrics": 0, "events": 0,
+			"llm_profiles": 0, "experiments": 0, "config_version": s.Version(),
+			"at": time.Now().UTC().Format(time.RFC3339)}, nil
+	}
 	np, err := s.SeedParams()
 	if err != nil {
 		return nil, err
@@ -209,6 +231,30 @@ func (s *Service) SeedAll() (map[string]any, error) {
 			return nil, err
 		}
 	}
+	if err := s.writeSeedMarker(); err != nil {
+		return nil, err
+	}
 	return map[string]any{"params": np, "metrics": nm, "events": ne, "llm_profiles": nl,
 		"experiments": nexp, "config_version": s.Version(), "at": time.Now().UTC().Format(time.RFC3339)}, nil
+}
+
+// seedDataPresent 旧库无 marker 时的轻量兼容检查：各 seed 表至少已达到目录规模。
+func (s *Service) seedDataPresent() bool {
+	var params, metrics, events, profiles int
+	err := s.DB.QueryRow(`SELECT
+		(SELECT COUNT(*) FROM config_parameters),
+		(SELECT COUNT(*) FROM metric_dictionary),
+		(SELECT COUNT(*) FROM event_dictionary),
+		(SELECT COUNT(*) FROM llm_profiles)`).Scan(&params, &metrics, &events, &profiles)
+	if err != nil {
+		return false
+	}
+	return params >= len(registry) && metrics >= len(metricDefs) &&
+		events >= len(eventDefs) && profiles >= 3
+}
+
+func (s *Service) writeSeedMarker() error {
+	_, err := s.DB.Exec(`INSERT INTO kv(key,value) VALUES(?,?)
+		ON CONFLICT(key) DO UPDATE SET value=excluded.value`, adminSeedMarkerKey, adminSeedVersion)
+	return err
 }
