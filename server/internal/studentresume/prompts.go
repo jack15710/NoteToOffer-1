@@ -104,26 +104,46 @@ func EnsurePromptSlots(db *sql.DB) (int, error) {
 	if db == nil {
 		return 0, nil
 	}
-	n := 0
-	for _, p := range PromptSlots() {
-		var exists int
-		if err := db.QueryRow(`SELECT COUNT(1) FROM prompt_versions WHERE slot=?`, p.Slot).Scan(&exists); err != nil {
-			return n, err
+	slots := PromptSlots()
+	ph := make([]string, len(slots))
+	args := make([]any, len(slots))
+	for i, p := range slots {
+		ph[i] = "?"
+		args[i] = p.Slot
+	}
+	existing := map[string]bool{}
+	if len(slots) > 0 {
+		rows, err := db.Query(`SELECT DISTINCT slot FROM prompt_versions WHERE slot IN (`+strings.Join(ph, ",")+`)`, args...)
+		if err != nil {
+			return 0, err
 		}
-		if exists > 0 {
+		for rows.Next() {
+			var slot string
+			if rows.Scan(&slot) == nil {
+				existing[strings.ToUpper(slot)] = true
+			}
+		}
+		rows.Close()
+	}
+	n := 0
+	insertPh := []string{}
+	insertArgs := []any{}
+	for _, p := range slots {
+		if existing[strings.ToUpper(p.Slot)] {
 			continue
 		}
 		id := "pv_" + strings.ToLower(p.Slot) + "_v1"
-		res, err := db.Exec(`INSERT OR IGNORE INTO prompt_versions
-			(id,slot,version,status,checksum,notes,promoted_by,created_at,body)
-			VALUES(?,?,1,'active',?,?,?,?,?)`,
-			id, p.Slot, sum16(p.Body), p.Source, "studentresume", nowISO(), p.Body)
-		if err != nil {
-			return n, err
-		}
-		if c, _ := res.RowsAffected(); c > 0 {
-			n++
-		}
+		insertPh = append(insertPh, "(?,?,1,'active',?,?,?,?,?)")
+		insertArgs = append(insertArgs, id, p.Slot, sum16(p.Body), p.Source, "studentresume", nowISO(), p.Body)
+		n++
+	}
+	if n == 0 {
+		return 0, nil
+	}
+	if _, err := db.Exec(`INSERT INTO prompt_versions
+		(id,slot,version,status,checksum,notes,promoted_by,created_at,body) VALUES `+
+		strings.Join(insertPh, ",")+` ON CONFLICT(slot,version) DO NOTHING`, insertArgs...); err != nil {
+		return 0, err
 	}
 	return n, nil
 }
