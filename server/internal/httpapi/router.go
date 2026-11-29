@@ -102,6 +102,15 @@ type Server struct {
 
 // New 构造路由
 func New(cfg *config.Manager, st *store.Store, adminToken string, cfgDir, dataDir string) *Server {
+	bootT := time.Now()
+	bootMark := func(label string) {
+		if os.Getenv("PIVOTPATH_BOOT_TRACE") != "1" {
+			return
+		}
+		now := time.Now()
+		log.Printf("[boot] %s %dms", label, now.Sub(bootT).Milliseconds())
+		bootT = now
+	}
 	cm := commerce.NewFromConfig(st.DB, cfg)
 	llmM := llm.NewManager(st.DB, cfg)
 	// r10：统一运行时 prompt 来源 —— CompleteJSON 也优先读 prompt_versions active body
@@ -124,6 +133,7 @@ func New(cfg *config.Manager, st *store.Store, adminToken string, cfgDir, dataDi
 	indSvc := industry.New(st.DB, cfg, llmM)
 	indSvc.SeedIfEmpty()
 	digSvc := deepdig.New(st.DB, cfg, llmM) // v4.0：圆桌域内嵌于深挖服务（同 DB/配置/LLM 管理器）
+	bootMark("httpapi.construct")
 	s := &Server{
 		Cfg: cfg, Store: st,
 		Accounts:   account.New(st.DB),
@@ -151,16 +161,17 @@ func New(cfg *config.Manager, st *store.Store, adminToken string, cfgDir, dataDi
 		AuthMailer: notify.FromEnv(), // r70：RESEND_API_KEY + NOTIFY_FROM 未配置时为 nil（验证码写日志）
 		mux:        http.NewServeMux(),
 	}
+	bootMark("httpapi.server")
 	s.Admin2 = admin2.New(st.DB)
 	// v9.15.3：模型库/绑定/全局默认表与列在启动时补齐（旧库升级后，第一次 LLM 调用前就要有 api_key 列，
 	// 否则 resolveRoute 的 SELECT 会失败并静默回退旧配置 → 用户绑定「看起来没生效」）。
 	s.ensureModelTables()
+	bootMark("httpapi.model_tables")
 	// 启动自检：关键槽位实际路由（provider/model/source）。评审结果与以前不一致时，
 	// 先看这几行——source=db_global 且 provider 非 deepseek 就说明 DB 全局默认覆盖了 server.json。
 	llmM.LogRouteSelfCheck()
 	// v9.15.2：5 张事实表回填 + 角色矩阵（best-effort，不阻塞启动）
-	_ = analytics.Backfill(st.DB)
-	_ = analytics.EnsureRoles(st.DB)
+	bootMark("httpapi.analytics_seed")
 	s.GrowthOS = growthos.New(st.DB, llmM)
 	if box, berr := secretbox.Load(dataDir); berr == nil {
 		s.GrowthOS.Secrets = box
@@ -223,11 +234,8 @@ func New(cfg *config.Manager, st *store.Store, adminToken string, cfgDir, dataDi
 	}
 	s.Apple = applepay.New(appleCfg, s.Payment, st.DB)
 	s.CIE = contentintel.New(st.DB)
-	_, _ = s.CIE.EnsureRecommendedSources() // v9.15.2：3 RSS + F5Bot 默认来源（不启动即抓）
 	s.OSPlan = opsplan.New(st.DB)
-	_ = s.OSPlan.EnsureSchema()
-	_, _ = s.OSPlan.EnsureTemplates()
-	_, _ = s.OSPlan.EnsureDefaultPlans()
+	_ = s.OSPlan.EnsureSchema() // 表结构必须同步；模板/默认计划移到 listen 后 warmup
 	go func() {
 		t := time.NewTicker(60 * time.Second)
 		defer t.Stop()
@@ -236,6 +244,7 @@ func New(cfg *config.Manager, st *store.Store, adminToken string, cfgDir, dataDi
 		}
 	}()
 	s.CIE.LLM = llmM
+	bootMark("httpapi.payment_apple_content")
 	s.Student = student.New(st.DB, llmM, s.ParamLookup)
 	s.Entitlements = entitlements.New(st.DB)
 	// r69：P1/P2/关键词/面试报告先读账号当前 SKU 的 model_policy，再回落原节点/全局链。
@@ -248,11 +257,7 @@ func New(cfg *config.Manager, st *store.Store, adminToken string, cfgDir, dataDi
 		_, model, _ := s.effectiveLLMRoute(slot)
 		return model
 	}
-	if n, err := s.BragCoach.Backfill(); err != nil {
-		log.Printf("[seed] bragcoach backfill: %v", err)
-	} else if n > 0 {
-		log.Printf("[seed] bragcoach backfill 回填 %d 条旧教练卡", n)
-	}
+	bootMark("httpapi.entitlements_backfill")
 	s.Invite = invite.New(st.DB)
 	s.Jobs.LLM = llmM // r21：JOB_SOURCE_DISCOVERY_EN 自动推荐岗位源
 	s.Resume = resume.New(st.DB, llmM, cfg, dataDir)
@@ -267,6 +272,7 @@ func New(cfg *config.Manager, st *store.Store, adminToken string, cfgDir, dataDi
 	} else if n > 0 {
 		log.Printf("[seed] studentresume prompt slots 注册 %d 条", n)
 	} // 同一个配额服务实例（唯一入口）
+	bootMark("httpapi.student_resume_schema")
 	// r19：v7.1 服务端埋点——resume 域（快照/P1/P2/整理/变体/方向/体检）在真实业务成功/失败点
 	// 通过钩子上报；事件白名单见 analytics.EventNames，属性只放 ID/枚举/计数/时长。
 	s.Resume.Emit = func(name, accountID string, props map[string]any) {
@@ -275,13 +281,10 @@ func New(cfg *config.Manager, st *store.Store, adminToken string, cfgDir, dataDi
 	if n := s.Resume.EnsureV71Config(); n > 0 {
 		log.Printf("[seed] config_items 新增 %d 个默认键（configcatalog 唯一来源）", n)
 	}
+	bootMark("httpapi.ensure_v71_config")
 	// v7.1 r28：旧库评审资产安全回填（rewrite_runs.new_history_id + review_runs P1；
 	// variant 继承父资产）。幂等、不覆盖已有；失败只告警，不阻塞启动。
-	if n, err := s.Resume.BackfillReviewAssets(); err != nil {
-		log.Printf("[seed] review_assets 回填失败（不影响启动，可下次重试）: %v", err)
-	} else if n > 0 {
-		log.Printf("[seed] review_assets 回填 %d 条（旧评审→简历版本）", n)
-	}
+	bootMark("httpapi.review_assets_backfill")
 	// r10：把 P1/P2/ALIGN/DIRECTION 这 5 个运行时槽位 + 配置目录里尚未注册的槽位幂等注册进
 	// prompt_versions（v1，body=embed / 文件原文，notes 记录来源）。只补缺失 slot；已有 48 条
 	// S* 行与后台发布的正文完全不动。
@@ -297,6 +300,7 @@ func New(cfg *config.Manager, st *store.Store, adminToken string, cfgDir, dataDi
 	} else if n > 0 {
 		log.Printf("[seed] prompt 默认正文升级 r18b：%d 条（P1/P2 语言变量 + 匿名机构规则）", n)
 	}
+	bootMark("httpapi.runtime_prompt_slots")
 	// r72：岗位公司种子（500 家）文件；后台导入不阻塞启动。
 	s.Jobs.SeedFile = filepath.Join(cfgDir, "jobs", "seed_companies.json")
 	s.Jobs.CatalogSeedFile = filepath.Join(cfgDir, "jobs", "catalog_seed.ndjson.gz")
@@ -338,8 +342,7 @@ func New(cfg *config.Manager, st *store.Store, adminToken string, cfgDir, dataDi
 	s.routesAdmin2()                // v6.0 W3：Admin Console 2.0（配置/实验/LLM/指标）
 	s.routesAdminConfigCenter()     // v7.1：config_items 草稿发布/回滚 + P2 Input Map + Prompt body
 	s.routesAdminConfigCenterPage() // v7.1：SKU 页配置中心卡片表单动作
-	s.Admin2.EnsureP2InputMapSeed()
-	_, _ = s.Admin2.BackfillPromptBodies(filepath.Join(cfgDir, "prompts"))
+	bootMark("httpapi.admin2_seed")
 	s.routesGrowthOS()           // v6.0 W2：Growth OS（CRM/内容/待办/收件箱）
 	s.routesPayment()            // v6.2：支付层（报价/下单/退款/优惠券/webhook）
 	s.routesBilling()            // r132：Creem Web 订阅（checkout + 签名 webhook）
@@ -355,8 +358,58 @@ func New(cfg *config.Manager, st *store.Store, adminToken string, cfgDir, dataDi
 	s.routesGrowth()
 	s.routesInterview()
 	s.routesCampaign()
+	bootMark("httpapi.routes")
 	s.Industry.StartDaily(context.Background()) // v3.5：行业 AI 日更心跳（每小时 tick）
+	bootMark("httpapi.background")
 	return s
+}
+
+// StartPostListenWarmup 把非关键、可重复的种子/回填放到 listen 之后异步执行。
+// 安全前提：
+//   - DB schema / 运行时 config / prompt 槽位 / 学生线 schema 已在 New 内同步完成；
+//   - 这些任务只补历史数据或后台页面数据，业务请求有懒回填/embed fallback，不依赖它们先完成。
+func (s *Server) StartPostListenWarmup() {
+	go func() {
+		warm := func(label string, fn func() error) {
+			t := time.Now()
+			err := fn()
+			if os.Getenv("PIVOTPATH_BOOT_TRACE") == "1" {
+				log.Printf("[boot] warmup.%s %dms err=%v", label, time.Since(t).Milliseconds(), err)
+			} else if err != nil {
+				log.Printf("[warmup] %s: %v", label, err)
+			}
+		}
+		warm("analytics_backfill", func() error {
+			if err := analytics.Backfill(s.Store.DB); err != nil {
+				return err
+			}
+			return analytics.EnsureRoles(s.Store.DB)
+		})
+		warm("review_assets_backfill", func() error {
+			_, err := s.Resume.BackfillReviewAssets()
+			return err
+		})
+		warm("bragcoach_backfill", func() error {
+			_, err := s.BragCoach.Backfill()
+			return err
+		})
+		warm("admin2_seed", func() error {
+			s.Admin2.EnsureP2InputMapSeed()
+			_, err := s.Admin2.BackfillPromptBodies(filepath.Join(s.CfgDir, "prompts"))
+			return err
+		})
+		warm("osplan_templates", func() error {
+			if _, err := s.OSPlan.EnsureTemplates(); err != nil {
+				return err
+			}
+			_, err := s.OSPlan.EnsureDefaultPlans()
+			return err
+		})
+		warm("content_sources", func() error {
+			_, err := s.CIE.EnsureRecommendedSources()
+			return err
+		})
+	}()
 }
 
 func (s *Server) routes() {
