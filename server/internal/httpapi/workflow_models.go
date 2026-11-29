@@ -40,7 +40,26 @@ func (s *Server) hasColumn(table, col string) bool {
 // urlQuery 表单跳转消息转义
 func urlQuery(v string) string { return url.QueryEscape(v) }
 
+const wfModelsSeedVersion = "r135.1"
+
 func (s *Server) ensureModelTables() {
+	var stored string
+	_ = s.Admin2.DB.QueryRow(`SELECT value FROM kv WHERE key=?`, "wf.models.seed.version").Scan(&stored)
+	if stored == wfModelsSeedVersion {
+		return
+	}
+	if stored == "" {
+		// 旧库无 marker：一次计数确认表/种子已存在且 api_key 列已补，避免 Neon 上 20+ 条 DDL/INSERT。
+		var models, global int
+		if err := s.Admin2.DB.QueryRow(`SELECT
+			(SELECT COUNT(*) FROM wf_models),
+			(SELECT COUNT(*) FROM wf_global_default)`).Scan(&models, &global); err == nil && models > 0 && global > 0 &&
+			s.hasColumn("wf_models", "api_key") {
+			_, _ = s.Admin2.DB.Exec(`INSERT INTO kv(key,value) VALUES(?,?)
+				ON CONFLICT(key) DO UPDATE SET value=excluded.value`, "wf.models.seed.version", wfModelsSeedVersion)
+			return
+		}
+	}
 	_, _ = s.Admin2.DB.Exec(`CREATE TABLE IF NOT EXISTS wf_models (
 		id TEXT PRIMARY KEY,name TEXT NOT NULL,provider TEXT NOT NULL DEFAULT '',
 		model TEXT NOT NULL,base_url TEXT NOT NULL DEFAULT '',api_key_env TEXT NOT NULL DEFAULT '',
@@ -65,6 +84,8 @@ func (s *Server) ensureModelTables() {
 	_, _ = s.Admin2.DB.Exec(`INSERT INTO wf_models(id,name,provider,model,base_url,api_key_env,temperature,max_tokens,timeout_seconds,enabled,updated_at)
 		SELECT 'wm_'||id,name,provider,model,base_url,api_key_env,temperature,max_tokens,timeout_seconds,1,datetime('now')
 		FROM llm_profiles WHERE NOT EXISTS(SELECT 1 FROM wf_models WHERE wf_models.id='wm_'||llm_profiles.id)`)
+	_, _ = s.Admin2.DB.Exec(`INSERT INTO kv(key,value) VALUES(?,?)
+		ON CONFLICT(key) DO UPDATE SET value=excluded.value`, "wf.models.seed.version", wfModelsSeedVersion)
 }
 
 // seedMainstreamModels 预置主流模型（幂等；key 留空由用户填 env）。
