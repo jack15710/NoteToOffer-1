@@ -55,8 +55,16 @@ func (s *Store) pgEnsureMigrationTable(ctx context.Context) error {
 	return nil
 }
 
+func storeBootMark(label string, start time.Time) {
+	if os.Getenv("PIVOTPATH_BOOT_TRACE") != "1" {
+		return
+	}
+	log.Printf("[boot] store.%s %dms", label, time.Since(start).Milliseconds())
+}
+
 // openPostgres 连接 PostgreSQL（Neon）并完成迁移。
 func openPostgres(dsn string) (*Store, error) {
+	bootStart := time.Now()
 	if strings.TrimSpace(dsn) == "" {
 		return nil, fmt.Errorf(`DB_DRIVER=postgres requires DATABASE_URL
 
@@ -102,23 +110,51 @@ set DATABASE_URL to your Neon connection string, e.g.
 		db.Close()
 		return nil, err
 	}
+	storeBootMark("ping", bootStart)
 
 	s := &Store{DB: db, driver: DriverPostgres}
 	log.Printf("[store] postgres connected: %s", DescribeDSN(dsn))
+	if s.pgFastBootReady() {
+		storeBootMark("fast_ready", bootStart)
+		if os.Getenv("PIVOTPATH_BOOT_TRACE") == "1" {
+			log.Printf("[boot] store.open skipped (compat+schema+legacy markers ready)")
+		}
+		return s, nil
+	}
 
+	compatStart := time.Now()
 	if err := bootstrapCompat(db); err != nil {
 		db.Close()
 		return nil, err
 	}
+	storeBootMark("compat", compatStart)
+	migrateStart := time.Now()
 	if err := s.migratePostgres(); err != nil {
 		db.Close()
 		return nil, err
 	}
+	storeBootMark("migrate", migrateStart)
+	legacyStart := time.Now()
 	if err := s.migrateLegacyData(); err != nil {
 		db.Close()
 		return nil, fmt.Errorf("legacy migrate: %w", err)
 	}
+	storeBootMark("legacy", legacyStart)
 	return s, nil
+}
+
+// pgFastBootReady 用一条只读查询确认 compat/schema/legacy 三个 marker 都已就绪。
+// 命中时跳过 compat 检查、迁移版本检查和 legacy 回填检查（稳定态冷启动省 2–3 个 Neon RTT）。
+func (s *Store) pgFastBootReady() bool {
+	sum := sha256.Sum256([]byte(pgcompat.CompatDDL))
+	hash := hex.EncodeToString(sum[:])
+	var compatHash, legacy string
+	var schema int
+	err := s.DB.QueryRow(`SELECT
+		COALESCE((SELECT ddl_hash FROM pg_compat_meta WHERE id=1),''),
+		COALESCE((SELECT MAX(version) FROM schema_migrations),0),
+		COALESCE((SELECT value FROM kv WHERE key=?),'')`, legacyMigrationMarker).Scan(&compatHash, &schema, &legacy)
+	return err == nil && compatHash == hash && schema >= len(migrations) && legacy == "1"
 }
 
 // bootstrapCompat 安装 SQLite 兼容函数/聚合。
@@ -129,6 +165,34 @@ set DATABASE_URL to your Neon connection string, e.g.
 func bootstrapCompat(db *sql.DB) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
+	sum := sha256.Sum256([]byte(pgcompat.CompatDDL))
+	hash := hex.EncodeToString(sum[:])
+	// 快路径：marker 表存在且 hash 一致时只做一条只读查询，不再开 advisory-lock 事务。
+	var fast string
+	if err := db.QueryRowContext(ctx, `SELECT ddl_hash FROM pg_compat_meta WHERE id=1`).Scan(&fast); err == nil && fast == hash {
+		if os.Getenv("PIVOTPATH_BOOT_TRACE") == "1" {
+			log.Printf("[boot] store.compat skipped (hash match, precheck)")
+		}
+		return nil
+	}
+	// 兼容旧库：没有 pg_compat_meta（第一轮 marker 上线前）但函数已经由历史启动装好。
+	// 只做一条 pg_proc 计数查询，避免在 Neon 首次冷启动重放几十个 CREATE OR REPLACE FUNCTION。
+	var funcs int
+	_ = db.QueryRowContext(ctx, `SELECT COUNT(*) FROM pg_proc WHERE proname IN (
+		'sqlite_ts','sqlite_datetime','sqlite_date','sqlite_datetime_mod','sqlite_date_mod',
+		'sqlite_julianday','json_extract','json_valid','json_array_length','json_set',
+		'pgcompat_json_group_object_sfunc','pgcompat_json_group_object_final')`).Scan(&funcs)
+	if funcs >= 12 {
+		// 补 marker：下次冷启动直接命中 hash 快路径，不再做 pg_proc 扫描。
+		_, _ = db.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS pg_compat_meta(
+			id INTEGER PRIMARY KEY, ddl_hash TEXT NOT NULL)`)
+		_, _ = db.ExecContext(ctx, `INSERT INTO pg_compat_meta(id,ddl_hash) VALUES(1,?)
+			ON CONFLICT(id) DO UPDATE SET ddl_hash=excluded.ddl_hash`, hash)
+		if os.Getenv("PIVOTPATH_BOOT_TRACE") == "1" {
+			log.Printf("[boot] store.compat skipped (legacy functions present; marker written)")
+		}
+		return nil
+	}
 	tx, err := db.BeginTx(ctx, nil)
 	if err != nil {
 		return fmt.Errorf("postgres compat functions: %w", err)
@@ -148,19 +212,24 @@ func bootstrapCompat(db *sql.DB) error {
 		tx.Rollback()
 		return fmt.Errorf("postgres compat meta: %w", err)
 	}
-	sum := sha256.Sum256([]byte(pgcompat.CompatDDL))
-	hash := hex.EncodeToString(sum[:])
 	var current string
 	_ = tx.QueryRowContext(ctx, `SELECT ddl_hash FROM pg_compat_meta WHERE id=1`).Scan(&current)
 	if current == hash {
 		if err := tx.Commit(); err != nil {
 			return fmt.Errorf("postgres compat functions: commit: %w", err)
 		}
+		if os.Getenv("PIVOTPATH_BOOT_TRACE") == "1" {
+			log.Printf("[boot] store.compat.ddl skipped (hash match)")
+		}
 		return nil
 	}
+	ddlStart := time.Now()
 	if _, err := tx.ExecContext(ctx, pgcompat.CompatDDL); err != nil {
 		tx.Rollback()
 		return fmt.Errorf("postgres compat functions: %w", err)
+	}
+	if os.Getenv("PIVOTPATH_BOOT_TRACE") == "1" {
+		log.Printf("[boot] store.compat.ddl applied %dms", time.Since(ddlStart).Milliseconds())
 	}
 	if _, err := tx.ExecContext(ctx, `INSERT INTO pg_compat_meta(id,ddl_hash) VALUES(1,?)
 		ON CONFLICT(id) DO UPDATE SET ddl_hash=excluded.ddl_hash`, hash); err != nil {
@@ -300,6 +369,14 @@ func (s *Store) migratePostgres() error {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
 	defer cancel()
 
+	// 快路径：绝大多数冷启动 schema 已是最新，先用一条只读查询判断，避免 advisory lock/建表事务。
+	var cur int
+	if err := s.DB.QueryRowContext(ctx, `SELECT COALESCE(MAX(version),0) FROM schema_migrations`).Scan(&cur); err == nil && cur >= len(migrations) {
+		if os.Getenv("PIVOTPATH_BOOT_TRACE") == "1" {
+			log.Printf("[boot] store.migrate skipped (schema v%d)", cur)
+		}
+		return nil
+	}
 	if err := s.pgEnsureMigrationTable(ctx); err != nil {
 		return err
 	}
