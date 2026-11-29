@@ -1,0 +1,311 @@
+/* ============================================================================
+   minimal_rule.css — "Minimal Rule" · minimal family #1
+   ----------------------------------------------------------------------------
+   Contract: docs/design/00-PRINT-CONTRACT.md (appearance only).  Engine DOM and
+   class names are owned by Go; this file is appearance only.
+
+   COMPOSITION
+     one column, one axis, one rule.  The masthead is four left-aligned lines
+     closed by a 0.5 pt rule; every section label is tracked wide in caps and
+     runs into a hairline that reaches the right margin; the date is the only
+     thing set flush right.  No tints, no boxes, no numbers.
+     1 page gets a larger name, a wider margin and a slower vertical rhythm;
+     2 pages keep the same axis and the same rules, at a working rhythm.
+
+   SIGNATURE  the section rule is the section marker: label, then 0.5 pt of
+   line to the right margin.  It is the only recurring graphic on the sheet.
+   Accent (desaturated slate) appears exactly three times: the headline, the
+   masthead rule, the entry role.
+   ---------------------------------------------------------------------------- */
+
+/* ---- 0. tokens ----------------------------------------------------------- */
+.doc[data-tpl="minimal_rule"] {
+  --rule: .5pt;
+  --mast-rule: 1pt;
+  --meta-fs: 8.6pt;
+  --link-fs: 8.4pt;
+  --label-fs: .9em;
+  --label-ls: .22em;
+  --gk: 1;
+  --mast-air: 8.5mm;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "kern" 1;
+}
+
+/* 1 page: a slower sheet — bigger name, wider tracking, a longer measure of air */
+.doc[data-tpl="minimal_rule"][data-pages="1"] {
+  --meta-fs: 8.8pt;
+  --link-fs: 8.6pt;
+  --label-fs: .9em;
+  --label-ls: .24em;
+  --mast-air: 9mm;
+}
+
+/* ---- 1. masthead --------------------------------------------------------- */
+.doc[data-tpl="minimal_rule"] .hdr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 4mm;
+  margin: 0 0 var(--mast-air);
+  padding: 0 0 5mm;
+  border-bottom: var(--mast-rule) solid var(--ink);
+}
+.doc[data-tpl="minimal_rule"] .hdr-name {
+  flex: 1 0 100%;
+  font-size: 2.9em;
+  line-height: 1.02;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="minimal_rule"] .hdr-title {
+  flex: 1 0 100%;
+  margin: 3mm 0 0;
+  font-size: .96em;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  overflow-wrap: break-word;
+}
+/* contact and links share the baseline under the headline; they wrap only if
+   the sheet is genuinely too narrow */
+.doc[data-tpl="minimal_rule"] .hdr-contact {
+  margin: 3.6mm 0 0;
+  font-size: var(--meta-fs);
+  line-height: 1.55;
+  letter-spacing: .005em;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="minimal_rule"] .hdr-contact .c { color: var(--muted); }
+.doc[data-tpl="minimal_rule"] .hdr-links {
+  margin: 3.6mm 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0;
+  line-height: 0;
+}
+.doc[data-tpl="minimal_rule"] .hdr-links li {
+  display: inline;
+  font-size: var(--link-fs);
+  line-height: 1.55;
+  letter-spacing: .005em;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="minimal_rule"] .hdr-links li + li::before {
+  content: "·";
+  margin: 0 1.8mm;
+  color: var(--line);
+}
+
+/* ---- 2. section heads: tracked caps running into a hairline --------------- */
+.doc[data-tpl="minimal_rule"] .sec {
+  margin: 0 0 max(0mm, calc(var(--sec-gap) * var(--fill, 1) * var(--gk)));
+}
+.doc[data-tpl="minimal_rule"] .sec-t {
+  display: flex;
+  align-items: baseline;
+  gap: 4.5mm;
+  margin: 0 0 var(--sec-head-gap);
+  padding: 0;
+  border: 0;
+  font-size: var(--label-fs);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: var(--label-ls);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.doc[data-tpl="minimal_rule"] .sec-l { flex: 0 0 auto; }
+.doc[data-tpl="minimal_rule"] .sec-t::after {
+  content: "";
+  flex: 1 1 auto;
+  height: var(--rule);
+  margin-top: .12em;
+  background: var(--line);
+}
+/* no section numbers: the label is the number */
+.doc[data-tpl="minimal_rule"] .sec-n { display: none; }
+.doc[data-tpl="minimal_rule"] .sec-p {
+  margin: 0 0 1.8mm;
+  line-height: var(--lead);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="minimal_rule"] .sec-p:last-child { margin-bottom: 0; }
+/* the opening statement is the one piece of prose: set it a little larger and
+   looser, never in accent */
+.doc[data-tpl="minimal_rule"] .sec[data-type="summary"] .sec-p {
+  font-size: 1.02em;
+  line-height: calc(var(--lead) * 1.07);
+  color: var(--ink);
+}
+
+/* ---- 3. entries: org, role and date on one line -------------------------
+   The three-part head is the academic convention and it is also what the
+   engine's height estimator assumes — keeping it single-line keeps the
+   estimate honest, so neither page is over-packed. */
+.doc[data-tpl="minimal_rule"] .entry {
+  margin: 0 0 max(0mm, calc(var(--entry-gap) * var(--fill, 1) * var(--gk)));
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.doc[data-tpl="minimal_rule"] .entry:last-child { margin-bottom: 0; }
+.doc[data-tpl="minimal_rule"] .e-head {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 3.4mm;
+  margin: 0 0 1.3mm;
+}
+.doc[data-tpl="minimal_rule"] .e-org {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  font-size: 1.04em;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: .002em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="minimal_rule"] .e-meta {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: var(--meta-fs);
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: .01em;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.doc[data-tpl="minimal_rule"] .e-role {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  font-size: max(9.5pt, .97em);
+  line-height: 1.36;
+  font-weight: 400;
+  letter-spacing: .006em;
+  color: var(--accent);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="minimal_rule"] .e-p {
+  margin: 0 0 1.5mm;
+  line-height: var(--lead);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/* ---- 4. bullets: one grey point, no box ---------------------------------- */
+.doc[data-tpl="minimal_rule"] .bul {
+  margin: 1.5mm 0 0;
+  padding: 0;
+  list-style: none;
+}
+.doc[data-tpl="minimal_rule"] .bul li {
+  position: relative;
+  margin: 0 0 calc(var(--li-gap) * var(--fill, 1) * var(--gk));
+  padding-left: 4mm;
+  font-size: max(9.5pt, .98em);
+  line-height: 1.34;
+  color: var(--ink);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+.doc[data-tpl="minimal_rule"] .bul li:last-child { margin-bottom: 0; }
+.doc[data-tpl="minimal_rule"] .bul li::before {
+  content: "";
+  position: absolute;
+  left: .3mm;
+  top: .68em;
+  width: .9mm;
+  height: .9mm;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+/* ---- 5. skills: a label, a 2.4 mm hairline, then the values -------------- */
+.doc[data-tpl="minimal_rule"] .sec[data-type="skills"] .bul li {
+  padding-left: 0;
+  line-height: 1.46;
+}
+.doc[data-tpl="minimal_rule"] .sec[data-type="skills"] .bul li::before { display: none; }
+.doc[data-tpl="minimal_rule"] .sk-l {
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.doc[data-tpl="minimal_rule"] .sk-l::after {
+  content: "";
+  display: inline-block;
+  width: 2.6mm;
+  height: var(--rule);
+  margin: 0 1.8mm;
+  vertical-align: .28em;
+  background: var(--line);
+}
+.doc[data-tpl="minimal_rule"] .sk-v { color: var(--muted); }
+
+/* ---- 6. p2: the same axis, a quiet running head -------------------------- */
+.doc[data-tpl="minimal_rule"] .rh {
+  padding-bottom: 2.4mm;
+  border-bottom: var(--rule) solid var(--line);
+  font-size: 8.4pt;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.doc[data-tpl="minimal_rule"] .pf {
+  padding-top: 4mm;
+  border-top: var(--rule) solid var(--line);
+  font-size: 7.6pt;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: .08em;
+  color: var(--muted);
+  text-align: right;
+}
+.doc[data-tpl="minimal_rule"] .spine { background: transparent; }
+
+/* ---- 7. state guards ---------------------------------------------------- */
+.doc[data-tpl="minimal_rule"][data-pages="1"] .pf,
+.doc[data-tpl="minimal_rule"][data-pages="1"] .rh,
+.doc[data-tpl="minimal_rule"][data-pages="1"] .pg2 { display: none; }
+
+.doc[data-tpl="minimal_rule"][data-pages="2"] .main { --gk: .92; }
+/* 2-page emergency: the engine overflowed at the floor, so the gaps carry the
+   saving instead of the type size (the balancer re-stretches each sheet). */
+.doc[data-tpl="minimal_rule"][data-pages="2"].dense .main { --gk: .75; }
+.doc[data-tpl="minimal_rule"][data-pages="2"].denser .main { --gk: .52; }
+/* 1 page, sparse sheet: more air between groups */
+.doc[data-tpl="minimal_rule"][data-pages="1"] .pg1 .main:not(:has(> .sec:nth-of-type(4))) { --gk: 1.55; }
+/* 1 page, dense sheet */
+.doc[data-tpl="minimal_rule"][data-pages="1"] .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1.2; }
+.doc[data-tpl="minimal_rule"][data-pages="1"].dense .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1.02; }
+.doc[data-tpl="minimal_rule"][data-pages="1"].denser .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: .85; }
+
+/* the one-page emergency: the masthead gives height back, the rules stay */
+.doc[data-tpl="minimal_rule"][data-pages="1"].denser .hdr-name { font-size: 2.4em; }
+.doc[data-tpl="minimal_rule"][data-pages="1"].denser .hdr { margin-bottom: 6mm; padding-bottom: 3.6mm; }
+.doc[data-tpl="minimal_rule"][data-pages="1"].denser .hdr-title { margin-top: 2.2mm; }
+.doc[data-tpl="minimal_rule"][data-pages="1"].denser .hdr-contact,
+.doc[data-tpl="minimal_rule"][data-pages="1"].denser .hdr-links { margin-top: 3mm; }
+.doc[data-tpl="minimal_rule"].dense .bul li { line-height: 1.32; }
+.doc[data-tpl="minimal_rule"].dense .sec-p { line-height: 1.34; }
+.doc[data-tpl="minimal_rule"].denser .sec-t { font-size: .84em; }
+.doc[data-tpl="minimal_rule"].denser .bul li { line-height: 1.18; }
+.doc[data-tpl="minimal_rule"].denser .sec-p { line-height: 1.2; }
+.doc[data-tpl="minimal_rule"].denser .e-p { line-height: 1.2; margin-bottom: .7mm; }
