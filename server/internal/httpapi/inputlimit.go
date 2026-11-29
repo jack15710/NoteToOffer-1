@@ -54,6 +54,10 @@ func (s *Server) bodyLimitFor(path string) int64 {
 	if strings.HasPrefix(path, "/api/interview/sessions/") && strings.HasSuffix(path, "/answer-audio") {
 		return int64(il.AudioBodyMaxBytes)
 	}
+	// 支付 provider webhook 的签名覆盖原始 body，不能被 64KB 文本闸截断；handler 内仍限 1MB。
+	if path == "/api/webhook/creem" {
+		return 1 << 20
+	}
 	return int64(il.BodyMaxBytes)
 }
 
