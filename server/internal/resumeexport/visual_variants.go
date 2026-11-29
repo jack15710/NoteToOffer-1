@@ -1,11 +1,11 @@
 // visual_variants.go — r71 视觉模板注册表 + 4 个配色变体。
 //
 // 模板分层：
-//   - 6 个基础版式（visual.go）；
+//   - 9 个基础版式（visual.go：6 个 r70 版式 + 3 个 r125 打印模板同 id 版式）；
 //   - 4 个复用同一版式、只换 palette 的变体（本文件）；
 //   - 10 个 Kimi 风格模板由 visual_kimi.go 提供，通过 kimiProvider 注册。
 //
-// 目标总数 20。kimi 文件未落地时 allVisualTemplates() 返回 10，不阻塞 build。
+// 总数 23（9 + 4 + 10）。kimi 文件未落地时 allVisualTemplates() 返回 13，不阻塞 build。
 package resumeexport
 
 import "strings"
@@ -41,9 +41,9 @@ func variant(id, name string) visualTemplate {
 	}
 }
 
-// allVisualTemplates 6 基础 + 4 变体 + 10 Kimi（若已注册）= 20。
+// allVisualTemplates 9 基础 + 4 变体 + 10 Kimi（若已注册）= 23。
 func allVisualTemplates() []visualTemplate {
-	out := make([]visualTemplate, 0, 20)
+	out := make([]visualTemplate, 0, 23)
 	for _, info := range VisualTemplates() {
 		id := info.ID
 		out = append(out, visualTemplate{
@@ -82,6 +82,10 @@ func AllVisualTemplateInfos() []VisualTemplate {
 		"kimi_plum_band":             "梅紫标题带",
 		"kimi_coral_lines":           "珊瑚线条",
 		"kimi_brown_gold":            "棕金",
+		// r125：与 onekey/config/print-templates/<id>.json 的 name_zh 一致
+		"modern_split":  "现代分栏",
+		"minimal_rule":  "极简细线",
+		"timeline_dots": "时间轴圆点",
 	}
 	for _, t := range allVisualTemplates() {
 		nameZH := zh[t.ID]
