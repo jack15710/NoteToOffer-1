@@ -73,20 +73,22 @@ func (s *Service) StartRewrite(accountID, reviewID, submissionID, templateID, re
 		resumeLangOut = LangEnglish
 	}
 	// 同 submission 幂等（必须先于任何扣费）：新版本才收费，重试/重复点击免费。
-	var existing, existingStatus string
-	if err := s.DB.QueryRow(`SELECT id,status FROM rewrite_runs WHERE review_id=? AND submission_id=? AND account_id=?`,
-		reviewID, submissionID, accountID).Scan(&existing, &existingStatus); err == nil && existing != "" {
-		if existingStatus == "failed" {
-			// 上次失败已退款：清掉 quota_counted 后重新排队，同 submission 重试不扣费。
-			res, uerr := s.DB.Exec(`UPDATE rewrite_runs SET status='queued', error='', completed_at='', quota_counted=0,
-				prompt_version=? WHERE id=? AND status='failed'`, s.promptVersionID(P2SlotForLanguage(resumeLangOut)), existing)
-			if uerr == nil {
-				if n, _ := res.RowsAffected(); n > 0 {
-					s.dispatchRewrite(existing)
-				}
-			}
-		}
+	// r133：failed 的旧行不能复用（原实现把失败行改回 queued 再用，客户端会一直拿到同一个
+	// 失败 rewrite_id，且状态机/前端缓存永远出不来）；queued/running/done 仍保持幂等。
+	var existing string
+	if err := s.DB.QueryRow(`SELECT id FROM rewrite_runs
+		WHERE review_id=? AND submission_id=? AND account_id=? AND status IN ('queued','running','done')
+		ORDER BY created_at DESC LIMIT 1`,
+		reviewID, submissionID, accountID).Scan(&existing); err == nil && existing != "" {
 		return s.GetRewrite(accountID, existing)
+	}
+	var failedExisting string
+	failedRetry := false
+	if err := s.DB.QueryRow(`SELECT id FROM rewrite_runs
+		WHERE review_id=? AND submission_id=? AND account_id=? AND status='failed'
+		ORDER BY created_at DESC LIMIT 1`,
+		reviewID, submissionID, accountID).Scan(&failedExisting); err == nil && failedExisting != "" {
+		failedRetry = true // 旧失败已退款：本次新建 row，重试免费（quota_counted=0）
 	}
 	prof, err := s.GetProfile(accountID)
 	if err != nil || strings.TrimSpace(prof.Name) == "" {
@@ -99,14 +101,40 @@ func (s *Service) StartRewrite(accountID, reviewID, submissionID, templateID, re
 	id := newID("rw_")
 	// 唯一配额入口：quota.<tier>.generate_per_month（free=0 / brag=0 / std=13 起，运营可改）。
 	// 失败给 entitlements.Error：free/brag → 402 PAYWALL_REQUIRED；标准额度用尽 → 429 QUOTA_EXCEEDED。
-	if _, err := s.ent().Consume(accountID, entitlements.FeatureGenerate, id); err != nil {
-		return nil, err
+	// failed 旧行已退款，同 submission 的新 row 不再扣费（沿用“失败重试免费”）。
+	quotaCounted := 0
+	if !failedRetry {
+		if _, err := s.ent().Consume(accountID, entitlements.FeatureGenerate, id); err != nil {
+			return nil, err
+		}
+		quotaCounted = 1
 	}
-	_, err = s.DB.Exec(`INSERT INTO rewrite_runs(id,account_id,review_id,submission_id,template_id,status,prompt_version,output_language,quota_counted,created_at)
-		VALUES(?,?,?,?,?,?,?,?,?,?)`, id, accountID, reviewID, submissionID, templateID, "queued", s.promptVersionID(P2SlotForLanguage(resumeLangOut)), resumeLangOut, 1, nowISO())
-	if err != nil {
-		s.ent().Refund(accountID, entitlements.FeatureGenerate, id) // 写库失败立即退款（幂等）
-		return nil, err
+	insertSQL := `INSERT INTO rewrite_runs(id,account_id,review_id,submission_id,template_id,status,prompt_version,output_language,quota_counted,created_at)
+		VALUES(?,?,?,?,?,?,?,?,?,?)`
+	insertArgs := []any{id, accountID, reviewID, submissionID, templateID, "queued", s.promptVersionID(P2SlotForLanguage(resumeLangOut)), resumeLangOut, quotaCounted, nowISO()}
+	if failedRetry {
+		// 旧表有 UNIQUE(review_id, submission_id)：要新建 row 必须先在同一事务删掉 failed 旧行；
+		// 新行 ID 不同，客户端不会再拿到永远失败的 rewrite_id。
+		tx, terr := s.DB.Begin()
+		if terr != nil {
+			return nil, terr
+		}
+		defer tx.Rollback()
+		if _, derr := tx.Exec(`DELETE FROM rewrite_runs WHERE review_id=? AND submission_id=? AND account_id=? AND status='failed'`,
+			reviewID, submissionID, accountID); derr != nil {
+			return nil, derr
+		}
+		if _, ierr := tx.Exec(insertSQL, insertArgs...); ierr != nil {
+			return nil, ierr
+		}
+		if cerr := tx.Commit(); cerr != nil {
+			return nil, cerr
+		}
+	} else {
+		if _, err = s.DB.Exec(insertSQL, insertArgs...); err != nil {
+			s.ent().Refund(accountID, entitlements.FeatureGenerate, id) // 写库失败立即退款（幂等）
+			return nil, err
+		}
 	}
 	s.dispatchRewrite(id)
 	return s.GetRewrite(accountID, id)
@@ -292,11 +320,11 @@ func (s *Service) RunRewrite(id string) {
 		DoNotChange:        rawRev["do_not_change"],
 		// r98：下发**裸词**。原先把 P1 带括号注解的整串发给模型，模型会原样抄进技能区，
 		// 校验器再按整串匹配 → 判"声称了无证据词"→ 两次重试全挂（v7.1 r97 真实事故）。
-		TermsNotToClaim:    bareNoEvidenceTerms(kp),
-		KeywordGuidance:    kp["terms_to_add_or_strengthen"],
-		StructureGuidance:  rawRev["structure_recommendations"],
-		EmphasisHints:      map[string]any{"strengths": strengths, "emphasize_source_ids": hmEmph},
-		RequiredKeywords:   keywordPrep.Keywords,
+		TermsNotToClaim:   bareNoEvidenceTerms(kp),
+		KeywordGuidance:   kp["terms_to_add_or_strengthen"],
+		StructureGuidance: rawRev["structure_recommendations"],
+		EmphasisHints:     map[string]any{"strengths": strengths, "emphasize_source_ids": hmEmph},
+		RequiredKeywords:  keywordPrep.Keywords,
 	}
 	p2Slot := P2SlotForLanguage(resumeLang)
 	prompt := s.RenderP2InputForLanguage(in, resumeLang)
@@ -314,7 +342,7 @@ func (s *Service) RunRewrite(id string) {
 	lastDetail := ""
 	usedSalvage := false
 	var keywordBackfill []map[string]any // r98：服务端补进来的通用能力句
-	eduDropped := false // r63 硬规则：输入有 education 且重发后输出仍 0 条 → needs_attention
+	eduDropped := false                  // r63 硬规则：输入有 education 且重发后输出仍 0 条 → needs_attention
 	for attempt := 1; attempt <= 2; attempt++ {
 		p := prompt
 		if attempt == 2 {
