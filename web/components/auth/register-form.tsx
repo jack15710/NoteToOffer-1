@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
 import { useI18n } from "@/components/i18n/i18n-provider";
 import { Turnstile, turnstileEnabled } from "./turnstile";
+import { currentTurnstileToken } from "@/lib/turnstile-token";
 import { AlertTriangle, CheckCircle, Eye, EyeOff, Lock, Mail, User } from "@/components/icons";
 
 function passwordIsStrong(value: string): boolean {
@@ -38,9 +39,11 @@ export function RegisterForm() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileReset, setTurnstileReset] = useState(0);
 
+  const destination = next === "/app" ? "/app?welcome=1" : next;
+
   useEffect(() => {
-    if (!authLoading && account) router.replace(next);
-  }, [account, authLoading, next, router]);
+    if (!authLoading && account) router.replace(destination);
+  }, [account, authLoading, destination, router]);
 
   useEffect(() => {
     if (cooldown <= 0) return;
@@ -98,7 +101,8 @@ export function RegisterForm() {
       setError(t("Please agree to the Terms and Privacy Policy."));
       return;
     }
-    if (turnstileEnabled() && !turnstileToken) {
+    const token = currentTurnstileToken(turnstileToken);
+    if (turnstileEnabled() && !token) {
       setError(t("Complete the human check before creating the account."));
       return;
     }
@@ -110,9 +114,9 @@ export function RegisterForm() {
         code: code.trim(),
         username: username.trim(),
         password,
-        cfToken: turnstileToken,
+        cfToken: token,
       });
-      router.replace("/app?welcome=1");
+      // The account effect above waits for the auth state commit.
     } catch (registerError) {
       if (registerError instanceof ApiError) {
         const errorKeys: Record<string, string> = {
@@ -262,7 +266,13 @@ export function RegisterForm() {
         </span>
       </label>
 
-      <Turnstile onToken={setTurnstileToken} resetKey={turnstileReset} />
+      <Turnstile
+        onToken={(token) => {
+          setTurnstileToken(token);
+          if (token) setError("");
+        }}
+        resetKey={turnstileReset}
+      />
 
       {error ? (
         <div className="flex items-start gap-2.5 rounded-tile border border-danger/20 bg-danger-soft px-3.5 py-3 text-sm text-danger" role="alert">

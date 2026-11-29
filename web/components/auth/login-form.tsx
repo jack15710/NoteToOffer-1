@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
 import { useI18n } from "@/components/i18n/i18n-provider";
 import { Turnstile, turnstileEnabled } from "./turnstile";
+import { currentTurnstileToken } from "@/lib/turnstile-token";
 import { AlertTriangle, Eye, EyeOff, Lock, Mail } from "@/components/icons";
 
 export function LoginForm() {
@@ -38,14 +39,16 @@ export function LoginForm() {
       setError(t("Enter your email and password."));
       return;
     }
-    if (turnstileEnabled() && !turnstileToken) {
+    const token = currentTurnstileToken(turnstileToken);
+    if (turnstileEnabled() && !token) {
       setError(t("Complete the human check before signing in."));
       return;
     }
     setLoading(true);
     try {
-      await signIn({ email: email.trim(), password, cfToken: turnstileToken });
-      router.replace(next);
+      await signIn({ email: email.trim(), password, cfToken: token });
+      // The account effect above navigates after React commits the new auth
+      // state. Navigating here can race RequireAuth and bounce back to /login.
     } catch (loginError) {
       if (loginError instanceof ApiError) {
         if (loginError.status === 429) {
@@ -118,7 +121,13 @@ export function LoginForm() {
         </div>
       </Field>
 
-      <Turnstile onToken={setTurnstileToken} resetKey={turnstileReset} />
+      <Turnstile
+        onToken={(token) => {
+          setTurnstileToken(token);
+          if (token) setError("");
+        }}
+        resetKey={turnstileReset}
+      />
 
       {error ? (
         <div className="flex items-start gap-2.5 rounded-tile border border-danger/20 bg-danger-soft px-3.5 py-3 text-sm text-danger" role="alert">

@@ -6,6 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -42,8 +43,10 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [account, setAccount] = useState<Account | null>(null);
   const [loading, setLoading] = useState(true);
+  const authVersionRef = useRef(0);
 
   const acceptAccount = useCallback((next: Account) => {
+    authVersionRef.current += 1;
     setAccount(next);
     setStoredAccount(next);
   }, []);
@@ -78,14 +81,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (alive) setLoading(false);
         return;
       }
+      const versionAtStart = authVersionRef.current;
       try {
         const serverAccount = await fetchMe();
-        if (!alive) return;
+        // A sign-in may have completed while this request was in flight.
+        if (!alive || authVersionRef.current !== versionAtStart) return;
         const merged = mergeAccount(serverAccount, getStoredAccount());
         setAccount(merged);
         setStoredAccount(merged);
       } catch (error) {
-        if (!alive) return;
+        if (!alive || authVersionRef.current !== versionAtStart) return;
         const stored = getStoredAccount();
         if (error instanceof ApiError && error.status === 401) {
           clearAuth();

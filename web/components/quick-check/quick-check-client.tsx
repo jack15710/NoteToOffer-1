@@ -12,6 +12,7 @@ import { Field, Textarea } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
 import { ScoreRing, scoreTone } from "@/components/score-ring";
 import { Turnstile, turnstileEnabled } from "@/components/auth/turnstile";
+import { currentTurnstileToken } from "@/lib/turnstile-token";
 import {
   AlertTriangle,
   ArrowRight,
@@ -130,7 +131,8 @@ export function QuickCheckClient() {
       setError("Add at least 80 characters of resume text — a full resume works best.");
       return;
     }
-    if (turnstileEnabled() && !turnstileToken) {
+    const token = currentTurnstileToken(turnstileToken);
+    if (turnstileEnabled() && !token) {
       setError("Complete the human check before running the resume check.");
       return;
     }
@@ -140,7 +142,7 @@ export function QuickCheckClient() {
       const checked = await quickCheck({
         resumeText: resumeText.trim(),
         jd: includeJd ? jd.trim() : "",
-        cfToken: turnstileToken,
+        cfToken: token,
       });
       setResult(checked);
       window.setTimeout(() => {
@@ -383,7 +385,13 @@ export function QuickCheckClient() {
         ) : null}
 
         <div className="mt-5">
-          <Turnstile onToken={setTurnstileToken} resetKey={turnstileReset} />
+          <Turnstile
+            onToken={(token) => {
+              setTurnstileToken(token);
+              if (token) setError("");
+            }}
+            resetKey={turnstileReset}
+          />
           <Button
             onClick={() => void submit()}
             loading={submitting}
