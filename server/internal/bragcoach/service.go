@@ -647,6 +647,11 @@ func (s *Service) LegacyCard(accountID, noteID string) (map[string]any, error) {
 // Backfill 把旧 notes_coach_cards 回填成 thread + v1（source=legacy）；幂等。
 // 保留原 created_at，保证月度计数连续（切换计数源时不会“额度重置”）。
 func (s *Service) Backfill() (int, error) {
+	// 旧教练卡回填是一次性数据迁移；成功后打 marker，后续冷启动不再扫描 notes_coach_cards。
+	var sentinel string
+	if err := s.DB.QueryRow(`SELECT value FROM kv WHERE key=?`, "bragcoach.legacy_backfill.v1").Scan(&sentinel); err == nil && sentinel == "1" {
+		return 0, nil
+	}
 	rows, err := s.DB.Query(`SELECT note_id, account_id, attention, approach, evidence_json, created_at
 		FROM notes_coach_cards WHERE COALESCE(note_id,'')<>''`)
 	if err != nil {
@@ -704,6 +709,8 @@ func (s *Service) Backfill() (int, error) {
 		}
 		n++
 	}
+	_, _ = s.DB.Exec(`INSERT INTO kv(key,value) VALUES(?,?)
+		ON CONFLICT(key) DO UPDATE SET value=excluded.value`, "bragcoach.legacy_backfill.v1", "1")
 	return n, nil
 }
 
