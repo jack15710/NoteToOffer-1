@@ -37,10 +37,10 @@ func TestRewriteVisualAllTemplates(t *testing.T) {
 		return rec
 	}
 	infos := resumeexport.AllVisualTemplateInfos()
-	if len(infos) != 20 {
-		t.Fatalf("视觉模板注册表应有 20 个，实际 %d", len(infos))
+	if len(infos) != 23 {
+		t.Fatalf("视觉模板注册表应有 23 个，实际 %d", len(infos))
 	}
-	// 注册表列表接口：6 基础 + 4 变体 + 10 Kimi = 20。
+	// 注册表列表接口：9 基础 + 4 变体 + 10 Kimi = 23。
 	reqList := httptest.NewRequest(http.MethodGet, "/api/resume/visuals", nil)
 	reqList.Header.Set("Authorization", "Bearer "+pair.AccessToken)
 	recList := httptest.NewRecorder()
