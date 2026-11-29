@@ -77,7 +77,7 @@ type creemEvent struct {
 
 // routesBilling 启动时建表（IF NOT EXISTS，可重复执行）。
 func (s *Server) routesBilling() {
-	s.ensureBillingTables()
+	// 表在 listen 后 warmup 建；路由注册不做 DDL，billing 请求前各自 ensure。
 	m := s.mux
 	m.HandleFunc("POST /api/billing/creem/checkout", s.requireAuth(s.handleCreemCheckout))
 	// 路径按 Creem 后台填写的 URL，无 Bearer，靠签名。
@@ -85,6 +85,14 @@ func (s *Server) routesBilling() {
 }
 
 func (s *Server) ensureBillingTables() {
+	// 快路径：三张表已存在时一条查询返回，避免每次启动重放 CREATE/INDEX DDL。
+	var events, orders, subs int
+	if err := s.Store.DB.QueryRow(`SELECT
+		(SELECT COUNT(*) FROM billing_events),
+		(SELECT COUNT(*) FROM billing_orders),
+		(SELECT COUNT(*) FROM billing_subscriptions)`).Scan(&events, &orders, &subs); err == nil {
+		return
+	}
 	stmts := []string{
 		`CREATE TABLE IF NOT EXISTS billing_events(
 			id TEXT PRIMARY KEY, type TEXT NOT NULL, payload TEXT NOT NULL, created_at TEXT NOT NULL)`,
@@ -109,6 +117,7 @@ func (s *Server) ensureBillingTables() {
 /* ---------- 接口 1：创建 Creem checkout ---------- */
 
 func (s *Server) handleCreemCheckout(w http.ResponseWriter, r *http.Request, acc *account.Account) {
+	s.ensureBillingTables()
 	var req struct {
 		Plan string `json:"plan"`
 	}
