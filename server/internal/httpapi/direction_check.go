@@ -1,32 +1,159 @@
-// direction_check.go — r119：方向校验闸门（主流程与学生流程共用）。
+// direction_check.go — 方向校验闸门（确定性实现，不依赖模型）
 //
-// 目标：用户输入的方向必须是"一个可行方向"。多方向/无法识别 → 前端强制单选后才能继续。
-// 模型：复用 DIRECTION_EXPLORE 槽位的模型绑定（DS），不新增路由配置。
+// 规则：
+//   - 出现分隔符（、，,/；and/or/以及/同时）或两个以上不同职业词 → multiple（强制单选）
+//   - 纯乱码/过短/疑问句 → invalid
+//   - 其余 → single（normalized_title = 原文本，去首尾空白）
 package httpapi
 
 import (
 	"encoding/json"
 	"net/http"
 	"strings"
+	"unicode"
 
 	"pivotpath/server/internal/account"
 )
 
-const directionCheckSystem = `You validate a candidate's target-direction input for a resume review product.
-Return ONE minified JSON object:
-{"kind":"single|multiple|unclear|invalid","directions":[{"raw":"","normalized_title":"","level":"entry|mid|senior","confidence":"high|medium|low"}],"needs_choice":true,"note":""}
-Rules:
-- A feasible direction is any coherent OCCUPATION or industry+function combination, including niche ones (pet funeral operations, cold-chain dispatcher, bioinformatics analyst).
-- kind=single when the input names exactly one feasible occupation.
-- kind=multiple when the input names two or more DISTINCT occupations.
-- kind=unclear when it is occupation-adjacent but not resolvable to one title.
-- kind=invalid for gibberish, non-occupations ("success", "internet"), or vague wishes ("find a job").
-- normalized_title must be a standard English job title used in North American job postings.
-- Never judge whether the direction fits the candidate; only whether it is a feasible direction.
-- needs_choice is true for multiple, unclear and invalid, false for single.`
+var zhRoleWords = []string{
+	"产品经理", "产品总监", "产品运营", "产品设计", "市场营销", "市场运营", "增长", "品牌",
+	"运营", "设计", "前端", "后端", "全栈", "开发", "工程师", "数据分析", "数据科学", "数据工程",
+	"算法", "机器学习", "测试", "运维", "安全", "销售", "商务", "人力资源", "招聘", "财务",
+	"法务", "供应链", "项目管理", "咨询", "研究", "建筑设计", "教师", "医生", "律师",
+}
 
-// handleDirectionCheck POST /api/resume/direction-check  {text}
-// 返回 kind/directions/needs_choice/normalized_title/note。失败时返回降级结果（unclear），不阻断前端兜底。
+var enRoleWords = []string{
+	"product manager", "product director", "head of product", "marketing", "growth", "operations",
+	"designer", "engineer", "developer", "data analyst", "data scientist", "data engineer",
+	"machine learning", "algorithm", "qa", "devops", "security", "sales", "business development",
+	"recruiter", "hr", "finance", "legal", "supply chain", "project manager", "consultant",
+	"researcher", "teacher", "nurse", "lawyer",
+}
+
+func directionNorm(s string) string {
+	return strings.TrimSpace(strings.Join(strings.Fields(strings.TrimSpace(s)), " "))
+}
+
+func isGarbage(t string) bool {
+	r := []rune(t)
+	if len(r) < 2 {
+		return true
+	}
+	letters, digits := 0, 0
+	for _, c := range r {
+		if unicode.IsLetter(c) {
+			letters++
+		}
+		if unicode.IsDigit(c) {
+			digits++
+		}
+	}
+	if letters == 0 {
+		return true
+	}
+	if digits == len(r) {
+		return true
+	}
+	// 键盘乱敲：连续辅音 ≥5 且无元音
+	lower := strings.ToLower(t)
+	if len(lower) >= 5 && !strings.ContainsAny(lower, "aeiouy") {
+		return true
+	}
+	return false
+}
+
+func splitBySeparators(t string) []string {
+	seps := []string{"、", "，", ",", "；", ";", "/", " and ", " or ", "以及", "同时", "或者"}
+	parts := []string{t}
+	for _, sep := range seps {
+		next := []string{}
+		for _, p := range parts {
+			if strings.Contains(strings.ToLower(p), sep) {
+				for _, q := range strings.Split(p, sep) {
+					if v := strings.TrimSpace(q); v != "" {
+						next = append(next, v)
+					}
+				}
+			} else {
+				next = append(next, p)
+			}
+		}
+		parts = next
+	}
+	return parts
+}
+
+func countRoles(t string) []string {
+	lower := strings.ToLower(t)
+	hit := []string{}
+	for _, w := range zhRoleWords {
+		if strings.Contains(t, w) {
+			hit = append(hit, w)
+		}
+	}
+	for _, w := range enRoleWords {
+		if strings.Contains(lower, w) {
+			hit = append(hit, w)
+		}
+	}
+	// 去掉被更长词包含的短词
+	kept := []string{}
+	for _, h := range hit {
+		sub := false
+		for _, o := range hit {
+			if h != o && strings.Contains(o, h) {
+				sub = true
+				break
+			}
+		}
+		if !sub {
+			kept = append(kept, h)
+		}
+	}
+	return kept
+}
+
+func directionJudge(raw string) map[string]any {
+	t := directionNorm(raw)
+	if t == "" || isGarbage(t) {
+		return map[string]any{
+			"kind": "invalid", "directions": []any{}, "needs_choice": true,
+			"normalized_title": "", "note": "请输入一个具体的求职方向，例如：产品经理、数据分析师",
+		}
+	}
+	parts := splitBySeparators(t)
+	roles := countRoles(t)
+
+	// 多方向：分隔符切出多段，或命中两个以上职业词
+	if len(parts) >= 2 || len(roles) >= 2 {
+		cands := parts
+		if len(roles) >= 2 {
+			cands = roles
+		}
+		dirs := []map[string]any{}
+		seen := map[string]bool{}
+		for _, c := range cands {
+			c = directionNorm(c)
+			if c == "" || seen[c] {
+				continue
+			}
+			seen[c] = true
+			dirs = append(dirs, map[string]any{"raw": c, "normalized_title": c, "level": "mid", "confidence": "medium"})
+		}
+		if len(dirs) >= 2 {
+			return map[string]any{
+				"kind": "multiple", "directions": dirs, "needs_choice": true,
+				"normalized_title": "", "note": "一次评审只服务一个方向，请选择其一",
+			}
+		}
+	}
+	return map[string]any{
+		"kind": "single", "directions": []map[string]any{{"raw": t, "normalized_title": t, "level": "mid", "confidence": "medium"}},
+		"needs_choice": false, "normalized_title": t, "note": "",
+	}
+}
+
+// handleDirectionCheck POST /api/resume/direction-check {text}
 func (s *Server) handleDirectionCheck(w http.ResponseWriter, r *http.Request, acc *account.Account) {
 	var req struct {
 		Text string `json:"text"`
@@ -40,50 +167,5 @@ func (s *Server) handleDirectionCheck(w http.ResponseWriter, r *http.Request, ac
 		WriteErr(w, http.StatusBadRequest, CodeValidationFailed, "方向不能为空")
 		return
 	}
-	ctx := r.Context()
-	resp, err := s.LLM.CompleteText(ctx, acc.ID, "DIRECTION_EXPLORE", directionCheckSystem,
-		"TARGET DIRECTION INPUT: "+text, 600, 0)
-	if err != nil {
-		// 模型不可用时不放行，也不崩：让前端走"重新描述/手动选择"兜底。
-		WriteJSON(w, http.StatusOK, map[string]any{
-			"kind": "unclear", "directions": []any{}, "needs_choice": true,
-			"normalized_title": "", "note": "方向校验暂时不可用，请重新描述或从常见方向中选择",
-		})
-		return
-	}
-	raw := resp.Text
-	i, j := strings.Index(raw, "{"), strings.LastIndex(raw, "}")
-	if i < 0 || j <= i {
-		WriteJSON(w, http.StatusOK, map[string]any{
-			"kind": "unclear", "directions": []any{}, "needs_choice": true,
-			"normalized_title": "", "note": "无法解析方向，请重新描述",
-		})
-		return
-	}
-	var out struct {
-		Kind        string `json:"kind"`
-		Directions  []struct {
-			Raw             string `json:"raw"`
-			NormalizedTitle string `json:"normalized_title"`
-			Level           string `json:"level"`
-			Confidence      string `json:"confidence"`
-		} `json:"directions"`
-		NeedsChoice bool   `json:"needs_choice"`
-		Note        string `json:"note"`
-	}
-	if err := json.Unmarshal([]byte(raw[i:j+1]), &out); err != nil {
-		WriteJSON(w, http.StatusOK, map[string]any{
-			"kind": "unclear", "directions": []any{}, "needs_choice": true,
-			"normalized_title": "", "note": "无法解析方向，请重新描述",
-		})
-		return
-	}
-	normalized := ""
-	if out.Kind == "single" && len(out.Directions) == 1 {
-		normalized = out.Directions[0].NormalizedTitle
-	}
-	WriteJSON(w, http.StatusOK, map[string]any{
-		"kind": out.Kind, "directions": out.Directions, "needs_choice": out.NeedsChoice,
-		"normalized_title": normalized, "note": out.Note,
-	})
+	WriteJSON(w, http.StatusOK, directionJudge(text))
 }
