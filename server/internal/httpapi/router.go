@@ -111,15 +111,25 @@ func New(cfg *config.Manager, st *store.Store, adminToken string, cfgDir, dataDi
 		log.Printf("[boot] %s %dms", label, now.Sub(bootT).Milliseconds())
 		bootT = now
 	}
-	cm := commerce.NewFromConfig(st.DB, cfg)
+	constructStart := time.Now()
+	constructMark := func(name string) {
+		if os.Getenv("PIVOTPATH_BOOT_TRACE") == "1" {
+			log.Printf("[boot] httpapi.construct.%s %dms", name, time.Since(constructStart).Milliseconds())
+		}
+	}
 	llmM := llm.NewManager(st.DB, cfg)
+	constructMark("llm")
 	// r10：统一运行时 prompt 来源 —— CompleteJSON 也优先读 prompt_versions active body
 	//（整份 slot JSON），无行/空 body/坏 JSON 回退 config/prompts 文件；admin 发布后缓存失效。
 	llmM.SetPromptResolver(runtimecfg.Resolver(st.DB))
 	llmM.SetDataDir(dataDir)           // v3.5.1：真实调用留证 data/llm_logs（body/res 成对 + curl 复现）
 	traceSt := trace.NewStore(dataDir) // v3.5.2：数据动线 data/traces（步骤树含 code_ref）
 	llmM.Traces = traceSt              // llm 层自动开账（业务代码零改动全链路覆盖）
+	// commerce/cfgver/deepdig 构造都要查 DB；串行在 Neon 冷连接下比并发更稳（并发会同时开多条连接）。
+	cm := commerce.NewFromConfig(st.DB, cfg)
+	constructMark("commerce")
 	cfgVer := cfgver.New(st.DB, cfg)
+	constructMark("cfgver")
 	stamp := cfgVer.Stamp
 	llmM.VersionStamp = stamp // v3.5.1：每条 llm_calls 记账带生效配置版本 id（每场成本核算锚点）
 	bank := qbank.New(st.DB)
@@ -128,6 +138,7 @@ func New(cfg *config.Manager, st *store.Store, adminToken string, cfgDir, dataDi
 	ttsSvc.VersionStamp = stamp // 语音账本同锚点（冲刺包云轨按版本核算）
 	asrSvc.VersionStamp = stamp
 	indSvc := industry.New(st.DB, cfg, llmM)
+	constructMark("services")
 	digSvc := deepdig.New(st.DB, cfg, llmM) // v4.0：圆桌域内嵌于深挖服务（同 DB/配置/LLM 管理器）
 	bootMark("httpapi.construct")
 	s := &Server{
@@ -368,6 +379,18 @@ func (s *Server) StartPostListenWarmup() {
 				log.Printf("[warmup] %s: %v", label, err)
 			}
 		}
+		warm("commerce_legacy_sku", func() error {
+			commerce.MigrateLegacySKUs(s.Store.DB)
+			return nil
+		})
+		warm("cfgver_init", func() error {
+			s.CfgVer.Init()
+			return nil
+		})
+		warm("deepdig_recover", func() error {
+			s.Dig.RecoverOrphans()
+			return nil
+		})
 		warm("industry_seed", func() error {
 			s.Industry.SeedIfEmpty()
 			return nil
