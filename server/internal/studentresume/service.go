@@ -168,7 +168,7 @@ func (s *Service) consume(accountID, feature, ref string) error {
 		return errf("QUOTA_EXCEEDED", "学生额度已用完（"+feature+"）")
 	}
 	_, err := s.DB.Exec(`INSERT INTO student_usage(account_id,feature,window_key,used,updated_at)
-		VALUES(?,?,?,1,?) ON CONFLICT(account_id,feature,window_key) DO UPDATE SET used=used+1,updated_at=excluded.updated_at`,
+		VALUES(?,?,?,1,?) ON CONFLICT(account_id,feature,window_key) DO UPDATE SET used=student_usage.used+1,updated_at=excluded.updated_at`,
 		accountID, feature, window, nowISO())
 	_ = ref
 	return err
