@@ -9,6 +9,7 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	"pivotpath/server/internal/account"
 	"pivotpath/server/internal/llm"
@@ -169,5 +170,69 @@ func TestStudentResumeV2HTTPFlow(t *testing.T) {
 		if n != 0 {
 			t.Fatalf("普通表 %s 被写入 %d", table, n)
 		}
+	}
+}
+
+// r131：学生线 units 接口（三栏编辑器）owner / 非 owner 契约。
+func TestStudentReviewUnitsHTTP(t *testing.T) {
+	s, db := testServer(t)
+	if err := studentresume.EnsureSchema(db); err != nil {
+		t.Fatal(err)
+	}
+	s.StudentResume = studentresume.New(db, srFakeLLM{})
+	s.Accounts = account.New(db)
+	s.routesStudentResumeV2()
+
+	owner, ownerPair, err := s.Accounts.LoginDevice("sr-units-owner", "ios")
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, otherPair, err := s.Accounts.LoginDevice("sr-units-other", "ios")
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := time.Now().UTC().Format(time.RFC3339)
+	units := `[{"id":"R001","kind":"heading","section":"summary","text":"# SUMMARY"},` +
+		`{"id":"R002","kind":"summary","section":"summary","text":"Backend-focused CS student."}]`
+	if _, err := db.Exec(`INSERT INTO student_resume_snapshots(id,account_id,source,cleaned_text,preprocessing_notes,profile_json,units_json,created_at)
+		VALUES(?,?,?,?,?,?,?,?)`, "srs_units_http", owner.ID, "pasted", "Backend-focused CS student.", "[]", "{}", units, now); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec(`INSERT INTO student_review_runs(id,account_id,snapshot_id,status,created_at)
+		VALUES(?,?,?,?,?)`, "srr_units_http", owner.ID, "srs_units_http", "done", now); err != nil {
+		t.Fatal(err)
+	}
+
+	call := func(token, path string) *httptest.ResponseRecorder {
+		req := httptest.NewRequest(http.MethodGet, path, nil)
+		req.Header.Set("Authorization", "Bearer "+token)
+		rec := httptest.NewRecorder()
+		s.mux.ServeHTTP(rec, req)
+		return rec
+	}
+
+	path := "/api/student/resume/v2/reviews/srr_units_http/units"
+	rec := call(ownerPair.AccessToken, path)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("owner units=%d %s", rec.Code, rec.Body.String())
+	}
+	var env struct {
+		Data struct {
+			Units []struct {
+				ID, Kind, Section, Text string
+			} `json:"units"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &env); err != nil {
+		t.Fatalf("units 响应不合法: %v (%s)", err, rec.Body.String())
+	}
+	if len(env.Data.Units) != 2 || env.Data.Units[0].ID != "R001" ||
+		env.Data.Units[0].Kind != "heading" || env.Data.Units[0].Section != "summary" ||
+		env.Data.Units[1].Text != "Backend-focused CS student." {
+		t.Fatalf("units 字段不符合契约: %+v", env.Data.Units)
+	}
+
+	if rec := call(otherPair.AccessToken, path); rec.Code != http.StatusNotFound {
+		t.Fatalf("非 owner 应 404，实际 %d %s", rec.Code, rec.Body.String())
 	}
 }

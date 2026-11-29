@@ -265,7 +265,7 @@ export function PromoView() {
         <h2 className="text-sm font-semibold text-ink">{t("Submit a public post")}</h2>
         <p className="mt-1 text-xs leading-5 text-ink-low">
           {t(
-            "Images are compressed on this device so the whole upload stays under 60 KB (JPEG, max 1600px). One screenshot gets the full budget; adding more re-compresses all. Up to {0} screenshots.",
+            "Images are compressed on this device to a max 1600px long edge and JPEG quality 0.75 before upload. Up to {0} screenshots.",
             MAX_PROMO_IMAGES,
           )}
         </p>

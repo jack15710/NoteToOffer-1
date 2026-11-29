@@ -342,6 +342,7 @@ func New(cfg *config.Manager, st *store.Store, adminToken string, cfgDir, dataDi
 	_, _ = s.Admin2.BackfillPromptBodies(filepath.Join(cfgDir, "prompts"))
 	s.routesGrowthOS()           // v6.0 W2：Growth OS（CRM/内容/待办/收件箱）
 	s.routesPayment()            // v6.2：支付层（报价/下单/退款/优惠券/webhook）
+	s.routesBilling()            // r132：Creem Web 订阅（checkout + 签名 webhook）
 	s.routesWorkflowGraph()      // v9.6：工作流数据流图（字段级/可折叠/提示词）
 	s.routesV904()               // v9.0.4 统一 IA：内容中心 + 设置 + 旧 URL 301
 	s.routesOpsPlan()            // v9.2：运营计划编排

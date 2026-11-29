@@ -205,9 +205,14 @@ func (s *Server) handlePromoRedeem(w http.ResponseWriter, r *http.Request, acc *
 
 // handlePromoClaim POST /api/promo/claim/post (multipart: images[], platform, note)
 func (s *Server) handlePromoClaim(w http.ResponseWriter, r *http.Request, acc *account.Account) {
+	// 入口层（ACA ingress）硬限制 64KB；这里留 4KB 余量，避免请求被截断后只得到模糊的 multipart 错误。
+	if r.ContentLength > 60<<10 {
+		WriteErr(w, http.StatusRequestEntityTooLarge, "PAYLOAD_TOO_LARGE", "截图过大（上限 60KB），请压缩后重试")
+		return
+	}
 	s.ensurePromoTables()
 	if err := r.ParseMultipartForm(32 << 20); err != nil {
-		WriteErr(w, http.StatusBadRequest, CodeValidationFailed, "请上传截图")
+		WriteErr(w, http.StatusBadRequest, CodeValidationFailed, "上传失败：请确认图片已压缩到 60KB 以内")
 		return
 	}
 	platform := strings.TrimSpace(r.FormValue("platform"))

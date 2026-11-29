@@ -19,7 +19,6 @@ const TITLES: Record<string, string> = {
   "/journal": "Career journal",
   "/coach": "AVA coach",
   "/jobs": "Jobs",
-  "/success": "Payment status",
   "/promo": "Promo center",
 };
 

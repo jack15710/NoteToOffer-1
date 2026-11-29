@@ -285,6 +285,26 @@ func (s *Server) handlePublicQuickCheck(w http.ResponseWriter, r *http.Request) 
 	WriteJSON(w, http.StatusOK, quickCheck(text, req.JD))
 }
 
+// reviewUnitsView 把 units_json 归一成编辑器契约（专业线/学生线共用）。
+func reviewUnitsView(unitsJSON string) []map[string]any {
+	units := []map[string]any{}
+	if strings.TrimSpace(unitsJSON) == "" {
+		return units
+	}
+	var raw []map[string]any
+	if json.Unmarshal([]byte(unitsJSON), &raw) == nil {
+		for _, u := range raw {
+			units = append(units, map[string]any{
+				"id":      u["id"],
+				"kind":    u["kind"],
+				"section": u["section"],
+				"text":    u["text"],
+			})
+		}
+	}
+	return units
+}
+
 // handleReviewUnits GET /api/resume/reviews/{id}/units —— 三栏编辑器数据源。
 func (s *Server) handleReviewUnits(w http.ResponseWriter, r *http.Request, acc *account.Account) {
 	id := r.PathValue("id")
@@ -294,19 +314,5 @@ func (s *Server) handleReviewUnits(w http.ResponseWriter, r *http.Request, acc *
 		WriteErr(w, http.StatusNotFound, CodeNotFound, "评审不存在")
 		return
 	}
-	units := []map[string]any{}
-	if strings.TrimSpace(unitsJSON) != "" {
-		var raw []map[string]any
-		if json.Unmarshal([]byte(unitsJSON), &raw) == nil {
-			for _, u := range raw {
-				units = append(units, map[string]any{
-					"id":      u["id"],
-					"kind":    u["kind"],
-					"section": u["section"],
-					"text":    u["text"],
-				})
-			}
-		}
-	}
-	WriteJSON(w, http.StatusOK, map[string]any{"units": units})
+	WriteJSON(w, http.StatusOK, map[string]any{"units": reviewUnitsView(unitsJSON)})
 }

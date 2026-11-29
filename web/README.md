@@ -142,14 +142,6 @@ These are outside the `web/` boundary and are documented in `docs/API-CONTRACT.m
 
 See [docs/WEB-I18N.md](docs/WEB-I18N.md).
 
-## Payment success page
-
-- Canonical URL: **https://app.notetooffer.com/success**
-- Creem success URL: `https://app.notetooffer.com/success?checkout_id={checkout_id}` (also accepts `checkout_session_id`, `session_id`, `order_id`).
-- The page never marks an account paid from the query string. It polls `GET /api/paywall/entitlements` and only shows “Payment confirmed” when the server reports `standard`/`pro`.
-- If the webhook is late, it shows “Payment is still processing” with a refresh action; if the checkout is cancelled/failed, it says no charge was confirmed.
-- `https://notetooffer.com/success` should be a marketing-site/apex 301 to the app URL (marketing site is a separate deployment).
-
 ## P1 features
 
 - **Interview (text only):** quick and full-round setup, typed answers, server-side report.
