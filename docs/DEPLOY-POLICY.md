@@ -1,5 +1,11 @@
 # 部署策略（强制）
 
+> **仓库（r130 起）**：`https://github.com/NoteToOffer/NoteToOffer`（私有→公开迁移已完成）
+> **镜像**：`ghcr.io/notetooffer/pivotpath-app:latest`（私有包）
+> **ACA 拉取凭据**：`az containerapp registry set --server ghcr.io --username NoteToOffer --password <PAT>`
+> **PAT 需要 scopes**：`repo` + `workflow` + `write:packages`
+> 旧仓库 `jack15710/NoteToOffer` 仅作归档，不再部署。
+
 > 生效：r128 起。违反即视为部署事故。
 
 ## 铁律

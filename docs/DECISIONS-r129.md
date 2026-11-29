@@ -58,6 +58,13 @@
 - **决定**：任何接口变更必须同提交更新契约；破坏性变更需 owner 批准。
 - **边界**：`server/` 与 `ios/` 由后端 owner 维护，`web/` 由 Web agent 维护。
 
+## D10 代码仓库迁移
+
+- **决定**：代码库迁移到 `https://github.com/NoteToOffer/NoteToOffer`（新账号）。
+- 迁移方式：以单提交导入当前完整代码树（旧历史留在 `jack15710/NoteToOffer` 归档）。
+- **PAT 必须含 `workflow` scope**，否则无法推送 `.github/workflows/`。
+- 镜像路径随之变为 `ghcr.io/notetooffer/pivotpath-app`；ACA 需更新 registry 凭据（用户名 `NoteToOffer`）。
+
 ## D9 域名分工
 
 - **决定**：`app.notetooffer.com` → Web 应用（Cloudflare Pages）；`www.notetooffer.com` → 营销/落地页。
