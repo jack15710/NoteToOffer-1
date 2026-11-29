@@ -22,7 +22,7 @@
 ### 凭据（owner 提供，勿写入仓库）
 
 ```
-CLOUDFLARE_API_TOKEN=<redacted — rotate this token; it was exposed in git history>
+CLOUDFLARE_API_TOKEN=<redacted: 已轮换> — rotate this token; it was exposed in git history>
 账号 ID：<redacted>
 ```
 
