@@ -1,0 +1,51 @@
+{
+  "id": "modern_split",
+  "name_en": "Modern Split",
+  "name_zh": "现代分栏",
+  "group": "modern",
+  "lineage": "Contemporary product-resume layout: a full-width masthead above a 30% tinted left column that carries contact, skills and education, with the record running down the wide right column. The split is carried by a soft tint and one hairline grammar, never a border or a shadow. Drawn from scratch for PivotPath (no third-party code, no pixel replication).",
+  "slots": {
+    "rail": {
+      "width": "30%",
+      "page": [
+        1
+      ]
+    },
+    "spine": null,
+    "header": "main"
+  },
+  "map": {
+    "summary": "main",
+    "highlights": "main",
+    "experience": "main",
+    "projects": "main",
+    "skills": "rail",
+    "education": "rail",
+    "certs": "main",
+    "awards": "main",
+    "other": "main"
+  },
+  "palette": {
+    "accent": "#12525E",
+    "ink": "#10242A",
+    "muted": "#5A7076",
+    "line": "#CBDDE1",
+    "soft": "#EDF5F6"
+  },
+  "density": {
+    "body": "10pt",
+    "lead": 1.42,
+    "sec_gap": "7.4mm",
+    "entry_gap": "4.4mm",
+    "margin": "14mm",
+    "pages": {
+      "1": {
+        "body": "10.2pt",
+        "lead": 1.47,
+        "sec_gap": "8.6mm",
+        "entry_gap": "5.2mm",
+        "margin": "15mm"
+      }
+    }
+  }
+}
