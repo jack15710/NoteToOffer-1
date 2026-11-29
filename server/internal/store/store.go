@@ -11,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	_ "modernc.org/sqlite"
 )
@@ -103,15 +104,19 @@ func openSQLite(path string) (*Store, error) {
 	// 小池将其降级为最多 5s 的 BUSY 等待，可自动恢复。
 	db.SetMaxOpenConns(4)
 	s := &Store{DB: db, driver: DriverSQLite}
+	migrateStart := time.Now()
 	if err := s.migrate(); err != nil {
 		db.Close()
 		return nil, err
 	}
+	storeBootMark("migrate", migrateStart)
+	legacyStart := time.Now()
 	// v4.5 D1-2：存量数据回填（幂等——幂等键 = source_ref / 已回填状态检查；二次启动零写入）
 	if err := s.migrateLegacyData(); err != nil {
 		db.Close()
 		return nil, fmt.Errorf("legacy migrate: %w", err)
 	}
+	storeBootMark("legacy", legacyStart)
 	return s, nil
 }
 
