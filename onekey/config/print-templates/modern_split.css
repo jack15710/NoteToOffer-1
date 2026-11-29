@@ -1,0 +1,464 @@
+/* ============================================================================
+   modern_split.css — "Modern Split" · modern family #1
+   ----------------------------------------------------------------------------
+   Contract: docs/design/00-PRINT-CONTRACT.md (appearance only).  Engine DOM and
+   class names are owned by Go; this file is appearance only.
+
+   COMPOSITION
+     p1  a full-width masthead on white: name, tracked headline, one short
+         accent rule under it.  Below the masthead the sheet splits: a 30 %
+         soft-tinted left column (contact, skills, education — full-bleed to
+         the paper edge) and the wide right column (summary, results,
+         experience, projects, awards).
+     p2  no rail: the record runs the full measure under a compact running head,
+         with the same head grammar and the same left axis as p1's main column.
+
+   SIGNATURE  the head grammar: every section start — in both columns — is one
+   0.5 pt hairline with a tracked uppercase label under it.  The two first
+   hairlines (contact column and summary) sit on the same optical line, so the
+   split reads as one ledger with a gutter, not as two cards.
+
+   No border, no shadow, no tint behind the content: the split is colour + line.
+   ---------------------------------------------------------------------------- */
+
+/* ---- 0. tokens ----------------------------------------------------------- */
+.doc[data-tpl="modern_split"] {
+  --rail-gap: 4.5mm;
+  --rail-pad-r: 5.5mm;
+  --rail-fs: 8.5pt;
+  --rail-lead: 1.38;
+  --rail-label-fs: 8.5pt;
+  --rail-label-ls: .18em;
+  --rail-line: #C3DADF;          /* hairline that survives on the tint       */
+  --rail-top: 4.5mm;               /* air above the first rail section         */
+  --col-top: 4mm;                /* air between the tint edge and content    */
+  --masthead-air: 4mm;           /* white between the masthead and the split  */
+  --rail-col: calc((100% - var(--ml) - var(--mr)) * .30);
+  --rail-blk-gap: 5mm;           /* air between rail blocks (flex gap)       */
+  --meta-fs: 8.6pt;
+  --link-fs: 8.4pt;
+  --rule: .5pt;
+  --gk: 1;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "kern" 1;
+}
+
+/* 1 page: independent composition — a taller masthead, more air, a roomier rail. */
+.doc[data-tpl="modern_split"][data-pages="1"] {
+  --rail-fs: 8.9pt;
+  --rail-lead: 1.44;
+  --rail-gap: 5mm;
+  --rail-pad-r: 6mm;
+  --rail-blk-gap: 5.6mm;
+  --rail-top: 5.5mm;
+  --col-top: 4.5mm;
+  --masthead-air: 10mm;
+  --meta-fs: 8.8pt;
+  --link-fs: 8.6pt;
+}
+
+/* ---- 1. p1 grid: masthead over rail | main ------------------------------- */
+.doc[data-tpl="modern_split"] .pg1:has(>.rail) {
+  display: grid;
+  grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto minmax(0, 1fr);
+  column-gap: var(--rail-gap);
+  align-content: start;
+}
+
+/* the tinted column: starts with the contact band, bleeds left and down */
+.doc[data-tpl="modern_split"] .pg1:has(>.rail)::before {
+  content: "";
+  grid-column: 1;
+  grid-row: 3 / -1;
+  margin: 0 0 calc(-1 * var(--mb)) calc(-1 * var(--ml));
+  background: var(--soft);
+}
+
+/* the header dissolves into the grid: name/title span the sheet, the
+   contact block becomes the first item of the left column */
+.doc[data-tpl="modern_split"] .pg1:has(>.rail)>.hdr { display: contents; }
+.doc[data-tpl="modern_split"] .pg1:has(>.rail) .hdr-name {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin: 0;
+  font-size: 2.85em;
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -.028em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="modern_split"] .pg1:has(>.rail) .hdr-title {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 2.6mm 0 var(--masthead-air);
+  font-size: 1em;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+/* the masthead closing rule: one short accent bar, the only accent on white */
+.doc[data-tpl="modern_split"] .pg1:has(>.rail) .hdr-title::after {
+  content: "";
+  display: block;
+  width: 18mm;
+  height: 1.6pt;
+  margin-top: 3.6mm;
+  background: var(--accent);
+}
+.doc[data-tpl="modern_split"][data-pages="1"] .pg1:has(>.rail) .hdr-title::after { width: 22mm; }
+
+.doc[data-tpl="modern_split"] .pg1:has(>.rail) .hdr-contact {
+  grid-column: 1;
+  grid-row: 3;
+  margin: 0;
+  padding-top: var(--col-top);
+  font-size: 0;
+  line-height: 0;
+}
+/* the contact block uses the same head as every section on the sheet */
+.doc[data-tpl="modern_split"] .pg1:has(>.rail) .hdr-contact::before {
+  content: "Contact";
+  display: block;
+  margin: 0 0 2.4mm;
+  padding: 1.8mm 0 0;
+  border-top: var(--rule) solid var(--rail-line);
+  font-size: var(--rail-label-fs);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: var(--rail-label-ls);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.doc[data-tpl="modern_split"] .pg1:has(>.rail) .hdr-contact .c {
+  display: block;
+  font-size: var(--meta-fs);
+  line-height: 1.55;
+  letter-spacing: .005em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="modern_split"] .pg1:has(>.rail) .hdr-links {
+  grid-column: 1;
+  grid-row: 4;
+  margin: 0;
+  padding: 2mm 0 0;
+  list-style: none;
+  font-size: 0;
+  line-height: 0;
+}
+.doc[data-tpl="modern_split"] .pg1:has(>.rail) .hdr-links li {
+  display: block;
+  font-size: var(--link-fs);
+  line-height: 1.6;
+  letter-spacing: .005em;
+  color: var(--accent);
+  overflow-wrap: break-word;
+}
+
+/* ---- 2. the rail: tinted column, no rules between values ----------------- */
+.doc[data-tpl="modern_split"] .pg1:has(>.rail)>.rail {
+  grid-column: 1;
+  grid-row: 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--rail-blk-gap);
+  min-width: 0;
+  margin: 0;
+  padding: var(--rail-top) var(--rail-pad-r) 0 0;
+  font-size: var(--rail-fs);
+  line-height: var(--rail-lead);
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="modern_split"] .rail>.blk { margin: 0; order: 4; }
+/* the engine ships skills in 4-row chunks and education one block per entry:
+   the flex gap is right between clusters, too wide inside them */
+.doc[data-tpl="modern_split"] .rail>.blk[data-kind="skills"]+.blk[data-kind="skills"] { margin-top: calc(-1 * var(--rail-blk-gap)); }
+.doc[data-tpl="modern_split"] .rail>.blk[data-kind="education"]+.blk[data-kind="education"] { margin-top: calc(-1 * var(--rail-blk-gap) + 2.4mm); }
+/* the brief's rail order: skills before education, whatever the engine's sort */
+.doc[data-tpl="modern_split"] .rail>.blk[data-kind="skills"] { order: 1; }
+.doc[data-tpl="modern_split"] .rail>.blk[data-kind="education"] { order: 2; }
+.doc[data-tpl="modern_split"] .rail>.blk[data-kind="certs"] { order: 3; }
+/* one head grammar for the rail as well */
+.doc[data-tpl="modern_split"] .rail .blk-t {
+  margin: 0 0 2mm;
+  padding: 1.6mm 0 0;
+  border: 0;
+  border-top: var(--rule) solid var(--rail-line);
+  font-size: var(--rail-label-fs);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: var(--rail-label-ls);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+/* skills: label and value on one flowing line, a spec sheet — no rules */
+.doc[data-tpl="modern_split"] .rail .blk-row { margin: 0 0 1.8mm; }
+.doc[data-tpl="modern_split"] .rail .blk-row:last-child { margin: 0; }
+.doc[data-tpl="modern_split"] .rail .blk-l {
+  display: inline;
+  margin: 0 .8mm 0 0;
+  font-size: 8.5pt;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.doc[data-tpl="modern_split"] .rail .blk-v {
+  display: inline;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+/* education / certifications in the rail */
+.doc[data-tpl="modern_split"] .rail .blk-e { margin: 0 0 2mm; }
+.doc[data-tpl="modern_split"] .rail .blk-e:last-child { margin: 0; }
+.doc[data-tpl="modern_split"] .rail .blk-e-t {
+  display: block;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--ink);
+}
+.doc[data-tpl="modern_split"] .rail .blk-e-m {
+  display: block;
+  line-height: 1.38;
+  color: var(--muted);
+}
+.doc[data-tpl="modern_split"] .rail .blk-ul { list-style: none; margin: 0; padding: 0; }
+.doc[data-tpl="modern_split"] .rail .blk-ul li {
+  position: relative;
+  margin: 0 0 1.4mm;
+  padding-left: 2.6mm;
+  line-height: 1.42;
+  color: var(--ink);
+}
+.doc[data-tpl="modern_split"] .rail .blk-ul li:last-child { margin: 0; }
+.doc[data-tpl="modern_split"] .rail .blk-ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .7em;
+  width: 1.4mm;
+  height: var(--rule);
+  background: var(--accent);
+}
+
+/* ---- 3. the main column -------------------------------------------------- */
+.doc[data-tpl="modern_split"] .pg1:has(>.rail)>.main {
+  grid-column: 2;
+  grid-row: 3 / -1;
+  min-width: 0;
+  padding-top: var(--col-top);
+}
+.doc[data-tpl="modern_split"] .sec {
+  margin: 0 0 max(0mm, calc(var(--sec-gap) * var(--fill, 1) * var(--gk)));
+}
+/* one head grammar: hairline above, tracked caps below, index on the right edge */
+.doc[data-tpl="modern_split"] .sec-t {
+  display: flex;
+  align-items: baseline;
+  gap: 3mm;
+  margin: 0 0 var(--sec-head-gap);
+  padding: 1.8mm 0 0;
+  border: 0;
+  border-top: var(--rule) solid var(--line);
+  font-size: .9em;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.doc[data-tpl="modern_split"] .sec-n {
+  order: 3;
+  margin-left: auto;
+  font-size: 7.9pt;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.doc[data-tpl="modern_split"] .sec-p {
+  margin: 0 0 1.6mm;
+  line-height: var(--lead);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="modern_split"] .sec-p:last-child { margin-bottom: 0; }
+/* the opening statement is set a touch larger: it is the only prose on the sheet */
+.doc[data-tpl="modern_split"] .sec[data-type="summary"] .sec-p { font-size: 1.01em; }
+.doc[data-tpl="modern_split"][data-pages="1"] .sec[data-type="summary"] .sec-p { line-height: 1.52; }
+
+/* ---- 4. entries ---------------------------------------------------------- */
+.doc[data-tpl="modern_split"] .entry {
+  margin: 0 0 max(0mm, calc(var(--entry-gap) * var(--fill, 1) * var(--gk)));
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.doc[data-tpl="modern_split"] .entry:last-child { margin-bottom: 0; }
+.doc[data-tpl="modern_split"] .e-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 4mm;
+  margin: 0 0 1.4mm;
+}
+.doc[data-tpl="modern_split"] .e-org {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 1.06em;
+  line-height: 1.28;
+  font-weight: 700;
+  letter-spacing: -.003em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="modern_split"] .e-meta {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: var(--meta-fs);
+  line-height: 1.3;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.doc[data-tpl="modern_split"] .e-role {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin-top: 1mm;
+  font-size: max(9.5pt, .97em);
+  line-height: 1.32;
+  font-weight: 500;
+  color: var(--accent);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="modern_split"] .e-p {
+  margin: 0 0 1.3mm;
+  line-height: var(--lead);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/* ---- 5. bullets: a filled dot, the sheet's only round mark ---------------- */
+.doc[data-tpl="modern_split"] .bul {
+  margin: 1.4mm 0 0;
+  padding: 0;
+  list-style: none;
+}
+.doc[data-tpl="modern_split"] .bul li {
+  position: relative;
+  margin: 0 0 calc(var(--li-gap) * var(--fill, 1) * var(--gk));
+  padding-left: 3.6mm;
+  font-size: max(9.5pt, .98em);
+  line-height: 1.36;
+  color: var(--ink);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+.doc[data-tpl="modern_split"] .bul li:last-child { margin-bottom: 0; }
+.doc[data-tpl="modern_split"] .bul li::before {
+  content: "";
+  position: absolute;
+  left: .2mm;
+  top: .66em;
+  width: 1.3mm;
+  height: 1.3mm;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.doc[data-tpl="modern_split"] .sec[data-type="highlights"] .bul li::before { width: 1.7mm; height: 1.7mm; top: .62em; }
+
+/* ---- 6. p2: full measure, compact running head --------------------------- */
+.doc[data-tpl="modern_split"] .rh {
+  padding-bottom: 2.2mm;
+  border-bottom: var(--rule) solid var(--line);
+  font-size: 8.4pt;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: var(--muted);
+}
+.doc[data-tpl="modern_split"] .rh-t::before {
+  content: "";
+  display: inline-block;
+  width: 1.9mm;
+  height: 1.9mm;
+  margin-right: 2.4mm;
+  vertical-align: .05em;
+  background: var(--accent);
+}
+.doc[data-tpl="modern_split"] .pf {
+  padding-top: 2.2mm;
+  border-top: var(--rule) solid var(--line);
+  font-size: 7.6pt;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: .07em;
+  color: var(--muted);
+  text-align: right;
+}
+/* page 1 has no full-width footer rule: it lives in the main column only */
+.doc[data-tpl="modern_split"] .pg1:has(>.rail)>.pf {
+  left: calc(var(--ml) + var(--rail-col) + var(--rail-gap));
+}
+/* a 6 mm tint strip in the left margin is the rail's memory on p2 (no dark block) */
+.doc[data-tpl="modern_split"] .pg2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6mm;
+  background: var(--soft);
+}
+
+/* ---- 7. state guards ---------------------------------------------------- */
+.doc[data-tpl="modern_split"][data-pages="1"] .pf,
+.doc[data-tpl="modern_split"][data-pages="1"] .rh,
+.doc[data-tpl="modern_split"][data-pages="1"] .pg2 { display: none; }
+
+/* the balancer re-stretches both sheets on p2, so the base gap is damped */
+.doc[data-tpl="modern_split"][data-pages="2"] .main { --gk: .9; }
+/* 2-page emergency: the engine overflowed at the floor, so the gaps carry the
+   saving instead of the type size (the balancer re-stretches each sheet). */
+.doc[data-tpl="modern_split"][data-pages="2"].dense .main { --gk: .72; }
+.doc[data-tpl="modern_split"][data-pages="2"].denser .main { --gk: .5; }
+
+/* 1 page, sparse sheet (<= 3 main sections): more air between groups */
+.doc[data-tpl="modern_split"][data-pages="1"] .pg1 .main:not(:has(> .sec:nth-of-type(4))) { --gk: 1.32; }
+/* 1 page, dense sheet: one key tightens every gap at once */
+.doc[data-tpl="modern_split"][data-pages="1"] .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1.0; }
+.doc[data-tpl="modern_split"][data-pages="1"].dense .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: .8; }
+.doc[data-tpl="modern_split"][data-pages="1"].denser .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: .45; }
+.doc[data-tpl="modern_split"][data-pages="1"].denser .pg1 .main:not(:has(> .sec:nth-of-type(4))) { --gk: 1.0; }
+
+/* 1-page emergency: the masthead gives height back, the rail keeps its grammar */
+.doc[data-tpl="modern_split"][data-pages="1"].denser .hdr-name { font-size: 2.35em; }
+.doc[data-tpl="modern_split"][data-pages="1"].denser .hdr-title { letter-spacing: .1em; }
+.doc[data-tpl="modern_split"][data-pages="1"].denser .hdr-title::after { margin-top: 2.4mm; }
+.doc[data-tpl="modern_split"][data-pages="1"].denser .pg1:has(>.rail) {
+  grid-template-columns: 27% minmax(0, 1fr);
+  --col-top: 3mm;
+  --rail-top: 4mm;
+  --rail-fs: 8.4pt;
+  --rail-lead: 1.3;
+  --rail-label-fs: 8.4pt;
+  --rail-gap: 3.5mm;
+}
+.doc[data-tpl="modern_split"][data-pages="1"].denser .pg1:has(>.rail)::before { margin-left: calc(-1 * var(--ml)); }
+.doc[data-tpl="modern_split"].dense .bul li { line-height: 1.28; }
+.doc[data-tpl="modern_split"].dense .e-p { line-height: 1.26; }
+.doc[data-tpl="modern_split"].denser .sec-t { font-size: .84em; padding-top: 1.2mm; }
+.doc[data-tpl="modern_split"].denser .bul li { line-height: 1.2; }
+.doc[data-tpl="modern_split"].denser .bul { margin-top: 1mm; }
+.doc[data-tpl="modern_split"].denser .e-p { line-height: 1.18; margin-bottom: .7mm; }
+.doc[data-tpl="modern_split"].denser .sec-p { line-height: 1.22; }
