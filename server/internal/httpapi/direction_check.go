@@ -54,9 +54,18 @@ func isGarbage(t string) bool {
 	if digits == len(r) {
 		return true
 	}
-	// 键盘乱敲：连续辅音 ≥5 且无元音
+	// 键盘乱敲：仅对纯 ASCII 判断（中文没有拉丁元音，不能套用）
 	lower := strings.ToLower(t)
-	if len(lower) >= 5 && !strings.ContainsAny(lower, "aeiouy") {
+	asciiOnly := true
+	for _, r := range lower {
+		if r > unicode.MaxASCII || unicode.IsLetter(r) == false {
+			if r > unicode.MaxASCII {
+				asciiOnly = false
+				break
+			}
+		}
+	}
+	if asciiOnly && len(lower) >= 5 && !strings.ContainsAny(lower, "aeiouy") {
 		return true
 	}
 	return false
