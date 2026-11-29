@@ -128,6 +128,19 @@ These are outside the `web/` boundary and are documented in `docs/API-CONTRACT.m
 6. Creem checkout/webhook is not implemented; contract §9.6 is DRAFT. Web only shows the waitlist placeholder.
 7. Interview and AVA coach consume server-side credits. On a fresh local account those balances can be 0, so the UI disables the action and points to Promo/Account rather than bypassing the backend.
 
+## Multilingual (aligned with iOS)
+
+- **Languages:** English (`en`, default) and 中文（简体）(`zh-Hans`), matching iOS `LocalizationManager.supported`. Add a locale by dropping `<lang>.json` into `lib/i18n/messages/`, registering it in `lib/i18n/config.ts`, and exposing it in the switcher.
+- **Keys:** English source strings are keys (gettext style, like iOS `L10n("...")`), `{0}` interpolation, missing-key fallback to readable English. Chinese lives in `lib/i18n/messages/zh-Hans.json`; iOS translations are reused where the key matches.
+- **Switch:** `SiteHeader`, `AuthShell`, `AppShell` and Account expose the language picker. Choice persists in `nto.language` (localStorage) and `nto_language` (cookie); `<html lang>` and `document.title` update without reload.
+- **Interface vs content:** interface language is independent from report/resume language. Reports and final resumes follow `report_language` / `resume_language` in the review flow, matching iOS.
+- **Dates/numbers:** `lib/format.ts` follows the interface locale via `setFormatLocale`.
+- **Chinese URL:** `/zh` and `/zh/ats-resume-checker` redirect to `/?lang=zh-Hans` / `/ats-resume-checker?lang=zh-Hans`; the query applies and persists the language.
+- **Coverage:** `tests/i18n.test.ts` fails if a literal `t("...")` key has no Chinese entry or placeholders diverge.
+- **SEO note:** app routes are `noindex`; the static HTML/metadata remain English, and `/zh` is a client-applied locale URL. Fully locale-prefixed server-rendered marketing routes are the next step if SEO parity is required.
+
+See [docs/WEB-I18N.md](docs/WEB-I18N.md).
+
 ## P1 features
 
 - **Interview (text only):** quick and full-round setup, typed answers, server-side report.
@@ -152,6 +165,7 @@ These are outside the `web/` boundary and are documented in `docs/API-CONTRACT.m
 - Flat/nested review response normalization
 - Operation application (`replace`, `insert_before`, `insert_after`, `delete`, `move`) and undo-friendly snapshots
 - Server scorecard fallback calculation
+- **i18n coverage:** every literal `t()` key has a zh-Hans entry, placeholders match, and English fallback works
 - **No-audio invariant:** static scan of `app/`, `components/`, and `lib/` for recording,
   `audio_b64`, `answer-audio`, and interview audio URLs
 

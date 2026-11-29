@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AuthProvider } from "@/components/auth/auth-provider";
 import { AuthShell } from "@/components/auth/auth-shell";
+import { AuthLoading } from "@/components/auth/auth-loading";
 import { RegisterForm } from "@/components/auth/register-form";
-import { Spinner } from "@/components/ui/spinner";
 
 export const metadata: Metadata = {
   title: "Create a free account",
@@ -21,13 +21,7 @@ export default function RegisterPage() {
       subtitle="Save a resume snapshot, run the full review, and open the three-pane editor. No credit card."
       footer={null}
     >
-      <Suspense
-        fallback={
-          <div className="flex items-center gap-2 py-8 text-sm text-ink-mid">
-            <Spinner size={16} /> Loading registration…
-          </div>
-        }
-      >
+      <Suspense fallback={<AuthLoading label="Loading registration…" />}>
         <RegisterForm />
       </Suspense>
       </AuthShell>

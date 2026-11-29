@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { I18nProvider } from "@/components/i18n/i18n-provider";
+import { SkipLink } from "@/components/i18n/skip-link";
+import { DocumentTitle } from "@/components/i18n/document-title";
 
 const siteUrl = "https://app.notetooffer.com";
 
@@ -96,19 +99,17 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen bg-paper font-sans text-ink">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper"
-        >
-          Skip to content
-        </a>
-        {children}
+        <I18nProvider>
+          <DocumentTitle />
+          <SkipLink />
+          {children}
+        </I18nProvider>
       </body>
     </html>
   );

@@ -1,10 +1,15 @@
+"use client";
+
 import { CheckCircle, AlertTriangle, Sparkles, Target } from "@/components/icons";
+import { useI18n } from "@/components/i18n/i18n-provider";
 
 /**
  * Marketing mock of the free anonymous report. Clearly labelled as a sample so
  * it is never mistaken for a real evaluation.
  */
 export function ReportMock() {
+  const { t } = useI18n();
+
   return (
     <div className="relative">
       <div className="absolute -inset-4 -z-10 rounded-[34px] bg-gradient-to-br from-accent-wash/70 via-paper to-paper-sunk blur-2xl" aria-hidden="true" />
@@ -14,10 +19,10 @@ export function ReportMock() {
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent-soft text-accent">
               <Sparkles size={13} />
             </span>
-            Anonymous screening
+            {t("Anonymous screening")}
           </div>
           <span className="rounded-full border border-line bg-paper px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-ink-low">
-            Sample
+            {t("Sample")}
           </span>
         </div>
 
@@ -46,44 +51,45 @@ export function ReportMock() {
               </div>
             </div>
             <div className="sm:hidden">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-low">Overall</p>
-              <p className="mt-1 font-serif text-lg font-semibold text-ink">Needs work</p>
-              <p className="mt-1 text-xs leading-5 text-ink-mid">3 fixable gaps found.</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-low">{t("Overall")}</p>
+              <p className="mt-1 font-serif text-lg font-semibold text-ink">{t("Needs work")}</p>
+              <p className="mt-1 text-xs leading-5 text-ink-mid">{t("3 fixable gaps found.")}</p>
             </div>
           </div>
 
           <div className="hidden sm:block">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-low">Overall</p>
-            <p className="mt-1 font-serif text-2xl font-semibold text-ink">Needs work</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-low">{t("Overall")}</p>
+            <p className="mt-1 font-serif text-2xl font-semibold text-ink">{t("Needs work")}</p>
             <p className="mt-1 text-sm leading-6 text-ink-mid">
-              Your experience is relevant. The screen is losing you on structure and evidence.
+              {t("Your experience is relevant. The screen is losing you on structure and evidence.")}
             </p>
           </div>
         </div>
 
         <div className="border-t border-line px-5 py-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-low">
-            What to fix first
+            {t("What to fix first")}
           </p>
           <ul className="mt-3 space-y-2.5">
             <li className="flex gap-2.5 text-[13px] leading-5 text-ink-mid">
               <AlertTriangle size={15} className="mt-0.5 shrink-0 text-warning" />
               <span>
-                <strong className="font-semibold text-ink">Missing standard section:</strong> Skills
+                <strong className="font-semibold text-ink">{t("Missing standard section:")}</strong>{" "}
+                {t("Skills")}
               </span>
             </li>
             <li className="flex gap-2.5 text-[13px] leading-5 text-ink-mid">
               <AlertTriangle size={15} className="mt-0.5 shrink-0 text-warning" />
               <span>
-                <strong className="font-semibold text-ink">2 bullets are too long</strong> — split
-                them so a 6-second scan can find the outcome.
+                <strong className="font-semibold text-ink">{t("2 bullets are too long")}</strong>{" "}
+                {t("— split them so a 6-second scan can find the outcome.")}
               </span>
             </li>
             <li className="flex gap-2.5 text-[13px] leading-5 text-ink-mid">
               <Target size={15} className="mt-0.5 shrink-0 text-accent" />
               <span>
-                <strong className="font-semibold text-ink">JD coverage 38%</strong> — missing A/B
-                testing, SQL, roadmap.
+                <strong className="font-semibold text-ink">{t("JD coverage 38%")}</strong>{" "}
+                {t("— missing A/B testing, SQL, roadmap.")}
               </span>
             </li>
           </ul>
@@ -92,9 +98,9 @@ export function ReportMock() {
         <div className="flex items-center justify-between gap-3 border-t border-line bg-paper px-5 py-3.5">
           <span className="flex items-center gap-1.5 text-[11px] text-ink-low">
             <CheckCircle size={13} className="text-success" />
-            Parsed on your device
+            {t("Parsed on your device")}
           </span>
-          <span className="text-xs font-semibold text-accent">See the full review →</span>
+          <span className="text-xs font-semibold text-accent">{t("See the full review →")}</span>
         </div>
       </div>
     </div>

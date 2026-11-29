@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { useI18n } from "@/components/i18n/i18n-provider";
 import { CheckCircle, Info, AlertTriangle, X } from "@/components/icons";
 
 type Tone = "success" | "error" | "info";
@@ -31,6 +32,7 @@ const toneIcons: Record<Tone, ReactNode> = {
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
+  const { t } = useI18n();
   const [items, setItems] = useState<ToastItem[]>([]);
   const counter = useRef(0);
 
@@ -71,7 +73,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => remove(item.id)}
               className="rounded p-1 text-ink-faint transition hover:bg-paper-sunk hover:text-ink"
-              aria-label="Dismiss notification"
+              aria-label={t("Dismiss notification")}
             >
               <X size={14} />
             </button>

@@ -7,6 +7,7 @@ import { useToast } from "@/components/ui/toast";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Field, Textarea } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
+import { useI18n } from "@/components/i18n/i18n-provider";
 import {
   ApiError,
   askCoach,
@@ -39,6 +40,7 @@ function latestText(version: CoachVersion | null | undefined): string {
 }
 
 export function CoachView() {
+  const { t } = useI18n();
   const searchParams = useSearchParams();
   const noteId = searchParams.get("note");
   const { toast } = useToast();
@@ -84,9 +86,9 @@ export function CoachView() {
       setError(
         loadError instanceof ApiError
           ? loadError.status === 404
-            ? "AVA coach is not enabled on this deployment yet."
+            ? t("AVA coach is not enabled on this deployment yet.")
             : loadError.message
-          : "AVA could not load this thread.",
+          : t("AVA could not load this thread."),
       );
     } finally {
       setLoading(false);
@@ -100,7 +102,7 @@ export function CoachView() {
   async function ask() {
     if (!noteId) return;
     if (!userUpdate.trim()) {
-      setError("Add the new fact or the sharper angle you want AVA to work from.");
+      setError(t("Add the new fact or the sharper angle you want AVA to work from."));
       return;
     }
     setAsking(true);
@@ -110,16 +112,16 @@ export function CoachView() {
       setState(next);
       setEditedText(latestText(next.latest));
       setUserUpdate("");
-      toast("AVA updated the evidence card.", "success");
+      toast(t("AVA updated the evidence card."), "success");
     } catch (askError) {
       if (askError instanceof ApiError) {
         if (askError.code === "QUOTA_EXCEEDED" || askError.status === 402) {
-          setError("AVA needs a coach credit for a new turn. Redeem an invite code or check the Promo center.");
+          setError(t("AVA needs a coach credit for a new turn. Redeem an invite code or check the Promo center."));
         } else {
           setError(askError.message);
         }
       } else {
-        setError("AVA could not answer. Try again.");
+        setError(t("AVA could not answer. Try again."));
       }
     } finally {
       setAsking(false);
@@ -133,9 +135,9 @@ export function CoachView() {
       const next = await saveCoach(noteId, editedText);
       setState(next);
       setEditing(false);
-      toast("Coach text saved.", "success");
+      toast(t("Coach text saved."), "success");
     } catch (saveError) {
-      toast(saveError instanceof ApiError ? saveError.message : "The text could not be saved.", "error");
+      toast(saveError instanceof ApiError ? saveError.message : t("The text could not be saved."), "error");
     } finally {
       setSaving(false);
     }
@@ -149,22 +151,23 @@ export function CoachView() {
     <div className="mx-auto max-w-5xl space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="eyebrow">AVA coach</p>
+          <p className="eyebrow">{t("AVA coach")}</p>
           <h1 className="display mt-1 text-3xl font-semibold leading-tight text-ink">
-            Turn a note into evidence.
+            {t("Turn a note into evidence.")}
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-mid">
-            AVA works on one journal entry at a time. It sharpens the claim, names the missing
-            evidence, and suggests what to measure next. Text only — no audio.
+            {t(
+              "AVA works on one journal entry at a time. It sharpens the claim, names the missing evidence, and suggests what to measure next. Text only — no audio.",
+            )}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <span className="chip">
             <Sparkles size={13} className="text-accent" />
-            {coachCredits} coach credit{coachCredits === 1 ? "" : "s"}
+            {coachCredits === 1 ? t("{0} coach credit", coachCredits) : t("{0} coach credits", coachCredits)}
           </span>
           <ButtonLink href="/journal" variant="secondary">
-            <FileText size={15} /> Journal
+            <FileText size={15} /> {t("Journal")}
           </ButtonLink>
         </div>
       </div>
@@ -178,13 +181,13 @@ export function CoachView() {
 
       {!noteId ? (
         <div className="card-surface p-6">
-          <h2 className="text-sm font-semibold text-ink">Choose an entry</h2>
+          <h2 className="text-sm font-semibold text-ink">{t("Choose an entry")}</h2>
           <p className="mt-1 text-xs leading-5 text-ink-low">
-            AVA needs a source note. Pick one from your journal, or create a new entry first.
+            {t("AVA needs a source note. Pick one from your journal, or create a new entry first.")}
           </p>
           {loading ? (
             <div className="mt-5 flex items-center gap-2 text-sm text-ink-mid">
-              <Spinner size={16} /> Loading entries…
+              <Spinner size={16} /> {t("Loading entries…")}
             </div>
           ) : captures.length ? (
             <ul className="mt-4 space-y-2">
@@ -206,23 +209,23 @@ export function CoachView() {
           ) : (
             <div className="mt-5 rounded-card border border-line bg-paper p-6 text-center">
               <FileText size={24} className="mx-auto text-ink-faint" />
-              <p className="mt-2 text-sm font-semibold text-ink">No journal entries yet.</p>
+              <p className="mt-2 text-sm font-semibold text-ink">{t("No journal entries yet.")}</p>
               <ButtonLink href="/journal" variant="primary" className="mt-3">
-                Write your first entry
+                {t("Write your first entry")}
               </ButtonLink>
             </div>
           )}
         </div>
       ) : loading ? (
         <div className="flex min-h-[40vh] items-center justify-center gap-2 text-sm text-ink-mid">
-          <Spinner /> Loading AVA thread…
+          <Spinner /> {t("Loading AVA thread…")}
         </div>
       ) : !note ? (
         <div className="card-surface p-6 text-center">
           <AlertTriangle size={24} className="mx-auto text-warning" />
-          <p className="mt-2 text-sm font-semibold text-ink">That entry could not be found.</p>
+          <p className="mt-2 text-sm font-semibold text-ink">{t("That entry could not be found.")}</p>
           <ButtonLink href="/journal" variant="secondary" className="mt-3">
-            Back to journal
+            {t("Back to journal")}
           </ButtonLink>
         </div>
       ) : (
@@ -230,9 +233,9 @@ export function CoachView() {
           <div className="space-y-4">
             <div className="card-surface p-5">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-low">Source entry</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-low">{t("Source entry")}</p>
                 <Link href="/journal" className="text-[11px] font-medium text-accent hover:underline">
-                  Edit in journal
+                  {t("Edit in journal")}
                 </Link>
               </div>
               <p className="mt-2 text-[14px] leading-6 text-ink">{note.transcript_text}</p>
@@ -242,31 +245,34 @@ export function CoachView() {
             <div className="card-surface p-5">
               <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
                 <Quote size={15} className="text-accent" />
-                Ask AVA for a sharper version
+                {t("Ask AVA for a sharper version")}
               </h2>
               <p className="mt-1 text-xs leading-5 text-ink-low">
-                Add a fact, a number, or the angle you want. AVA uses this note and your new input;
-                it should not invent facts.
+                {t(
+                  "Add a fact, a number, or the angle you want. AVA uses this note and your new input; it should not invent facts.",
+                )}
               </p>
-              <Field label="What should AVA know?" htmlFor="coach-update" className="mt-3">
+              <Field label={t("What should AVA know?")} htmlFor="coach-update" className="mt-3">
                 <Textarea
                   id="coach-update"
                   value={userUpdate}
                   onChange={(event) => setUserUpdate(event.target.value)}
-                  placeholder="Example: The new check reduced manual review from 6 hours to 45 minutes per week. I owned the design and rollout."
+                  placeholder={t(
+                    "Example: The new check reduced manual review from 6 hours to 45 minutes per week. I owned the design and rollout.",
+                  )}
                   className="min-h-[120px]"
                 />
               </Field>
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <Button onClick={() => void ask()} loading={asking} disabled={!userUpdate.trim() || coachCredits <= 0}>
-                  Ask AVA
+                  {t("Ask AVA")}
                 </Button>
                 {coachCredits <= 0 ? (
                   <span className="text-[11px] text-warning">
-                    No coach credits. Redeem an invite code on the Account page.
+                    {t("No coach credits. Redeem an invite code on the Account page.")}
                   </span>
                 ) : (
-                  <span className="text-[11px] text-ink-low">Uses 1 coach credit per new turn.</span>
+                  <span className="text-[11px] text-ink-low">{t("Uses 1 coach credit per new turn.")}</span>
                 )}
               </div>
             </div>
@@ -274,13 +280,13 @@ export function CoachView() {
             {latest ? (
               <div className="card-surface p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-sm font-semibold text-ink">Latest evidence card</h2>
-                  <span className="text-[11px] text-ink-low">Version {latest.version ?? "—"}</span>
+                  <h2 className="text-sm font-semibold text-ink">{t("Latest evidence card")}</h2>
+                  <span className="text-[11px] text-ink-low">{t("Version {0}", latest.version ?? "—")}</span>
                 </div>
                 {latest.career_contribution ? (
                   <div className="mt-3 rounded-tile border border-accent/15 bg-accent-soft/50 p-3">
                     <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-accent">
-                      What this says about you
+                      {t("What this says about you")}
                     </p>
                     <p className="mt-1 text-[13px] leading-6 text-ink">{latest.career_contribution}</p>
                   </div>
@@ -289,7 +295,7 @@ export function CoachView() {
                 <div className="mt-3">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-low">
-                      Resume-ready note
+                      {t("Resume-ready note")}
                     </p>
                     {!editing ? (
                       <button
@@ -297,7 +303,7 @@ export function CoachView() {
                         onClick={() => setEditing(true)}
                         className="text-[11px] font-semibold text-accent hover:underline"
                       >
-                        Edit
+                        {t("Edit")}
                       </button>
                     ) : null}
                   </div>
@@ -307,11 +313,11 @@ export function CoachView() {
                         value={editedText}
                         onChange={(event) => setEditedText(event.target.value)}
                         className="mt-2 min-h-[110px]"
-                        aria-label="Edited coach note"
+                        aria-label={t("Edited coach note")}
                       />
                       <div className="mt-2 flex gap-2">
                         <Button size="sm" onClick={() => void save()} loading={saving}>
-                          Save
+                          {t("Save")}
                         </Button>
                         <Button
                           size="sm"
@@ -321,13 +327,13 @@ export function CoachView() {
                             setEditedText(latestText(latest));
                           }}
                         >
-                          Cancel
+                          {t("Cancel")}
                         </Button>
                       </div>
                     </>
                   ) : (
                     <p className="mt-1.5 rounded-tile border border-line bg-paper px-3 py-2.5 text-[13px] leading-6 text-ink-mid">
-                      {latestText(latest) || "AVA did not return a note yet."}
+                      {latestText(latest) || t("AVA did not return a note yet.")}
                     </p>
                   )}
                 </div>
@@ -335,7 +341,7 @@ export function CoachView() {
                 {list(latest.metrics_to_track).length ? (
                   <div className="mt-4">
                     <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-low">
-                      Metrics to track
+                      {t("Metrics to track")}
                     </p>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
                       {list(latest.metrics_to_track).map((item) => (
@@ -350,7 +356,7 @@ export function CoachView() {
                 {list(latest.next_actions).length ? (
                   <div className="mt-4">
                     <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-low">
-                      Next actions
+                      {t("Next actions")}
                     </p>
                     <ul className="mt-1.5 space-y-1.5">
                       {list(latest.next_actions).map((item) => (
@@ -366,7 +372,7 @@ export function CoachView() {
                 {list(latest.how_to_complete).length ? (
                   <div className="mt-4">
                     <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-low">
-                      Where it can go
+                      {t("Where it can go")}
                     </p>
                     <ul className="mt-1.5 space-y-1.5">
                       {list(latest.how_to_complete).map((item) => (
@@ -382,9 +388,9 @@ export function CoachView() {
             ) : (
               <div className="rounded-card border border-dashed border-line bg-white p-6 text-center">
                 <Sparkles size={24} className="mx-auto text-ink-faint" />
-                <p className="mt-2 text-sm font-semibold text-ink">No AVA card yet.</p>
+                <p className="mt-2 text-sm font-semibold text-ink">{t("No AVA card yet.")}</p>
                 <p className="mt-1 text-xs leading-5 text-ink-low">
-                  Ask a question above. AVA will build the first version from this note.
+                  {t("Ask a question above. AVA will build the first version from this note.")}
                 </p>
               </div>
             )}
@@ -392,17 +398,18 @@ export function CoachView() {
 
           <div className="space-y-4">
             <div className="card-surface p-5">
-              <h2 className="text-sm font-semibold text-ink">Version history</h2>
+              <h2 className="text-sm font-semibold text-ink">{t("Version history")}</h2>
               <p className="mt-1 text-xs leading-5 text-ink-low">
-                Every ask keeps a version. Restoring an older version is not automatic; edit the
-                latest note instead.
+                {t(
+                  "Every ask keeps a version. Restoring an older version is not automatic; edit the latest note instead.",
+                )}
               </p>
               {versions.length ? (
                 <ol className="mt-3 space-y-2">
                   {versions.map((version) => (
                     <li key={version.version_id || `${version.version}`} className="rounded-tile border border-line bg-paper px-3 py-2.5">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-xs font-semibold text-ink">Version {version.version ?? "—"}</p>
+                        <p className="text-xs font-semibold text-ink">{t("Version {0}", version.version ?? "—")}</p>
                         <span className="text-[10px] text-ink-low">{formatDateTime(version.created_at)}</span>
                       </div>
                       <p className="mt-1 line-clamp-2 text-[11px] leading-5 text-ink-mid">
@@ -412,26 +419,27 @@ export function CoachView() {
                   ))}
                 </ol>
               ) : (
-                <p className="mt-3 text-xs text-ink-low">No versions yet.</p>
+                <p className="mt-3 text-xs text-ink-low">{t("No versions yet.")}</p>
               )}
             </div>
 
             <div className="card-surface p-5">
               <p className="flex items-center gap-2 text-sm font-semibold text-ink">
                 <Info size={15} className="text-accent" />
-                How AVA works
+                {t("How AVA works")}
               </p>
               <p className="mt-1.5 text-xs leading-5 text-ink-mid">
-                AVA reads the note and your update, then returns a self-contained evidence card.
-                It should not invent metrics. If a number is missing, add it yourself in the update
-                or the journal.
+                {t(
+                  "AVA reads the note and your update, then returns a self-contained evidence card. It should not invent metrics. If a number is missing, add it yourself in the update or the journal.",
+                )}
               </p>
               <p className="mt-2 text-[11px] leading-5 text-ink-low">
-                Coach turns use the coach credit balance shown above. If the balance is zero, redeem
-                an invite code or check the Promo center.
+                {t(
+                  "Coach turns use the coach credit balance shown above. If the balance is zero, redeem an invite code or check the Promo center.",
+                )}
               </p>
               <ButtonLink href="/promo" variant="secondary" fullWidth className="mt-3">
-                Open Promo center
+                {t("Open Promo center")}
               </ButtonLink>
             </div>
           </div>

@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useI18n } from "@/components/i18n/i18n-provider";
 import { cn } from "@/lib/cn";
 
 export function LogoMark({ className, inverted = false }: { className?: string; inverted?: boolean }) {
@@ -32,11 +35,12 @@ export function Logo({
   compact?: boolean;
   inverted?: boolean;
 }) {
+  const { t } = useI18n();
   return (
     <Link
       href={href}
       className={cn("inline-flex items-center gap-2.5 rounded-lg font-semibold tracking-tight", className)}
-      aria-label="NoteToOffer home"
+      aria-label={t("NoteToOffer home")}
     >
       <LogoMark inverted={inverted} />
       {!compact ? (

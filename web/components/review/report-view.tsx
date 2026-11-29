@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useI18n } from "@/components/i18n/i18n-provider";
 import { useReview } from "@/lib/use-review";
 import { ReportContent } from "./report-content";
 import { ReviewProgress } from "./review-progress";
@@ -10,6 +11,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { AlertTriangle } from "@/components/icons";
 
 export function ReportView() {
+  const { t } = useI18n();
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
   const isAlign = searchParams.get("align") === "1";
@@ -27,12 +29,12 @@ export function ReportView() {
     return (
       <div className="mx-auto max-w-lg card-surface p-8 text-center">
         <AlertTriangle size={26} className="mx-auto text-warning" />
-        <h1 className="mt-3 text-lg font-semibold text-ink">No review selected</h1>
+        <h1 className="mt-3 text-lg font-semibold text-ink">{t("No review selected")}</h1>
         <p className="mt-2 text-sm leading-6 text-ink-mid">
-          Open a report from the workspace, or start a new review.
+          {t("Open a report from the workspace, or start a new review.")}
         </p>
         <ButtonLink href="/app" variant="primary" className="mt-5">
-          Go to workspace
+          {t("Go to workspace")}
         </ButtonLink>
       </div>
     );
@@ -55,7 +57,7 @@ export function ReportView() {
     return (
       <div className="mx-auto max-w-lg card-surface p-8 text-center">
         <AlertTriangle size={26} className="mx-auto text-danger" />
-        <h1 className="mt-3 text-lg font-semibold text-ink">We couldn't open this review</h1>
+        <h1 className="mt-3 text-lg font-semibold text-ink">{t("We couldn't open this review")}</h1>
         <p className="mt-2 text-sm leading-6 text-ink-mid">{error}</p>
         <div className="mt-5 flex flex-col justify-center gap-2 sm:flex-row">
           <button
@@ -63,10 +65,10 @@ export function ReportView() {
             onClick={refresh}
             className="btn-secondary"
           >
-            Try again
+            {t("Try again")}
           </button>
           <ButtonLink href="/app" variant="primary">
-            Back to workspace
+            {t("Back to workspace")}
           </ButtonLink>
         </div>
       </div>
@@ -81,26 +83,27 @@ export function ReportView() {
     return (
       <div className="mx-auto max-w-lg card-surface p-8 text-center">
         <AlertTriangle size={26} className="mx-auto text-danger" />
-        <h1 className="mt-3 text-lg font-semibold text-ink">The review did not finish</h1>
+        <h1 className="mt-3 text-lg font-semibold text-ink">{t("The review did not finish")}</h1>
         <p className="mt-2 text-sm leading-6 text-ink-mid">
-          {review.error || "The model or a downstream service failed while reading the resume."}
+          {review.error || t("The model or a downstream service failed while reading the resume.")}
         </p>
         {review.error_code ? (
           <p className="mt-2 font-mono text-[11px] text-ink-faint">{review.error_code}</p>
         ) : null}
         <p className="mt-3 text-xs leading-5 text-ink-low">
-          The server refunds the credit when a review fails. You can start a new review or contact
-          support with the review ID.
+          {t(
+            "The server refunds the credit when a review fails. You can start a new review or contact support with the review ID.",
+          )}
         </p>
         <div className="mt-5 flex flex-col justify-center gap-2 sm:flex-row">
           <ButtonLink href="/app" variant="primary">
-            Start another review
+            {t("Start another review")}
           </ButtonLink>
           <Link
             href={`mailto:support@notetooffer.com?subject=Review%20failed%20${encodeURIComponent(review.review_id)}`}
             className="btn-secondary"
           >
-            Contact support
+            {t("Contact support")}
           </Link>
         </div>
       </div>

@@ -1,0 +1,16 @@
+import { chromium } from "playwright-core";
+const BASE="https://notetooffer-web.pages.dev";
+const b=await chromium.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",headless:true,args:["--no-sandbox"]});
+const p=await b.newPage({viewport:{width:1440,height:1000}});
+const errors=[];p.on("console",m=>{if(m.type()==="error")errors.push(m.text())});p.on("pageerror",e=>errors.push(e.message));
+await p.goto(`${BASE}/zh`,{waitUntil:"networkidle"});await p.waitForTimeout(1200);
+console.log("zh url",p.url(),"lang",await p.locator("html").getAttribute("lang"),"selects",await p.locator("select").count());
+console.log("zh h1",(await p.locator("h1").first().innerText()).replace(/\n/g," "),"title",await p.title());
+await p.goto(`${BASE}/zh/ats-resume-checker`,{waitUntil:"networkidle"});await p.waitForTimeout(900);
+console.log("zh ats url",p.url(),"lang",await p.locator("html").getAttribute("lang"),"h1",await p.locator("h1").first().innerText());
+await p.locator("select").first().selectOption("en");await p.waitForTimeout(700);
+console.log("en h1",await p.locator("h1").first().innerText(),"lang",await p.locator("html").getAttribute("lang"));
+await p.reload({waitUntil:"networkidle"});await p.waitForTimeout(500);
+console.log("reload en",await p.locator("h1").first().innerText(),"lang",await p.locator("html").getAttribute("lang"));
+console.log("ERRORS",JSON.stringify(errors));
+await b.close();

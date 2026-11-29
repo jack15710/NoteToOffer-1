@@ -3,7 +3,9 @@
 /privacy.html https://www.notetooffer.com/privacy.html 301
 /terms https://www.notetooffer.com/terms.html 301
 /terms.html https://www.notetooffer.com/terms.html 301
-/zh https://www.notetooffer.com/zh/ 301
-/zh/* https://www.notetooffer.com/zh/:splat 301
+/zh /?lang=zh-Hans 301
+/zh/ /?lang=zh-Hans 301
+/zh/ats-resume-checker /ats-resume-checker?lang=zh-Hans 301
+/zh/pricing /pricing?lang=zh-Hans 301
 /quick-check /ats-resume-checker 301
 /quick-check/ /ats-resume-checker 301

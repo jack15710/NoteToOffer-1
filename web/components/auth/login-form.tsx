@@ -8,11 +8,13 @@ import { ApiError } from "@/lib/api";
 import { safeNextPath } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
+import { useI18n } from "@/components/i18n/i18n-provider";
 import { Turnstile, turnstileEnabled } from "./turnstile";
 import { AlertTriangle, Eye, EyeOff, Lock, Mail } from "@/components/icons";
 
 export function LoginForm() {
   const { signIn, account, loading: authLoading } = useAuth();
+  const { t } = useI18n();
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = safeNextPath(searchParams.get("next"));
@@ -33,11 +35,11 @@ export function LoginForm() {
     event.preventDefault();
     setError("");
     if (!email.trim() || !password) {
-      setError("Enter your email and password.");
+      setError(t("Enter your email and password."));
       return;
     }
     if (turnstileEnabled() && !turnstileToken) {
-      setError("Complete the human check before signing in.");
+      setError(t("Complete the human check before signing in."));
       return;
     }
     setLoading(true);
@@ -47,14 +49,14 @@ export function LoginForm() {
     } catch (loginError) {
       if (loginError instanceof ApiError) {
         if (loginError.status === 429) {
-          setError("Too many attempts. Wait a minute and try again.");
+          setError(t("Too many attempts. Wait a minute and try again."));
         } else if (loginError.code === "UNAUTHORIZED" || loginError.status === 401) {
-          setError("Email or password is incorrect.");
+          setError(t("Email or password is incorrect."));
         } else {
           setError(loginError.message);
         }
       } else {
-        setError("Sign-in failed. Please try again.");
+        setError(t("Sign-in failed. Please try again."));
       }
       setTurnstileToken("");
       setTurnstileReset((value) => value + 1);
@@ -65,7 +67,7 @@ export function LoginForm() {
 
   return (
     <form onSubmit={submit} className="space-y-4" noValidate>
-      <Field label="Email" htmlFor="login-email">
+      <Field label={t("Email")} htmlFor="login-email">
         <div className="relative">
           <Mail size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-faint" />
           <Input
@@ -74,7 +76,7 @@ export function LoginForm() {
             autoComplete="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            placeholder="you@example.com"
+            placeholder={t("you@example.com")}
             className="pl-10"
             required
           />
@@ -82,13 +84,13 @@ export function LoginForm() {
       </Field>
 
       <Field
-        label="Password"
+        label={t("Password")}
         htmlFor="login-password"
         hint={
           <span className="flex items-center justify-between gap-2">
-            <span>Use the password you set when you registered.</span>
+            <span>{t("Use the password you set when you registered.")}</span>
             <a href="mailto:support@notetooffer.com?subject=Password%20help" className="font-medium text-accent hover:underline">
-              Forgot?
+              {t("Forgot?")}
             </a>
           </span>
         }
@@ -101,7 +103,7 @@ export function LoginForm() {
             autoComplete="current-password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            placeholder="Your password"
+            placeholder={t("Your password")}
             className="px-10"
             required
           />
@@ -109,7 +111,7 @@ export function LoginForm() {
             type="button"
             onClick={() => setShowPassword((value) => !value)}
             className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-2 text-ink-faint hover:text-ink"
-            aria-label={showPassword ? "Hide password" : "Show password"}
+            aria-label={t(showPassword ? "Hide password" : "Show password")}
           >
             {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>
@@ -126,16 +128,16 @@ export function LoginForm() {
       ) : null}
 
       <Button type="submit" loading={loading} fullWidth size="lg">
-        {loading ? "Signing in…" : "Sign in"}
+        {loading ? t("Signing in…") : t("Sign in")}
       </Button>
 
       <p className="text-center text-xs leading-5 text-ink-low">
-        New here?{" "}
+        {t("New here?")}{" "}
         <Link
           href={`/register${next !== "/app" ? `?next=${encodeURIComponent(next)}` : ""}`}
           className="font-semibold text-accent hover:underline"
         >
-          Create a free account
+          {t("Create a free account")}
         </Link>
       </p>
     </form>

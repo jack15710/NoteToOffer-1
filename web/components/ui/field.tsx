@@ -3,6 +3,7 @@
 import { forwardRef, useId } from "react";
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
+import { useI18n } from "@/components/i18n/i18n-provider";
 
 interface FieldProps {
   label?: string;
@@ -15,12 +16,14 @@ interface FieldProps {
 }
 
 export function Field({ label, htmlFor, hint, error, children, className, optional }: FieldProps) {
+  const { t } = useI18n();
+
   return (
     <div className={cn("w-full", className)}>
       {label ? (
         <label className="label" htmlFor={htmlFor}>
           {label}
-          {optional ? <span className="ml-1.5 font-normal text-ink-faint">(optional)</span> : null}
+          {optional ? <span className="ml-1.5 font-normal text-ink-faint">{t("(optional)")}</span> : null}
         </label>
       ) : null}
       {children}

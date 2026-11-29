@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
+import { useI18n } from "@/components/i18n/i18n-provider";
 import { Spinner } from "@/components/ui/spinner";
 
 declare global {
@@ -63,6 +64,7 @@ interface TurnstileProps {
  * development when TURNSTILE_SECRET is unset.
  */
 export function Turnstile({ onToken, resetKey = 0, className }: TurnstileProps) {
+  const { t } = useI18n();
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetRef = useRef<string | null>(null);
@@ -133,12 +135,12 @@ export function Turnstile({ onToken, resetKey = 0, className }: TurnstileProps) 
       {status === "loading" ? (
         <div className="flex h-[65px] items-center gap-2 text-xs text-ink-low">
           <Spinner size={14} />
-          Preparing the human check…
+          {t("Preparing the human check…")}
         </div>
       ) : null}
       {status === "error" ? (
         <p className="rounded-tile border border-warning/20 bg-warning-soft px-3 py-2 text-xs text-warning">
-          The human check could not load. Refresh the page and try again.
+          {t("The human check could not load. Refresh the page and try again.")}
         </p>
       ) : null}
       <div ref={containerRef} className={status === "error" ? "hidden" : undefined} />

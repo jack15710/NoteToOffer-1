@@ -16,7 +16,6 @@ import {
   getVisibleOperations,
   isReviewDone,
   operationCategoryLabel,
-  operationReason,
   operationStatusLabel,
   updateUnitText,
 } from "@/lib/review";
@@ -30,6 +29,7 @@ import { keywordCoverage, type KeywordCoverage } from "@/lib/keywords";
 import { cn } from "@/lib/cn";
 import { formatDateTime } from "@/lib/format";
 import { useToast } from "@/components/ui/toast";
+import { useI18n } from "@/components/i18n/i18n-provider";
 import {
   ApiError,
   exportRewrite,
@@ -135,6 +135,7 @@ function loadSaved(reviewId: string, serverUnits: Unit[]): SavedEditor | null {
 }
 
 export function ReviewEditor() {
+  const { t } = useI18n();
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
   const { review, units, loading, error, unitsError, unitsLoaded, polling, timedOut, demo, refresh } =
@@ -144,10 +145,10 @@ export function ReviewEditor() {
     return (
       <div className="mx-auto max-w-lg card-surface p-8 text-center">
         <AlertTriangle size={26} className="mx-auto text-warning" />
-        <h1 className="mt-3 text-lg font-semibold text-ink">No review selected</h1>
-        <p className="mt-2 text-sm leading-6 text-ink-mid">Open a review from the workspace.</p>
+        <h1 className="mt-3 text-lg font-semibold text-ink">{t("No review selected")}</h1>
+        <p className="mt-2 text-sm leading-6 text-ink-mid">{t("Open a review from the workspace.")}</p>
         <ButtonLink href="/app" variant="primary" className="mt-5">
-          Go to workspace
+          {t("Go to workspace")}
         </ButtonLink>
       </div>
     );
@@ -170,14 +171,14 @@ export function ReviewEditor() {
     return (
       <div className="mx-auto max-w-lg card-surface p-8 text-center">
         <AlertTriangle size={26} className="mx-auto text-danger" />
-        <h1 className="mt-3 text-lg font-semibold text-ink">We couldn't open this review</h1>
+        <h1 className="mt-3 text-lg font-semibold text-ink">{t("We couldn't open this review")}</h1>
         <p className="mt-2 text-sm leading-6 text-ink-mid">{error}</p>
         <div className="mt-5 flex flex-col justify-center gap-2 sm:flex-row">
           <Button variant="secondary" onClick={refresh}>
-            Try again
+            {t("Try again")}
           </Button>
           <ButtonLink href="/app" variant="primary">
-            Back to workspace
+            {t("Back to workspace")}
           </ButtonLink>
         </div>
       </div>
@@ -190,16 +191,16 @@ export function ReviewEditor() {
     return (
       <div className="mx-auto max-w-lg card-surface p-8 text-center">
         <AlertTriangle size={26} className="mx-auto text-danger" />
-        <h1 className="mt-3 text-lg font-semibold text-ink">This review did not finish</h1>
+        <h1 className="mt-3 text-lg font-semibold text-ink">{t("This review did not finish")}</h1>
         <p className="mt-2 text-sm leading-6 text-ink-mid">
-          {review.error || "The review failed before the report was created."}
+          {review.error || t("The review failed before the report was created.")}
         </p>
         <div className="mt-5 flex flex-col justify-center gap-2 sm:flex-row">
           <ButtonLink href="/app" variant="primary">
-            Start another review
+            {t("Start another review")}
           </ButtonLink>
           <ButtonLink href={`/report?id=${encodeURIComponent(review.review_id)}`} variant="secondary">
-            Open report
+            {t("Open report")}
           </ButtonLink>
         </div>
       </div>
@@ -222,18 +223,19 @@ export function ReviewEditor() {
     return (
       <div className="mx-auto max-w-lg card-surface p-8 text-center">
         <AlertTriangle size={26} className="mx-auto text-warning" />
-        <h1 className="mt-3 text-lg font-semibold text-ink">The editor data is unavailable</h1>
+        <h1 className="mt-3 text-lg font-semibold text-ink">{t("The editor data is unavailable")}</h1>
         <p className="mt-2 text-sm leading-6 text-ink-mid">{unitsError}</p>
         <p className="mt-2 text-xs leading-5 text-ink-low">
-          The report is still available. The editor needs the review units endpoint
-          (<span className="font-mono">/api/resume/reviews/&lt;id&gt;/units</span>).
+          {t(
+            "The report is still available. The editor needs the review units endpoint (/api/resume/reviews/<id>/units).",
+          )}
         </p>
         <div className="mt-5 flex flex-col justify-center gap-2 sm:flex-row">
           <ButtonLink href={`/report?id=${encodeURIComponent(review.review_id)}`} variant="primary">
-            Open the report
+            {t("Open the report")}
           </ButtonLink>
           <ButtonLink href="/app" variant="secondary">
-            Back to workspace
+            {t("Back to workspace")}
           </ButtonLink>
         </div>
       </div>
@@ -243,7 +245,7 @@ export function ReviewEditor() {
   if (!unitsLoaded) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center gap-2 text-sm text-ink-mid">
-        <Spinner /> Loading resume blocks…
+        <Spinner /> {t("Loading resume blocks…")}
       </div>
     );
   }
@@ -252,12 +254,12 @@ export function ReviewEditor() {
     return (
       <div className="mx-auto max-w-lg card-surface p-8 text-center">
         <AlertTriangle size={26} className="mx-auto text-warning" />
-        <h1 className="mt-3 text-lg font-semibold text-ink">No resume blocks were returned</h1>
+        <h1 className="mt-3 text-lg font-semibold text-ink">{t("No resume blocks were returned")}</h1>
         <p className="mt-2 text-sm leading-6 text-ink-mid">
-          This review has no editable block data. The report is still available.
+          {t("This review has no editable block data. The report is still available.")}
         </p>
         <ButtonLink href={`/report?id=${encodeURIComponent(review.review_id)}`} variant="primary" className="mt-5">
-          Open the report
+          {t("Open the report")}
         </ButtonLink>
       </div>
     );
@@ -282,6 +284,7 @@ function EditorWorkspace({
   serverUnits: Unit[];
   demo: boolean;
 }) {
+  const { t } = useI18n();
   const { toast } = useToast();
   const saved = useMemo(() => loadSaved(review.review_id, serverUnits), [review.review_id, serverUnits]);
   const [units, setUnits] = useState<Unit[]>(() => (saved ? cloneUnits(saved.units) : cloneUnits(serverUnits)));
@@ -356,14 +359,14 @@ function EditorWorkspace({
         units: cloneUnits(units),
         applied: [...applied],
         rejected: [...rejected],
-        label: "Redo",
+        label: t("Redo"),
         at: new Date().toISOString(),
       };
       setFuture((redo) => [currentSnapshot, ...redo].slice(0, 50));
       restore(previous);
       return current.slice(0, -1);
     });
-  }, [applied, rejected, restore, units]);
+  }, [applied, rejected, restore, t, units]);
 
   const redo = useCallback(() => {
     setFuture((current) => {
@@ -373,14 +376,14 @@ function EditorWorkspace({
         units: cloneUnits(units),
         applied: [...applied],
         rejected: [...rejected],
-        label: "Undo",
+        label: t("Undo"),
         at: new Date().toISOString(),
       };
       setHistory((past) => [...past.slice(-49), currentSnapshot]);
       restore(next);
       return current.slice(1);
     });
-  }, [applied, rejected, restore, units]);
+  }, [applied, rejected, restore, t, units]);
 
   const persistNow = useCallback(
     (notify = false) => {
@@ -395,14 +398,14 @@ function EditorWorkspace({
         };
         window.localStorage.setItem(storageKey(review.review_id), JSON.stringify(payload));
         setSavedAt(payload.savedAt);
-        if (notify) toast("Saved locally.", "success");
+        if (notify) toast(t("Saved locally."), "success");
         return true;
       } catch {
-        if (notify) toast("Local save failed; edits are still in memory.", "error");
+        if (notify) toast(t("Local save failed; edits are still in memory."), "error");
         return false;
       }
     },
-    [units, applied, rejected, answers, review.review_id, toast],
+    [units, applied, rejected, answers, review.review_id, toast, t],
   );
 
   useEffect(() => {
@@ -448,7 +451,7 @@ function EditorWorkspace({
         if (canExport) setPreviewOpen(true);
         else {
           focusPlaceholder();
-          toast("Resolve the remaining placeholders before preview.", "info");
+          toast(t("Resolve the remaining placeholders before preview."), "info");
         }
       }
     };
@@ -459,7 +462,7 @@ function EditorWorkspace({
   function applyOne(operation: RevisionOperation) {
     if (applied.has(operation.revision_id)) return;
     try {
-      pushHistory(`Applied ${operation.revision_id}`);
+      pushHistory(t("Applied {0}", operation.revision_id));
       const result = applyOperation(units, operation);
       setUnits(result.units);
       setApplied((current) => new Set(current).add(operation.revision_id));
@@ -470,21 +473,21 @@ function EditorWorkspace({
       });
       setSelectedOpId(operation.revision_id);
       if (operation.replacement_text && findPlaceholderTokens(operation.replacement_text).length) {
-        toast("Applied. Fill the [CONFIRM] placeholder to unlock export.", "info");
+        toast(t("Applied. Fill the [CONFIRM] placeholder to unlock export."), "info");
       } else {
         toast(result.summary, "success");
       }
     } catch (error) {
-      toast(error instanceof Error ? error.message : "That suggestion could not be applied.", "error");
+      toast(error instanceof Error ? error.message : t("That suggestion could not be applied."), "error");
     }
   }
 
   function rejectOne(operation: RevisionOperation) {
     if (applied.has(operation.revision_id)) {
-      toast("This suggestion is applied. Undo it first if you want to reject it.", "info");
+      toast(t("This suggestion is applied. Undo it first if you want to reject it."), "info");
       return;
     }
-    pushHistory(`Rejected ${operation.revision_id}`);
+    pushHistory(t("Rejected {0}", operation.revision_id));
     setRejected((current) => {
       const next = new Set(current);
       if (next.has(operation.revision_id)) next.delete(operation.revision_id);
@@ -501,10 +504,10 @@ function EditorWorkspace({
         !rejected.has(operation.revision_id),
     );
     if (!ready.length) {
-      toast("No ready suggestions left to apply.", "info");
+      toast(t("No ready suggestions left to apply."), "info");
       return;
     }
-    pushHistory("Applied all ready suggestions");
+    pushHistory(t("Applied all ready suggestions"));
     let nextUnits = units;
     const nextApplied = new Set(applied);
     let failures = 0;
@@ -520,19 +523,23 @@ function EditorWorkspace({
     setApplied(nextApplied);
     toast(
       failures
-        ? `Applied ${ready.length - failures} suggestions; ${failures} could not be applied.`
-        : `Applied ${ready.length} ready suggestions.`,
+        ? t(
+            "Applied {0} suggestions; {1} could not be applied.",
+            ready.length - failures,
+            failures,
+          )
+        : t("Applied {0} ready suggestions.", ready.length),
       failures ? "info" : "success",
     );
   }
 
   function resetAll() {
-    pushHistory("Reset all edits");
+    pushHistory(t("Reset all edits"));
     setUnits(cloneUnits(serverUnits));
     setApplied(new Set());
     setRejected(new Set());
     setSelectedOpId(null);
-    toast("Reset to the original review blocks.", "success");
+    toast(t("Reset to the original review blocks."), "success");
   }
 
   function selectOperation(operation: RevisionOperation) {
@@ -560,7 +567,7 @@ function EditorWorkspace({
       units: cloneUnits(units),
       applied: [...applied],
       rejected: [...rejected],
-      label: "Edited a block",
+      label: t("Edited a block"),
       at: new Date().toISOString(),
     };
   }
@@ -577,7 +584,7 @@ function EditorWorkspace({
   function resolvePlaceholder(token: string, value: string) {
     const trimmed = value.trim();
     if (!trimmed) return;
-    pushHistory("Filled a placeholder");
+    pushHistory(t("Filled a placeholder"));
     setUnits((current) => applyPlaceholderValue(current, token, trimmed));
     setAnswers((current) => {
       const next = { ...current };
@@ -590,7 +597,7 @@ function EditorWorkspace({
       }
       return next;
     });
-    toast("Placeholder filled. Keyword coverage updated.", "success");
+    toast(t("Placeholder filled. Keyword coverage updated."), "success");
   }
 
   async function waitForRewrite(rewriteId: string) {
@@ -600,15 +607,16 @@ function EditorWorkspace({
       if (data.status === "done") return data;
       if (data.status === "failed") {
         throw new Error(
-          data.error || "The final resume could not be generated. The server refunds the generation credit.",
+          data.error ||
+            t("The final resume could not be generated. The server refunds the generation credit."),
         );
       }
       setExportStage(
-        data.status === "running" ? "Writing the final resume…" : "Waiting for the generator…",
+        data.status === "running" ? t("Writing the final resume…") : t("Waiting for the generator…"),
       );
       await new Promise((resolve) => setTimeout(resolve, 2000));
     }
-    throw new Error("Generation timed out. Retry the download; the same submission is not charged twice.");
+    throw new Error(t("Generation timed out. Retry the download; the same submission is not charged twice."));
   }
 
   function downloadBlob(blob: Blob, filename: string) {
@@ -627,7 +635,7 @@ function EditorWorkspace({
     const appliedOperations = operations.filter((operation) => applied.has(operation.revision_id));
     if (!appliedOperations.length) {
       setPreviewOpen(false);
-      setExportError("Apply at least one suggestion before generating a downloadable resume.");
+      setExportError(t("Apply at least one suggestion before generating a downloadable resume."));
       return;
     }
     const requiredAnswers = appliedOperations.flatMap((operation) =>
@@ -643,14 +651,14 @@ function EditorWorkspace({
     if (missingAnswer) {
       setPreviewOpen(false);
       setExportError(
-        `Resolve the placeholder ${missingAnswer.token} with a question id before generating.`,
+        t("Resolve the placeholder {0} with a question id before generating.", missingAnswer.token),
       );
       return;
     }
 
     setPreviewOpen(false);
     setExporting(true);
-    setExportStage("Checking generation credits…");
+    setExportStage(t("Checking generation credits…"));
     try {
       let quota: Awaited<ReturnType<typeof fetchGenerateQuota>> | null = null;
       try {
@@ -663,27 +671,27 @@ function EditorWorkspace({
         return;
       }
 
-      setExportStage("Saving your approved suggestions…");
+      setExportStage(t("Saving your approved suggestions…"));
       const submission = await submitReview(
         review.review_id,
         appliedOperations.map((operation) => operation.revision_id),
         Object.entries(answers).map(([question_id, answer]) => ({ question_id, answer })),
       );
 
-      setExportStage("Creating the final resume…");
+      setExportStage(t("Creating the final resume…"));
       const generation = await generateRewrite(
         review.review_id,
         submission.submission_id,
         "ats_classic",
         String(review.resume_language || "en"),
       );
-      if (!generation.rewrite_id) throw new Error("The server did not return a rewrite id.");
+      if (!generation.rewrite_id) throw new Error(t("The server did not return a rewrite id."));
       const rewrite = await waitForRewrite(generation.rewrite_id);
 
-      setExportStage(`Preparing ${format.toUpperCase()}…`);
+      setExportStage(t("Preparing {0}…", format.toUpperCase()));
       const file = await exportRewrite(rewrite.rewrite_id, format);
       downloadBlob(file.blob, file.filename || `notetooffer-resume.${format}`);
-      toast(`${format.toUpperCase()} download started.`, "success");
+      toast(t("{0} download started.", format.toUpperCase()), "success");
     } catch (error) {
       if (
         error instanceof ApiError &&
@@ -692,14 +700,14 @@ function EditorWorkspace({
         setPaywallOpen(true);
       } else if (error instanceof ApiError && error.code === "EMAIL_NOT_VERIFIED") {
         setExportError(
-          "The API has not recognized your verified email yet. Sign out and back in, or contact support if it persists.",
+          t("The API has not recognized your verified email yet. Sign out and back in, or contact support if it persists."),
         );
       } else if (error instanceof ApiError && error.status === 404) {
         setExportError(
-          "The export pipeline is not available on this deployment yet. The backend owner is deploying the fixed build.",
+          t("The export pipeline is not available on this deployment yet. The backend owner is deploying the fixed build."),
         );
       } else {
-        setExportError(error instanceof Error ? error.message : "The final resume could not be exported.");
+        setExportError(error instanceof Error ? error.message : t("The final resume could not be exported."));
       }
     } finally {
       setExporting(false);
@@ -708,7 +716,7 @@ function EditorWorkspace({
   }
 
   function removeBlock(unit: Unit) {
-    pushHistory("Removed a block");
+    pushHistory(t("Removed a block"));
     setUnits((current) => current.filter((item) => item.id !== unit.id));
     setApplied((current) => {
       const next = new Set(current);
@@ -717,7 +725,7 @@ function EditorWorkspace({
       }
       return next;
     });
-    toast("Block removed. Undo is available.", "success");
+    toast(t("Block removed. Undo is available."), "success");
   }
 
   function startResize(side: "left" | "right", event: React.PointerEvent<HTMLDivElement>) {
@@ -758,7 +766,7 @@ function EditorWorkspace({
     <div className="space-y-4">
       {demo ? (
         <div className="rounded-tile border border-info/20 bg-info-soft px-4 py-2.5 text-xs text-info">
-          Demo editor data. Changes stay in this browser and are not sent to a review service.
+          {t("Demo editor data. Changes stay in this browser and are not sent to a review service.")}
         </div>
       ) : null}
 
@@ -772,7 +780,7 @@ function EditorWorkspace({
       {exporting ? (
         <div className="fixed bottom-6 left-1/2 z-[90] flex -translate-x-1/2 items-center gap-2 rounded-full border border-line bg-white px-4 py-2.5 text-xs font-medium text-ink shadow-lift">
           <Spinner size={15} className="text-accent" />
-          {exportStage || "Generating the final resume…"}
+          {exportStage || t("Generating the final resume…")}
         </div>
       ) : null}
 
@@ -781,22 +789,22 @@ function EditorWorkspace({
           <Link
             href={`/report?id=${encodeURIComponent(review.review_id)}`}
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-white text-ink-mid hover:text-ink"
-            aria-label="Back to report"
+            aria-label={t("Back to report")}
           >
             <ChevronLeft size={17} />
           </Link>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="truncate text-lg font-semibold text-ink">
-                {review.target_role || "Resume editor"}
+                {review.target_role || t("Resume editor")}
               </h1>
-              <span className="chip">Full review</span>
+              <span className="chip">{t("Full review")}</span>
               <span className="hidden text-[11px] text-ink-low sm:inline">
                 {formatDateTime(review.completed_at || review.created_at)}
               </span>
             </div>
             <p className="mt-0.5 text-xs text-ink-low">
-              {units.length} blocks · {operations.length} suggestions · local edits
+              {t("{0} blocks · {1} suggestions · local edits", units.length, operations.length)}
             </p>
           </div>
         </div>
@@ -808,45 +816,50 @@ function EditorWorkspace({
               onClick={undo}
               disabled={!history.length}
               className="flex h-8 items-center gap-1 rounded-full px-2.5 text-xs font-medium text-ink-mid transition hover:bg-paper-sunk hover:text-ink disabled:opacity-35"
-              aria-label="Undo"
-              title="Undo (Ctrl/Cmd+Z)"
+              aria-label={t("Undo")}
+              title={t("Undo (Ctrl/Cmd+Z)")}
             >
               <Undo size={14} />
-              <span className="hidden sm:inline">Undo</span>
+              <span className="hidden sm:inline">{t("Undo")}</span>
             </button>
             <button
               type="button"
               onClick={redo}
               disabled={!future.length}
               className="flex h-8 items-center gap-1 rounded-full px-2.5 text-xs font-medium text-ink-mid transition hover:bg-paper-sunk hover:text-ink disabled:opacity-35"
-              aria-label="Redo"
-              title="Redo (Shift+Ctrl/Cmd+Z)"
+              aria-label={t("Redo")}
+              title={t("Redo (Shift+Ctrl/Cmd+Z)")}
             >
               <Redo size={14} />
-              <span className="hidden sm:inline">Redo</span>
+              <span className="hidden sm:inline">{t("Redo")}</span>
             </button>
           </div>
           <button
             type="button"
             onClick={() => setHistoryOpen(true)}
             className="flex h-8 items-center gap-1 rounded-full px-2.5 text-xs font-medium text-ink-mid transition hover:bg-paper-sunk hover:text-ink"
-            title="Local edit history"
+            title={t("Local edit history")}
           >
             <Layers size={13} />
-            History
+            {t("History")}
           </button>
           <button
             type="button"
             onClick={resetAll}
             className="flex h-8 items-center gap-1 rounded-full px-2.5 text-xs font-medium text-ink-low transition hover:bg-paper-sunk hover:text-ink"
-            title="Reset all local edits"
+            title={t("Reset all local edits")}
           >
             <Trash size={13} />
-            Reset
+            {t("Reset")}
           </button>
           <span className="hidden items-center gap-1.5 text-[11px] text-ink-low sm:flex">
             <CheckCircle size={12} className="text-success" />
-            {savedAt ? `Saved locally ${new Date(savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : "Saving locally…"}
+            {savedAt
+              ? t(
+                  "Saved locally {0}",
+                  new Date(savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+                )
+              : t("Saving locally…")}
           </span>
           <Button
             onClick={() => setPreviewOpen(true)}
@@ -855,20 +868,26 @@ function EditorWorkspace({
             iconLeft={canExport ? <Download size={15} /> : <Lock size={15} />}
             title={
               canExport
-                ? "Preview the edited resume"
-                : `Resolve ${placeholderCount} placeholder${placeholderCount === 1 ? "" : "s"} before export`
+                ? t("Preview the edited resume")
+                : placeholderCount === 1
+                  ? t("Resolve {0} placeholder before export", placeholderCount)
+                  : t("Resolve {0} placeholders before export", placeholderCount)
             }
           >
-            {canExport ? "Preview & export" : `${placeholderCount} placeholder${placeholderCount === 1 ? "" : "s"} block export`}
+            {canExport
+              ? t("Preview & export")
+              : placeholderCount === 1
+                ? t("{0} placeholder blocks export", placeholderCount)
+                : t("{0} placeholders block export", placeholderCount)}
           </Button>
         </div>
       </div>
 
-      <div className="flex rounded-full border border-line bg-white p-1 lg:hidden" role="tablist" aria-label="Editor panels">
+      <div className="flex rounded-full border border-line bg-white p-1 lg:hidden" role="tablist" aria-label={t("Editor panels")}>
         {[
-          ["suggestions", "Suggestions", <Sparkles key="s" size={14} />],
-          ["resume", "Resume", <Layers key="r" size={14} />],
-          ["score", "Score & gaps", <Target key="g" size={14} />],
+          ["suggestions", t("Suggestions"), <Sparkles key="s" size={14} />],
+          ["resume", t("Resume"), <Layers key="r" size={14} />],
+          ["score", t("Score & gaps"), <Target key="g" size={14} />],
         ].map(([key, label, icon]) => (
           <button
             key={key as string}
@@ -896,21 +915,25 @@ function EditorWorkspace({
             "border-line bg-paper lg:block lg:h-full lg:overflow-y-auto lg:border-r",
             activePane === "suggestions" ? "block" : "hidden",
           )}
-          aria-label="Suggestions"
+          aria-label={t("Suggestions")}
         >
           <div className="sticky top-0 z-10 border-b border-line bg-paper/95 px-4 py-3 backdrop-blur">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold text-ink">Suggestions</h2>
+              <h2 className="text-sm font-semibold text-ink">{t("Suggestions")}</h2>
               <span className="text-[11px] text-ink-low">
-                {operations.filter((op) => applied.has(op.revision_id)).length}/{operations.length} applied
+                {t(
+                  "{0}/{1} applied",
+                  operations.filter((op) => applied.has(op.revision_id)).length,
+                  operations.length,
+                )}
               </span>
             </div>
             <div className="mt-2 flex flex-wrap gap-1">
               {[
-                ["all", `All ${operations.length}`],
-                ["ready", `Ready ${operations.filter((op) => op.application_status === "ready_to_apply").length}`],
-                ["confirm", `Confirm ${operations.filter((op) => op.application_status === "requires_confirmation").length}`],
-                ["blocked", `Blocked ${operations.filter((op) => op.application_status === "blocked_pending_information").length}`],
+                ["all", t("All {0}", operations.length)],
+                ["ready", t("Ready {0}", operations.filter((op) => op.application_status === "ready_to_apply").length)],
+                ["confirm", t("Confirm {0}", operations.filter((op) => op.application_status === "requires_confirmation").length)],
+                ["blocked", t("Blocked {0}", operations.filter((op) => op.application_status === "blocked_pending_information").length)],
               ].map(([key, label]) => (
                 <button
                   key={key}
@@ -927,7 +950,7 @@ function EditorWorkspace({
             </div>
             <div className="mt-2 flex items-center gap-2">
               <Button size="sm" variant="secondary" onClick={applyAllReady} className="flex-1">
-                Apply all ready
+                {t("Apply all ready")}
               </Button>
             </div>
           </div>
@@ -949,25 +972,32 @@ function EditorWorkspace({
             ) : (
               <div className="rounded-card border border-line bg-white p-4 text-center">
                 <CheckCircle size={20} className="mx-auto text-success" />
-                <p className="mt-2 text-sm font-semibold text-ink">Nothing in this filter</p>
+                <p className="mt-2 text-sm font-semibold text-ink">{t("Nothing in this filter")}</p>
                 <p className="mt-1 text-xs leading-5 text-ink-low">
-                  Try “All” or apply the ready suggestions first.
+                  {t("Try “All” or apply the ready suggestions first.")}
                 </p>
               </div>
             )}
 
             {blockedOperations.length ? (
               <div className="rounded-tile border border-warning/20 bg-warning-soft px-3 py-2.5 text-[11px] leading-5 text-warning">
-                {blockedOperations.length} suggestion
-                {blockedOperations.length === 1 ? "" : "s"} hidden because the target block changed or
-                cannot be matched. The report still contains the finding.
+                {blockedOperations.length === 1
+                  ? t(
+                      "{0} suggestion hidden because the target block changed or cannot be matched. The report still contains the finding.",
+                      blockedOperations.length,
+                    )
+                  : t(
+                      "{0} suggestions hidden because the target block changed or cannot be matched. The report still contains the finding.",
+                      blockedOperations.length,
+                    )}
               </div>
             ) : null}
 
             {selectedOperation ? (
               <div className="rounded-tile border border-accent/15 bg-accent-soft/50 px-3 py-2 text-[11px] leading-5 text-accent-ink">
-                Showing the target block for{" "}
-                <span className="font-semibold">{selectedOperation.revision_id}</span> in the resume.
+                {t("Showing the target block for")}{" "}
+                <span className="font-semibold">{selectedOperation.revision_id}</span>{" "}
+                {t("in the resume.")}
               </div>
             ) : null}
           </div>
@@ -976,7 +1006,7 @@ function EditorWorkspace({
         <div
           role="separator"
           aria-orientation="vertical"
-          aria-label="Resize suggestions panel"
+          aria-label={t("Resize suggestions panel")}
           tabIndex={0}
           onPointerDown={(event) => startResize("left", event)}
           onKeyDown={(event) => {
@@ -995,15 +1025,17 @@ function EditorWorkspace({
             "min-w-0 bg-paper-sunk/30 lg:block lg:h-full lg:overflow-y-auto",
             activePane === "resume" ? "block" : "hidden",
           )}
-          aria-label="Resume blocks"
+          aria-label={t("Resume blocks")}
         >
           <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-white/95 px-4 py-3 backdrop-blur">
             <div>
-              <h2 className="text-sm font-semibold text-ink">Resume blocks</h2>
-              <p className="text-[11px] text-ink-low">Edit any block. Formatting is handled by export.</p>
+              <h2 className="text-sm font-semibold text-ink">{t("Resume blocks")}</h2>
+              <p className="text-[11px] text-ink-low">
+                {t("Edit any block. Formatting is handled by export.")}
+              </p>
             </div>
             <span className="chip">
-              <Layers size={12} /> {units.length} blocks
+              <Layers size={12} /> {t("{0} blocks", units.length)}
             </span>
           </div>
 
@@ -1027,7 +1059,7 @@ function EditorWorkspace({
               />
             ))}
             <p className="px-2 py-3 text-center text-[11px] leading-5 text-ink-low">
-              Blocks are local until export. The server snapshot is never changed by the editor.
+              {t("Blocks are local until export. The server snapshot is never changed by the editor.")}
             </p>
           </div>
         </main>
@@ -1035,7 +1067,7 @@ function EditorWorkspace({
         <div
           role="separator"
           aria-orientation="vertical"
-          aria-label="Resize score panel"
+          aria-label={t("Resize score panel")}
           tabIndex={0}
           onPointerDown={(event) => startResize("right", event)}
           onKeyDown={(event) => {
@@ -1054,33 +1086,38 @@ function EditorWorkspace({
             "border-line bg-paper lg:block lg:h-full lg:overflow-y-auto lg:border-l",
             activePane === "score" ? "block" : "hidden",
           )}
-          aria-label="Score and keyword gaps"
+          aria-label={t("Score and keyword gaps")}
         >
           <div className="space-y-3 p-3 sm:p-4">
             <div className="card-surface p-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-semibold text-ink">Score</h2>
+                <h2 className="text-sm font-semibold text-ink">{t("Score")}</h2>
                 <span className="rounded-full bg-paper-sunk px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-low">
-                  Server projection
+                  {t("Server projection")}
                 </span>
               </div>
               <div className="mt-3 flex items-center gap-4">
                 <ScoreRing score={currentScore} size={92} />
                 <div className="min-w-0">
                   <p className={cn("text-sm font-semibold", currentTone.text)}>
-                    {currentTone.band}
+                    {t(currentTone.band)}
                   </p>
                   <p className="mt-1 text-[11px] leading-5 text-ink-low">
                     {projectionActive
-                      ? "All primary edits are applied. Showing the server's projected score."
+                      ? t("All primary edits are applied. Showing the server's projected score.")
                       : scores.projected !== null
-                        ? `Projected ${Math.round(scores.projected)} after ${primaryIds.length} primary edits (${appliedPrimary.length} applied).`
-                        : "The report did not include a projected score."}
+                        ? t(
+                            "Projected {0} after {1} primary edits ({2} applied).",
+                            Math.round(scores.projected),
+                            primaryIds.length,
+                            appliedPrimary.length,
+                          )
+                        : t("The report did not include a projected score.")}
                   </p>
                   {scores.projected !== null && !projectionActive ? (
                     <div className="mt-2 flex items-center gap-1.5 text-[11px] text-ink-low">
                       <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                      Original {scores.original === null ? "—" : Math.round(scores.original)}
+                      {t("Original {0}", scores.original === null ? "—" : Math.round(scores.original))}
                       <ArrowRight size={11} />
                       <span className="font-semibold text-success">
                         {Math.round(scores.projected)}
@@ -1094,7 +1131,7 @@ function EditorWorkspace({
                   {scores.dimensions.map((dimension) => (
                     <div key={dimension.dimension_id}>
                       <div className="flex items-center justify-between text-[10px]">
-                        <span className="text-ink-mid">{dimensionLabel(dimension.dimension_id)}</span>
+                        <span className="text-ink-mid">{t(dimensionLabel(dimension.dimension_id))}</span>
                         <span className="font-mono text-ink-low">
                           {typeof dimension.original_score === "number"
                             ? Math.round(dimension.original_score)
@@ -1120,8 +1157,7 @@ function EditorWorkspace({
                 </div>
               ) : null}
               <p className="mt-3 border-t border-line pt-2 text-[10px] leading-4 text-ink-low">
-                Manual text edits are not re-scored. The projection assumes the listed review
-                operations.
+                {t("Manual text edits are not re-scored. The projection assumes the listed review operations.")}
               </p>
             </div>
 
@@ -1134,21 +1170,23 @@ function EditorWorkspace({
 
             <div className="rounded-card border border-line bg-white p-4">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-sm font-semibold text-ink">Export</h2>
+                <h2 className="text-sm font-semibold text-ink">{t("Export")}</h2>
                 {canExport ? (
                   <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-success">
-                    <Check size={10} /> Ready
+                    <Check size={10} /> {t("Ready")}
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1 rounded-full bg-warning-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-warning">
-                    <Lock size={10} /> Blocked
+                    <Lock size={10} /> {t("Blocked")}
                   </span>
                 )}
               </div>
               <p className="mt-2 text-[11px] leading-5 text-ink-low">
                 {canExport
-                  ? "Free preview is watermarked. PDF/DOCX downloads are part of Standard membership."
-                  : `${placeholderCount} placeholder${placeholderCount === 1 ? "" : "s"} remain. Resolve every [CONFIRM] fact before previewing or exporting.`}
+                  ? t("Free preview is watermarked. PDF/DOCX downloads are part of Standard membership.")
+                  : placeholderCount === 1
+                    ? t("{0} placeholder remains. Resolve every [CONFIRM] fact before previewing or exporting.", placeholderCount)
+                    : t("{0} placeholders remain. Resolve every [CONFIRM] fact before previewing or exporting.", placeholderCount)}
               </p>
               <Button
                 onClick={() => setPreviewOpen(true)}
@@ -1159,7 +1197,7 @@ function EditorWorkspace({
                 variant="secondary"
                 iconLeft={canExport ? <Download size={14} /> : <Lock size={14} />}
               >
-                Open watermarked preview
+                {t("Open watermarked preview")}
               </Button>
               {!canExport ? (
                 <button
@@ -1167,7 +1205,7 @@ function EditorWorkspace({
                   onClick={focusPlaceholder}
                   className="mt-2 w-full text-center text-[11px] font-semibold text-accent hover:underline"
                 >
-                  Resolve placeholders
+                  {t("Resolve placeholders")}
                 </button>
               ) : null}
             </div>
@@ -1177,42 +1215,43 @@ function EditorWorkspace({
 
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 px-1 text-[11px] text-ink-low">
         <span className="inline-flex items-center gap-1.5">
-          <CheckCircle size={12} className="text-success" /> Local edits survive refresh in this browser
+          <CheckCircle size={12} className="text-success" /> {t("Local edits survive refresh in this browser")}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <Info size={12} /> Server projection is used for the score; manual edits are not re-scored
+          <Info size={12} /> {t("Server projection is used for the score; manual edits are not re-scored")}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <Lock size={12} /> Placeholders block export
+          <Lock size={12} /> {t("Placeholders block export")}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <Info size={12} /> ⌘Z undo · ⌘↵ preview · ⌘S save
+          <Info size={12} /> {t("⌘Z undo · ⌘↵ preview · ⌘S save")}
         </span>
       </div>
 
       <Modal
         open={historyOpen}
         onClose={() => setHistoryOpen(false)}
-        title="Edit history"
-        description="Local snapshots from this browser session. Restoring replaces the current blocks; undo is still available."
+        title={t("Edit history")}
+        description={t("Local snapshots from this browser session. Restoring replaces the current blocks; undo is still available.")}
         size="lg"
         footer={
           <Button variant="secondary" onClick={() => setHistoryOpen(false)}>
-            Close
+            {t("Close")}
           </Button>
         }
       >
         <div className="space-y-2">
           <div className="rounded-tile border border-accent/20 bg-accent-soft/50 px-3.5 py-3">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-sm font-semibold text-ink">Current</p>
+              <p className="text-sm font-semibold text-ink">{t("Current")}</p>
               <span className="text-[10px] font-semibold uppercase tracking-wide text-accent">
-                Active
+                {t("Active")}
               </span>
             </div>
             <p className="mt-0.5 text-[11px] text-ink-low">
-              {units.length} blocks · {applied.size} applied · {placeholderCount} placeholder
-              {placeholderCount === 1 ? "" : "s"}
+              {placeholderCount === 1
+                ? t("{0} blocks · {1} applied · {2} placeholder", units.length, applied.size, placeholderCount)
+                : t("{0} blocks · {1} applied · {2} placeholders", units.length, applied.size, placeholderCount)}
             </p>
           </div>
           {history.length ? (
@@ -1232,31 +1271,30 @@ function EditorWorkspace({
                         minute: "2-digit",
                         second: "2-digit",
                       })}{" "}
-                      · {entry.units.length} blocks · {entry.applied.length} applied
+                      · {t("{0} blocks · {1} applied", entry.units.length, entry.applied.length)}
                     </p>
                   </div>
                   <Button
                     size="sm"
                     variant="secondary"
                     onClick={() => {
-                      pushHistory(`Restored: ${entry.label}`);
+                      pushHistory(t("Restored: {0}", entry.label));
                       restore(entry);
                       setHistoryOpen(false);
-                      toast("Snapshot restored. Undo is available.", "success");
+                      toast(t("Snapshot restored. Undo is available."), "success");
                     }}
                   >
-                    Restore
+                    {t("Restore")}
                   </Button>
                 </div>
               ))
           ) : (
             <p className="rounded-tile border border-line bg-paper px-3.5 py-4 text-center text-xs text-ink-low">
-              No earlier snapshots yet. Apply a suggestion or edit a block to create one.
+              {t("No earlier snapshots yet. Apply a suggestion or edit a block to create one.")}
             </p>
           )}
           <p className="pt-1 text-[10px] leading-4 text-ink-low">
-            Server-side versions (PDF/DOCX exports) will appear here once the review export API is
-            available.
+            {t("Server-side versions (PDF/DOCX exports) will appear here once the review export API is available.")}
           </p>
         </div>
       </Modal>
@@ -1291,6 +1329,7 @@ function SuggestionCard({
   onApply: () => void;
   onReject: () => void;
 }) {
+  const { t } = useI18n();
   const placeholders = findPlaceholderTokens(operation.replacement_text || "");
   const blocked = operation.application_status === "blocked_pending_information";
   const priority = operation.priority || "P3";
@@ -1315,24 +1354,24 @@ function SuggestionCard({
             {priority}
           </span>
           <span className="rounded-full bg-paper-sunk px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-ink-low">
-            {operationCategoryLabel(operation)}
+            {t(operationCategoryLabel(operation))}
           </span>
           {applied ? (
             <span className="rounded-full bg-success-soft px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-success">
-              Applied
+              {t("Applied")}
             </span>
           ) : rejected ? (
             <span className="rounded-full bg-paper-deep px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-ink-low">
-              Rejected
+              {t("Rejected")}
             </span>
           ) : (
             <span className="text-[9px] font-medium text-ink-faint">
-              {operationStatusLabel(operation)}
+              {t(operationStatusLabel(operation))}
             </span>
           )}
         </div>
         <p className="mt-1.5 text-[12px] font-semibold leading-5 text-ink">
-          {operationReason(operation)}
+          {operation.reason || operation.target_text_head || t("Improve this block.")}
         </p>
         {operation.target_text_head ? (
           <p className="mt-1 truncate font-mono text-[10px] text-ink-faint">
@@ -1361,7 +1400,7 @@ function SuggestionCard({
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
         {applied ? (
           <span className="inline-flex items-center gap-1 text-[10px] font-medium text-success">
-            <CheckCircle size={11} /> In the resume
+            <CheckCircle size={11} /> {t("In the resume")}
           </span>
         ) : (
           <>
@@ -1371,7 +1410,7 @@ function SuggestionCard({
               disabled={blocked}
               className="min-h-7 px-2.5 py-1 text-[10px]"
             >
-              Apply
+              {t("Apply")}
             </Button>
             <Button
               size="sm"
@@ -1379,7 +1418,7 @@ function SuggestionCard({
               onClick={onReject}
               className="min-h-7 px-2 py-1 text-[10px]"
             >
-              {rejected ? "Un-reject" : "Reject"}
+              {rejected ? t("Un-reject") : t("Reject")}
             </Button>
           </>
         )}
@@ -1388,12 +1427,12 @@ function SuggestionCard({
           onClick={onSelect}
           className="ml-auto text-[10px] font-medium text-accent hover:underline"
         >
-          Show block
+          {t("Show block")}
         </button>
       </div>
       {blocked ? (
         <p className="mt-1.5 text-[10px] leading-4 text-warning">
-          This edit needs information that is not in the resume yet. Use the report questions first.
+          {t("This edit needs information that is not in the resume yet. Use the report questions first.")}
         </p>
       ) : null}
     </article>
@@ -1419,6 +1458,7 @@ function ResumeUnit({
   onRemove: () => void;
   onResolve: () => void;
 }) {
+  const { t } = useI18n();
   const isHeading = unit.kind === "heading" || /^#\s/.test(unit.text);
   const isEntry = unit.kind === "entry_heading";
   const isBullet = unit.kind === "bullet" || /^[-•*]\s/.test(unit.text);
@@ -1438,14 +1478,14 @@ function ResumeUnit({
           <span className="font-mono text-[9px] font-semibold uppercase tracking-wide text-ink-faint">
             {unit.id}
           </span>
-          <span className="text-[9px] uppercase tracking-wide text-ink-faint">{unit.kind}</span>
+          <span className="text-[9px] uppercase tracking-wide text-ink-faint">{t(unit.kind)}</span>
             {hasPlaceholder ? (
             <button
               type="button"
               onClick={onResolve}
               className="rounded-full bg-warning-soft px-1.5 py-0.5 text-[9px] font-semibold text-warning hover:bg-warning/15"
             >
-              placeholder
+              {t("placeholder")}
             </button>
           ) : null}
         </div>
@@ -1453,8 +1493,8 @@ function ResumeUnit({
           type="button"
           onClick={onRemove}
           className="rounded p-1 text-ink-faint opacity-0 transition hover:bg-danger-soft hover:text-danger group-hover:opacity-100 focus:opacity-100"
-          aria-label={`Remove ${unit.id}`}
-          title="Remove this block"
+          aria-label={t("Remove {0}", unit.id)}
+          title={t("Remove this block")}
         >
           <Trash size={11} />
         </button>
@@ -1465,7 +1505,7 @@ function ResumeUnit({
         onBlur={onBlur}
         onChange={(event) => onChange(event.target.value)}
         rows={rows}
-        aria-label={`Resume block ${unit.id}`}
+        aria-label={t("Resume block {0}", unit.id)}
         className={cn(
           "w-full resize-none rounded-tile border border-transparent bg-transparent px-2 py-1 text-ink outline-none transition focus:border-accent/30 focus:bg-white focus:ring-2 focus:ring-accent/10",
           isHeading && "text-[13px] font-bold uppercase tracking-wide text-ink",
@@ -1477,8 +1517,9 @@ function ResumeUnit({
       />
       {placeholderTokens.length ? (
         <p className="px-1.5 pb-1 text-[10px] leading-4 text-warning">
-          {placeholderTokens.length} unresolved placeholder
-          {placeholderTokens.length === 1 ? "" : "s"} in this block.
+          {placeholderTokens.length === 1
+            ? t("{0} unresolved placeholder in this block.", placeholderTokens.length)
+            : t("{0} unresolved placeholders in this block.", placeholderTokens.length)}
         </p>
       ) : null}
     </div>
@@ -1492,13 +1533,14 @@ function KeywordCoverageCard({
   coverage: KeywordCoverage;
   terms: string[];
 }) {
+  const { t } = useI18n();
   const pct = Math.round(coverage.ratio * 100);
   return (
     <div className="card-surface p-4">
       <div className="flex items-center justify-between gap-2">
         <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink">
           <Target size={14} className="text-accent" />
-          Keyword coverage
+          {t("Keyword coverage")}
         </h2>
         <span className={cn("text-sm font-semibold", pct >= 60 ? "text-success" : pct >= 35 ? "text-accent" : "text-danger")}>
           {pct}%
@@ -1511,15 +1553,18 @@ function KeywordCoverageCard({
         />
       </div>
       <p className="mt-1 text-[10px] text-ink-low">
-        {coverage.found.length}/{coverage.total} plan terms appear in the current blocks. Local
-        calculation, updated as you edit.
+        {t(
+          "{0}/{1} plan terms appear in the current blocks. Local calculation, updated as you edit.",
+          coverage.found.length,
+          coverage.total,
+        )}
       </p>
       {terms.length ? (
         <div className="mt-3 space-y-1">
           {coverage.missing.length ? (
             <>
               <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-ink-low">
-                Missing — add only with evidence
+                {t("Missing — add only with evidence")}
               </p>
               <div className="flex flex-wrap gap-1">
                 {coverage.missing.map((term) => (
@@ -1533,7 +1578,7 @@ function KeywordCoverageCard({
           {coverage.found.length ? (
             <>
               <p className="mt-2 text-[9px] font-semibold uppercase tracking-[0.12em] text-ink-low">
-                Covered
+                {t("Covered")}
               </p>
               <div className="flex flex-wrap gap-1">
                 {coverage.found.slice(0, 12).map((term) => (
@@ -1547,7 +1592,7 @@ function KeywordCoverageCard({
         </div>
       ) : (
         <p className="mt-2 text-[11px] leading-5 text-ink-low">
-          This report did not include a keyword plan, so coverage cannot be calculated.
+          {t("This report did not include a keyword plan, so coverage cannot be calculated.")}
         </p>
       )}
     </div>
@@ -1561,6 +1606,7 @@ function PlaceholderResolver({
   placeholders: Placeholder[];
   onResolve: (token: string, value: string) => void;
 }) {
+  const { t } = useI18n();
   const [values, setValues] = useState<Record<string, string>>({});
   const total = placeholders.reduce((sum, item) => sum + item.count, 0);
 
@@ -1569,17 +1615,16 @@ function PlaceholderResolver({
       <div className="flex items-center justify-between gap-2">
         <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink">
           {total ? <AlertTriangle size={14} className="text-warning" /> : <CheckCircle size={14} className="text-success" />}
-          Facts to confirm
+          {t("Facts to confirm")}
         </h2>
         <span className="text-[10px] font-semibold uppercase tracking-wide text-ink-low">
-          {total ? `${total} unresolved` : "All resolved"}
+          {total ? t("{0} unresolved", total) : t("All resolved")}
         </span>
       </div>
       {total ? (
         <>
           <p className="mt-1 text-[11px] leading-5 text-ink-low">
-            Replace every bracketed fact with something you can defend. Export stays locked until
-            this list is empty.
+            {t("Replace every bracketed fact with something you can defend. Export stays locked until this list is empty.")}
           </p>
           <div className="mt-3 space-y-2">
             {placeholders.map((placeholder) => (
@@ -1594,8 +1639,8 @@ function PlaceholderResolver({
                     onChange={(event) =>
                       setValues((current) => ({ ...current, [placeholder.token]: event.target.value }))
                     }
-                    placeholder="Your verified answer"
-                    aria-label={`Value for ${placeholder.token}`}
+                    placeholder={t("Your verified answer")}
+                    aria-label={t("Value for {0}", placeholder.token)}
                     className="min-w-0 flex-1 rounded-tile border border-line-strong bg-white px-2 py-1.5 text-[11px] focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/10"
                   />
                   <Button
@@ -1612,7 +1657,7 @@ function PlaceholderResolver({
                       });
                     }}
                   >
-                    Fill
+                    {t("Fill")}
                   </Button>
                 </div>
               </div>
@@ -1621,7 +1666,7 @@ function PlaceholderResolver({
         </>
       ) : (
         <p className="mt-1.5 text-[11px] leading-5 text-success">
-          Every [CONFIRM] placeholder has been replaced. Preview and export are unlocked.
+          {t("Every [CONFIRM] placeholder has been replaced. Preview and export are unlocked.")}
         </p>
       )}
     </div>
@@ -1703,10 +1748,11 @@ function ExportPreviewModal({
   units: Unit[];
   currentScore: number | null;
 }) {
+  const { t } = useI18n();
   const headerUnits = units.filter((unit) => unit.section === "header");
   const firstHeader = headerUnits[0]?.text || "";
   const nameParts = firstHeader.split("·").map((part) => part.trim());
-  const displayName = nameParts[0] || review.target_role || "Resume";
+  const displayName = nameParts[0] || review.target_role || t("Resume");
   const contactParts = [
     ...nameParts.slice(1),
     ...headerUnits.slice(1).map((unit) => unit.text),
@@ -1716,29 +1762,33 @@ function ExportPreviewModal({
     <Modal
       open={open}
       onClose={onClose}
-      title="Watermarked preview"
-      description="Free accounts see this watermarked preview. Downloads generate the final file from your approved suggestions; non-members receive the paywall."
+      title={t("Watermarked preview")}
+      description={t("Free accounts see this watermarked preview. Downloads generate the final file from your approved suggestions; non-members receive the paywall.")}
       size="xl"
       footer={
         <>
           <Button variant="secondary" onClick={onClose}>
-            Close
+            {t("Close")}
           </Button>
           <Button variant="secondary" onClick={() => onDownload("pdf")} iconLeft={<Lock size={14} />}>
-            Download PDF
+            {t("Download PDF")}
           </Button>
           <Button onClick={() => onDownload("docx")} iconLeft={<Lock size={14} />}>
-            Download DOCX
+            {t("Download DOCX")}
           </Button>
         </>
       }
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-tile border border-warning/20 bg-warning-soft px-3 py-2 text-[11px] text-warning">
         <span className="inline-flex items-center gap-1.5">
-          <Lock size={13} /> Preview only — not for distribution
+          <Lock size={13} /> {t("Preview only — not for distribution")}
         </span>
         <span>
-          {review.target_role || "Resume"} · score {currentScore === null ? "—" : Math.round(currentScore)}
+          {t(
+            "{0} · score {1}",
+            review.target_role || t("Resume"),
+            currentScore === null ? "—" : Math.round(currentScore),
+          )}
         </span>
       </div>
       <div className="watermark rounded-tile border border-line bg-white p-4 sm:p-8">
@@ -1758,7 +1808,7 @@ function ExportPreviewModal({
             <ResumePreviewBody units={units.filter((unit) => unit.section !== "header")} />
           </div>
           <footer className="mt-6 border-t border-[#e4dfd7] pt-2 text-[9px] text-[#9c938a]">
-            Preview generated from local edits. Verify every fact before sharing.
+            {t("Preview generated from local edits. Verify every fact before sharing.")}
           </footer>
         </div>
       </div>
@@ -1767,43 +1817,45 @@ function ExportPreviewModal({
 }
 
 function PaywallModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { t } = useI18n();
   return (
     <Modal
       open={open}
       onClose={onClose}
-      title="Downloads are part of Standard"
-      description="Free accounts can preview the edited resume with a watermark. PDF and DOCX downloads are a paid feature."
+      title={t("Downloads are part of Standard")}
+      description={t("Free accounts can preview the edited resume with a watermark. PDF and DOCX downloads are a paid feature.")}
       footer={
         <>
           <Button variant="secondary" onClick={onClose}>
-            Keep editing
+            {t("Keep editing")}
           </Button>
           <ButtonLink
             href="mailto:support@notetooffer.com?subject=Web%20membership%20waitlist"
             variant="primary"
           >
-            Join the waitlist
+            {t("Join the waitlist")}
           </ButtonLink>
         </>
       }
     >
       <div className="space-y-3 text-sm leading-6 text-ink-mid">
         <p>
-          Web checkout is rolling out. When it opens, Standard memberships will unlock PDF and DOCX
-          downloads, and the export will use the same server-rendered templates as the iOS app.
+          {t(
+            "Web checkout is rolling out. When it opens, Standard memberships will unlock PDF and DOCX downloads, and the export will use the same server-rendered templates as the iOS app.",
+          )}
         </p>
         <div className="rounded-tile border border-line bg-paper p-3.5 text-xs leading-5">
-          <p className="font-semibold text-ink">Already have an invite code?</p>
+          <p className="font-semibold text-ink">{t("Already have an invite code?")}</p>
           <p className="mt-0.5">
-            Redeem it on the{" "}
+            {t("Redeem it on the")}{" "}
             <Link href="/account" className="font-semibold text-accent hover:underline">
-              Account page
+              {t("Account page")}
             </Link>
-            . Invites can include Standard access while payments are invite-only.
+            . {t("Invites can include Standard access while payments are invite-only.")}
           </p>
         </div>
         <p className="text-xs text-ink-low">
-          We do not take card details on this site yet. Nothing is charged from this preview.
+          {t("We do not take card details on this site yet. Nothing is charged from this preview.")}
         </p>
       </div>
     </Modal>
