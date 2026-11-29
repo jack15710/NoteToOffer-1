@@ -43,8 +43,12 @@ func (s *Service) SeedPromptVersions(dir string) (int, error) {
 	if err != nil {
 		return 0, err
 	}
-	n := 0
 	now := s.nowStr()
+	// 批量一次 INSERT：65 个 prompt 文件逐条 Exec 在 Neon 上约 65 个 RTT。
+	// ON CONFLICT(slot,version) DO NOTHING 保持幂等；参数上限 8×65 远低于 PG 限制。
+	args := make([]any, 0, len(entries)*8)
+	placeholders := make([]string, 0, len(entries))
+	n := 0
 	for _, e := range entries {
 		if e.IsDir() || !strings.HasSuffix(e.Name(), ".json") || e.Name() == "l1.json" {
 			continue
@@ -64,13 +68,17 @@ func (s *Service) SeedPromptVersions(dir string) (int, error) {
 			status = "active"
 		}
 		id := "pv_" + strings.ToLower(pf.SlotID) + "_v" + strconv.Itoa(pf.Version)
-		if _, err := s.DB.Exec(`INSERT INTO prompt_versions (id,slot,version,status,checksum,notes,promoted_by,created_at)
-			VALUES(?,?,?,?,?,?,?,?)
-			ON CONFLICT(slot,version) DO NOTHING`,
-			id, pf.SlotID, pf.Version, status, checksum, e.Name(), "sprint0", now); err != nil {
-			return n, err
-		}
+		placeholders = append(placeholders, "(?,?,?,?,?,?,?,?)")
+		args = append(args, id, pf.SlotID, pf.Version, status, checksum, e.Name(), "sprint0", now)
 		n++
+	}
+	if n == 0 {
+		return 0, nil
+	}
+	q := `INSERT INTO prompt_versions (id,slot,version,status,checksum,notes,promoted_by,created_at) VALUES ` +
+		strings.Join(placeholders, ",") + ` ON CONFLICT(slot,version) DO NOTHING`
+	if _, err := s.DB.Exec(q, args...); err != nil {
+		return 0, err
 	}
 	return n, nil
 }
