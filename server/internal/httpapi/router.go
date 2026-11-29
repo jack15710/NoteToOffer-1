@@ -384,7 +384,7 @@ func (s *Server) routes() {
 
 // Handler 暴露给 main
 func (s *Server) Handler() http.Handler {
-	return s.withBase(s.wrapBodyLimit(s.mux)) // v3.9.5：内层请求体三档上限（默认64KB/云轨音频32MB/admin 8MB，配置热更）
+	return s.withCORS(s.withBase(s.wrapBodyLimit(s.mux))) // r134：CORS 最外层（预检先行），其次请求体上限
 }
 
 // withBase 基础中间件：日志 + 每请求配置热更探测
