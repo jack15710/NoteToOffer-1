@@ -11,7 +11,9 @@
 package configcatalog
 
 import (
+	"crypto/sha256"
 	"database/sql"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"log"
@@ -650,31 +652,55 @@ func CheckValue(key string, value any) error {
 // 用别名值作为 amount 初值，避免升级把已调价悄悄打回默认价。
 func Seed(db *sql.DB) int {
 	initOnce()
+	seedDefs := make([]Def, 0, len(all))
+	for _, d := range all {
+		if d.Seed {
+			seedDefs = append(seedDefs, d)
+		}
+	}
+	rawDefs, _ := json.Marshal(seedDefs)
+	sum := sha256.Sum256(rawDefs)
+	seedHash := hex.EncodeToString(sum[:])
+	var stored string
+	_ = db.QueryRow(`SELECT value FROM kv WHERE key=?`, "configcatalog.seed.hash").Scan(&stored)
+	skipInsert := stored == seedHash
+	if !skipInsert && stored == "" && len(seedDefs) > 0 {
+		// 旧库无 marker：一次 IN 查询确认所有默认键都在，是则只补 marker，不逐条 INSERT。
+		ph := make([]string, len(seedDefs))
+		args := make([]any, len(seedDefs))
+		for i, d := range seedDefs {
+			ph[i] = "?"
+			args[i] = d.Key
+		}
+		var have int
+		if err := db.QueryRow(`SELECT COUNT(*) FROM config_items WHERE key IN (`+strings.Join(ph, ",")+`)`, args...).Scan(&have); err == nil && have == len(seedDefs) {
+			skipInsert = true
+		}
+	}
 	n := 0
 	now := time.Now().UTC().Format(time.RFC3339)
-	for _, d := range all {
-		if !d.Seed {
-			continue
-		}
-		def := d.Default
-		if d.AliasOf == "" && strings.HasPrefix(d.Key, "pricing.") && strings.HasSuffix(d.Key, ".amount") {
-			skuID := strings.TrimSuffix(strings.TrimPrefix(d.Key, "pricing."), ".amount")
-			if v, ok := legacyAliasAmount(db, AliasKey(skuID)); ok {
-				def = v
+	if !skipInsert {
+		for _, d := range seedDefs {
+			def := d.Default
+			if d.AliasOf == "" && strings.HasPrefix(d.Key, "pricing.") && strings.HasSuffix(d.Key, ".amount") {
+				skuID := strings.TrimSuffix(strings.TrimPrefix(d.Key, "pricing."), ".amount")
+				if v, ok := legacyAliasAmount(db, AliasKey(skuID)); ok {
+					def = v
+				}
 			}
-		}
-		b, err := json.Marshal(def)
-		if err != nil {
-			continue
-		}
-		res, err := db.Exec(`INSERT OR IGNORE INTO config_items(key,value_json,updated_at) VALUES(?,?,?)`,
-			d.Key, string(b), now)
-		if err != nil {
-			log.Printf("[configcatalog] seed %s 失败: %v", d.Key, err)
-			continue
-		}
-		if k, _ := res.RowsAffected(); k > 0 {
-			n++
+			b, err := json.Marshal(def)
+			if err != nil {
+				continue
+			}
+			res, err := db.Exec(`INSERT OR IGNORE INTO config_items(key,value_json,updated_at) VALUES(?,?,?)`,
+				d.Key, string(b), now)
+			if err != nil {
+				log.Printf("[configcatalog] seed %s 失败: %v", d.Key, err)
+				continue
+			}
+			if k, _ := res.RowsAffected(); k > 0 {
+				n++
+			}
 		}
 	}
 	// r46a：旧库 model.p1/p2_budget_out 若仍是旧默认 80000 → 一次性升级 300000
@@ -712,7 +738,44 @@ func Seed(db *sql.DB) int {
 	} else if len(m.Added) > 0 {
 		log.Printf("[configcatalog] catalog.skus 追加缺失默认 SKU：%v（release=%s）", m.Added, m.ReleaseID)
 	}
+	_, _ = db.Exec(`INSERT INTO kv(key,value) VALUES(?,?)
+		ON CONFLICT(key) DO UPDATE SET value=excluded.value`, "configcatalog.seed.hash", seedHash)
 	return n
+}
+
+// SeedStartup 是启动路径专用快路径：已有数据且无版本变化时连目录升级检查也跳过。
+// 测试/迁移路径继续用 Seed（保留“改 catalog.skus 后再 Seed 会触发迁移”的语义）。
+func SeedStartup(db *sql.DB) int {
+	initOnce()
+	seedDefs := make([]Def, 0, len(all))
+	for _, d := range all {
+		if d.Seed {
+			seedDefs = append(seedDefs, d)
+		}
+	}
+	rawDefs, _ := json.Marshal(seedDefs)
+	sum := sha256.Sum256(rawDefs)
+	seedHash := hex.EncodeToString(sum[:])
+	var stored string
+	_ = db.QueryRow(`SELECT value FROM kv WHERE key=?`, "configcatalog.seed.hash").Scan(&stored)
+	if stored == seedHash {
+		return 0
+	}
+	if stored == "" && len(seedDefs) > 0 {
+		ph := make([]string, len(seedDefs))
+		args := make([]any, len(seedDefs))
+		for i, d := range seedDefs {
+			ph[i] = "?"
+			args[i] = d.Key
+		}
+		var have int
+		if err := db.QueryRow(`SELECT COUNT(*) FROM config_items WHERE key IN (`+strings.Join(ph, ",")+`)`, args...).Scan(&have); err == nil && have == len(seedDefs) {
+			_, _ = db.Exec(`INSERT INTO kv(key,value) VALUES(?,?)
+				ON CONFLICT(key) DO UPDATE SET value=excluded.value`, "configcatalog.seed.hash", seedHash)
+			return 0
+		}
+	}
+	return Seed(db)
 }
 
 // UpgradeLegacyBudgetDefaults r46a：把仍等于旧默认 80000 的 P1/P2 输出预算升级到 300000。
