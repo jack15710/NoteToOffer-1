@@ -90,10 +90,8 @@ type buyRecord struct {
 
 // NewFromConfig 从配置构造（热更感知：每次调用闭包实时读配置）
 func NewFromConfig(db *sql.DB, cfg *config.Manager) *Service {
-	// v4.0 附录 D6：旧 SKU 存量迁移——sprint_pack ¥9.9 / campaign ¥29 停售；
-	// 存量购买者一次性赠送 30 天完整 pro（tier=pro + expires_at，不发明新权益键）。
-	// 幂等：kv.rt_sku_migrated_v4 标记（重复启动不重复赠送）。
-	migrateLegacySKUs(db)
+	// v4.0 旧 SKU 迁移是历史一次性任务（kv.rt_sku_migrated_v4），交给启动 warmup；
+	// 构造本身不查 DB，避免阻塞 listen。
 	return &Service{
 		DB: db,
 		SKUs: func() map[string]SKUInfo {
@@ -576,7 +574,8 @@ func newID(prefix string) (string, error) {
 // migrateLegacySKUs v4.0（§5.7/附录 D6）：旧 SKU 停售 + 存量赠送 30 天完整 pro。
 // 「30 天赠送 = 完整 pro 订阅 grant」——tier=pro + expires_at（30 天）；
 // 接受 30 天窗口内的边际 LLM 成本（工程最简、心智最简）。文案「赠送 30 天完整会员」。
-func migrateLegacySKUs(db *sql.DB) {
+// MigrateLegacySKUs v4.0 附录 D6：旧 SKU 存量迁移（幂等，启动 warmup 调用）。
+func MigrateLegacySKUs(db *sql.DB) {
 	var done int
 	if err := db.QueryRow(`SELECT COUNT(*) FROM kv WHERE key='rt_sku_migrated_v4'`).Scan(&done); err != nil || done > 0 {
 		return
