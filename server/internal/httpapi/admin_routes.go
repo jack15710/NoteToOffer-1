@@ -36,6 +36,7 @@ func (s *Server) routesAdmin() {
 	m.HandleFunc("PUT /api/admin/models/{id}", s.requireAdmin(s.handleModelUpdate))
 	m.HandleFunc("DELETE /api/admin/models/{id}", s.requireAdmin(s.handleModelDelete))
 	m.HandleFunc("GET /api/admin/workflow", s.requireAdmin(s.handleWorkflowGet)) // v3.9：工作流编排
+	m.HandleFunc("GET /api/admin/llm/ping", s.requireAdmin(s.handleLLMPing)) // r133：出网/供应商连通性自检
 	m.HandleFunc("PUT /api/admin/workflow", s.requireAdmin(s.handleWorkflowPut))
 	m.HandleFunc("GET /api/admin/prompts", s.requireAdmin(s.handleAdminListPrompts))
 	m.HandleFunc("GET /api/admin/prompts/{slot}", s.requireAdmin(s.handleAdminGetSlot))
