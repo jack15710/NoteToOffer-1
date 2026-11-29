@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-18",
+  "environment": "local /tmp clean DB / 127.0.0.1:18183",
+  "clean_db": {
+    "wf_node_models": 0,
+    "wf_global_default": "empty before admin set",
+    "source_db_seed_rows_removed": "6 legacy zhipu seed rows only (exact node/model/timestamp); no user DB auto-clear"
+  },
+  "global_default": {
+    "model_id": "wm_DeepSeek___Chat",
+    "provider": "deepseek",
+    "model": "deepseek-chat"
+  },
+  "resolved": {
+    "P1_REVIEW_EN": "deepseek/deepseek-chat · global",
+    "P2_REWRITE_EN": "deepseek/deepseek-chat · global"
+  },
+  "override_test": {
+    "node": "P1_REVIEW_EN",
+    "model_id": "wm_智谱___GLM-5.3",
+    "provider": "zhipu",
+    "model": "glm-5.3",
+    "count": 1,
+    "ai_page_warning": "1 个节点使用独立绑定，不跟随全局默认",
+    "flow_badge": "OVERRIDE",
+    "source": "override"
+  },
+  "clear_test": {
+    "method": "admin clear-bindings + global set with clear_overrides=1",
+    "count_after": 0,
+    "idempotent_second_clear": true,
+    "audit_actions": [
+      "model_node_override_set",
+      "model_node_overrides_clear",
+      "model_global_default_set"
+    ],
+    "before_json_contains_old_binding": true,
+    "config_release_applicable": false
+  },
+  "real_small_call": {
+    "slot": "S18",
+    "provider": "deepseek",
+    "model": "deepseek-chat",
+    "tokens_in": 278,
+    "tokens_out": 80,
+    "latency_ms": 1520,
+    "cost_usd": 0.000518,
+    "observed_seconds": 2,
+    "sse_chunks": 81,
+    "done": true,
+    "resolver": "wf_global_default (no node override)"
+  },
+  "screenshots": [
+    "docs/v71-r35-ai-global-1440.png",
+    "docs/v71-r35-ai-override-1440.png",
+    "docs/v71-r35-flow-override-1440.png",
+    "docs/v71-r35-ai-routes-1440.png"
+  ]
+}

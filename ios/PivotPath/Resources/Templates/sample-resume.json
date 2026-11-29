@@ -1,0 +1,111 @@
+{
+  "purpose": "黄金样例：QA-F15 渲染走查、缩略图、分页测试的唯一标准内容。en 为主样例；zh 为 CJK 断言样例；qa_fields 为溢出测试极端值。",
+  "en": {
+    "name": "Jordan Alex Chen",
+    "headline": "Senior Product Manager",
+    "contact": "San Francisco, CA · (415) 555-0138 · jordan.chen@mail.com · linkedin.com/in/jordanchen",
+    "summary": "Product leader with 8 years shipping data-driven B2B products. Led cross-functional teams of up to 14 through 0-to-1 launches and plateau-stage turnarounds; known for turning messy problem spaces into shipped, measured outcomes.",
+    "skills": ["Product Strategy", "Roadmapping", "A/B Experimentation", "SQL & Analytics", "Pricing & Packaging", "B2B SaaS", "API Products", "Stakeholder Alignment", "Agile Delivery", "User Research", "Go-to-Market", "Team Leadership"],
+    "experience": [
+      {
+        "company": "Northwind Analytics",
+        "title": "Senior Product Manager",
+        "location": "San Francisco, CA",
+        "dates": "Mar 2022 – Present",
+        "bullets": [
+          "Led pricing & packaging revamp across 3 tiers; lifted ARPU 18% and cut downgrade churn 31% within two quarters.",
+          "Shipped self-serve onboarding (activation +22%) by killing 14 manual steps and rebuilding the first-run experience.",
+          "Ran 40+ A/B experiments through in-house pipeline; 9 shipped, 3 rolled back — every decision documented.",
+          "Aligned eng, design, sales and support on one roadmap ritual; slipped releases down from 31% to 8%.",
+          "Hired and mentored 2 PMs; both promoted within 12 months."
+        ]
+      },
+      {
+        "company": "Brightlane Systems",
+        "title": "Product Manager",
+        "location": "Seattle, WA",
+        "dates": "Jun 2019 – Feb 2022",
+        "bullets": [
+          "Owned the integrations platform (11 partners); grew partner-originated revenue from $0.4M to $2.1M ARR.",
+          "Cut median API latency 43% by rewriting the sync pipeline with the platform team.",
+          "Introduced quarterly customer advisory board; churned-roadmap complaints dropped to near zero."
+        ]
+      },
+      {
+        "company": "Helio Labs",
+        "title": "Associate Product Manager",
+        "location": "Austin, TX",
+        "dates": "Jul 2017 – May 2019",
+        "bullets": [
+          "Launched mobile companion app (4.7★, 60K MAU in year one).",
+          "Built the company's first experimentation review process; killed 2 vanity projects, freed 3 engineers."
+        ]
+      }
+    ],
+    "projects": [
+      { "name": "OpenRate", "detail": "Open-source A/B decision log (1.2K GitHub stars); used by 40+ teams." },
+      { "name": "PM Field Notes", "detail": "Newsletter on product ops, 9K subscribers." }
+    ],
+    "education": [
+      { "school": "University of Washington", "degree": "B.S. Human-Centered Design & Engineering", "dates": "2013 – 2017", "detail": "GPA 3.8 · Dean's List ×6" }
+    ],
+    "certifications": ["Pragmatic Institute Certified (PMC-III)", "Google Analytics IQ"],
+    "languages": ["English (native)", "Mandarin (fluent)"]
+  },
+  "zh": {
+    "name": "陈景行",
+    "headline": "高级产品经理",
+    "contact": "上海 · 138-0013-8000 · jinghang.chen@mail.com",
+    "summary": "八年 B2B 产品经验，擅长把模糊问题变成可度量的交付结果；带过 14 人跨职能团队，主导两次从零到一与一次增长停滞期的反转。",
+    "skills": ["产品策略", "路线图", "A/B 实验", "SQL 与数据分析", "定价与商业化", "SaaS", "跨团队协同", "用户研究"],
+    "experience": [
+      {
+        "company": "北风数据科技有限公司",
+        "title": "高级产品经理",
+        "location": "上海",
+        "dates": "2022年3月 – 至今",
+        "bullets": [
+          "主导定价与包装改版，两季度内 ARPU 提升 18%、降级流失减少 31%。",
+          "重构新用户首跑体验，激活率提升 22%。",
+          "建立季度客户顾问机制，路线图相关投诉降至接近零。"
+        ]
+      }
+    ],
+    "education": [
+      { "school": "浙江大学", "degree": "工学学士 · 工业设计", "dates": "2013 – 2017", "detail": "GPA 3.8" }
+    ],
+    "projects": [],
+    "certifications": [],
+    "languages": ["中文（母语）", "英语（流利）"]
+  },
+  "student": {
+    "purpose_note": "学生/实习人群黄金样例：experience 为空数组合法（FR-50-109）；教育含 details 子块（相关课程/GPA/荣誉）；Expected 毕业日期为合法字段（红线 2.10）。",
+    "name": "Maya Lin",
+    "headline": "UW '27 · Computer Science · Seeking Summer 2027 SWE Internship",
+    "contact": "Seattle, WA · (206) 555-0192 · maya.lin@mail.com · github.com/mayalin",
+    "summary": "Computer science junior with two hackathon wins and TA experience for the intro data structures course. Built and shipped three personal projects; comfortable across Python, Java, and React.",
+    "skills": ["Python", "Java", "React", "Git", "SQL", "Unit Testing", "REST APIs", "Figma"],
+    "experience": [],
+    "projects": [
+      { "name": "CampusNav", "detail": "React Native indoor navigation app; 800 weekly users across 3 buildings." },
+      { "name": "GradeGraph", "detail": "Python CLI visualizing grade distributions; 120 GitHub stars." },
+      { "name": "DubHacks 2026", "detail": "1st place — fastest delivery-routing prototype among 42 teams." }
+    ],
+    "education": [
+      { "school": "University of Washington", "degree": "B.S. Computer Science", "dates": "Expected Jun 2027",
+        "detail": "GPA 3.9 · Dean's List ×4",
+        "details": { "gpa": "3.9/4.0",
+                     "relevant_coursework": ["Data Structures & Algorithms", "Databases", "Operating Systems", "Machine Learning", "UX Design"],
+                     "honors": ["Dean's List ×4", "DubHacks 2026 Champion"] } }
+    ],
+    "certifications": [],
+    "languages": ["English (fluent)", "Mandarin (native)"]
+  },
+  "qa_fields": {
+    "long_name": "Maximilian Wolfgang von Hohenzollern-Sigmaringen",
+    "long_company": "International Business Machines Corporation Global Technology Services Division",
+    "long_title": "Senior Staff Software Engineer, Platform Infrastructure & Developer Experience Group",
+    "long_skill": "Distributed Systems Observability & Chaos Engineering Practices",
+    "assertion": "以上极端值渲染不得溢出页宽、不得与日期列重叠；换行规则=整词换行（CJK 逐字换行）。"
+  }
+}

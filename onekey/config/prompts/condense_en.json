@@ -1,0 +1,32 @@
+{
+  "slot_id": "CONDENSE_EN",
+  "version": 1,
+  "status": "active",
+  "language": "en",
+  "variables": [
+    "RESUME_JSON",
+    "TARGET_PAGES",
+    "REDUCE_RATIO",
+    "WRITING_GUIDANCE"
+  ],
+  "sections": [
+    {
+      "section_id": "persona",
+      "body": "Resume condensation editor. Preserve every fact; only shorten wording."
+    },
+    {
+      "section_id": "task",
+      "variables": [
+        "RESUME_JSON",
+        "TARGET_PAGES",
+        "REDUCE_RATIO",
+        "WRITING_GUIDANCE"
+      ],
+      "body": "You are a senior resume editor. The supplied resume is too long for its target page count. Shorten it without losing facts.\n\nTARGET_PAGES: ${TARGET_PAGES}\nREQUIRED_REDUCTION: ${REDUCE_RATIO}\nP1_WRITING_GUIDANCE: ${WRITING_GUIDANCE}\n\nINPUT JSON:\n${RESUME_JSON}\n\nReturn exactly one valid JSON object with this shape:\n{\"schema_version\":\"1.0\",\"resume\":{...},\"changes_summary\":[\"\"]}\nThe resume object must keep the SAME schema as the input resume and the SAME structure: same section ids/types/order; same number of education entries; same skills groups (group count and item count must not decrease); same organizations, schools, job titles and headlines; every number, percentage, currency amount, date, keyword and tool term; every bullet that carries a unique fact. Do NOT delete sections, entries, education, skills groups, metrics, names or keywords. Only compress prose: shorten sentences, merge duplicate wording, remove filler and repeated phrases. Prefer tightening bullets over deleting them; if a bullet must be shortened, keep its figures and named entities.\n\nWrite all natural-language values in English; keep JSON keys and enum values in English. Output JSON only — no markdown, no fences, no commentary."
+    },
+    {
+      "section_id": "redline",
+      "body": "Hard invariants checked by the backend: keyword set unchanged; all numbers/percentages/amounts unchanged; company/school/title sets unchanged; education entry count unchanged; skills groups not reduced; section order unchanged. Any violation is rejected and retried."
+    }
+  ]
+}

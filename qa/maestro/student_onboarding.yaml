@@ -1,0 +1,35 @@
+# Student Edition M0 · 首启模式门 + onboarding 4 步（流程骨架，未在模拟器实跑）
+# 前置：服务端已启动；模拟器首次安装（clearState 会清掉 pp.account_mode）
+appId: com.pivotpath.app
+---
+- launchApp:
+    clearState: true
+# 首启可能先弹 v4.5 迁移浮层（clearState 后出现）；有就关掉，没有就跳过
+- tapOn:
+    text: "我知道了"
+    optional: true
+- extendedWaitUntil:
+    visible: "我是学生"
+    timeout: 40000
+- tapOn: "我是学生"
+- tapOn: "进入学生模式"
+- assertVisible: "你在哪所学校？"
+# ① 学校可跳过
+- tapOn: "暂时没有学校"
+- tapOn: "下一步"
+# ② 专业 / 学位 / 毕业年份（必填）
+- assertVisible: "专业与毕业时间"
+- tapOn: "Information Systems"
+- tapOn: "选择年份"
+- tapOn: "2027"
+- tapOn: "下一步"
+# ③ 国际学生 + 目标方向（可不知道）
+- assertVisible: "国际学生？目标方向？"
+- tapOn: "我还不知道"
+- tapOn: "下一步"
+# ④ 隐私说明 + 完成
+- assertVisible: "隐私说明"
+- tapOn: "完成，进入学生模式"
+- extendedWaitUntil:
+    visible: "学生模式"
+    timeout: 30000

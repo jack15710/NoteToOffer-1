@@ -1,0 +1,28 @@
+# student_record.yaml — Maestro 动线 7：我的 → Career Record（导出/分享/referral）→ 生成分享卡
+appId: com.pivotpath.app
+---
+- runFlow:
+    file: student_onboarding.yaml
+- tapOn:
+    point: "90%,95%"          # 底部第 5 个 Tab：我的
+- scrollUntilVisible:
+    element:
+      text: "Career Record（导出 / 分享 / 删除）"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Career Record（导出 / 分享 / 删除）"
+- extendedWaitUntil:
+    visible: "你的记录，你可以带走。"
+    timeout: 20000
+- takeScreenshot: student_record
+# 分享卡（只含方向/数量/badge，不含原文）
+- scrollUntilVisible:
+    element:
+      text: "生成分享卡"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "生成分享卡"
+- extendedWaitUntil:
+    visible: "复制推荐码"
+    timeout: 20000
+- takeScreenshot: student_share_card

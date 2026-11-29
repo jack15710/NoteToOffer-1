@@ -1,0 +1,58 @@
+PivotPath v7.1 core package — r89 (quota 50 for testing · report bound to session · followup tier basic · journal × Ava coach merged page)
+Build date: 2026-11-25 (Asia/Shanghai)
+Schema: 89 (no migration)
+Default model: deepseek-chat (unchanged)
+Base: r88 + r88a (single-clock interview engine, reminder/question TTS hard-mutes ASR with echoGuard tail window)
+
+Batch scope (user-named):
+
+1) TTS/silence (confirmed approach): during ANY self TTS playback ASR is muted AND the silence
+   measurement resets at TTS start and end (FlowClock.reanchorSilence + engine
+   resetSilenceForSelfPlay). After the wait reminder finishes the user gets a fresh full
+   15/25/35 silence window; TTS audio never counts as evidence nor as accumulated silence.
+2) Entitlements for testing:
+   - Free-tier defaults ALL set to 50 (interviews / AI actions / direction per 90d / resume
+     exports / template count) in code defaults (student quota ParamDefaults, admin2 registry
+     with raised max) AND in the local DB config_parameters rows (both /tmp/pp-r61 and r88
+     onekey/data). Paid SKU packs (student cards, $9.99 interview pack) untouched.
+   - Report bound to session: GET report projection (projectReport) now unlocks the FULL report
+     for the session owner — free users no longer hit the invite-code wall after finishing an
+     interview (quick or standard). free_first_quick one-shot gate removed; entitlement checks
+     kept for future cross-account scenarios.
+   - Default followup tier -> basic (基本不追问, 1 followup / 2 units): factory table Default flag
+     moved to basic, fillDefaults default changed, iOS home default selection changed
+     (InterviewParams.defaultTier). Existing deployments with explicit config keep their value.
+3) Journal × Ava coach merged page (no more drill-down):
+   - CaptureRecorderView reworked into a single workspace: compact record button (40pt, one-row
+     layout) -> editable transcript -> date -> 「问 ava 教练 / 继续问教练」button (credits hint
+     "每次问教练消耗 1 次 AI 权益" underneath) -> CoachDetailCardView embedded (value judgment /
+     rewrite suggestion / evidence checklist / editable draft / save-as-version) -> bottom
+     保存 (saves the note AND the coach draft in one tap). Sheet -> fullScreenCover.
+   - Home list rows: three-state trailing button — 问教练 (not asked; taps call LLM directly via
+     /api/brag/{id}/coach [no relevance gate, charges 1 coach credit] then enter the merged page),
+     spinner while generating, 已问过教练 (greyed but tappable = same as tapping the row).
+     "已问过" truth = server: /api/timeline capture rows now carry has_coach (batch query on
+     brag_coach_versions).
+   - 继续问教练 sends the CURRENT edited content as the prompt content part (user_update).
+   - Suggestion consumption: 「补进记录」now appends to the note (idempotent) AND removes the
+     suggestion from the coach card persistently (new POST /api/brag/{note_id}/coach/consume) —
+     fixes "tapped 3 times, 3 duplicate lines in the note".
+   - Version retention: every re-ask keeps ONLY the latest version (prune rewritten; user edits
+     land verbatim in the latest version's input.previous_note — covered by tests).
+   - Retired: standalone AvaCoachEditorPage, the "this note" detail sheet, and the export button
+     (下线). QA route PP_QA_COACH_CARD now opens the coach card component directly.
+   - New QA env: PP_QA_COACH_MERGE=1 renders the merged page offline (with PP_QA_COACH_CARD=1).
+   - BragCoachInlineSection kept for the student line only; journal no longer uses it.
+
+Verification:
+- go test ./... -> all packages pass (updated 2 retention-policy assertions + admin2 lifecycle
+  default assertions to the new口径; new tests: R89 consume persistence, timeline has_coach,
+  config followup default basic, student quota defaults 50).
+- iOS BUILD SUCCEEDED; R89 UI tests (merged page layout, list three-state) + R88 suite (QA clock
+  submit, text room, home dual buttons) -> run at packaging time.
+- Simulator evidence: qa/r89 evidence screenshots (merged page, list).
+- NOT covered here: real-device validation of the full voice loop (r88 scope).
+
+Git: r88 tree (PivotPath-v7.1-r88/) is the working tree since the old dev tree vanished from the
+workspace on 2026-11-25 16:15 (git history lost with it — needs git re-init). Nothing pushed,
+nothing deployed, no App Store submission.

@@ -1,0 +1,108 @@
+{
+ "version": "1.0",
+ "effective_date": "2026-11-23",
+ "title": "Terms of Service",
+ "intro": "These Terms of Service (\"Terms\") govern your access to and use of NoteToOffer (the \"Service\"). By creating an account or using the Service, you agree to these Terms. If you do not agree, do not use the Service.",
+ "sections": [
+  {
+   "heading": "1. Eligibility",
+   "paragraphs": [
+    "You must be at least 13 years old to use the Service. If you are under the age of majority where you live, you represent that a parent or legal guardian has reviewed and agreed to these Terms on your behalf. The Service is not directed to children under 13."
+   ]
+  },
+  {
+   "heading": "2. Accounts and Security",
+   "bullets": [
+    "You are responsible for the information you provide and for keeping your login credentials confidential.",
+    "You must provide accurate account information and keep it current.",
+    "You may not share your account, impersonate another person, or use the Service to violate another person's rights.",
+    "Notify us promptly at support@notetooffer.com if you believe your account has been compromised."
+   ]
+  },
+  {
+   "heading": "3. The Service and AI Output",
+   "bullets": [
+    "The Service provides resume review, resume generation, interview practice, and related career-preparation tools.",
+    "AI-generated content may be inaccurate, incomplete, or unsuitable for a particular employer or jurisdiction. You are responsible for reviewing and verifying all content before using it.",
+    "The Service does not guarantee interviews, offers, employment, scores, or any particular outcome. It is not legal, immigration, financial, or medical advice.",
+    "We may change, suspend, or discontinue features, subject to applicable law."
+   ]
+  },
+  {
+   "heading": "4. Subscriptions, Purchases, and Refunds",
+   "bullets": [
+    "Paid plans and one-time products are offered through Apple In-App Purchase where required. Apple's terms and payment policies also apply.",
+    "Subscriptions automatically renew unless canceled at least 24 hours before the end of the current period, as configured by Apple. Manage or cancel subscriptions in your Apple ID settings.",
+    "Prices, plan features, and included quotas may change as described in the app. Refunds are handled by Apple under its policies, except where applicable law requires otherwise.",
+    "We may suspend paid features if a purchase is reversed, charged back, or cannot be verified."
+   ]
+  },
+  {
+   "heading": "5. Your Content and License",
+   "bullets": [
+    "You retain ownership of the resume text, notes, interview answers, and other content you submit (\"Your Content\").",
+    "You grant us a limited, non-exclusive license to host, process, transmit, and display Your Content solely to provide, secure, and improve the Service, and as otherwise described in our Privacy Policy.",
+    "You represent that you have the rights needed to submit Your Content and that our processing of it as described here does not violate any third-party right.",
+    "You are responsible for the accuracy of Your Content and for any decisions you make based on it."
+   ]
+  },
+  {
+   "heading": "6. Acceptable Use",
+   "paragraphs": [
+    "You may not:"
+   ],
+   "bullets": [
+    "Use the Service for unlawful, fraudulent, harassing, or deceptive purposes.",
+    "Upload malware, attempt to gain unauthorized access, probe or disrupt the Service, or circumvent usage limits or security controls.",
+    "Submit another person's confidential information without authorization, or use the Service to make automated decisions that violate law.",
+    "Reverse engineer, scrape, resell, or copy the Service except as permitted by law or with our written permission.",
+    "Use the Service to create content that infringes intellectual-property rights or violates privacy or publicity rights."
+   ]
+  },
+  {
+   "heading": "7. Third-Party Services",
+   "paragraphs": [
+    "The Service uses third-party providers, including AI model providers, email delivery, database hosting, and Apple In-App Purchase. Their terms and privacy policies may also apply. We are not responsible for third-party websites or services that we do not control."
+   ]
+  },
+  {
+   "heading": "8. Termination and Account Deletion",
+   "bullets": [
+    "You may stop using the Service at any time and may delete your account in Me → Data & Privacy → Delete account.",
+    "You may export your data before deleting your account using the export tools in the app.",
+    "After deletion, account data is removed from the production service and backups are purged within 30 days, subject to legal retention requirements.",
+    "We may suspend or terminate access if you materially violate these Terms, create risk, or if required by law. Where reasonable, we will provide notice."
+   ]
+  },
+  {
+   "heading": "9. Disclaimers",
+   "paragraphs": [
+    "THE SERVICE IS PROVIDED \"AS IS\" AND \"AS AVAILABLE\" TO THE MAXIMUM EXTENT PERMITTED BY LAW. WE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. WE DO NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED, ERROR-FREE, OR THAT AI OUTPUT WILL BE ACCURATE OR SUITABLE FOR YOUR PURPOSES."
+   ]
+  },
+  {
+   "heading": "10. Limitation of Liability",
+   "paragraphs": [
+    "TO THE MAXIMUM EXTENT PERMITTED BY LAW, NOTETOOFFER WILL NOT BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR FOR LOSS OF PROFITS, DATA, GOODWILL, OR OPPORTUNITIES, ARISING FROM YOUR USE OF THE SERVICE. OUR TOTAL LIABILITY FOR ALL CLAIMS RELATING TO THE SERVICE WILL NOT EXCEED THE AMOUNT YOU PAID TO US FOR THE SERVICE DURING THE 12 MONTHS BEFORE THE EVENT GIVING RISE TO THE CLAIM. SOME JURISDICTIONS DO NOT ALLOW CERTAIN LIMITATIONS, SO PARTS OF THIS SECTION MAY NOT APPLY TO YOU."
+   ]
+  },
+  {
+   "heading": "11. Governing Law and Disputes",
+   "paragraphs": [
+    "These Terms are governed by the laws applicable to the operator of NoteToOffer, without regard to conflict-of-law rules. Before filing a formal claim, you agree to contact us at support@notetooffer.com and attempt to resolve the dispute informally. Nothing in these Terms limits rights that cannot be limited under applicable consumer law."
+   ]
+  },
+  {
+   "heading": "12. Changes to These Terms",
+   "paragraphs": [
+    "We may update these Terms from time to time. The version and effective date at the top of this page identify the current version. If changes are material, we will provide notice in the app or by email where required. Continued use after the effective date means you accept the updated Terms."
+   ]
+  },
+  {
+   "heading": "13. Contact Us",
+   "paragraphs": [
+    "Questions about these Terms: support@notetooffer.com."
+   ]
+  }
+ ]
+}

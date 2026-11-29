@@ -1,0 +1,81 @@
+
+/* kimi_turquoise_sidebar.css — "Turquoise CV" · academic family #2
+   A turquoise band across the head, then two columns (record left, pedigree right). */
+.doc[data-tpl="kimi_turquoise_sidebar"] {
+  --gk: 1; --eff: calc(1 + (var(--fill, 1) - 1) * .3); --rule: .5pt; --meta-fs: 8.5pt; --link-fs: 8.4pt;
+  font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
+}
+.doc[data-tpl="kimi_turquoise_sidebar"] .hdr {
+  margin: calc(-1 * var(--mt)) calc(-1 * var(--mr)) 6mm calc(-1 * var(--ml));
+  padding: var(--mt) var(--mr) 5mm var(--ml);
+  background: #DDEEEB;
+  border-bottom: 2.2mm solid var(--accent);
+}
+.doc[data-tpl="kimi_turquoise_sidebar"] .hdr-name { font-size: 2.5em; line-height: 1; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+.doc[data-tpl="kimi_turquoise_sidebar"] .hdr-title { margin-top: 2mm; font-size: 1em; line-height: 1.3; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.doc[data-tpl="kimi_turquoise_sidebar"] .hdr-contact { margin: 2.6mm 0 0; font-size: 0; line-height: 0; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .hdr-contact .c { display: inline; font-size: var(--meta-fs); line-height: 1.6; color: var(--muted); }
+.doc[data-tpl="kimi_turquoise_sidebar"] .hdr-contact .c + .c::before { content: "  ·  "; color: #9CC3BE; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .hdr-links { margin: 1mm 0 0; padding: 0; list-style: none; font-size: 0; line-height: 0; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .hdr-links li { display: inline; font-size: var(--link-fs); color: var(--accent); }
+.doc[data-tpl="kimi_turquoise_sidebar"] .hdr-links li + li::before { content: "·"; margin: 0 1.6mm; color: #9CC3BE; }
+/* two columns: record left, pedigree right */
+.doc[data-tpl="kimi_turquoise_sidebar"] .main { display: grid; grid-template-columns: minmax(0,1fr) 33%; column-gap: 7mm; align-items: start; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .sec[data-type="education"],
+.doc[data-tpl="kimi_turquoise_sidebar"] .sec[data-type="skills"],
+.doc[data-tpl="kimi_turquoise_sidebar"] .sec[data-type="certs"] { grid-column: 2; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .sec { grid-column: 1; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .sec { margin: 0 0 max(0mm, calc(var(--sec-gap) * var(--fill, 1) * var(--gk))); }
+.doc[data-tpl="kimi_turquoise_sidebar"] .sec-t { margin: 0 0 var(--sec-head-gap); padding-bottom: 1.1mm; border-bottom: var(--rule) solid var(--accent); font-size: .9em; line-height: 1.25; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); }
+.doc[data-tpl="kimi_turquoise_sidebar"] .sec-n { display: none; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .sec-p { margin: 0 0 1.5mm; line-height: var(--lead); text-wrap: pretty; overflow-wrap: break-word; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .sec-p:last-child { margin-bottom: 0; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .entry { margin: 0 0 max(0mm, calc(var(--entry-gap) * var(--fill, 1) * var(--gk))); break-inside: avoid; page-break-inside: avoid; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .entry:last-child { margin-bottom: 0; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .e-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 2.6mm; margin: 0 0 1.2mm; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .e-org { order: 1; font-size: 1.05em; line-height: 1.26; font-weight: 700; color: var(--ink); overflow-wrap: break-word; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .e-role { order: 2; flex: 0 1 auto; font-size: max(9.5pt, .97em); line-height: 1.3; font-weight: 500; color: var(--accent); overflow-wrap: break-word; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .e-meta { order: 3; margin-left: auto; font-size: var(--meta-fs); line-height: 1.3; color: var(--muted); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .e-p { margin: 0 0 1.1mm; text-wrap: pretty; overflow-wrap: break-word; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .bul { margin: 1.2mm 0 0; padding: 0; list-style: none; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .bul li { position: relative; margin: 0 0 max(0mm, calc(var(--li-gap) * var(--fill, 1) * var(--gk))); padding-left: 3.4mm; font-size: max(9.5pt, .97em); line-height: 1.38; color: var(--ink); text-wrap: pretty; overflow-wrap: break-word; hyphens: manual; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .bul li:last-child { margin-bottom: 0; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .bul li::before { content: ""; position: absolute; left: 0; top: .72em; width: 2mm; height: var(--rule); background: var(--accent); }
+/* the pedigree column is set a notch smaller */
+/* the pedigree column keeps the body size: 9.5 pt is the floor in the main slot */
+.doc[data-tpl="kimi_turquoise_sidebar"] .sec[data-type="education"] .e-org { font-size: 9.6pt; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .sk-l { font-weight: 700; color: var(--accent); }
+.doc[data-tpl="kimi_turquoise_sidebar"] .sk-l::after { content: ":"; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .sk-v { color: var(--ink); }
+.doc[data-tpl="kimi_turquoise_sidebar"] .rh { padding-bottom: 2mm; border-bottom: var(--rule) solid var(--accent); font-size: 8.4pt; line-height: 1.2; letter-spacing: .04em; color: var(--muted); }
+.doc[data-tpl="kimi_turquoise_sidebar"] .pf { padding-top: 1.4mm; border-top: var(--rule) solid var(--line); font-size: 7.6pt; line-height: 1.05; color: var(--muted); text-align: right; }
+.doc[data-tpl="kimi_turquoise_sidebar"] .spine { background: transparent; }
+.doc[data-tpl="kimi_turquoise_sidebar"][data-pages="1"] .pf, .doc[data-tpl="kimi_turquoise_sidebar"][data-pages="1"] .rh { display: none; }
+.doc[data-tpl="kimi_turquoise_sidebar"][data-pages="2"] .pg1 .main { --gk: .95; }
+.doc[data-tpl="kimi_turquoise_sidebar"][data-pages="2"] .pg2 .main { --gk: .9; }
+.doc[data-tpl="kimi_turquoise_sidebar"][data-pages="1"] .pg1 .main:not(:has(> .sec:nth-of-type(4))) { --gk: 1; }
+.doc[data-tpl="kimi_turquoise_sidebar"][data-pages="1"] .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1; }
+.doc[data-tpl="kimi_turquoise_sidebar"][data-pages="1"].dense .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1; }
+.doc[data-tpl="kimi_turquoise_sidebar"][data-pages="1"].denser .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1; }
+.doc[data-tpl="kimi_turquoise_sidebar"][data-pages="1"].denser .bul li { line-height: 1.2; }
+.doc[data-tpl="kimi_turquoise_sidebar"][data-pages="1"].denser .e-p { line-height: 1.16; margin-bottom: .7mm; }
+.doc[data-tpl="kimi_turquoise_sidebar"][data-pages="1"].denser .hdr-name { font-size: 2.2em; }
+
+/* the engine clones a "（continued）" head when a section spills over:
+   keep it in ink, never in opacity (G8). */
+.doc[data-tpl="kimi_turquoise_sidebar"] .sec[data-cont] .sec-cont { opacity: 1; color: var(--muted); font-style: italic; }
+.doc[data-tpl="kimi_turquoise_sidebar"].dense .pg2 .bul li { line-height: 1.28; }
+.doc[data-tpl="kimi_turquoise_sidebar"].denser .pg2 .bul li { line-height: 1.2; }
+.doc[data-tpl="kimi_turquoise_sidebar"].denser .pg2 .e-p { line-height: 1.16; margin-bottom: .6mm; }
+.doc[data-tpl="kimi_turquoise_sidebar"].denser .pg2 .e-head { margin-bottom: .5mm; }
+.doc[data-tpl="kimi_turquoise_sidebar"].denser .pg2 .sec-t { margin-bottom: 1.4mm; }
+
+.doc[data-tpl="kimi_turquoise_sidebar"][data-pages="1"] .main { font-size: .97em; }
+.doc[data-tpl="kimi_turquoise_sidebar"][data-pages="1"] .e-head { margin-bottom: 1.1mm; }
+.doc[data-tpl="kimi_turquoise_sidebar"][data-pages="1"].dense .pg1 .bul li { line-height: 1.26; }
+.doc[data-tpl="kimi_turquoise_sidebar"][data-pages="1"].dense .pg1 .e-p { line-height: 1.2; margin-bottom: .8mm; }
+.doc[data-tpl="kimi_turquoise_sidebar"][data-pages="1"].denser .pg1 .bul li { line-height: 1.2; }
+.doc[data-tpl="kimi_turquoise_sidebar"][data-pages="1"].denser .pg1 .e-p { line-height: 1.16; margin-bottom: .6mm; }
+.doc[data-tpl="kimi_turquoise_sidebar"][data-pages="1"].denser .pg1 .sec-t { margin-bottom: 1.4mm; }
+.doc[data-tpl="kimi_turquoise_sidebar"][data-pages="1"].denser .pg1 .e-head { margin-bottom: .4mm; }

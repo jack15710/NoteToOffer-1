@@ -1,0 +1,113 @@
+{
+  "copy": {
+    "anchor_note": "恢复价 ¥29.9/月（¥89.7/季）· 新玩家期结束后生效",
+    "app_name": "PivotPath",
+    "basic_warning": "单投这份：位置停在 ~60%，之后没有变强的路径。这是今天的最优，不是你的天花板。",
+    "confidence_after": "答完这题，现在有多大把握？",
+    "confidence_before": "答这题前，你有多大把握？",
+    "deepdig_honest_note": "模型只开两次火：一次深挖你，一次解码 JD。进度条是真实的，不是动画。",
+    "deepdig_stage_titles": [
+      "正在提取简历指纹……",
+      "正在生成 5 个方向……",
+      "正在校准差距清单……",
+      "正在计算双分数与位置……",
+      "正在起草两版简历……",
+      "正在解码 JD 三层要求……"
+    ],
+    "drill_privacy_note": "本机转写 · 隐私优先 · 音频不上传",
+    "founding_badge": "新玩家优惠 ¥9.9/月 终身锁价（按季扣 ¥29.7）",
+    "gap_list_title": "差距清单",
+    "got_it_button": "搞明白了",
+    "hero_sub": "60% 的简历优化谁都能做。剩下 25%，是练出来的。",
+    "hero_title": "你的简历，只值你接得住的分数",
+    "live_note": "服务端转写 · 最准 · 方言友好",
+    "mode_jd_resume_desc": "贴上目标 JD，解码三层真实需求，定向覆盖",
+    "mode_jd_resume_title": "JD + 简历定向",
+    "mode_resume_only_desc": "没有目标 JD，对标通用候选池，找你的最优方向",
+    "mode_resume_only_title": "通用简历挖掘",
+    "position_label": "候选池位置",
+    "position_wording": "约 {n}%",
+    "score_ability_label": "能力分（实力）",
+    "score_resume_label": "简历分（纸面）",
+    "tagline": "一次深挖，日常长跑",
+    "today_position_plus": "昨天练习，今天位置 +{n}",
+    "version_a_title": "版本A · 当前接得住的最优版",
+    "version_b_hint": "接得住：正常 3 周 / 极限 1 周",
+    "version_b_title": "版本B · 85% 版（订阅后与 A 一次性同交付）",
+    "paywall_delivery": "订阅即一次性交付 A + B 两版完整简历"
+  },
+  "flow": {
+    "daily_questions_free": 3,
+    "deepdig_phases": [
+      "fingerprint",
+      "directions",
+      "gaps",
+      "scoring",
+      "draft",
+      "jd_decode"
+    ],
+    "direction_count": 5,
+    "first_batch_questions": 5,
+    "interview": {
+      "asr_channels": [
+        "device",
+        "server",
+        "text"
+      ],
+      "lengths": [
+        "mini",
+        "standard"
+      ],
+      "modes": [
+        "drill",
+        "live"
+      ],
+      "scenes": 9
+    },
+    "jd_decode_levels": [
+      "surface",
+      "real",
+      "latent"
+    ],
+    "jd_grade_colors": {
+      "gold": "unwritten",
+      "gray": "vague",
+      "green": "covered",
+      "red": "hard_gap"
+    },
+    "mode_detection": true,
+    "modes": [
+      "resume_only",
+      "jd_resume"
+    ],
+    "paywall_variant": "v10",
+    "position_start": 60,
+    "position_target": 85,
+    "probe_questions": 3,
+    "reverify_gap_threshold": 10,
+    "streak_grace_days": 1,
+    "tabs": [
+      "today",
+      "growth",
+      "resume",
+      "direction",
+      "profile"
+    ],
+    "underrated_count": 3,
+    "direction_report_legacy_blocks": false,
+    "stage_labels": {
+      "submit": "读取简历",
+      "fingerprint": "指纹提取",
+      "directions": "双评分与方向",
+      "gaps": "差距清单",
+      "scoring": "评分校准",
+      "draft": "组装简历",
+      "jd_decode": "JD 三层解码",
+      "_note": "v3.11.0 FR-B：state 端点 stages[] 的中文名单源（热更生效）",
+      "s35_cards": "修改建议生成"
+    },
+    "interview_free_daily": 3,
+    "deepdig_free_monthly": 3
+  },
+  "schema_version": "public_v3"
+}

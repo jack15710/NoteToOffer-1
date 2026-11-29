@@ -1,0 +1,9 @@
+/index.html / 301
+/privacy https://www.notetooffer.com/privacy.html 301
+/privacy.html https://www.notetooffer.com/privacy.html 301
+/terms https://www.notetooffer.com/terms.html 301
+/terms.html https://www.notetooffer.com/terms.html 301
+/zh https://www.notetooffer.com/zh/ 301
+/zh/* https://www.notetooffer.com/zh/:splat 301
+/quick-check /ats-resume-checker 301
+/quick-check/ /ats-resume-checker 301

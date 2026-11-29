@@ -1,0 +1,100 @@
+{
+ "version": "1.0",
+ "effective_date": "2026-11-23",
+ "title": "Privacy Policy",
+ "intro": "This Privacy Policy explains how NoteToOffer (\"NoteToOffer\", \"we\", \"us\", or \"our\") collects, uses, stores, and shares information when you use the NoteToOffer mobile application and related services (the \"Service\"). By using the Service, you acknowledge this Policy.",
+ "sections": [
+  {
+   "heading": "1. Scope",
+   "paragraphs": [
+    "This Policy applies to the NoteToOffer app, our API, and support communications. It does not apply to third-party websites or services that you access through links in the app."
+   ]
+  },
+  {
+   "heading": "2. Information We Collect",
+   "paragraphs": [
+    "We collect the information you provide and information generated when you use the Service."
+   ],
+   "bullets": [
+    "Account information: email address, username, password (stored only as a salted hash), email verification status, and account identifiers.",
+    "Device and session information: device identifier, app version, operating system, IP address, session and security logs, and access tokens.",
+    "Resume and profile information: resume text and files you paste or upload, work history, education, skills, contact details you choose to include, target roles, and generated resume versions.",
+    "Interview information: when you use voice interview features, audio recordings, transcripts, answers, interview questions, scores, feedback, and reports. You can avoid audio collection by using text-only interview mode where available.",
+    "Usage information: features used, actions taken, quota usage, approximate timestamps, and diagnostic or crash information.",
+    "Communications: messages you send to support and records needed to resolve your request."
+   ]
+  },
+  {
+   "heading": "3. How We Use Information",
+   "bullets": [
+    "Provide, operate, and personalize the Service, including resume review, resume generation, interview practice, and related reports.",
+    "Authenticate you, verify your email, maintain sessions, prevent fraud and abuse, and secure the Service.",
+    "Process payments and subscriptions through Apple In-App Purchase and maintain entitlement records.",
+    "Respond to support requests, send service and security notices, and comply with legal obligations.",
+    "Improve quality, reliability, and safety using aggregated or de-identified information where practicable."
+   ]
+  },
+  {
+   "heading": "4. AI Processing and Third-Party Service Providers",
+   "paragraphs": [
+    "We use service providers to operate the Service. They process information on our behalf under contractual confidentiality and data-protection obligations and are not permitted to use it for their own advertising."
+   ],
+   "bullets": [
+    "DeepSeek: large-language-model inference for resume review, resume generation, keyword assistance, and related text processing.",
+    "Anthropic (Claude): large-language-model inference for eligible plans and features, including resume review and generation.",
+    "Resend: delivery of account verification and transactional emails. We share the email address and the content needed to deliver the message.",
+    "Neon: managed PostgreSQL database hosting for account, resume, interview, and entitlement data.",
+    "Apple: In-App Purchase processing, receipt validation, and subscription management when you purchase through the App Store.",
+    "Infrastructure, logging, and security providers that help us host and protect the Service."
+   ]
+  },
+  {
+   "heading": "5. Data Retention",
+   "paragraphs": [
+    "We retain personal information for as long as needed to provide the Service, comply with law, resolve disputes, and enforce agreements."
+   ],
+   "bullets": [
+    "Account, resume, and interview data are retained until you delete your account or ask us to delete the data.",
+    "When you delete your account, active account data is removed from the production service. Encrypted backups are purged within 30 days, subject to legal retention requirements.",
+    "Security, billing, and diagnostic logs may be retained for a limited period (generally up to 90 days) unless a longer period is required for an investigation or by law.",
+    "Aggregated or de-identified information that cannot reasonably identify you may be retained."
+   ]
+  },
+  {
+   "heading": "6. Your Rights and Choices",
+   "paragraphs": [
+    "Depending on where you live, you may have rights to access, correct, export, delete, restrict, or object to processing of your personal information, and to withdraw consent where processing is based on consent."
+   ],
+   "bullets": [
+    "Export: in the app, open Me → Data & Privacy → Export all data. The export includes your resume versions and the original text of your notes.",
+    "Delete: in the app, open Me → Data & Privacy → Delete account. You may export your data first. Deleting your account removes your account, resume versions, notes, interview recordings and transcripts, and related profile data from the production service; backups are purged within 30 days.",
+    "Access or correction: use the app settings or contact us.",
+    "Complaints: you may contact us or your local data-protection authority."
+   ]
+  },
+  {
+   "heading": "7. Children's Privacy",
+   "paragraphs": [
+    "The Service is intended for users who are at least 13 years old. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has provided information, contact us and we will take reasonable steps to delete it."
+   ]
+  },
+  {
+   "heading": "8. Security and International Transfers",
+   "paragraphs": [
+    "We use administrative, technical, and organizational safeguards designed to protect information, including encryption in transit, access controls, and hashed credentials. No method of transmission or storage is completely secure. Information may be processed in countries other than your own; we take steps designed to provide appropriate safeguards for cross-border transfers."
+   ]
+  },
+  {
+   "heading": "9. Changes to This Policy",
+   "paragraphs": [
+    "We may update this Policy from time to time. The version and effective date at the top of this page identify the current version. If changes are material, we will provide notice in the app or by email where required by law."
+   ]
+  },
+  {
+   "heading": "10. Contact Us",
+   "paragraphs": [
+    "For privacy questions, data requests, or concerns, contact us at support@notetooffer.com. We will respond within the time required by applicable law."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const B='http://127.0.0.1:18090', T='testtok';
+const br=await chromium.launch({channel:'chrome',headless:true});
+const ctx=await br.newContext({viewport:{width:900,height:600},extraHTTPHeaders:{Authorization:'Bearer '+T}});
+const p=await ctx.newPage();
+const resp=await p.goto(B+'/admin/platform/flow/stream?slot=S11',{waitUntil:'domcontentloaded', timeout:30000}).catch(e=>null);
+const ct = resp ? resp.headers()['content-type'] : '(no resp)';
+await p.waitForTimeout(2500);
+const txt = await p.evaluate(()=>document.body.innerText).catch(()=> '');
+console.log('content-type:', ct);
+console.log('body head:', JSON.stringify(txt.slice(0,160)));
+console.log('readable-cn:', /缺少密钥|供应商|模型/.test(txt), '| mojibake:', /[ÃÂåäæç]/.test(txt));
+await br.close();

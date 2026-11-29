@@ -1,0 +1,914 @@
+{
+  "asr": {
+    "providers": {
+      "azure": {
+        "cost_yuan_per_hour": 5.2,
+        "key": "",
+        "key_env": "AZURE_SPEECH_KEY",
+        "language": "zh-CN",
+        "region": "eastasia"
+      },
+      "tencent": {
+        "cost_yuan_per_hour": 4.5,
+        "engine": "16k_zh_bigmodel",
+        "region": "",
+        "secret_id": "",
+        "secret_key": "",
+        "secret_key_env": "TENCENT_SECRET_KEY"
+      }
+    },
+    "supplier": ""
+  },
+  "campaign": {
+    "calendar_days": 14,
+    "counterask_count": 12,
+    "founding_price_num": 29,
+    "research_cards": 4,
+    "standard_price_num": 49
+  },
+  "deepdig": {
+    "direction_count": 5,
+    "first_batch_questions": 5,
+    "free_monthly": 1,
+    "intent_max_chars": 200,
+    "jd_max_chars": 8000,
+    "jd_min_chars": 50,
+    "probe_questions": 3,
+    "resume_max_chars": 20000,
+    "resume_min_chars": 30,
+    "underrated_count": 3,
+    "progress_weights": {
+      "submit": 10,
+      "fingerprint": 15,
+      "directions": 45,
+      "gaps": 8,
+      "draft": 15,
+      "scoring": 7,
+      "jd_decode": 17,
+      "_note": "v3.11.0 FR-B 等待页真实进度 + v5.0 s35_cards 段二权重段（纯加法；resume_only/jd_resume 运行时归一化）。后台热更。",
+      "s35_cards": 10
+    },
+    "progress_chars": {
+      "s11": 0,
+      "s12": 0,
+      "_note": "0=自动：llm_calls 历史中位 tokens_out×4 → 冷启动缺省 S11=12000/S12=4000（v3.11.0 FR-B）"
+    },
+    "roundtable": {},
+    "capture": {
+      "capture_enabled": true,
+      "organize_daily_limit": 40,
+      "radar_enabled": false,
+      "digest_enabled": false
+    }
+  },
+  "flags": {
+    "campaign_module": true,
+    "deepdig_module": true,
+    "dev_tools": true,
+    "growth_module": true,
+    "interview_module": true,
+    "payment_mock": true
+  },
+  "growth": {
+    "confidence_close": 70,
+    "confidence_ema": 0.3,
+    "daily_batch_size": 3,
+    "daily_questions_free": 3,
+    "gap_close_to_reverify": 3,
+    "position_cap": 85,
+    "position_step": 1,
+    "streak_grace_days": 1
+  },
+  "industry": {
+    "auto_approve": false,
+    "benchmark": {
+      "ability": 57.5,
+      "resume": 61.5,
+      "sample": "近 90 天主动求职者抽样 N=4820（口径：深挖双评分均值）"
+    },
+    "carousel_count": 3,
+    "daily_refresh": true,
+    "digest_slot": "S25",
+    "events": [
+      {
+        "at": "2026-10-27",
+        "company": "Meta",
+        "direction": "Infra / 后端",
+        "kind": "hiring",
+        "note": "数据中心与 ranking 组集中开放，L3-L4 为主",
+        "number_label": "扩招 23%"
+      },
+      {
+        "at": "2026-10-24",
+        "company": "字节跳动",
+        "direction": "推荐算法",
+        "kind": "hiring",
+        "note": "抖音电商推荐持续补人，社招/校招同开",
+        "number_label": "新增 400+ HC"
+      },
+      {
+        "at": "2026-10-22",
+        "company": "X",
+        "direction": "客户端 / 前端",
+        "kind": "layoff",
+        "note": "广告前端收缩；基建组不受影响",
+        "number_label": "裁员约 600"
+      },
+      {
+        "at": "2026-10-18",
+        "company": "美团",
+        "direction": "到店 / 履约",
+        "kind": "layoff",
+        "note": "到店业务合并岗位重排，技术线转岗优先",
+        "number_label": "优化 5%"
+      },
+      {
+        "at": "2026-10-16",
+        "company": "Amazon",
+        "direction": "SDE 全线",
+        "kind": "hiring",
+        "note": "AWS + 零售双线重启招聘，返回岗位多于新坑",
+        "number_label": "回流招聘"
+      }
+    ],
+    "max_events": 8,
+    "refresh_hour": 8
+  },
+  "interview": {
+    "default_persona": "gentle",
+    "default_tone": "亲和",
+    "default_difficulty": 0.5,
+    "report_reference_answers": true,
+    "report_ability_advice": true,
+    "idle_prompt_seconds": 20,
+    "idle_abandon_seconds": 20,
+    "tts": {
+      "voice": "tongtong",
+      "speed": 0.77,
+      "cache_enabled": true,
+      "voice_en": "en-US-AriaNeural"
+    },
+    "asr_chunk_seconds": 28,
+    "drill_daily_free": 50,
+    "free_daily": 3,
+    "live_quota_pro": 0,
+    "live_quota_std": 0,
+    "max_sessions": 50,
+    "profiles": {
+      "mini": {
+        "duration_sec": 300,
+        "max_followups_per_question": 1,
+        "question_count": 4
+      },
+      "sprint": {
+        "duration_sec": 1800,
+        "max_followups_per_question": 2,
+        "question_count": 6
+      },
+      "standard": {
+        "duration_sec": 2400,
+        "max_followups_per_question": 2,
+        "question_count": 10
+      }
+    },
+    "report_free_fields": [
+      "verdict",
+      "score",
+      "summary"
+    ],
+    "session_max_minutes": 40,
+    "sprint": {
+      "max_minutes": 30,
+      "question_count": 6,
+      "report_model_tier": "flagship",
+      "sessions_per_pack": 1
+    },
+    "vad": {
+      "wait_nudge_ms": 15000,
+      "wait_confirm_ms": 25000,
+      "wait_force_end_ms": 35000,
+      "wait_confirm_timeout_ms": 10000,
+      "wait_max_continue": 2,
+      "answer_end_ms": 6000,
+      "asr_extend_max": 2,
+      "asr_extend_ms": 1500,
+      "min_answer_ms": 1500,
+      "max_answer_sec": 120,
+      "silence_ms": 6000,
+      "nudge_start_ms": 15000,
+      "first_round_ms": 6000
+    },
+    "finish_phrases_zh": [
+      "我讲完了",
+      "我说完了",
+      "讲完了",
+      "说完了",
+      "就这些"
+    ],
+    "finish_phrases_en": [
+      "that's all",
+      "that is all",
+      "I'm done",
+      "that's it",
+      "that's everything"
+    ],
+    "finish_phrase_hold_ms": 2000,
+    "preflight_timeout_ms": 3000,
+    "submit_timeout_ms": 10000,
+    "submit_max_failures": 2
+  },
+  "model": {
+    "backoff_seconds": [
+      20,
+      45,
+      60
+    ],
+    "cache": {
+      "explicit_ttl_minutes": 30,
+      "min_prefix_tokens": 1024,
+      "mode": "auto"
+    },
+    "llm_log": {
+      "enabled": true,
+      "keep_days": 14,
+      "keep_files": 200
+    },
+    "max_output_tokens": {
+      "default": 8000,
+      "s11": 24000,
+      "s12": 8000,
+      "s13": 2000,
+      "s14": 4000,
+      "s15": 2000,
+      "s16": 4000,
+      "s17": 3000,
+      "s18": 2000,
+      "s19": 4000,
+      "s20": 3000,
+      "s21": 1000,
+      "s22": 8000,
+      "s23": 3000,
+      "s24": 1000,
+      "s30": 24000,
+      "s31": 8000,
+      "s32": 8000,
+      "s27": 12000,
+      "s25": 4000,
+      "s26": 8000,
+      "s33": 4000,
+      "s35": 12000
+    },
+    "pricing": [
+      {
+        "cache_hit_yuan_per_m": 0.16,
+        "in_yuan_per_m": 0.8,
+        "model": "doubao-seed-1-6",
+        "out_yuan_per_m": 2,
+        "provider": "ark"
+      },
+      {
+        "cache_hit_yuan_per_m": 0.1,
+        "in_yuan_per_m": 1,
+        "model": "deepseek-chat",
+        "out_yuan_per_m": 3,
+        "provider": "deepseek"
+      },
+      {
+        "cache_hit_yuan_per_m": 0.2,
+        "in_yuan_per_m": 0.8,
+        "model": "qwen-plus",
+        "out_yuan_per_m": 2,
+        "provider": "dashscope"
+      }
+    ],
+    "providers": {
+      "ark": {
+        "api_key": "",
+        "api_key_env": "ARK_API_KEY",
+        "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+        "cache_mode": "auto"
+      },
+      "azure_openai": {
+        "api_key": "",
+        "api_key_env": "AZURE_OPENAI_API_KEY",
+        "base_url": "",
+        "cache_mode": "auto"
+      },
+      "dashscope": {
+        "api_key": "",
+        "api_key_env": "DASHSCOPE_API_KEY",
+        "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "cache_mode": "auto"
+      },
+      "deepseek": {
+        "api_key": "",
+        "api_key_env": "DEEPSEEK_API_KEY",
+        "base_url": "https://api.deepseek.com/v1",
+        "cache_mode": "auto"
+      },
+      "zhipu": {
+        "api_key": "",
+        "api_key_env": "ZHIPU_API_KEY",
+        "base_url": "https://open.bigmodel.cn/api/paas/v4",
+        "cache_mode": "auto"
+      },
+      "openai": {
+        "base_url": "https://api.openai.com/v1",
+        "api_key": "",
+        "api_key_env": "OPENAI_API_KEY"
+      }
+    },
+    "repair_max": 2,
+    "temperature": 0.3
+  },
+  "model_registry": {
+    "models": [
+      {
+        "created_at": "2026-11-01T05:47:17Z",
+        "disabled": false,
+        "display_name": "GLM-5.3",
+        "id": "zhipu-glm-5-3",
+        "kind": "llm",
+        "model": "glm-5.3",
+        "note": "出厂已接真实智谱 Key（可后台「模型库→编辑」更换/移除）",
+        "params": {
+          "max_tokens": 0,
+          "temperature": 0,
+          "reasoning_effort": "low"
+        },
+        "pricing": {
+          "asr_yuan_per_hour": 0,
+          "cache_hit_yuan_per_m": 2,
+          "in_yuan_per_m": 8,
+          "out_yuan_per_m": 28,
+          "tts_yuan_per_kilo_chars": 0
+        },
+        "provider": "zhipu",
+        "system": false,
+        "endpoint": {
+          "base_url": "https://open.bigmodel.cn/api/paas/v4",
+          "api_key": ""
+        }
+      },
+      {
+        "created_at": "2026-11-01T05:47:17Z",
+        "disabled": false,
+        "display_name": "GLM-5.3-Flash",
+        "id": "zhipu-glm-5-3-flash",
+        "kind": "llm",
+        "model": "glm-5.3-flash",
+        "note": "智谱多模态轻旗舰（1M 上下文，价格 1/40 旗舰）；建议用于评估轮/行业日更等 flash 档节点；v4.2 出厂已接真实智谱 Key（S33 投递预演 flash 快档绑定）",
+        "params": {
+          "max_tokens": 0,
+          "temperature": 0,
+          "reasoning_effort": "low"
+        },
+        "pricing": {
+          "asr_yuan_per_hour": 0,
+          "cache_hit_yuan_per_m": 0.23,
+          "in_yuan_per_m": 0.8,
+          "out_yuan_per_m": 2.8,
+          "tts_yuan_per_kilo_chars": 0
+        },
+        "provider": "zhipu",
+        "system": false,
+        "endpoint": {
+          "base_url": "https://open.bigmodel.cn/api/paas/v4",
+          "api_key": ""
+        }
+      },
+      {
+        "created_at": "2026-11-01T05:47:17Z",
+        "disabled": false,
+        "display_name": "豆包 doubao-seed-1-6",
+        "id": "ark-doubao-seed-1-6",
+        "kind": "llm",
+        "model": "doubao-seed-1-6",
+        "note": "火山方舟；支持显式上下文缓存（context/create）",
+        "params": {
+          "max_tokens": 0,
+          "temperature": 0
+        },
+        "pricing": {
+          "asr_yuan_per_hour": 0,
+          "cache_hit_yuan_per_m": 0.16,
+          "in_yuan_per_m": 0.8,
+          "out_yuan_per_m": 2,
+          "tts_yuan_per_kilo_chars": 0
+        },
+        "provider": "ark",
+        "system": false
+      },
+      {
+        "created_at": "2026-11-01T05:47:17Z",
+        "disabled": false,
+        "display_name": "DeepSeek Chat",
+        "id": "deepseek-chat",
+        "kind": "llm",
+        "model": "deepseek-chat",
+        "note": "DeepSeek 官方 API；隐式前缀缓存自动命中",
+        "params": {
+          "max_tokens": 0,
+          "temperature": 0
+        },
+        "pricing": {
+          "asr_yuan_per_hour": 0,
+          "cache_hit_yuan_per_m": 0.1,
+          "in_yuan_per_m": 1,
+          "out_yuan_per_m": 3,
+          "tts_yuan_per_kilo_chars": 0
+        },
+        "provider": "deepseek",
+        "system": false,
+        "endpoint": {
+          "api_key": "",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "base_url": "https://api.deepseek.com/v1"
+        }
+      },
+      {
+        "created_at": "2026-11-01T05:47:17Z",
+        "disabled": false,
+        "display_name": "Qwen Plus",
+        "id": "dashscope-qwen-plus",
+        "kind": "llm",
+        "model": "qwen-plus",
+        "note": "阿里百炼 OpenAI 兼容模式",
+        "params": {
+          "max_tokens": 0,
+          "temperature": 0
+        },
+        "pricing": {
+          "asr_yuan_per_hour": 0,
+          "cache_hit_yuan_per_m": 0.2,
+          "in_yuan_per_m": 0.8,
+          "out_yuan_per_m": 2,
+          "tts_yuan_per_kilo_chars": 0
+        },
+        "provider": "dashscope",
+        "system": false
+      },
+      {
+        "id": "openai-gpt-6-astra",
+        "created_at": "2026-11-03T00:00:00Z",
+        "display_name": "GPT-6 Astra",
+        "kind": "llm",
+        "provider": "openai",
+        "model": "gpt-6-astra",
+        "endpoint": {},
+        "params": {
+          "temperature": 0,
+          "max_tokens": 0
+        },
+        "pricing": {
+          "in_yuan_per_m": 71,
+          "out_yuan_per_m": 355,
+          "cache_hit_yuan_per_m": 7.1
+        },
+        "system": false,
+        "disabled": false,
+        "note": "OpenAI 旗舰（$10/$50；缓存输入 $1）；重型生成与最终报告档"
+      },
+      {
+        "id": "openai-gpt-5-6-sol",
+        "created_at": "2026-11-03T00:00:00Z",
+        "display_name": "GPT-5.6 Sol",
+        "kind": "llm",
+        "provider": "openai",
+        "model": "gpt-5.6-sol",
+        "endpoint": {},
+        "params": {
+          "temperature": 0,
+          "max_tokens": 0
+        },
+        "pricing": {
+          "in_yuan_per_m": 35.5,
+          "out_yuan_per_m": 213,
+          "cache_hit_yuan_per_m": 3.55
+        },
+        "system": false,
+        "disabled": false,
+        "note": "高质量长文档档（$5/$30；缓存输入 $0.5）"
+      },
+      {
+        "id": "openai-gpt-5-6-terra",
+        "created_at": "2026-11-03T00:00:00Z",
+        "display_name": "GPT-5.6 Terra",
+        "kind": "llm",
+        "provider": "openai",
+        "model": "gpt-5.6-terra",
+        "endpoint": {},
+        "params": {
+          "temperature": 0,
+          "max_tokens": 0
+        },
+        "pricing": {
+          "in_yuan_per_m": 14.2,
+          "out_yuan_per_m": 85.2,
+          "cache_hit_yuan_per_m": 1.42
+        },
+        "system": false,
+        "disabled": false,
+        "note": "拍板主力：深挖主单 / 面试场后报告（$2/$12；缓存输入 $0.2）"
+      },
+      {
+        "id": "openai-gpt-5-6-luna",
+        "created_at": "2026-11-03T00:00:00Z",
+        "display_name": "GPT-5.6 Luna",
+        "kind": "llm",
+        "provider": "openai",
+        "model": "gpt-5.6-luna",
+        "endpoint": {},
+        "params": {
+          "temperature": 0,
+          "max_tokens": 0
+        },
+        "pricing": {
+          "in_yuan_per_m": 1.42,
+          "out_yuan_per_m": 8.52,
+          "cache_hit_yuan_per_m": 0.14
+        },
+        "system": false,
+        "disabled": false,
+        "note": "拍板主力：判定 / 校准 / 面试实时轮次（$0.20/$1.20；缓存输入 $0.02）；绑定实时轮次时可按需设 reasoning_effort=low"
+      },
+      {
+        "id": "azure-openai-gpt-5-6-terra",
+        "created_at": "2026-11-17T00:00:00Z",
+        "display_name": "Azure OpenAI GPT-5.6 Terra",
+        "kind": "llm",
+        "provider": "azure_openai",
+        "model": "gpt-5.6-terra",
+        "endpoint": {},
+        "params": {
+          "temperature": 0,
+          "max_tokens": 0
+        },
+        "pricing": {
+          "in_yuan_per_m": 14.2,
+          "out_yuan_per_m": 85.2,
+          "cache_hit_yuan_per_m": 1.42
+        },
+        "system": false,
+        "disabled": false,
+        "note": "Azure OpenAI（api-key 头，不是 Bearer）；model=Azure 部署名（部署时可自定义）；endpoint=AZURE_OPENAI_ENDPOINT；api-version 默认 2024-10-21"
+      },
+      {
+        "created_at": "2026-11-01T05:47:17Z",
+        "disabled": false,
+        "display_name": "端侧识别（App 本地）",
+        "id": "asr-client",
+        "kind": "asr",
+        "model": "",
+        "note": "iOS SFSpeechRecognizer（zh-CN）本地转写，零云成本——日常免费陪练的默认形态",
+        "params": {
+          "max_tokens": 0,
+          "temperature": 0
+        },
+        "pricing": {
+          "asr_yuan_per_hour": 0,
+          "cache_hit_yuan_per_m": 0,
+          "in_yuan_per_m": 0,
+          "out_yuan_per_m": 0,
+          "tts_yuan_per_kilo_chars": 0
+        },
+        "provider": "client_side",
+        "system": true
+      },
+      {
+        "created_at": "2026-11-01T05:47:17Z",
+        "disabled": false,
+        "display_name": "腾讯云 16k_zh_bigmodel",
+        "id": "asr-tencent",
+        "kind": "asr",
+        "model": "16k_zh_bigmodel",
+        "note": "腾讯云录音文件识别；冲刺包云端声学实测主轨",
+        "params": {
+          "max_tokens": 0,
+          "temperature": 0
+        },
+        "pricing": {
+          "asr_yuan_per_hour": 4.5,
+          "cache_hit_yuan_per_m": 0,
+          "in_yuan_per_m": 0,
+          "out_yuan_per_m": 0,
+          "tts_yuan_per_kilo_chars": 0
+        },
+        "provider": "tencent",
+        "system": false
+      },
+      {
+        "created_at": "2026-11-01T05:47:17Z",
+        "disabled": false,
+        "display_name": "Azure zh-CN",
+        "id": "asr-azure",
+        "kind": "asr",
+        "model": "zh-CN",
+        "note": "Azure Speech（eastasia）",
+        "params": {
+          "max_tokens": 0,
+          "temperature": 0
+        },
+        "pricing": {
+          "asr_yuan_per_hour": 5.2,
+          "cache_hit_yuan_per_m": 0,
+          "in_yuan_per_m": 0,
+          "out_yuan_per_m": 0,
+          "tts_yuan_per_kilo_chars": 0
+        },
+        "provider": "azure",
+        "system": false
+      },
+      {
+        "created_at": "2026-11-01T05:47:17Z",
+        "disabled": false,
+        "display_name": "端侧合成（App 本地）",
+        "id": "tts-client",
+        "kind": "tts",
+        "model": "",
+        "note": "iOS AVSpeechSynthesizer 本地合成题目播报，零云成本——服务端不下发音频",
+        "params": {
+          "max_tokens": 0,
+          "temperature": 0
+        },
+        "pricing": {
+          "asr_yuan_per_hour": 0,
+          "cache_hit_yuan_per_m": 0,
+          "in_yuan_per_m": 0,
+          "out_yuan_per_m": 0,
+          "tts_yuan_per_kilo_chars": 0
+        },
+        "provider": "client_side",
+        "system": true
+      },
+      {
+        "created_at": "2026-11-01T05:47:17Z",
+        "disabled": false,
+        "display_name": "字节火山 bigtts",
+        "id": "tts-bytedance",
+        "kind": "tts",
+        "model": "zh_female_cancan_mars_bigtts",
+        "note": "字节火山集群 volcano_tts",
+        "params": {
+          "max_tokens": 0,
+          "temperature": 0
+        },
+        "pricing": {
+          "asr_yuan_per_hour": 0,
+          "cache_hit_yuan_per_m": 0,
+          "in_yuan_per_m": 0,
+          "out_yuan_per_m": 0,
+          "tts_yuan_per_kilo_chars": 0.3
+        },
+        "provider": "bytedance",
+        "system": false
+      },
+      {
+        "created_at": "2026-11-01T05:47:17Z",
+        "disabled": false,
+        "display_name": "阿里 CosyVoice v2",
+        "id": "tts-aliyun",
+        "kind": "tts",
+        "model": "cosyvoice-v2",
+        "note": "阿里百炼 cosyvoice",
+        "params": {
+          "max_tokens": 0,
+          "temperature": 0
+        },
+        "pricing": {
+          "asr_yuan_per_hour": 0,
+          "cache_hit_yuan_per_m": 0,
+          "in_yuan_per_m": 0,
+          "out_yuan_per_m": 0,
+          "tts_yuan_per_kilo_chars": 0.3
+        },
+        "provider": "aliyun",
+        "system": false
+      },
+      {
+        "created_at": "2026-11-01T05:47:17Z",
+        "disabled": false,
+        "display_name": "Azure 神经语音",
+        "id": "tts-azure",
+        "kind": "tts",
+        "model": "zh-CN-XiaoxiaoNeural",
+        "note": "Azure 晓晓（eastasia）",
+        "params": {
+          "max_tokens": 0,
+          "temperature": 0
+        },
+        "pricing": {
+          "asr_yuan_per_hour": 0,
+          "cache_hit_yuan_per_m": 0,
+          "in_yuan_per_m": 0,
+          "out_yuan_per_m": 0,
+          "tts_yuan_per_kilo_chars": 0.25
+        },
+        "provider": "azure",
+        "system": false
+      }
+    ]
+  },
+  "pricing": {
+    "note": "v12 定价（钱途主线）：付费墙单档——新玩家优惠 ¥9.9/月 终身锁价，按季度扣费（¥29.7/季）；恢复价 ¥29.9/月（¥89.7/季，锚点）。首次付费一次性全量交付两版简历（接得住版A + 高级版B），不再分档。免费层保留体验额。作战包独立保留。支付通道：mock 购买解锁保留（payment_mock，真实 IAP 接入前唯一通道；仅购买域）。大模型调用 mock 与降级链路已于 v3.9.13 全部移除。",
+    "table": [
+      {
+        "id": "anchor_pro_quarterly",
+        "includes": "恢复价 ¥29.9/月（按季度扣 ¥89.7）——新玩家期结束后的标准价，锚点条目仅作原价对照，不可购买",
+        "kind": "subscription",
+        "market": "CN",
+        "name": "Pro 标准价（锚点，不售卖）",
+        "note": "锚点价不可购买",
+        "period": "quarterly",
+        "price": "¥89.7",
+        "price_num": 89.7,
+        "tier": "anchor"
+      },
+      {
+        "id": "pro_quarterly",
+        "includes": "两版简历一次性全交付（接得住版A + 高级版B）+ 无限刷题 + 证据分析 + 成长分析（含能力分与薪资档位重验） + 全真LIVE无限；自动续订，随时取消",
+        "kind": "subscription",
+        "market": "CN",
+        "name": "Pro（季度订阅 · 新玩家终身价）",
+        "note": "新玩家优惠：¥9.9/月 终身锁价 · 按季度扣费 · 首次付费即刻解锁简历双版本",
+        "period": "quarterly",
+        "price": "¥29.7",
+        "price_num": 29.7,
+        "tier": "pro"
+      },
+      {
+        "id": "campaign",
+        "includes": "调研卡×4+面试官画像+14天备战日历+谈判要点+反问清单12问+JD解码档案",
+        "kind": "one_off",
+        "market": "CN",
+        "name": "作战包",
+        "price": "¥29",
+        "price_num": 29,
+        "tier": "campaign"
+      },
+      {
+        "id": "sprint_pack",
+        "includes": "云端声学实测一场：腾讯云/Azure 双轨转写 + 旗舰模型深评——不只评好听，还测你说话方式",
+        "kind": "one_off",
+        "market": "CN",
+        "name": "高品质冲刺包",
+        "note": "日常陪练端侧零成本畅练；冲刺包为唯一走后台处理的语音场",
+        "price": "¥9.9",
+        "price_num": 9.9,
+        "tier": "sprint"
+      },
+      {
+        "id": "interview_pack",
+        "name": "面试包 · 5 场",
+        "kind": "one_off",
+        "market": "CN",
+        "price": "$9.99",
+        "price_num": 9.99,
+        "tier": "pack",
+        "includes": "5 场完整模拟面试（单席位/场次制，含追问与终评诊断）",
+        "note": "一次购买，5 场额度；用完可复购"
+      },
+      {
+        "id": "student_season",
+        "name": "学生投递季通行证",
+        "kind": "subscription",
+        "period": "quarterly",
+        "market": "US",
+        "price": "$14.99",
+        "price_num": 14.99,
+        "tier": "student",
+        "includes": "90 天：AI 教练 60 次、方向 3 次、简历无限导出（含 DOCX）、20 套模板、模拟面试 6 场、课程建议无限",
+        "note": "学生版主推；价格与额度由配置中心下发（student.season.*）"
+      },
+      {
+        "id": "student_annual",
+        "name": "学生年卡",
+        "kind": "subscription",
+        "period": "yearly",
+        "market": "US",
+        "price": "$29.99",
+        "price_num": 29.99,
+        "tier": "student",
+        "includes": "一年：AI 教练 150 次、方向 6 次、简历无限导出、20 套模板、模拟面试 12 场",
+        "note": "长期用户；grandfathering 见配置中心"
+      },
+      {
+        "id": "student_interview_pack",
+        "name": "面试包 · 5 场（学生）",
+        "kind": "one_off",
+        "market": "US",
+        "price": "$9.99",
+        "price_num": 9.99,
+        "tier": "pack",
+        "includes": "5 场学生模拟面试（行为面/项目深挖），含报告与 2–3 个 next actions",
+        "note": "只练面试的低门槛加购；配额 interview_pack.size"
+      }
+    ]
+  },
+  "quotas": {
+    "greet_daily_free": 5
+  },
+  "salary": {
+    "bands": [
+      {
+        "band": "P1",
+        "label": "入门执行",
+        "min_ability": 0,
+        "range": "6-9K"
+      },
+      {
+        "band": "P2",
+        "label": "独立负责",
+        "min_ability": 45,
+        "range": "9-14K"
+      },
+      {
+        "band": "P3",
+        "label": "独当一面",
+        "min_ability": 58,
+        "range": "14-20K"
+      },
+      {
+        "band": "P4",
+        "label": "带队攻坚",
+        "min_ability": 72,
+        "range": "20-28K"
+      },
+      {
+        "band": "P5",
+        "label": "方向操盘",
+        "min_ability": 86,
+        "range": "28-40K"
+      }
+    ],
+    "note": "钱途档位（可感知主线）：档位由能力分确定性换算，模型不拍数字——补齐差距清单 → 能力分上涨 → 档位上移。口径：一线/新一线混合、3-5 年经验市场锚点；素材注明城市时，方向卡的 salary_estimate 按城市口径给区间。",
+    "deprecated": true
+  },
+  "score": {
+    "smoothing": {
+      "enabled": true,
+      "prior_c": 65,
+      "prior_m": 2,
+      "note": "v3.13.0 FR-A 分数贝叶斯平滑：display = C + (raw-C)·n/(n+m)；100 为渐近线（有限证据永达不到）；DB 全存 raw，出分口统一平滑。enabled=false = 一键回滚直出 raw（kill-switch）。"
+    }
+  },
+  "schema_version": "server_v3",
+  "trace": {
+    "keep": 200,
+    "max_chars": 400
+  },
+  "tts": {
+    "providers": {
+      "aliyun": {
+        "api_key": "",
+        "api_key_env": "DASHSCOPE_API_KEY",
+        "cost_yuan_per_kilo_chars": 0.3,
+        "output_format": "wav",
+        "voice": "cosyvoice-v2"
+      },
+      "azure": {
+        "cost_yuan_per_kilo_chars": 0.25,
+        "key": "",
+        "key_env": "AZURE_SPEECH_KEY",
+        "output_format": "riff-16khz-16bit-mono-pcm-wav",
+        "region": "eastasia",
+        "voice": "zh-CN-XiaoxiaoNeural"
+      },
+      "bytedance": {
+        "api_key": "",
+        "api_key_env": "BYTEDANCE_TTS_TOKEN",
+        "app_id": "",
+        "cluster": "volcano_tts",
+        "cost_yuan_per_kilo_chars": 0.3,
+        "output_format": "wav",
+        "voice": "zh_female_cancan_mars_bigtts"
+      }
+    },
+    "supplier": ""
+  },
+  "workflow": {
+    "defaults": {
+      "llm": "deepseek-chat"
+    },
+    "nodes": {
+      "s33": {
+        "model_id": "deepseek-chat"
+      },
+      "s34": {
+        "model_id": "deepseek-chat"
+      }
+    }
+  },
+  "input_limits": {
+    "resume_max_chars": 3000,
+    "jd_max_chars": 300,
+    "answer_max_chars": 500,
+    "generic_max_chars": 200,
+    "body_max_bytes": 65536,
+    "audio_body_max_bytes": 33554432,
+    "admin_body_max_bytes": 8388608
+  },
+  "assets": {
+    "daily_run_limit": 20
+  }
+}

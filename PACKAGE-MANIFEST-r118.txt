@@ -1,0 +1,121 @@
+# PACKAGE-MANIFEST r118 — 打印模板 v3（北美 Letter 控页）+ ATS 迁移 Letter
+
+- 基线：`v7.1-r117` + 打印侧栏 v2 wip
+- 版本：`v7.1-r118`
+- 日期：2026-11-27
+- 主题：**打印版从"浏览器自由分页"改成"引擎控页"；全产品对齐北美（Letter / 英文优先 / LinkedIn 必填）**
+
+---
+
+## 1. 本轮做了什么
+
+### 1.1 打印版：引擎控页（核心）
+
+新增 `server/internal/resumeexport/printdom.go`（约 2400 行）：canonical DOM + 1–2 页装箱 + 密度阶梯 + 技能归一化。
+
+- `target_pages`（系统按 P1 的 `length_guidance` 给定，1 或 2）决定页数：**绝不多出页**
+- 每页固定 Letter/A4 尺寸 + `overflow:hidden` + `break-after:page`；最后一页 `break-after:auto`
+- 侧栏只出现在 `slots.rail.page` 指定的页 → **从结构上消灭"第 2 页跨页深色块"**
+- 页脚只保留 `Page X of Y` / `第 X 页 / 共 Y 页`，**无品牌字样**
+- 续页头 `Name · Title`（8.4pt `#8C8C8F`，距顶 12mm，下 0.5pt 线），只在 2 页模式
+- 1 页模式：无续页头、无页码、无窄色条
+- 章节标题编号 `<span class="sec-n">01</span>` 由引擎给，模板可隐藏
+- 模板 CSS/JSON **运行时热加载** `onekey/config/print-templates/<id>.{css,json}`，改完刷新即生效
+- 模板缺失 → 自动回落旧渲染器（迁移期 20 套都不挂）
+
+前端均衡器 `design/balancer.js`（约 210 行，内联进 HTML）：
+- 真实测量后**整条搬移**（不拆条目）、**章节拆分**（越界条目搬到 p2 承接节，标题标 `(continued)`）
+- p1 欠填时回填（必要时在 p1 新建承接节）
+- 溢出时逐级加 `.dense` / `.denser`
+- `--fill` 二分求最大不越界的留白拉伸（两页都做）
+
+### 1.2 20 套模板：11 套达标上线，9 套留 r119
+
+| 族 | 已上线 | 留 `_wip/` |
+|---|---|---|
+| executive | The Rail / Burgundy Ledger / Board Brief / Navy & Copper | — |
+| swiss | Swiss Grid / Atlas / Warm Gray / Indigo | — |
+| editorial | Editorial / Bookman / Navy Serif | Plum Band |
+| tech | — | Signal / Teal Stack / Coral Rules / Rose Block |
+| academic | — | Chronology / Turquoise / Amber / Brown & Gold |
+
+未达标的 9 个 id 自动回落旧渲染器，**产品仍有 20 个可用模板，无坏模板**。
+验收截图：`qa-evidence-r118/`（含旧版 v2 对照）。
+
+### 1.3 ATS 版迁移 Letter（北美必备）
+
+- `pdfdoc` 页面尺寸 A4 → **Letter 612×792pt**；真实数据仍 2 页
+- **排版密度自适应重做**（内容变多时按顺序收：先板块间距 → 再行距 → 最后字号）：
+  - 正文字号 9.8 → **10.0pt**（达标北美 10–12pt）
+  - 行距下限 1.38 → **1.08**（实测落点：英文 **1.27**、中文 **1.42**）
+  - 边距下限 50 → **36pt（0.5in）**：再小会撞打印机不可打印区
+  - **上下边距解耦并固定收紧**：`MarginTop/MarginBottom` 原来完全不随自适应走（t01 写死 54pt），
+    现在固定收到 **32pt（≈11.3mm，高于打印机 0.25in 不可打印区）**：
+    第 1 页顶空白 **20.2 → 12.4mm**、第 2 页顶 **16.4 → 8.7mm**、底部 **8.5mm**
+  - **搜索顺序改为"先内部、后边距"**：段距 → 行距 → 字号 → 最后才动左右边距。
+    实测英文/中文都在**左右边距 52pt 未收**的情况下就装进了两页（原先会先把边距压到 36pt）
+  - **章节标题前后留白改为随 `GapFactor` 缩放**（原来写死 9pt/10pt，所以"板块之间的大片空白"压不下去）；地板 10pt/6pt 保住层级
+  - 实测：英文 624 词 **10.0pt / 1.27 / 2 页**（原先 9.4pt 还要 3 页）；中文 **10.0pt / 1.42 / 2 页**
+  - 结论：**不再需要靠"砍内容"换字号**，内容多时自动变密
+- 修 3 个英文相关 bug：
+  1. 粗体标签用 Helvetica AFM 真宽（`Commercialisation` 会压到后面正文）
+  2. 英文标签全角冒号 → 半角 `: `
+  3. 标签/页脚里独有的汉字未进字体子集（视觉缺字 + 提取丢字）
+- ATS 章节名归一：`Career Journey` / `职业概览` → `Experience` / `Summary`（PDF 与 DOCX 都走）
+
+### 1.4 北美字段
+
+- **Links 解析 bug**：纯字符串 `"linkedin.com/in/x"` 被静默丢掉 → LinkedIn 永不显示。已支持字符串/对象/type 三种写法，自动去 `https://`、`www.`
+- 契约新增 `docs/design/00-PRINT-CONTRACT.md` §1.2「北美必备字段」：LinkedIn 必填且有独立可视位置、GitHub/Portfolio、Work authorization、City/State；禁止照片/生日/CGPA/Declaration 等
+- 章节标题**英文原标题优先**（`Leadership` 不再被印成 `Awards`），中文标题才归一
+
+### 1.5 iOS
+
+- 打印版默认纸张 **A4 → Letter**；预览缩放常数 794 → 816px
+- `Xcode build` 通过
+
+---
+
+## 2. 关键修复清单（都是真 bug）
+
+1. 第 2 页跨页深色块（单 grid 撑满跨页）→ 显式页容器 + 侧栏限定页
+2. 页脚品牌字样 → `Page X of Y`
+3. LinkedIn 不显示（links 纯字符串被丢）
+4. 章节名被强行归一（Leadership→Awards）
+5. ATS 粗体宽度用 F1 而非 F2 AFM → 重叠
+6. 字体子集漏掉 label/footer 独有汉字
+7. 均衡器只在 p2 越界时加 dense → 1 页越界永远救不回
+8. 均衡器整节搬 → p1 被打空；改为章节拆分
+9. 承接节标题 `opacity` 违反 G8 → 改 `color`
+10. 视觉测试断言写死旧 `@page` 与「禁 script」→ 改为引擎/旧渲染器双分支
+
+---
+
+## 3. 验证
+
+```bash
+cd server && GOCACHE=/tmp/gocache go test ./...      # 36 包全绿
+./design/shot.sh executive_sidebar --pages 2 --fixture real-en   # PASS 97.8/5.5 + 97.8/5.5
+./design/shot.sh executive_sidebar --pages 1 --fixture newgrad-us # PASS
+```
+
+- 真实数据 HTTP 路径：`/visual?template=executive_sidebar&paper=letter` → `data-pages="2"`，Chrome 打印 **2 页，MediaBox 612×792**
+- 模板指标：`design/screenshots/<id>-p<N>-<fixture>/metrics.json`（不随包发布）
+
+---
+
+## 4. 已知缺口（r119）
+
+1. **9 套模板未达标**（`_wip/`）：主因是 `.dense/.denser` 只写了 p2 段、1 页字阶偏高；引擎侧还需"p1 承接节回填"在单栏结构下生效
+2. ATS 正文已提到 10.0pt（行距自适应 1.42→1.08）。剩内容侧约束：2 页建议 ≤540 词、1 页 ≤330 词，
+   该约束要写进后台发布的 P2 prompt（prompt 在 DB，不在代码库）
+3. `pack` 参数只对"估算系统性偏低"的版式（年份轨/大标题块）有效，单栏/左栏设了会反效（已记录）
+4. 打印版 G6 的"底部 ≤2 行"阈值（2 行 + 1mm）对 9.9pt 正文偏紧，模板需靠 `--fill` 精确落位
+
+---
+
+## 5. 包内容
+
+- 顶层目录：`PivotPath-v7.1-r118/`
+- 含：`server/` 源码、`ios/`、`onekey/config/`（含 `print-templates/` 11 套 + `_wip/` 9 套 + 字体）、`design/`（fixtures + 工具脚本）、`docs/`（含 `docs/design/`）、`qa-evidence-r118/`、`PACKAGE-MANIFEST-r118.txt`
+- 不含：`onekey/data/`、`.git/`、`design/screenshots/`、DerivedData

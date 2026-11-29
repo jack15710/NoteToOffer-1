@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.wrangler/
+public/pdf.worker.min.mjs
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+.DS_Store
+.vercel/

@@ -1,0 +1,12 @@
+{
+  "id": "classic_serif_navy",
+  "name_en": "Navy Serif",
+  "name_zh": "藏青衬线",
+  "group": "editorial",
+  "lineage": "Left-aligned academic serif with navy hairline section rules: no centring, no frame, the hierarchy carried by the navy rule and the italic role line. Redrawn from scratch for PivotPath (no third-party code).",
+  "slots": { "rail": { "width": "34%", "page": [] }, "spine": { "width": "0mm", "page": [] }, "header": "main" },
+  "map": { "summary": "main", "highlights": "main", "experience": "main", "projects": "main", "education": "main", "skills": "main", "certs": "main", "awards": "main", "other": "main" },
+  "palette": { "accent": "#1F2A44", "ink": "#111827", "muted": "#5F6B7A", "line": "#CFD6E2", "soft": "#F6F7F9" },
+  "density": { "body": "10pt", "lead": 1.44, "sec_gap": "7mm", "entry_gap": "4.2mm", "margin": "14mm",
+    "pages": { "1": { "body": "10.2pt", "lead": 1.48, "sec_gap": "8.2mm", "entry_gap": "5mm", "margin": "15mm" } } }
+}

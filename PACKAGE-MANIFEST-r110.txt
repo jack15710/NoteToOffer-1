@@ -1,0 +1,49 @@
+PivotPath v7.1 · r110 包说明（2026-11-26 16:20）
+================================================
+
+基线 : work/PivotPath-v7.1-r98（git tag v7.1-r109 → 本版 v7.1-r110）
+包内顶层目录：PivotPath-v7.1-r110
+DB   : schema 不变；包内不含 onekey/data。
+
+────────────────────────────────────────
+你反馈：预览和实际导出差距很大
+────────────────────────────────────────
+根因：**两套完全不同的渲染器**
+· 预览走 /visual → RenderVisualHTMLFromMap（visual 模板 classic_serif…，HTML）
+· 导出走 /export  → RenderPDFAdaptive（导出模板 t01…t20，PDF）
+模板与渲染器都不同，预览当然不等于成品。
+
+修复（预览与导出同源）：
+1. 服务端新增 `GET /api/resume/rewrites/{id}/preview.pdf?template_id=`：
+   与 /export **同一段渲染代码**（RenderPDFAdaptive + 同一模板 id），返回同一份 PDF；
+   只是不套「标准会员才能导出」的权益闸（本人可预览，inline 展示）。
+2. 客户端预览改为 PDFKit 直接显示这份 PDF（真 A4、可翻页缩放），不再用 visual HTML。
+3. 模板列表改为**导出模板**（t01…t20，来自 /resume 的 templates 字段）：
+   · ATS 主简历：只列 ATS 安全模板（ATSSafe/category=ATS）
+   · 打印简历：全部模板
+   默认 t01（哈佛经典）/ t07（编辑杂志）。
+4. 缩略图从 visual 艺术图改为统一的文档图标 + 模板名，避免"图和实际不一样"。
+
+────────────────────────────────────────
+顺带修掉一个会立刻暴露的问题：中文 PDF 变成 ??
+────────────────────────────────────────
+旧 pdfdoc 只用 Helvetica + WinAnsi，没有 CJK 字形，中文导出一律显示 "??"。
+修复：pdfdoc 增加标准 CJK Type0 字体（STSong-Light + UniGB-UCS2-H + Adobe-GB1），
+含中文的行用 UTF-16BE 十六进制写出；英文行仍用 Helvetica（中英混排更自然）。
+· 已验证：PDF 在 PDFKit 中正常显示中文（之前是 ??）
+· 局限：CJK 用宋体（标准 14 字体里没有黑体 CJK）；如需黑体可后续嵌入字体文件
+
+────────────────────────────────────────
+验证
+────────────────────────────────────────
+· 服务端 `preview.pdf`：HTTP 200 / Content-Type: application/pdf / X-PP-Pages 正确
+· iOS BUILD SUCCEEDED；go test ./...：36 包全绿
+· 截图 qa-evidence-r110/01-preview-same-source-pdf.png：
+  预览页两个 A4 预览，内容与字体现已来自真实 PDF（同一份导出文件）
+
+────────────────────────────────────────
+待办
+────────────────────────────────────────
+· 中文 PDF 字体家族（黑体/思源）与英文模板的统一排版细节
+· DOCX 中文版式与 PDF 对齐核对
+· 付费墙后的自动续跑（r111）

@@ -1,0 +1,20 @@
+{
+ "slot_id": "S61",
+ "version": 1,
+ "status": "active",
+ "variables": [
+  "cluster_json",
+  "memory_hooks",
+  "audience"
+ ],
+ "sections": [
+  {
+   "section_id": "persona",
+   "body": "角度策略师：先热点洞察，再连产品；不硬蹭、不保 offer。"
+  },
+  {
+   "section_id": "task",
+   "body": "cluster：${cluster_json}\n受众：${audience}\n已用 hook（避免重复）：${memory_hooks}\n输出 JSON：{\"angles\":[{\"angle\":\"反常识|数据|故事|清单|对比|热点评论\",\"hook\":\"\",\"why_it_travels\":\"\",\"platforms\":[\"reddit\",\"x\"],\"proof_needed\":[\"\"],\"risk\":\"low|mid|high\"}]}，恰好 5 个，hook 必须互不相同。"
+  }
+ ]
+}

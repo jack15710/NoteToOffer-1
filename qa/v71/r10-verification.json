@@ -1,0 +1,116 @@
+{
+  "version": "v7.1.0-r10",
+  "date": "2026-11-16",
+  "scope": [
+    "all-slot prompt hot reload: CompleteJSON (S*/G*/REPAIR) + CompleteText (P1/P2/ALIGN/DIRECTION) read prompt_versions active body",
+    "startup idempotent registration of missing prompt slots (48 -> 53 on clean DB copy)",
+    "admin create/publish arbitrary slot versions; publish invalidates runtime cache; old active -> retired only",
+    "merge sessions + B001 context (<=5k tokens) + P1 injection + capture_usage on P2 completion",
+    "brag ledger: episodes CRUD/soft-archive/evidence assignment, weekly digests (deterministic), growth actions, summary",
+    "no writes to analytics/funnel/event tables; main test DB untouched"
+  ],
+  "unit_tests": {
+    "command": "cd server && source ../goenv.sh && go test ./... -count=1",
+    "result": "all packages ok (22 packages with tests)",
+    "new_test_files": [
+      "internal/llm/runtime_slot_test.go",
+      "internal/resume/prompt_slots_test.go",
+      "internal/resume/merge_test.go",
+      "internal/ledger/ledger_test.go",
+      "internal/admin2/config_center_test.go (extended: create version formats, slot summary, seed no-resurrect)",
+      "internal/resume/review_test.go (extended: merge multiple top-level JSON objects)"
+    ]
+  },
+  "real_model": {
+    "db_copy": "/tmp/v71r10run",
+    "model": "glm-5.3",
+    "s57": [
+      {"source": "db:pv_s57_v4", "tokens_in": 903, "tokens_out": 545, "http": 200},
+      {"action": "admin create+publish v5", "id": "pv_s57_v5", "old": "pv_s57_v4 retired"},
+      {"source": "db:pv_s57_v5", "tokens_in": 903, "tokens_out": 533, "http": 200},
+      {"after_restart": "db:pv_s57_v5", "http": 200, "note": "v4 stayed retired (seed does not resurrect)"}
+    ],
+    "s34": {"source": "db:pv_s34_v1", "calls": 3, "tokens_in": [752, 742, 739], "tokens_out": [150, 139, 74]},
+    "p1": {
+      "review_id": "rv_b048acb6c81f6820",
+      "source": "db:pv_p1_review_en_v1",
+      "merge_session_id": "ms_620137010c8690e7",
+      "b001_chars": 931,
+      "b001_tokens_estimated": 233,
+      "calls": [
+        {"tokens_in": 11263, "tokens_out": 17785, "note": "first output; expert_assessments < 5 -> repair"},
+        {"tokens_in": 15710, "tokens_out": 16008, "note": "repair success"}
+      ],
+      "result": {"panel": 5, "findings": 22, "operations": 16, "questions": 12,
+        "original_overall": 54.9, "projected_overall": 60.3, "delta": 5.4, "assessed_weight_percent": 100},
+      "first_attempt_failed": {"review_id": "rv_734022bcf274739e",
+        "error": "P1 校验失败: missing key: synthesis; missing key: limitations",
+        "root_cause": "model split JSON into multiple top-level objects",
+        "fix": "parseJSONObject now merges multiple top-level objects; diagnostics added",
+        "quota": "refunded (review|1|refund)"}
+    },
+    "p2": [
+      {"rewrite_id": "rw_f9767218b921e1bf", "source": "db:pv_p2_rewrite_en_v1",
+        "tokens_in": 5874, "tokens_out": 1695, "status": "done", "applied": 6, "skipped": 0,
+        "warnings": 0, "full_text_chars": 1677, "history_id": "ver_fb6e6db1cee36cab"},
+      {"rewrite_id": "rw_fa2faa30c6ca79b1", "source": "db:pv_p2_rewrite_en_v2",
+        "tokens_in": 5874, "tokens_out": 2262, "status": "done", "applied": 6, "skipped": 0,
+        "warnings": 0, "full_text_chars": 1720, "history_id": "ver_aad41d7cb0aa7fd1"}
+    ],
+    "capture_usage": {
+      "merge_session_id": "ms_620137010c8690e7",
+      "rows": 3,
+      "fields": ["capture_id", "review_id", "history_id", "merge_session_id", "stage=generated", "status=active", "integrated_at"],
+      "upsert": "second P2 with same merge session updated history_id to ver_aad41d7cb0aa7fd1"
+    },
+    "tier_gates": [
+      {"tier": "free", "endpoint": "POST /api/merge/sessions", "status": 402, "code": "PAYWALL_REQUIRED"},
+      {"tier": "brag", "endpoint": "POST /api/merge/sessions", "status": 402, "code": "PAYWALL_REQUIRED"},
+      {"tier": "brag", "endpoint": "POST /api/resume/reviews", "status": 402, "code": "PAYWALL_REQUIRED"}
+    ]
+  },
+  "ledger_http": {
+    "episode": {"id": "ep_9e4ee122d856db34", "title": "Billing migration", "capture_count": 1},
+    "weekly_digest": {"id": "wd_da42ae0898ece479", "week_start": "2026-11-09", "entries": 1},
+    "growth_action": {"id": "ga_f82ae0b53f0e1c0f", "status_after_complete": "done"},
+    "summary": {"captures_total": 3, "episodes": 1, "open_actions": 0, "done_actions": 1}
+  },
+  "integrity": {
+    "main_db": "/tmp/v71run/data/pivotpath.db",
+    "main_db_result": "0 changes across 23 monitored tables (count + row-hash), 48 prompt rows identical",
+    "main_db_snapshot_before": "qa/evidence/v71-r10/v71_integrity_before_testdb.json",
+    "main_db_snapshot_after": "qa/evidence/v71-r10/v71_integrity_after_testdb.json",
+    "copy_startup": "prompt_versions 48 -> 53; original 48 row hashes unchanged; second start 0 new",
+    "copy_growth": {
+      "prompt_versions": [48, 55],
+      "merge_sessions": [0, 1],
+      "capture_usage": [0, 3],
+      "review_runs": [8, 10],
+      "rewrite_runs": [3, 5],
+      "work_events": [0, 3],
+      "episodes": [0, 1],
+      "weekly_digests": [0, 2],
+      "growth_actions": [0, 1],
+      "llm_calls": [26, 39],
+      "fact_event": [35, 48],
+      "user_actions": [1, 4],
+      "note": "fact_event grows from real LLM calls (existing llm.Manager behavior); user_actions grows from real /api/captures (existing behavior); analytics/payment/roundtable/student/agg tables unchanged"
+    }
+  },
+  "ios": {
+    "build": "BUILD SUCCEEDED",
+    "destination": "platform=iOS Simulator,id=D7E114DB-1CED-4FC2-9535-9EEABBACCFFC",
+    "new_page": "PivotPath/Features/Growth/BragLedgerView.swift",
+    "screenshot": "docs/v71-ledger.png"
+  },
+  "package": {
+    "path": "work/PivotPath-v7.1-core-20261116-r10.zip",
+    "sha256_file": "work/PivotPath-v7.1-core-20261116-r10.zip.sha256",
+    "clean_db": {"schema": 54, "accounts": 0, "wf_models_api_key": 0, "config_items": 34,
+      "prompt_versions": 48, "p2_input_map_versions": 0,
+      "note": "first start registers 5 runtime prompt slots -> 53 (verified on a clean copy)"},
+    "excluded": ["qa/evidence", "qa-evidence", "node_modules", ".DS_Store",
+      "onekey/data/{server.log,start.log,server.pid,llm_logs,traces,admin-token.txt,secret.key}",
+      "server/data/{admin-token.txt,secret.key}"]
+  }
+}

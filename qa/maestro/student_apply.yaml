@@ -1,0 +1,38 @@
+# student_apply.yaml — Maestro 动线 4：投递板（入口 / 新增岗位 / 状态改为已投 / checklist 进度）
+appId: com.pivotpath.app
+---
+- runFlow:
+    file: student_onboarding.yaml
+# Home「更多」区 → 投递板
+- scrollUntilVisible:
+    element:
+      text: "投递板"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "投递板"
+- extendedWaitUntil:
+    visible: "投递季"
+    timeout: 20000
+- takeScreenshot: student_apply_empty
+# 新增岗位（toolbar + 号，带 accessibilityLabel「新增投递」）
+- tapOn:
+    id: "plus.circle.fill"
+- extendedWaitUntil:
+    visible: "新增投递"
+    timeout: 10000
+- tapOn: "例如：Acme"
+- inputText: "Acme"
+- tapOn: "例如：Data Analyst Intern"
+- inputText: "Data Analyst Intern"
+- tapOn: "保存"
+- extendedWaitUntil:
+    visible: "Acme"
+    timeout: 20000
+- takeScreenshot: student_apply_added
+# 状态改为「已投」→ 自动补投递时间
+- tapOn: "改状态"
+- tapOn: "已投"
+- extendedWaitUntil:
+    visible: "已投递"
+    timeout: 15000
+- takeScreenshot: student_apply_applied

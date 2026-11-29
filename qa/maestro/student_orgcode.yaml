@@ -1,0 +1,21 @@
+# student_orgcode.yaml — Maestro 动线 8：社团/校园 code 直通学生模式 + Pro 天数
+appId: com.pivotpath.app
+---
+- runFlow:
+    file: student_onboarding.yaml
+- scrollUntilVisible:
+    element:
+      text: "升级投递季"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "升级投递季"
+- extendedWaitUntil:
+    visible: "当前套餐"
+    timeout: 20000
+- tapOn: "社团 / 校园 code（如 DATACLUB30）"
+- inputText: "DATACLUB30"
+- tapOn: "兑换"
+- extendedWaitUntil:
+    visible: "投递季通行证"
+    timeout: 20000
+- takeScreenshot: student_orgcode_redeemed

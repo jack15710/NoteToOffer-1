@@ -1,0 +1,55 @@
+{
+  "id": "kimi_teal_sidebar",
+  "name_en": "Teal Stack",
+  "name_zh": "青灰侧栏",
+  "group": "tech",
+  "lineage": "SaaS about-page: a soft teal-tinted right rail with the capability list, a full-measure record on the left, dot bullets that become horizontal ticks on the continuation sheet. Redrawn from scratch for PivotPath (no third-party code).",
+  "slots": {
+    "rail": {
+      "width": "30%",
+      "page": [
+        1
+      ]
+    },
+    "spine": {
+      "width": "0mm",
+      "page": []
+    },
+    "header": "rail"
+  },
+  "map": {
+    "summary": "main",
+    "highlights": "main",
+    "experience": "main",
+    "projects": "main",
+    "education": "main",
+    "skills": "rail",
+    "certs": "rail",
+    "awards": "main",
+    "other": "main"
+  },
+  "palette": {
+    "accent": "#0F4C5C",
+    "ink": "#10242A",
+    "muted": "#5A7076",
+    "line": "#C9DDE2",
+    "soft": "#F1F7F9"
+  },
+  "density": {
+    "body": "10pt",
+    "lead": 1.42,
+    "sec_gap": "6.6mm",
+    "entry_gap": "4mm",
+    "margin": "14mm",
+    "pages": {
+      "1": {
+        "body": "10.2pt",
+        "lead": 1.46,
+        "sec_gap": "7.8mm",
+        "entry_gap": "4.8mm",
+        "margin": "15mm"
+      }
+    },
+    "pack": 0.93
+  }
+}

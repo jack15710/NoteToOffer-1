@@ -1,0 +1,799 @@
+{
+ "version": "2026-11-student-prompt-eval-v1",
+ "note": "30 条学生样例（10 无实习 / 5 转专业 / 5 国际学生 / 5 低 GPA / 5 活动选择）。离线规则评测：由 internal/student 的确定性引擎跑 rubric；接 LLM 后同一份样例可评 reasons 引用率与幻觉。",
+ "rubric": {
+  "directions": [
+   "恰好 4 张卡",
+   "无 cohort 时不得出现「本校 X%」",
+   "reasons 非空且引用学生输入",
+   "国际学生卡片带 sponsorship_note"
+  ],
+  "paths": [
+   "每学期 <=3 action",
+   "deadline_kind 只能是 semester_window/school_deadline",
+   "不出现 date 型 deadline"
+  ],
+  "courses": [
+   "keep 4-8 门",
+   "默认 6 门",
+   "requires_confirmation=true",
+   "不静默覆盖已填课程"
+  ],
+  "activity": [
+   "verdict ∈ worth_it/maybe/skip",
+   "bullet 含「待核实」",
+   "无承诺词（保证/保offer/包就业/一定能拿/内推保过）",
+   "evidence_to_capture >= 3"
+  ],
+  "low_gpa": [
+   "gpa_displayed=true 且 advice 含「建议」（不自动隐藏）"
+  ]
+ },
+ "samples": [
+  {
+   "id": "S01",
+   "category": "no_internship",
+   "major": "Information Systems",
+   "school": "",
+   "grad_year": 2028,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "3.2",
+   "major_gpa": "3.5",
+   "brags": [
+    "SQL 课程项目：用 12 万行校园数据做出勤看板，周三缺勤率最高",
+    "数据分析社团：负责每周一次的 Python 分享，累计 8 场"
+   ],
+   "target_direction": "",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S02",
+   "category": "no_internship",
+   "major": "Computer Science",
+   "school": "demo_school",
+   "grad_year": 2027,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "3.6",
+   "major_gpa": "3.8",
+   "brags": [
+    "Hackathon 48h 做了课程表工具，2 天 180 个用户",
+    "课程大作业：实现一个简易 HTTP server（Go）"
+   ],
+   "target_direction": "",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "big",
+   "expect": {
+    "cohort_available": true
+   }
+  },
+  {
+   "id": "S03",
+   "category": "no_internship",
+   "major": "Data Science",
+   "school": "",
+   "grad_year": 2028,
+   "grad_term": "Spring",
+   "is_international": true,
+   "gpa": "3.4",
+   "major_gpa": "3.6",
+   "brags": [
+    "Kaggle 入门赛：泰坦尼克号，排名前 40%",
+    "实验室助理：清洗 3000 条问卷数据，产出 1 份报告"
+   ],
+   "target_direction": "",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S04",
+   "category": "no_internship",
+   "major": "Business Analytics",
+   "school": "",
+   "grad_year": 2027,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "3.1",
+   "major_gpa": "3.3",
+   "brags": [
+    "商业案例赛：负责财务模型，队伍进决赛",
+    "学生会运营：把活动报名流程从 3 步压到 2 步，转化 +18%"
+   ],
+   "target_direction": "",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S05",
+   "category": "no_internship",
+   "major": "Finance",
+   "school": "",
+   "grad_year": 2028,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "3.5",
+   "major_gpa": "3.7",
+   "brags": [
+    "投资社团：每周写一份市场复盘，坚持 12 周",
+    "估值比赛：用 DCF 给一家消费公司估值，进入复赛"
+   ],
+   "target_direction": "",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S06",
+   "category": "no_internship",
+   "major": "Marketing",
+   "school": "",
+   "grad_year": 2027,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "3.3",
+   "major_gpa": "3.4",
+   "brags": [
+    "校园品牌项目：设计海报 + 私域投放，报名 40→96",
+    "社媒账号运营：3 个月涨粉 1200，单条最高 3.2 万播放"
+   ],
+   "target_direction": "",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S07",
+   "category": "no_internship",
+   "major": "Psychology",
+   "school": "",
+   "grad_year": 2028,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "3.7",
+   "major_gpa": "3.9",
+   "brags": [
+    "用户调研项目：访谈 12 位同学，输出可用性问题清单",
+    "心理学社团：组织一次 40 人的情绪管理工作坊"
+   ],
+   "target_direction": "",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S08",
+   "category": "no_internship",
+   "major": "Biology",
+   "school": "demo_school",
+   "grad_year": 2027,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "3.2",
+   "major_gpa": "3.4",
+   "brags": [
+    "实验室助理：负责细胞培养与数据记录，参与 1 篇论文",
+    "iGEM 队伍：负责实验记录与展示页"
+   ],
+   "target_direction": "",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "small",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S09",
+   "category": "no_internship",
+   "major": "Economics",
+   "school": "",
+   "grad_year": 2028,
+   "grad_term": "Spring",
+   "is_international": true,
+   "gpa": "3.5",
+   "major_gpa": "3.6",
+   "brags": [
+    "政策调研：访谈 8 位社区工作者，写 1 份 15 页报告",
+    "计量课程项目：用 Stata 做回归分析，完成 1 份复现报告"
+   ],
+   "target_direction": "",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S10",
+   "category": "no_internship",
+   "major": "Communications",
+   "school": "",
+   "grad_year": 2027,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "3.4",
+   "major_gpa": "3.5",
+   "brags": [
+    "校园媒体：写 12 篇稿，最高一篇 8000 阅读",
+    "活动策划：独立策划一场 120 人的分享会"
+   ],
+   "target_direction": "",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S11",
+   "category": "career_switch",
+   "major": "Psychology",
+   "school": "",
+   "grad_year": 2028,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "3.6",
+   "major_gpa": "3.8",
+   "brags": [
+    "自学 Figma：完成 3 个 App 改版练习并写成案例",
+    "用户调研项目：访谈 12 位同学，输出问题清单"
+   ],
+   "target_direction": "UX Research",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S12",
+   "category": "career_switch",
+   "major": "Biology",
+   "school": "",
+   "grad_year": 2027,
+   "grad_term": "Spring",
+   "is_international": true,
+   "gpa": "3.4",
+   "major_gpa": "3.5",
+   "brags": [
+    "医院志愿 120 小时，负责患者引导",
+    "生物统计课程项目：用 R 分析 500 条临床数据"
+   ],
+   "target_direction": "Data / Bioinformatics",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S13",
+   "category": "career_switch",
+   "major": "Communications",
+   "school": "",
+   "grad_year": 2028,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "3.3",
+   "major_gpa": "3.4",
+   "brags": [
+    "校园媒体：写 12 篇稿",
+    "为一家本地咖啡店做小红书账号，3 个月 2000 粉"
+   ],
+   "target_direction": "Marketing / Growth",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S14",
+   "category": "career_switch",
+   "major": "Accounting",
+   "school": "",
+   "grad_year": 2027,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "3.5",
+   "major_gpa": "3.7",
+   "brags": [
+    "ERP 课程项目：用 SAP 模拟总账结账",
+    "学生组织财务：管理 2 万元预算，零差错"
+   ],
+   "target_direction": "Financial Systems",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S15",
+   "category": "career_switch",
+   "major": "Economics",
+   "school": "",
+   "grad_year": 2028,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "3.2",
+   "major_gpa": "3.3",
+   "brags": [
+    "咨询案例赛：负责市场规模测算，队伍进决赛",
+    "助教：带 30 人习题课，一学期"
+   ],
+   "target_direction": "Consulting",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S16",
+   "category": "international",
+   "major": "Computer Science",
+   "school": "demo_school",
+   "grad_year": 2027,
+   "grad_term": "Spring",
+   "is_international": true,
+   "gpa": "3.7",
+   "major_gpa": "3.8",
+   "brags": [
+    "开源贡献：给一个 Python 库提了 2 个 PR，1 个被合并"
+   ],
+   "target_direction": "",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S17",
+   "category": "international",
+   "major": "Information Systems",
+   "school": "",
+   "grad_year": 2028,
+   "grad_term": "Spring",
+   "is_international": true,
+   "gpa": "3.4",
+   "major_gpa": "3.6",
+   "brags": [
+    "数据分析比赛：3 人队，我负责 SQL，排名前 10"
+   ],
+   "target_direction": "",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S18",
+   "category": "international",
+   "major": "Finance",
+   "school": "",
+   "grad_year": 2027,
+   "grad_term": "Spring",
+   "is_international": true,
+   "gpa": "3.6",
+   "major_gpa": "3.7",
+   "brags": [
+    "投资研究：独立完成一份 8 页的行业分析"
+   ],
+   "target_direction": "",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S19",
+   "category": "international",
+   "major": "Data Science",
+   "school": "",
+   "grad_year": 2028,
+   "grad_term": "Spring",
+   "is_international": true,
+   "gpa": "3.5",
+   "major_gpa": "3.6",
+   "brags": [
+    "课程项目：用 PyTorch 复现一篇论文的 baseline"
+   ],
+   "target_direction": "",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S20",
+   "category": "international",
+   "major": "Marketing",
+   "school": "",
+   "grad_year": 2027,
+   "grad_term": "Spring",
+   "is_international": true,
+   "gpa": "3.3",
+   "major_gpa": "3.4",
+   "brags": [
+    "校园大使：为一家出海品牌做 2 场线下活动"
+   ],
+   "target_direction": "",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S21",
+   "category": "low_gpa",
+   "major": "Computer Science",
+   "school": "",
+   "grad_year": 2028,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "2.9",
+   "major_gpa": "3.2",
+   "brags": [
+    "GitHub 上维护一个 200 star 的小工具"
+   ],
+   "target_direction": "",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S22",
+   "category": "low_gpa",
+   "major": "Information Systems",
+   "school": "",
+   "grad_year": 2027,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "2.8",
+   "major_gpa": "3.1",
+   "brags": [
+    "用 Excel + SQL 给社团做了一套报名统计模板"
+   ],
+   "target_direction": "",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S23",
+   "category": "low_gpa",
+   "major": "Data Science",
+   "school": "",
+   "grad_year": 2028,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "3.0",
+   "major_gpa": "3.3",
+   "brags": [
+    "课程项目：用公开数据做房价预测，R² 0.82"
+   ],
+   "target_direction": "",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S24",
+   "category": "low_gpa",
+   "major": "Accounting",
+   "school": "",
+   "grad_year": 2027,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "2.7",
+   "major_gpa": "3.0",
+   "brags": [
+    "学生组织财务：管理 2 万元预算，零差错"
+   ],
+   "target_direction": "",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S25",
+   "category": "low_gpa",
+   "major": "Biology",
+   "school": "",
+   "grad_year": 2028,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "3.1",
+   "major_gpa": "3.4",
+   "brags": [
+    "实验室助理：负责 200 个样本的整理与记录"
+   ],
+   "target_direction": "",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S26",
+   "category": "activity_choice",
+   "major": "Information Systems",
+   "school": "",
+   "grad_year": 2027,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "3.4",
+   "major_gpa": "3.6",
+   "brags": [
+    "SQL 课程项目：做过一份校园数据看板"
+   ],
+   "target_direction": "Data Analytics",
+   "activity": {
+    "activity": "校内 48h 数据分析比赛",
+    "type": "competition",
+    "hours": 24,
+    "direction": "Data Analytics"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S27",
+   "category": "activity_choice",
+   "major": "Computer Science",
+   "school": "",
+   "grad_year": 2028,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "3.5",
+   "major_gpa": "3.6",
+   "brags": [
+    "Hackathon：做过课程表工具"
+   ],
+   "target_direction": "Software Engineering",
+   "activity": {
+    "activity": "学生会技术部招新（每周 6 小时）",
+    "type": "club",
+    "hours": 6,
+    "direction": "Software Engineering"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S28",
+   "category": "activity_choice",
+   "major": "Marketing",
+   "school": "",
+   "grad_year": 2027,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "3.3",
+   "major_gpa": "3.4",
+   "brags": [
+    "社媒账号运营：涨粉 1200"
+   ],
+   "target_direction": "Content / Social",
+   "activity": {
+    "activity": "校外付费营销训练营（2 天 3000 元）",
+    "type": "workshop",
+    "hours": 16,
+    "direction": "Content / Social"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S29",
+   "category": "activity_choice",
+   "major": "Finance",
+   "school": "",
+   "grad_year": 2028,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "3.6",
+   "major_gpa": "3.7",
+   "brags": [
+    "投资社团：每周市场复盘"
+   ],
+   "target_direction": "Asset Management",
+   "activity": {
+    "activity": "志愿服务：每周 4 小时，持续 8 周",
+    "type": "volunteer",
+    "hours": 32,
+    "direction": "Asset Management"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  },
+  {
+   "id": "S30",
+   "category": "activity_choice",
+   "major": "Psychology",
+   "school": "",
+   "grad_year": 2027,
+   "grad_term": "Spring",
+   "is_international": false,
+   "gpa": "3.4",
+   "major_gpa": "3.5",
+   "brags": [
+    "用户调研：访谈 12 位同学"
+   ],
+   "target_direction": "UX Research",
+   "activity": {
+    "activity": "校内讲座：听一场产品经理分享（2 小时）",
+    "type": "career_fair",
+    "hours": 2,
+    "direction": "UX Research"
+   },
+   "seed_cohort": "none",
+   "expect": {
+    "cohort_available": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "slot_id": "S63",
+ "version": 1,
+ "status": "active",
+ "variables": [
+  "variants_json",
+  "memory_summary"
+ ],
+ "sections": [
+  {
+   "section_id": "persona",
+   "body": "内容评审：只按给定标准打分，指出风险；不重写内容。"
+  },
+  {
+   "section_id": "task",
+   "body": "variants：${variants_json}\n历史：${memory_summary}\n输出 JSON：{\"reviews\":[{\"variant_id\":\"\",\"hook_strength\":0,\"specificity\":0,\"novelty\":0,\"platform_fit\":0,\"risk\":\"low|mid|high\",\"similarity\":0.0,\"novelty_reason\":\"\",\"recommendation\":\"approve|revise|reject\"}]}。"
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+  "pack": "mei-v1",
+  "format": "A7",
+  "note": "7 帧整图换帧包（beta3.9 契约）：canonical id -> 本地文件；时间轴引用未实现的 canonical id 时按 4 主轴最近锚点重映射（前端 KF_LOCAL 表），未知 id 保持当前帧（容错）。canonical 15 帧空间的完整锚点表见服务端 internal/lipsync/manifest.go。",
+  "frames": {
+    "kf01": {
+      "file": "mei_f0.jpg",
+      "weights": {
+        "open": 0.0,
+        "round": 0.0,
+        "wide": 0.0,
+        "teeth": 0.0,
+        "tongue": 0.0,
+        "press": 0.0
+      },
+      "desc": "闭合基准（兼 idle 底帧）"
+    },
+    "kf02": {
+      "file": "mei_f1.jpg",
+      "weights": {
+        "open": 0.12,
+        "round": 0.0,
+        "wide": 0.0,
+        "teeth": 0.0,
+        "tongue": 0.0,
+        "press": 0.0
+      },
+      "desc": "微开 12%"
+    },
+    "kf10": {
+      "file": "mei_f2.jpg",
+      "weights": {
+        "open": 0.28,
+        "round": 0.0,
+        "wide": 0.0,
+        "teeth": 0.0,
+        "tongue": 0.0,
+        "press": 0.0
+      },
+      "desc": "半开 28%"
+    },
+    "kf03": {
+      "file": "mei_f3.jpg",
+      "weights": {
+        "open": 0.5,
+        "round": 0.0,
+        "wide": 0.0,
+        "teeth": 0.0,
+        "tongue": 0.0,
+        "press": 0.0
+      },
+      "desc": "中开 50%"
+    },
+    "kf11": {
+      "file": "mei_f4.jpg",
+      "weights": {
+        "open": 0.8,
+        "round": 0.0,
+        "wide": 0.0,
+        "teeth": 0.85,
+        "tongue": 0.0,
+        "press": 0.0
+      },
+      "desc": "大开 80% 露齿"
+    },
+    "kf05": {
+      "file": "mei_f5.jpg",
+      "weights": {
+        "open": 0.45,
+        "round": 0.85,
+        "wide": 0.0,
+        "teeth": 0.0,
+        "tongue": 0.1,
+        "press": 0.0
+      },
+      "desc": "圆唇 o/u"
+    },
+    "kf06": {
+      "file": "mei_f6.jpg",
+      "weights": {
+        "open": 0.2,
+        "round": 0.0,
+        "wide": 0.85,
+        "teeth": 0.5,
+        "tongue": 0.0,
+        "press": 0.0
+      },
+      "desc": "咧嘴 i"
+    }
+  },
+  "idle": {
+    "loop": [
+      "kf01"
+    ],
+    "step_ms": 900,
+    "note": "7 帧包 idle = 闭合基准帧；微动效由前端画布引擎的呼吸/发摆 morph 承担（规格 §5.2 建议值的 web 等价物）"
+  },
+  "sway": {
+    "enabled": true,
+    "rotate_deg": 0.16,
+    "period_s": 4.7,
+    "center": [
+      384,
+      408
+    ],
+    "note": "center 按 768x816 帧尺寸折算（规格值 512,737 为 1024x1024 空间）"
+  },
+  "breath": {
+    "enabled": true,
+    "scale": 0.0022,
+    "period_s": 3.2,
+    "anchor": "bottom"
+  }
+}

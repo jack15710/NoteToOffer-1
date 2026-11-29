@@ -1,0 +1,64 @@
+# PivotPath v7.1 r119 — 打包说明
+
+- 基线：r118（tag `v7.1-r118`，commit 0e3c0f9）
+- 本次 tag：`v7.1-r119`，commit 136c505
+- 打包文件：`PivotPath-v7.1-core-20261127-r119.zip`（不含 `onekey/data/`、`.git/`、`*.bundle`、`node_modules/`）
+
+## 一、快速对齐并入主评审流程（产品行为变更）
+
+**旧流程弃用**：`/api/resume/variants` + `ALIGN_*` 提示词不再有 UI 入口。
+**新流程**：建快照 → 建评审（`kind=align`）→ 轮询 → 全屏进度 → 主流程确认/编辑页。
+
+- 服务端 `internal/resume/review.go`：`kind=align` 扣 **FeatureAlign**（对齐权益），失败对称退款；
+  `kind=diag` 行为不变；`kind=full` 行为不变。
+- iOS `JobDetailView`：入口统一为「变体简历（快速对齐 JD）」，强制 JD + 方向/岗位 + 简历；
+  旧入口（alert 按钮、quick-tab 按钮、`VariantV71View` 导航）全部改道或删除；
+  删除死代码 `generateAlignedVariant` / `variantActionCard` / `loadVariant` / `markApplied` / `jobVariant` 状态。
+- iOS 新增 `AlignProgressOverlay.swift`：全屏模态，`p(t)=0.95×(1−e^(−t/40))` 封顶 95%，
+  完成动画到 100%，最短展示 1.5 秒，禁止下滑关闭。
+- iOS `ReviewFlowV71View`：新增 `landOnConfirm`，完成态直接落确认页（不展示五席/报告）。
+- iOS `V71API.createReview`：新增 `kind` 参数，默认 `"full"`，老调用方无影响。
+- 文案：统一「快速对齐」，耗时提示写 **约 2 分钟**（留余量）。
+
+## 二、P1 提示词增强（EN v2 / ZH v2，已发布到生产库）
+
+1. **JD 筛选锚点**（Step 2.2 追加）：类别级锚点进 core_qualifications、标题变体 2–4 个、
+   经理级以上至少 2 个范围信号、`mandatory` 最多 4 项、工具层要含流程词与软件、行业语境、禁止简历回声。
+2. **C1 数字一致性**：先建内部数字清单（值/单位/来源ID），再按五族比对，
+   每对冲突出一条 `inconsistency` 发现。
+3. **C3 资历四项**：学历/总年限/语言/证书逐项判定；缺失则
+   `missing_evidence_items` + `evidence_gap` + 负向词 + 建议，四件套齐全。
+4. **C8 完整性**：负向词数 == 建议数（一一对应、草稿非空）；
+   所有非 delete 操作必须带非空 `replacement_text`。
+
+实测（英文、DS Flash）：JD 检查 6/6 通过；`mandatory` 11 → 4；负向词建议 3/6 → 8/8；
+一致性发现 1 → 2（Claude 为 4）；耗时 ~35 秒（Claude 约 9 分钟）。
+
+## 三、开发工具
+
+- `server/internal/httpapi/dev_llm.go`：`POST /api/admin/dev/llm`（admin 鉴权、不写库），
+  用于跑提示词对照实验；`PIVOTPATH_DEV_LLM=0` 可关闭。
+- `design/jdbench/`：JD/评审对照实验脚本（`direct.py`、`p1_full.py`、`p1_diff.py`、
+  `jd_section_test.py`）与提示词版本（v4/v5/v6/v7）、多轮实验输出。
+
+## 四、验证
+
+- `go build ./...` 通过；`go test ./...` 36 个包全绿。
+- iOS 模拟器构建 `BUILD SUCCEEDED`（Debug，CODE_SIGNING_ALLOWED=NO）。
+- 端到端冒烟（18084 测试实例，r119 二进制）：
+  `POST /api/resume/reviews {kind:"align"}` → 202，`review_runs.kind='align'`、状态 running、
+  扣对齐权益成功。
+
+## 五、遗留
+
+- 旧 `VariantV71View.swift`、`JobAPI.generateVariant/variant`、服务端 `/api/resume/variants` 路由仍在
+  代码中（已无 UI 入口），下一轮可删除。
+- 标题对齐（`title_alignment`）尚未进入 P1 输出 schema 与后端消费。
+- 中文提示词与英文提示词共享同一套 C1/C3/C8 规则，后续修改需同步两处。
+
+## 六、包信息
+
+- 文件：`work/PivotPath-v7.1-core-20261127-r119.zip`
+- 大小：199 MB（含 design/jdbench 实验输出，故比 r118 的 150MB 大）
+- SHA256：`6005be1a7262bc39750265f4cee61b21bd64b6b0fcaafbbbd4a470a0a5618fad`
+- 二进制（开发用，未入包）：`/tmp/pivotpath-r119`，测试实例 18084

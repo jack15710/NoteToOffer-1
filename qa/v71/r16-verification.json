@@ -1,0 +1,132 @@
+{
+  "round": "r16",
+  "date": "2026-11-16",
+  "package": "work/PivotPath-v7.1-core-20261116-r16.zip",
+  "schema_version": 54,
+  "tables": 162,
+  "clean_db": {
+    "accounts": 0,
+    "wf_models_with_api_key": 0,
+    "config_items": 81,
+    "prompt_versions": 54,
+    "undefined_in_catalog": 0
+  },
+  "config_new_keys": {
+    "quota.free.organize_per_month": 0,
+    "quota.brag.organize_per_month": 1,
+    "quota.std.organize_per_month": 3,
+    "model.brag_organize_budget_out": 8000
+  },
+  "catalog_count": 85,
+  "prompt_slots_added": [
+    "BRAG_ORGANIZE_EN"
+  ],
+  "endpoints_added": [
+    "POST /api/brag/organize",
+    "POST /api/resume/rewrites/{id}/edit"
+  ],
+  "real_llm": {
+    "calls": 2,
+    "slot": "BRAG_ORGANIZE_EN",
+    "model": "deepseek-chat",
+    "runs": [
+      {
+        "tier": "standard",
+        "tokens_in": 1169,
+        "tokens_out": 894,
+        "seconds": 6.1,
+        "cost_usd": 0.00385,
+        "materials": 5,
+        "not_recommended": 0,
+        "warnings": 1
+      },
+      {
+        "tier": "brag",
+        "tokens_in": 1163,
+        "tokens_out": 842,
+        "seconds": 5.1,
+        "cost_usd": 0.00346,
+        "materials": 5,
+        "not_recommended": 0,
+        "warnings": 2
+      }
+    ],
+    "p2_calls": 0
+  },
+  "gates": {
+    "free_organize": {
+      "http": 402,
+      "error_code": "PAYWALL_REQUIRED",
+      "llm_calls_delta": 0
+    },
+    "std_quota_exhausted": {
+      "http": 429,
+      "error_code": "QUOTA_EXCEEDED",
+      "llm_calls_delta": 0
+    },
+    "missing_target_direction": {
+      "http": 422,
+      "error_code": "VALIDATION_FAILED"
+    },
+    "no_entries": {
+      "http": 422,
+      "error_code": "VALIDATION_FAILED",
+      "unit_test": true
+    }
+  },
+  "edit_endpoint": {
+    "sample": "93% -> 90%",
+    "edits_applied": 2,
+    "number_warnings_before": 1,
+    "number_warnings_after": 0,
+    "history_full_text_updated": true,
+    "llm_calls_delta": 0,
+    "quota_ledger_delta": 0,
+    "export_pdf_contains_90pct": true,
+    "export_pdf_contains_93pct": false,
+    "export_docx_contains_90pct": true
+  },
+  "upgrade_continuation": {
+    "account": "v71-r16-brag",
+    "purchase_sku": "std_monthly",
+    "purchase_http": 200,
+    "merge_session": "ms_6b662dc4a56dfeaa",
+    "merge_capture_count": 5,
+    "merge_tokens_est": 285,
+    "review_flow_prefilled_target": "Backend Engineer",
+    "p2_calls": 0
+  },
+  "tests": {
+    "go_test": "green (25 packages with tests)",
+    "new_go_tests": {
+      "resume/organize_test.go": 7,
+      "resume/edit_test.go": 4
+    },
+    "ios_build": "BUILD SUCCEEDED",
+    "ui_tests": {
+      "suite": "V71BragOrganizeUITests",
+      "passed": 4,
+      "failed": 0
+    }
+  },
+  "screenshots": [
+    "docs/v71-brag-wall.png",
+    "docs/v71-brag-free-402.png",
+    "docs/v71-brag-materials.png",
+    "docs/v71-number-warning.png",
+    "docs/v71-number-edit-sheet.png",
+    "docs/v71-number-edit-done.png",
+    "docs/v71-brag-upgrade-preview.png",
+    "docs/v71-brag-upgrade-merge.png",
+    "docs/v71-brag-upgrade-continue.png"
+  ],
+  "main_db_untouched": {
+    "path": "/tmp/v71run/data/pivotpath.db",
+    "llm_calls": 29
+  },
+  "notes": [
+    "organize 结果不落库（用户口径）；不新增表/迁移（schema 54）。",
+    "升级续接的自动部分 = 自动生成 B001 合并预览 + 一键继续；不自动生成简历。",
+    "config_items 81 / prompt_versions 54 在包内干净库已 seed，首启幂等 0 新增。"
+  ]
+}

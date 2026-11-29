@@ -1,0 +1,105 @@
+/* kimi_plum_band.css — "Plum Band" · editorial family #4
+   One reversed-out plum band per section; the continuation repeats the bands
+   for its section heads only. */
+.doc[data-tpl="kimi_plum_band"] {
+  --gk: 1; --rule: .5pt; --meta-fs: 8.6pt; --link-fs: 8.4pt;
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1, "kern" 1;
+}
+.doc[data-tpl="kimi_plum_band"][data-pages="1"] { --meta-fs: 8.8pt; --link-fs: 8.6pt; }
+
+.doc[data-tpl="kimi_plum_band"] .hdr { margin: 0 0 6mm; padding-bottom: 3mm; border-bottom: var(--rule) solid var(--line); }
+.doc[data-tpl="kimi_plum_band"] .hdr-name { font-size: 2.7em; line-height: 1; font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
+.doc[data-tpl="kimi_plum_band"] .hdr-title { margin-top: 2.2mm; font-size: 1.02em; line-height: 1.3; font-style: italic; letter-spacing: .04em; color: var(--accent); }
+.doc[data-tpl="kimi_plum_band"] .hdr-contact { margin: 3mm 0 0; font-size: 0; line-height: 0; }
+.doc[data-tpl="kimi_plum_band"] .hdr-contact .c { display: inline; font-size: var(--meta-fs); line-height: 1.6; color: var(--muted); }
+.doc[data-tpl="kimi_plum_band"] .hdr-contact .c + .c::before { content: "  ·  "; color: var(--line); }
+.doc[data-tpl="kimi_plum_band"] .hdr-links { margin: 1mm 0 0; padding: 0; list-style: none; font-size: 0; line-height: 0; }
+.doc[data-tpl="kimi_plum_band"] .hdr-links li { display: inline; font-size: var(--link-fs); color: var(--muted); }
+.doc[data-tpl="kimi_plum_band"] .hdr-links li + li::before { content: "·"; margin: 0 1.6mm; color: var(--line); }
+
+/* the band */
+.doc[data-tpl="kimi_plum_band"] .sec { margin: 0 0 max(0mm, calc(var(--sec-gap) * var(--fill, 1) * var(--gk))); }
+.doc[data-tpl="kimi_plum_band"] .sec-t {
+  display: flex;
+  align-items: baseline;
+  gap: 3mm;
+  margin: 0 0 var(--sec-head-gap);
+  padding: 1.5mm 2.4mm;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: .88em;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.doc[data-tpl="kimi_plum_band"] .sec-n { order: -1; font-size: .9em; font-weight: 400; letter-spacing: .1em; color: #E4CBD2; font-variant-numeric: tabular-nums; }
+.doc[data-tpl="kimi_plum_band"] .sec-p { margin: 0 0 1.5mm; line-height: var(--lead); text-wrap: pretty; overflow-wrap: break-word; }
+.doc[data-tpl="kimi_plum_band"] .sec-p:last-child { margin-bottom: 0; }
+
+.doc[data-tpl="kimi_plum_band"] .entry { margin: 0 0 max(0mm, calc(var(--entry-gap) * var(--fill, 1) * var(--gk))); break-inside: avoid; page-break-inside: avoid; }
+.doc[data-tpl="kimi_plum_band"] .entry:last-child { margin-bottom: 0; }
+.doc[data-tpl="kimi_plum_band"] .e-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 2.6mm; margin: 0 0 1.3mm; }
+.doc[data-tpl="kimi_plum_band"] .e-org { order: 1; font-size: 1.05em; line-height: 1.28; font-weight: 700; color: var(--ink); overflow-wrap: break-word; }
+.doc[data-tpl="kimi_plum_band"] .e-role { order: 2; flex: 0 1 auto; font-size: max(9.5pt, .97em); line-height: 1.3; font-style: italic; color: var(--accent); overflow-wrap: break-word; }
+.doc[data-tpl="kimi_plum_band"] .e-meta { order: 3; margin-left: auto; font-size: var(--meta-fs); line-height: 1.3; color: var(--muted); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.doc[data-tpl="kimi_plum_band"] .e-p { margin: 0 0 1.2mm; text-wrap: pretty; overflow-wrap: break-word; }
+.doc[data-tpl="kimi_plum_band"] .bul { margin: 1.3mm 0 0; padding: 0; list-style: none; }
+.doc[data-tpl="kimi_plum_band"] .bul li { position: relative; margin: 0 0 max(0mm, calc(var(--li-gap) * var(--fill, 1) * var(--gk))); padding-left: 3.4mm; font-size: max(9.5pt, .97em); line-height: 1.38; color: var(--ink); text-wrap: pretty; overflow-wrap: break-word; hyphens: manual; }
+.doc[data-tpl="kimi_plum_band"] .bul li:last-child { margin-bottom: 0; }
+.doc[data-tpl="kimi_plum_band"] .bul li::before { content: ""; position: absolute; left: 0; top: .74em; width: 2mm; height: var(--rule); background: var(--accent); }
+
+/* skills in the main column of this template */
+.doc[data-tpl="kimi_plum_band"] .sk-l { font-weight: 700; color: var(--accent); }
+.doc[data-tpl="kimi_plum_band"] .sk-l::after { content: ":"; }
+.doc[data-tpl="kimi_plum_band"] .sk-v { color: var(--ink); }
+
+.doc[data-tpl="kimi_plum_band"] .rh { padding-bottom: 2.2mm; border-bottom: var(--rule) solid var(--line); font-size: 8.4pt; line-height: 1.2; font-style: italic; letter-spacing: .03em; color: var(--muted); }
+.doc[data-tpl="kimi_plum_band"] .pf { padding-top: 1.4mm; border-top: var(--rule) solid var(--line); font-size: 7.6pt; line-height: 1.05; letter-spacing: .05em; color: var(--muted); text-align: right; }
+.doc[data-tpl="kimi_plum_band"] .spine { background: transparent; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"] .pf, .doc[data-tpl="kimi_plum_band"][data-pages="1"] .rh { display: none; }
+
+.doc[data-tpl="kimi_plum_band"][data-pages="2"] .pg1 .main { --gk: .95; }
+.doc[data-tpl="kimi_plum_band"][data-pages="2"] .pg2 .main { --gk: .9; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"] .pg1 .main:not(:has(> .sec:nth-of-type(4))) { --gk: 1; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"] .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].dense .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].denser .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].denser .bul li { line-height: 1.16; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].denser .e-p { line-height: 1.15; margin-bottom: .6mm; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].denser .sec-t { padding: 1mm 2mm; font-size: .8em; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].denser .hdr-name { font-size: 2.2em; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].denser .pg1 .main:has(.sec[data-type="education"] .e-p:nth-of-type(3)) { --gk: .1; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].denser .pg1 .main:has(.sec[data-type="education"] .e-p:nth-of-type(3)) { --gk: .1; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].denser .pg1 .main:has(.sec[data-type="education"] .e-p:nth-of-type(3)) .bul li { line-height: 1.1; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].denser .pg1 .main:has(.sec[data-type="education"] .e-p:nth-of-type(3)) .e-head { margin-bottom: .3mm; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].denser .pg1 .main:has(.sec[data-type="education"] .e-p:nth-of-type(3)) .sec-t { margin-bottom: 1.3mm; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].denser .pg1 .main:has(.sec[data-type="education"] .e-p:nth-of-type(3)) .e-p { line-height: 1.1; margin-bottom: .4mm; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].denser .bul li { line-height: 1.1; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].denser .e-head { margin-bottom: .3mm; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].denser .sec-t { margin-bottom: 1.3mm; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].denser .e-p { line-height: 1.1; margin-bottom: .4mm; }
+/* the sheet is filled between the rows, not between the sections */
+.doc[data-tpl="kimi_plum_band"][data-pages="2"] .pg1 .bul li {
+  margin-bottom: calc(var(--li-gap) * var(--fill, 1) * var(--gk) + 1.9mm);
+}
+
+/* the engine clones a "（continued）" head when a section spills over:
+   keep it in ink, never in opacity (G8). */
+.doc[data-tpl="kimi_plum_band"] .sec[data-cont] .sec-cont { opacity: 1; color: var(--muted); font-style: italic; }
+.doc[data-tpl="kimi_plum_band"].dense .pg2 .bul li { line-height: 1.28; }
+.doc[data-tpl="kimi_plum_band"].denser .pg2 .bul li { line-height: 1.2; }
+.doc[data-tpl="kimi_plum_band"].denser .pg2 .e-p { line-height: 1.16; margin-bottom: .6mm; }
+.doc[data-tpl="kimi_plum_band"].denser .pg2 .e-head { margin-bottom: .5mm; }
+.doc[data-tpl="kimi_plum_band"].denser .pg2 .sec-t { margin-bottom: 1.4mm; }
+
+.doc[data-tpl="kimi_plum_band"][data-pages="1"] .main { font-size: .97em; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"] .e-head { margin-bottom: 1.1mm; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].dense .pg1 .bul li { line-height: 1.26; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].dense .pg1 .e-p { line-height: 1.2; margin-bottom: .8mm; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].denser .pg1 .bul li { line-height: 1.2; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].denser .pg1 .e-p { line-height: 1.16; margin-bottom: .6mm; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].denser .pg1 .sec-t { margin-bottom: 1.4mm; }
+.doc[data-tpl="kimi_plum_band"][data-pages="1"].denser .pg1 .e-head { margin-bottom: .4mm; }

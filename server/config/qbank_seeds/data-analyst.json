@@ -1,0 +1,2645 @@
+[
+ {
+  "text": "老板说「数据看起来不对」，你接到这个问题后的第一小时会做什么？",
+  "intent": "考察数据问题的排查路径",
+  "test_points": [
+   "复现确认",
+   "口径核对",
+   "分层排查"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "composure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一个你从数据里挖出业务没察觉的问题的完整案例：信号是什么？怎么验证的？",
+  "intent": "考察数据敏感度与验证闭环",
+  "test_points": [
+   "异常信号",
+   "验证方法",
+   "业务影响"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "核心指标跌了 15%，你会从哪几个维度拆解？拆到什么粒度停下来？",
+  "intent": "考察归因分析框架",
+  "test_points": [
+   "拆解维度",
+   "粒度控制",
+   "假设验证"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "你怎么向业务方解释「相关不等于因果」？举一个你纠正过的误读。",
+  "intent": "考察统计素养与沟通",
+  "test_points": [
+   "因果识别",
+   "误读案例",
+   "沟通技巧"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲讲你做过的一次 A/B 实验：指标怎么定的？结论后来站住了吗？",
+  "intent": "考察实验设计能力与诚实度",
+  "test_points": [
+   "指标设计",
+   "显著性",
+   "结论追踪"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "报表数字对不上业务系统的数——你怎么定位是哪一侧的问题？",
+  "intent": "考察数据链路排查",
+  "test_points": [
+   "链路拆解",
+   "对账方法",
+   "口径管理"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "你做的分析里，被业务方挑战最狠的一次是什么？最后谁对了？",
+  "intent": "考察结论抗压性与认知诚实",
+  "test_points": [
+   "被挑战点",
+   "应对方式",
+   "结果复盘"
+  ],
+  "dimension_hints": [
+   "composure",
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "如果一个业务方只给你一句「帮我看看用户为什么流失」，你的分析计划是什么？",
+  "intent": "考察模糊问题的结构化",
+  "test_points": [
+   "问题定义",
+   "数据可得性",
+   "分析路径"
+  ],
+  "dimension_hints": [
+   "structure",
+   "reasoning_agility"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一个你的分析结论被证伪的经历——当时怎么发现的？",
+  "intent": "考察认知诚实与复盘",
+  "test_points": [
+   "证伪过程",
+   "归因反思",
+   "机制改进"
+  ],
+  "dimension_hints": [
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "你怎么决定一个指标该进日报还是只做临时查询？说说你的指标分层原则。",
+  "intent": "考察指标体系设计",
+  "test_points": [
+   "指标分层",
+   "维护成本",
+   "消费场景"
+  ],
+  "dimension_hints": [
+   "structure",
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "数据仓库里同一实体有多份表——你的取数口径怎么保证团队里大家都一致？",
+  "intent": "考察口径治理",
+  "test_points": [
+   "口径文档",
+   "治理机制",
+   "工具化"
+  ],
+  "dimension_hints": [
+   "delivery",
+   "collaboration"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "给你一张没见过的业务表和一句话需求，你的前三十分钟做什么？",
+  "intent": "考察陌生数据的探查方法",
+  "test_points": [
+   "表结构理解",
+   "数据质量检查",
+   "需求澄清"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "structure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一次你的分析直接改变了业务决策的案例：决策链路上你卡在哪一环最久？",
+  "intent": "考察分析到决策的转化",
+  "test_points": [
+   "影响力",
+   "决策链路",
+   "叙事能力"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "样本量不够的时候你怎么给结论？说说你的置信表达方式。",
+  "intent": "考察统计诚实",
+  "test_points": [
+   "样本意识",
+   "置信表达",
+   "补充方案"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "业务方拿你的数据去支撑一个你认为错误的结论——你会怎么做？",
+  "intent": "考察数据职业操守",
+  "test_points": [
+   "操守边界",
+   "沟通策略",
+   "升级路径"
+  ],
+  "dimension_hints": [
+   "composure",
+   "collaboration"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "你维护的看板有多少张是真有人在看的？怎么处置没人看的？",
+  "intent": "考察数据资产运营",
+  "test_points": [
+   "使用度量",
+   "下线机制",
+   "维护成本"
+  ],
+  "dimension_hints": [
+   "delivery",
+   "structure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "ETL 任务半夜挂了影响到早上的日报，你的处理优先级是什么？",
+  "intent": "考察数据工程应急",
+  "test_points": [
+   "恢复优先级",
+   "补数策略",
+   "通知机制"
+  ],
+  "dimension_hints": [
+   "composure",
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "说说你印象最深的一次取数踩坑：坑是什么？现在怎么防？",
+  "test_points": [
+   "踩坑经历",
+   "防复发"
+  ],
+  "intent": "考察实战经验的真实性",
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "如果只能给业务方留三个数字，你会留哪三个？为什么？",
+  "intent": "考察指标收敛能力",
+  "test_points": [
+   "指标取舍",
+   "业务理解",
+   "表达凝练"
+  ],
+  "dimension_hints": [
+   "structure",
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "你最近一次主动做的分析（没人要求）是什么？为什么做它？",
+  "intent": "考察自驱与业务好奇",
+  "test_points": [
+   "自驱分析",
+   "选题逻辑",
+   "结果"
+  ],
+  "dimension_hints": [
+   "direction_alignment",
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "SQL 里 where 和 having 的区别是什么？各举一个你写过的真实用法。",
+  "intent": "考察 SQL 基础与实操",
+  "test_points": [
+   "执行顺序",
+   "聚合前后",
+   "真实用例"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L1",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "内连接、左连接、右连接的结果差异，用一个你们业务里的表关系说清楚。",
+  "intent": "考察 join 语义落地",
+  "test_points": [
+   "join类型",
+   "业务表关系",
+   "NULL语义"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L1",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "group by 之后 select 里能放什么、不能放什么？为什么数据库要这么规定？",
+  "intent": "考察分组语义理解",
+  "test_points": [
+   "分组规则",
+   "单值约束",
+   "原理认知"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L1",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "什么是窗口函数？它和 group by 的本质区别你用一个排队比喻说清楚。",
+  "intent": "考察窗口函数理解",
+  "test_points": [
+   "逐行vs归并",
+   "over语义",
+   "直觉表达"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L1",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "p 值到底在说什么？用一句业务方能听懂的话解释。",
+  "intent": "考察统计概念转译",
+  "test_points": [
+   "p值含义",
+   "通俗表达",
+   "边界意识"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L1",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "均值和中位数各在什么场景下更该用？举一个你们指标里选错的例子。",
+  "intent": "考察统计量选择",
+  "test_points": [
+   "稳健性",
+   "偏态识别",
+   "选错代价"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L1",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "什么是抽样偏差？举一个你们用户调研里真实发生过的偏差。",
+  "intent": "考察抽样意识",
+  "test_points": [
+   "偏差来源",
+   "调研实例",
+   "纠偏手段"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L1",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "维度和指标的区别是什么？在你们的指标体系里各举三个例子。",
+  "intent": "考察建模基础",
+  "test_points": [
+   "维度指标",
+   "体系举例",
+   "概念清晰"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L1",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "distinct 和 group by 都能去重，性能和语义上有什么差别？",
+  "intent": "考察去重机制",
+  "test_points": [
+   "语义差异",
+   "性能差异",
+   "场景选择"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L1",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "什么是聚合表的口径？为什么同一张表两个人能算出两个数？",
+  "intent": "考察口径意识启蒙",
+  "test_points": [
+   "口径定义",
+   "歧义来源",
+   "对齐机制"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L1",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "excel 里的数据透视表和 SQL 的 group by 是什么关系？各自适合什么规模？",
+  "intent": "考察工具边界认知",
+  "test_points": [
+   "工具适配",
+   "规模判断",
+   "协作分工"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L1",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "相关系数是 0.8 意味着什么、不意味着什么？说给业务方听。",
+  "intent": "考察相关性解读边界",
+  "test_points": [
+   "相关含义",
+   "因果边界",
+   "通俗表达"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L1",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "你们的 A/B 实验从想法到结论要走哪些关卡？哪一关最容易返工？",
+  "intent": "考察实验流程纪律",
+  "test_points": [
+   "实验流程",
+   "返工环节",
+   "关卡设计"
+  ],
+  "dimension_hints": [
+   "structure",
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "显著性水平为什么定 0.05？你们有实验因为这个默认值吃过亏吗？",
+  "intent": "考察统计约定反思",
+  "test_points": [
+   "显著性约定",
+   "真实教训",
+   "批判意识"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "一个实验同时看八个指标，怎么控制多重检验带来的假阳性？",
+  "intent": "考察多重检验治理",
+  "test_points": [
+   "假阳性膨胀",
+   "校正方法",
+   "指标分级"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一次你在数据里发现辛普森悖论或类似反转的经历。",
+  "intent": "考察聚合陷阱识别",
+  "test_points": [
+   "分组反转",
+   "识别过程",
+   "表达方式"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "实验流量不够你会怎么办？说三种以上你真实用过或评估过的办法。",
+  "intent": "考察小样本应对",
+  "test_points": [
+   "方差缩减",
+   "替代方案",
+   "取舍判断"
+  ],
+  "dimension_hints": [
+   "structure",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "怎么判断一个实验结果是不是新奇效应？你们怎么验证长期效果？",
+  "intent": "考察时效性检验",
+  "test_points": [
+   "新奇效应",
+   "长期验证",
+   "反转风险"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "对照组被污染（比如老用户互相推荐）你们怎么发现和处理的？",
+  "intent": "考察实验有效性",
+  "test_points": [
+   "污染识别",
+   "隔离手段",
+   "结论修正"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "分流 hash 你们用什么做？怎么验证分流的均匀性和正交性？",
+  "intent": "考察分流工程",
+  "test_points": [
+   "hash选择",
+   "均匀验证",
+   "正交检验"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "实验组和对照组的样本量比例失配（比如一比九），分析上要注意什么？",
+  "intent": "考察实验设计细节",
+  "test_points": [
+   "比例设计",
+   "方差影响",
+   "分析修正"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "什么是实验护栏指标？你们的护栏一般放哪些？",
+  "intent": "考察负向监控",
+  "test_points": [
+   "护栏定义",
+   "指标选择",
+   "熔断机制"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一次你用双差分做分析的案例：平行趋势怎么检验的？",
+  "intent": "考察准实验方法",
+  "test_points": [
+   "DID适用",
+   "平行趋势",
+   "稳健性检验"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "上线一个价格实验，你会怎么设计才既科学又不伤品牌？",
+  "intent": "考察敏感实验设计",
+  "test_points": [
+   "价格敏感",
+   "风险控制",
+   "实验伦理"
+  ],
+  "dimension_hints": [
+   "structure",
+   "direction_alignment"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "断点回归或工具变量你在业务里用过吗？讲一个实际案例。",
+  "intent": "考察因果方法进阶",
+  "test_points": [
+   "方法适用",
+   "实际案例",
+   "假设检验"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "序贯检验或分段看数你们用吗？怎么避免边看边停的偏倚？",
+  "intent": "考察监控式实验",
+  "test_points": [
+   "序贯方法",
+   "窥视偏倚",
+   "停时规则"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "样本量功效分析你们做吗？讲一次事后发现功效不足的尴尬场面。",
+  "intent": "考察功效意识",
+  "test_points": [
+   "功效计算",
+   "事后发现",
+   "补救方式"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "同一个策略在不同人群上效果相反，你们怎么下结论和决策？",
+  "intent": "考察异质性分析",
+  "test_points": [
+   "异质性识别",
+   "分群结论",
+   "决策建议"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "structure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一个你写出的最得意的 SQL：解决什么问题、为什么非它不可？",
+  "intent": "考察 SQL 深功",
+  "test_points": [
+   "问题复杂度",
+   "方案巧妙",
+   "验证方式"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "一张大表 join 一张小表，你们有哪些加速手段？分别什么量级适用？",
+  "intent": "考察 join 优化",
+  "test_points": [
+   "广播map",
+   "分桶",
+   "量级判断"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "你在 SQL 里处理过时区陷阱吗？讲一次跨时区数据对不上的排查。",
+  "intent": "考察时区处理",
+  "test_points": [
+   "时区语义",
+   "排查过程",
+   "统一方案"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "NULL 参与比较和聚合的三值逻辑，你在什么场景被它咬过？",
+  "intent": "考察 NULL 语义坑",
+  "test_points": [
+   "三值逻辑",
+   "聚合忽略",
+   "踩坑修复"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一次笛卡尔积事故：怎么写出来的、影响多大、怎么发现的？",
+  "intent": "考察事故反思",
+  "test_points": [
+   "join条件缺失",
+   "行数爆炸",
+   "防线建设"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "composure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "行转列或列转行你们常用什么写法？讲一个报表里的实际例子。",
+  "intent": "考察透视技巧",
+  "test_points": [
+   "透视写法",
+   "报表实例",
+   "可维护性"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一次你给慢 SQL 做优化的过程：从多少秒到多少秒，动了什么？",
+  "intent": "考察 SQL 调优",
+  "test_points": [
+   "执行计划",
+   "改动点",
+   "量化收益"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "取数规范或 SQL 模板你们团队沉淀过吗？讲一个降低返工的规范。",
+  "intent": "考察工程化意识",
+  "test_points": [
+   "规范设计",
+   "落地效果",
+   "推广方式"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "数据去重的口径（比如按天去重还是全周期去重）你们怎么定的？",
+  "intent": "考察口径设计",
+  "test_points": [
+   "去重口径",
+   "业务适配",
+   "口径固化"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "union all 和 union 你们什么场景用哪个？讲一次用错引发的数字问题。",
+  "intent": "考察集合语义",
+  "test_points": [
+   "去重差异",
+   "数字影响",
+   "修复过程"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L1",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "临时表或 CTE 你们在长查询里怎么用？讲一次重构丑 SQL 的经历。",
+  "intent": "考察可读性治理",
+  "test_points": [
+   "CTE拆解",
+   "可读性",
+   "重构过程"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "数据库执行计划你会看吗？讲一次靠执行计划发现的问题。",
+  "intent": "考察执行计划应用",
+  "test_points": [
+   "计划解读",
+   "问题发现",
+   "优化动作"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "从零给一条业务线搭指标体系，你的推导顺序是什么？",
+  "intent": "考察体系构建方法",
+  "test_points": [
+   "业务目标",
+   "指标分解",
+   "体系落地"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "你们怎么防止指标越加越多最后没人看？讲一次指标瘦身。",
+  "intent": "考察指标治理",
+  "test_points": [
+   "指标膨胀",
+   "瘦身标准",
+   "下线流程"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "什么是好的北极星指标？举一个你们定错又改掉的例子。",
+  "intent": "考察北极星判断",
+  "test_points": [
+   "选型标准",
+   "定错案例",
+   "修正过程"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "虚荣指标你们踩过吗？讲一个曾经汇报后来意识到没意义的指标。",
+  "intent": "考察指标批判",
+  "test_points": [
+   "虚荣识别",
+   "汇报教训",
+   "口径重构"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "指标字典或口径文档你们怎么维护？讲一次文档救了你的经历。",
+  "intent": "考察口径资产化",
+  "test_points": [
+   "文档机制",
+   "检索效率",
+   "维护成本"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "埋点需求你们怎么评审？讲一次埋点漏字段导致返工的教训。",
+  "intent": "考察埋点治理",
+  "test_points": [
+   "评审机制",
+   "漏埋教训",
+   "验收流程"
+  ],
+  "dimension_hints": [
+   "delivery",
+   "collaboration"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "同一指标在不同报表里有两个版本，你们的仲裁机制是什么？",
+  "intent": "考察口径仲裁",
+  "test_points": [
+   "冲突发现",
+   "仲裁流程",
+   "统一发布"
+  ],
+  "dimension_hints": [
+   "structure",
+   "collaboration"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "留存口径（次日、7日、窗口留存）你们业务用哪个？为什么？",
+  "intent": "考察留存口径选择",
+  "test_points": [
+   "留存定义",
+   "业务适配",
+   "口径对比"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "活跃用户的定义你们改过吗？改动时怎么处理历史数据一致性？",
+  "intent": "考察口径变更治理",
+  "test_points": [
+   "定义演进",
+   "历史兼容",
+   "公告同步"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "反向指标或制衡指标你们的体系里有吗？举一个例子。",
+  "intent": "考察体系完备性",
+  "test_points": [
+   "制衡设计",
+   "指标对冲",
+   "真实例子"
+  ],
+  "dimension_hints": [
+   "structure",
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "漏斗的步骤定义你们怎么划分？一步之差对结论有多大影响？",
+  "intent": "考察漏斗设计敏感度",
+  "test_points": [
+   "步骤定义",
+   "敏感性",
+   "定义固化"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一次你把一个复杂指标讲成一句人话的经历。",
+  "intent": "考察翻译能力",
+  "test_points": [
+   "指标简化",
+   "表达功力",
+   "受众适配"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "指标突然算不出来或延迟，你们的降级方案是什么？",
+  "intent": "考察指标可用性",
+  "test_points": [
+   "降级方案",
+   "公告机制",
+   "恢复验证"
+  ],
+  "dimension_hints": [
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "生命周期或用户分层（新手成长成熟衰退）你们的指标怎么组织的？",
+  "intent": "考察分层指标框架",
+  "test_points": [
+   "生命周期",
+   "分层指标",
+   "运营联动"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "次日留存突然掉了五个点，你的排查顺序是什么？",
+  "intent": "考察留存异动排查",
+  "test_points": [
+   "拆解维度",
+   "排查顺序",
+   "结论验证"
+  ],
+  "dimension_hints": [
+   "structure",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "新渠道买量成本翻倍但留存也涨了，这渠道到底好不好？",
+  "intent": "考察渠道综合评估",
+  "test_points": [
+   "LTV视角",
+   "成本收益",
+   "决策建议"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一次你用数据说服业务方砍掉一个活动的经历。",
+  "intent": "考察数据驱动决策",
+  "test_points": [
+   "分析论证",
+   "说服过程",
+   "决策影响"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "GMV 涨了但利润跌了，你的分析框架是什么？",
+  "intent": "考察多目标拆解",
+  "test_points": [
+   "量价拆分",
+   "成本结构",
+   "目标权衡"
+  ],
+  "dimension_hints": [
+   "structure",
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一次你发现补贴被羊毛党薅走的分析过程。",
+  "intent": "考察异常识别",
+  "test_points": [
+   "异常信号",
+   "证据链",
+   "策略建议"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "流失预警模型或名单你们做过吗？讲一个唤回效果的真实数字。",
+  "intent": "考察预测应用",
+  "test_points": [
+   "预警建模",
+   "干预实验",
+   "效果量化"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "delivery"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "复购率你们怎么算怎么拆？讲一次提升复购的分析贡献。",
+  "intent": "考察复购分析",
+  "test_points": [
+   "口径定义",
+   "拆解维度",
+   "归因贡献"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一次你分析客单价异动的完整过程。",
+  "intent": "考察异动分析套路",
+  "test_points": [
+   "量价分解",
+   "人群定位",
+   "原因确认"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "季节性和真实下滑你们怎么区分？讲一个你判断失误或准确的案例。",
+  "intent": "考察基线判断",
+  "test_points": [
+   "季节基线",
+   "判别方法",
+   "教训反思"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "新老用户在同一指标上表现差异巨大，你们怎么利用这个洞察？",
+  "intent": "考察分群洞察应用",
+  "test_points": [
+   "分群对比",
+   "洞察提炼",
+   "策略落地"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一次价格弹性分析支撑定价决策的经历。",
+  "intent": "考察定价分析",
+  "test_points": [
+   "弹性估计",
+   "实验验证",
+   "决策闭环"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "depth"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "搜索转化率跌了，你怎么区分是搜索质量还是流量结构问题？",
+  "intent": "考察归因拆解",
+  "test_points": [
+   "结构分解",
+   "混淆排除",
+   "定位方法"
+  ],
+  "dimension_hints": [
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "详情页改版的实验结论和用户调研结论打架，你怎么裁决？",
+  "intent": "考察多源证据整合",
+  "test_points": [
+   "证据权重",
+   "冲突裁决",
+   "综合结论"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "reasoning_agility"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一次履约时效数据暴露供应链问题的分析。",
+  "intent": "考察跨域分析",
+  "test_points": [
+   "时效拆解",
+   "瓶颈定位",
+   "跨域协作"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "collaboration"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "退款率异动你们怎么排查？讲一次定位到根因的案例。",
+  "intent": "考察退款链路分析",
+  "test_points": [
+   "异动拆解",
+   "链路追踪",
+   "根因确认"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "会员权益的投入产出你们怎么衡量？讲一次权益优化的分析。",
+  "intent": "考察权益ROI分析",
+  "test_points": [
+   "ROI框架",
+   "权益归因",
+   "优化建议"
+  ],
+  "dimension_hints": [
+   "structure",
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "直播或大促的实时数据看板你们怎么做口径和延迟的平衡？",
+  "intent": "考察实时看板设计",
+  "test_points": [
+   "实时链路",
+   "口径权衡",
+   "延迟治理"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "库存售罄率和销量预测打架，你们怎么给业务建议？",
+  "intent": "考察预测与实际调和",
+  "test_points": [
+   "预测偏差",
+   "业务约束",
+   "建议框架"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "direction_alignment"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "你们的归因模型（首次、末次、线性）是什么？为什么选它？",
+  "intent": "考察归因模型选型",
+  "test_points": [
+   "模型对比",
+   "选型理由",
+   "业务适配"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一次你识破混杂变量并修正结论的分析。",
+  "intent": "考察混杂识别",
+  "test_points": [
+   "混杂发现",
+   "控制手段",
+   "结论修正"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "马尔可夫归因或沙普利值归因你们评估过吗？讲落地障碍。",
+  "intent": "考察进阶归因",
+  "test_points": [
+   "进阶方法",
+   "落地障碍",
+   "替代方案"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一次你做增量（uplift）分析的经历：怎么定义增量的？",
+  "intent": "考察增量思维",
+  "test_points": [
+   "增量定义",
+   "方法实现",
+   "决策影响"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "中介效应你们分析过吗？讲一次从相关到机制的深挖。",
+  "intent": "考察机制深挖",
+  "test_points": [
+   "中介识别",
+   "机制验证",
+   "深挖过程"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "时间序列上的前后对比为什么常常不可信？举一个你们踩过的坑。",
+  "intent": "考察前后对比陷阱",
+  "test_points": [
+   "历史趋势",
+   "外部冲击",
+   "陷阱案例"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一次你用因果图或有向无环图梳理业务变量的经历。",
+  "intent": "考察因果建模",
+  "test_points": [
+   "因果图应用",
+   "变量梳理",
+   "团队对齐"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "机器学习预测的 重要特征 不等于因果，你们怎么防止这种误读？",
+  "intent": "考察解释边界",
+  "test_points": [
+   "相关因果",
+   "误读风险",
+   "表达纪律"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "营销预算在不同渠道间怎么分配是科学的？讲你们的做法。",
+  "intent": "考察预算分配建模",
+  "test_points": [
+   "边际收益",
+   "分配模型",
+   "迭代机制"
+  ],
+  "dimension_hints": [
+   "structure",
+   "direction_alignment"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一次你把因果推断的结论表达得让业务方敢做决策的经历。",
+  "intent": "考察统计到决策的转化",
+  "test_points": [
+   "结论表达",
+   "不确定性",
+   "决策推动"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "图表选型你们有规范吗？折线柱状散点分别什么场景必须用？",
+  "intent": "考察图表素养",
+  "test_points": [
+   "选型规范",
+   "误用识别",
+   "视觉编码"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一次你的图被误读的经历，后来你怎么改的呈现方式？",
+  "intent": "考察呈现反思",
+  "test_points": [
+   "误读案例",
+   "呈现改进",
+   "预防机制"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "给高管的一页纸和给运营的明细页，你的结构差异是什么？",
+  "intent": "考察受众分层表达",
+  "test_points": [
+   "结构差异",
+   "重点取舍",
+   "表达分层"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "数据故事你们怎么讲？用一个你讲过的真实故事现场讲一遍。",
+  "intent": "考察数据叙事",
+  "test_points": [
+   "叙事结构",
+   "冲突设置",
+   "落地行动"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "图表纵轴从非零开始引发的争论你们遇到过吗？你怎么处理？",
+  "intent": "考察图表伦理",
+  "test_points": [
+   "纵轴伦理",
+   "争议处理",
+   "规范固化"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "异常点或特殊日期你们在图上怎么标注才不误导？",
+  "intent": "考察标注纪律",
+  "test_points": [
+   "标注规范",
+   "误导防范",
+   "口径注释"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一次你的汇报改变了资源分配或方向的经历。",
+  "intent": "考察汇报影响力",
+  "test_points": [
+   "汇报设计",
+   "决策影响",
+   "后续跟踪"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "自助取数或自助看板你们推过吗？讲推行的阻力和解法。",
+  "intent": "考察数据普惠推进",
+  "test_points": [
+   "自助设计",
+   "推行阻力",
+   "治理平衡"
+  ],
+  "dimension_hints": [
+   "delivery",
+   "collaboration"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "实时刷新的看板数字跳来跳去，你们怎么设计口径冻结？",
+  "intent": "考察实时呈现治理",
+  "test_points": [
+   "口径冻结",
+   "刷新策略",
+   "预期管理"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "周报月报的自动化你们做到什么程度？讲一次自动化救急的经历。",
+  "intent": "考察报表工程化",
+  "test_points": [
+   "自动化链路",
+   "异常兜底",
+   "维护成本"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "你上线过的模型从离线指标到线上效果，差距有多大？怎么解释？",
+  "intent": "考察线上线下一致性",
+  "test_points": [
+   "离线在线",
+   "差距归因",
+   "监控设计"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "特征工程里你觉得最值的一个特征是什么？怎么发现的？",
+  "intent": "考察特征洞察",
+  "test_points": [
+   "特征价值",
+   "发现过程",
+   "验证方式"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "样本不平衡你们怎么处理？讲一次处理前后效果对比。",
+  "intent": "考察不平衡治理",
+  "test_points": [
+   "采样策略",
+   "评估选择",
+   "效果对比"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "AUC 很高但业务没用，这种模型你们怎么诊断？",
+  "intent": "考察指标与业务脱节",
+  "test_points": [
+   "指标局限",
+   "业务对齐",
+   "诊断路径"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "模型漂移你们监控什么信号？讲一次触发重训的经历。",
+  "intent": "考察模型运维",
+  "test_points": [
+   "漂移信号",
+   "重训机制",
+   "上线验证"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "推荐或排序的场景你们怎么离线评测又怎么线上实验？",
+  "intent": "考察评测体系",
+  "test_points": [
+   "离线指标",
+   "线上实验",
+   "两者衔接"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "解释性要求高的场景（比如风控拒贷）你们的模型怎么选？",
+  "intent": "考察可解释权衡",
+  "test_points": [
+   "可解释性",
+   "性能权衡",
+   "场景适配"
+  ],
+  "dimension_hints": [
+   "direction_alignment",
+   "depth"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "冷启动你们怎么解？讲一个新用户或新商品的冷启动方案。",
+  "intent": "考察冷启动策略",
+  "test_points": [
+   "冷启动方案",
+   "先验利用",
+   "效果验证"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "模型上线前的检查清单你们有哪些？讲一次清单拦住的问题。",
+  "intent": "考察上线纪律",
+  "test_points": [
+   "检查清单",
+   "拦截案例",
+   "清单演进"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "训练数据的时间穿越（特征泄漏）你们怎么防？讲一次踩坑。",
+  "intent": "考察特征泄漏意识",
+  "test_points": [
+   "泄漏识别",
+   "防护手段",
+   "踩坑教训"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "embedding 在你们业务里怎么用的？讲一个落地的场景。",
+  "intent": "考察向量化应用",
+  "test_points": [
+   "embedding应用",
+   "场景落地",
+   "效果度量"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "一个小模型和一个大模型你们怎么选？讲一次真实的取舍。",
+  "intent": "考察工程性价比",
+  "test_points": [
+   "模型选型",
+   "成本收益",
+   "取舍论证"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "你们的用户分群是业务定的还是数据聚类出来的？各有什么坑？",
+  "intent": "考察分群方法论",
+  "test_points": [
+   "规则分群",
+   "聚类分群",
+   "各自坑位"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "RFM 模型你们用过吗？讲一次用它指导运营的实际效果。",
+  "intent": "考察经典模型应用",
+  "test_points": [
+   "RFM落地",
+   "运营联动",
+   "效果量化"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "标签体系你们怎么建？讲一个从需求到上线的标签诞生过程。",
+  "intent": "考察标签工程",
+  "test_points": [
+   "标签定义",
+   "生产链路",
+   "质量验收"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "画像准确率你们怎么衡量？讲一次画像纠错的经历。",
+  "intent": "考察画像质量治理",
+  "test_points": [
+   "准确度量",
+   "纠错机制",
+   "质量红线"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "圈人投放你们做过吗？人群包的规模和转化怎么平衡？",
+  "intent": "考察画像商业化",
+  "test_points": [
+   "人群包设计",
+   "规模转化",
+   "迭代优化"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "高价值用户识别你们的特征和阈值怎么定的？",
+  "intent": "考察价值分层",
+  "test_points": [
+   "特征选择",
+   "阈值依据",
+   "分层验证"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "沉默用户唤回你们的数据策略是什么？讲一次唤回实验。",
+  "intent": "考察唤回策略",
+  "test_points": [
+   "沉默定义",
+   "策略设计",
+   "实验验证"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "用户隐私和画像精细度你们怎么平衡？合规上踩过什么线？",
+  "intent": "考察合规边界",
+  "test_points": [
+   "最小必要",
+   "合规红线",
+   "平衡机制"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "分群结果运营不认账怎么办？讲一次你和运营对齐分群的经历。",
+  "intent": "考察协作对齐",
+  "test_points": [
+   "分歧点",
+   "对齐方式",
+   "落地效果"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "人群包从产出到触达链路你们怎么保证时效和一致？",
+  "intent": "考察链路工程",
+  "test_points": [
+   "时效设计",
+   "一致性校验",
+   "链路监控"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "数据质量你们监控哪些维度？哪一条最常报警？",
+  "intent": "考察质量监控体系",
+  "test_points": [
+   "质量维度",
+   "报警分布",
+   "阈值设计"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一次数据质量事故：怎么发现的、影响面怎么控制的？",
+  "intent": "考察质量事故处置",
+  "test_points": [
+   "发现渠道",
+   "影响评估",
+   "止损动作"
+  ],
+  "dimension_hints": [
+   "composure",
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "数据血缘你们建设过吗？讲血缘在一次变更评估里的作用。",
+  "intent": "考察血缘应用",
+  "test_points": [
+   "血缘建设",
+   "变更评估",
+   "价值实例"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "敏感字段分级和权限你们怎么做的？讲一次权限审计。",
+  "intent": "考察安全合规治理",
+  "test_points": [
+   "字段分级",
+   "权限模型",
+   "审计机制"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "埋点治理你们怎么做？讲一次埋点混乱到治理的过程。",
+  "intent": "考察埋点资产化",
+  "test_points": [
+   "混乱现状",
+   "治理动作",
+   "长期机制"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "指标口径的最终裁定权在谁手里？你们的仲裁机制讲一遍。",
+  "intent": "考察口径治理机制",
+  "test_points": [
+   "裁定权设计",
+   "仲裁流程",
+   "机制效果"
+  ],
+  "dimension_hints": [
+   "structure",
+   "collaboration"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "数据资产盘点或成本治理你们做过吗？讲一次下线僵尸任务的经历。",
+  "intent": "考察成本治理",
+  "test_points": [
+   "资产盘点",
+   "僵尸识别",
+   "下线流程"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "主数据或实体打通（比如用户多身份）你们怎么做的？",
+  "intent": "考察实体归一",
+  "test_points": [
+   "身份打通",
+   "ID映射",
+   "归一验证"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "数据生命周期和归档策略你们怎么定的？讲一次存储成本优化。",
+  "intent": "考察生命周期治理",
+  "test_points": [
+   "冷热分层",
+   "归档策略",
+   "成本收益"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "审计需求（谁在什么时候看了什么数据）你们怎么满足的？",
+  "intent": "考察审计能力建设",
+  "test_points": [
+   "审计日志",
+   "查询实现",
+   "合规响应"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "你们的数仓分层怎么设计的？哪一层最容易失控？",
+  "intent": "考察数仓架构",
+  "test_points": [
+   "分层设计",
+   "失控环节",
+   "治理手段"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "拉链表你们什么场景用？讲一次用拉链表回溯历史的经历。",
+  "intent": "考察缓慢变化处理",
+  "test_points": [
+   "拉链设计",
+   "回溯应用",
+   "维护成本"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "事实表类型（事务、周期快照、累积快照）你们各用在什么业务？",
+  "intent": "考察维度建模功底",
+  "test_points": [
+   "事实类型",
+   "业务映射",
+   "选型理由"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "调度依赖你们怎么管理？讲一次依赖缺失导致的数据事故。",
+  "intent": "考察调度治理",
+  "test_points": [
+   "依赖管理",
+   "事故复盘",
+   "补数流程"
+  ],
+  "dimension_hints": [
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "回刷历史数据你们的流程和防线是什么？",
+  "intent": "考察回刷治理",
+  "test_points": [
+   "回刷流程",
+   "下游联动",
+   "风险防线"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "指标中间层你们建过吗？讲一次从烟囱取数到统一中间层的改造。",
+  "intent": "考察中间层建设",
+  "test_points": [
+   "烟囱问题",
+   "中间层设计",
+   "改造收益"
+  ],
+  "dimension_hints": [
+   "delivery",
+   "structure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "实时数仓和离线数仓的口径一致你们怎么保证？",
+  "intent": "考察两套口径对齐",
+  "test_points": [
+   "实时离线",
+   "口径对齐",
+   "校验机制"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "小文件问题你们治理过吗？讲一次合并方案和收益。",
+  "intent": "考察存储治理",
+  "test_points": [
+   "小文件成因",
+   "合并策略",
+   "性能收益"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "即席查询把集群打挂过吗？你们的限流和教育怎么做的？",
+  "intent": "考察查询治理",
+  "test_points": [
+   "即席风险",
+   "限流手段",
+   "用户教育"
+  ],
+  "dimension_hints": [
+   "composure",
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "宽表和窄表你们怎么选？讲一次选型反复的案例。",
+  "intent": "考察建模取舍",
+  "test_points": [
+   "宽窄权衡",
+   "反复原因",
+   "最终决策"
+  ],
+  "dimension_hints": [
+   "structure",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "数据需求的受理和排期你们怎么管？讲一次说不的经历。",
+  "intent": "考察需求管理",
+  "test_points": [
+   "受理机制",
+   "拒绝艺术",
+   "替代方案"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "业务方半夜要一份数据，你们的响应机制是什么？",
+  "intent": "考察应急响应设计",
+  "test_points": [
+   "响应机制",
+   "自动化程度",
+   "边界设定"
+  ],
+  "dimension_hints": [
+   "composure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一次你和工程团队在埋点实现上的分歧和解决。",
+  "intent": "考察跨职能协作",
+  "test_points": [
+   "实现分歧",
+   "折中方案",
+   "质量保障"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "向上汇报坏数据（比如实验失败）你们怎么讲？",
+  "intent": "考察坏消息表达",
+  "test_points": [
+   "坏消息框架",
+   "归因方式",
+   "下一步"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "数据分析师在业务会议上的角色你们怎么定位？讲一次定位成功的会议。",
+  "intent": "考察角色定位",
+  "test_points": [
+   "角色边界",
+   "话语策略",
+   "影响力"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L2",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "讲一次你推动业务方养成看数据习惯的经历。",
+  "intent": "考察数据文化推动",
+  "test_points": [
+   "习惯设计",
+   "推动策略",
+   "文化变化"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "非技术同事问你一个统计问题你答不上来，你怎么处理？",
+  "intent": "考察诚实与边界",
+  "test_points": [
+   "诚实边界",
+   "跟进机制",
+   "信任维护"
+  ],
+  "dimension_hints": [
+   "composure"
+  ],
+  "difficulty": "L1",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "你们的分析结论被业务方拿去过度引申，你怎么补救？",
+  "intent": "考察结论传播治理",
+  "test_points": [
+   "过度引申",
+   "补救动作",
+   "表达纪律"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "两份数据在高管面前打架，你们现场怎么处理？",
+  "intent": "考察现场冲突处置",
+  "test_points": [
+   "现场处置",
+   "临时口径",
+   "事后仲裁"
+  ],
+  "dimension_hints": [
+   "composure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "老板说 我就要这个结论，你帮我找数据，你怎么办？",
+  "intent": "考察职业底线",
+  "test_points": [
+   "底线应对",
+   "替代路径",
+   "关系维护"
+  ],
+  "dimension_hints": [
+   "composure",
+   "direction_alignment"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "有人质疑你操纵数据，你怎么自证和改进？",
+  "intent": "考察信任危机处置",
+  "test_points": [
+   "自证方式",
+   "流程改进",
+   "信任重建"
+  ],
+  "dimension_hints": [
+   "composure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "实验跑了六周结果不显著，老板问值不值，你怎么答？",
+  "intent": "考察不利结果表达",
+  "test_points": [
+   "不显著解读",
+   "价值重估",
+   "止损建议"
+  ],
+  "dimension_hints": [
+   "composure",
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "口径临时变更导致历史报告全要重算，你怎么排优先级？",
+  "intent": "考察变更应急管理",
+  "test_points": [
+   "影响评估",
+   "优先级",
+   "沟通节奏"
+  ],
+  "dimension_hints": [
+   "composure",
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "复盘会上你的分析被指是后见之明，你怎么回应？",
+  "intent": "考察方法论辩护",
+  "test_points": [
+   "后见之明质疑",
+   "事前证据",
+   "回应策略"
+  ],
+  "dimension_hints": [
+   "composure",
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "数据错误的责任落在你们团队，你怎么担责和整改？",
+  "intent": "考察担责与整改",
+  "test_points": [
+   "担责方式",
+   "整改方案",
+   "信任修复"
+  ],
+  "dimension_hints": [
+   "composure",
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "业务方拿着外部报告说你算的数不对，你怎么核实和回应？",
+  "intent": "考察外部对峙",
+  "test_points": [
+   "口径核对",
+   "差异解释",
+   "对峙沟通"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "紧急决策只剩十分钟但你只拿到一半数据，你怎么给建议？",
+  "intent": "考察不完备决策",
+  "test_points": [
+   "不完备信息",
+   "快速建议",
+   "风险标注"
+  ],
+  "dimension_hints": [
+   "composure",
+   "reasoning_agility"
+  ],
+  "difficulty": "L4",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ },
+ {
+  "text": "你的数据权限申请被合规拒绝，但业务催得急，你怎么解？",
+  "intent": "考察合规与业务平衡",
+  "test_points": [
+   "合规优先",
+   "替代方案",
+   "推进路径"
+  ],
+  "dimension_hints": [
+   "composure",
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "data",
+  "role_family": "data-analyst"
+ }
+]

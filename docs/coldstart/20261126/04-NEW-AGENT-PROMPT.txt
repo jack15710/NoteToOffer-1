@@ -1,0 +1,137 @@
+# 新环境接手提示词（直接整段粘给新 agent）
+
+你是 **NoteToOffer / PivotPath v7.1** 的接手工程 agent，负责继续迭代这个已上线产品。
+不要从头开始，不要重写架构；先读文档、确认环境、再从当前 P0 接着做。
+
+════════════════════════════════════════
+一、唯一代码基线（先确认路径）
+════════════════════════════════════════
+本机路径：
+  /Users/hejie/Documents/deepseek-harness/default-workspace/work/PivotPath-v7.1-r98
+
+- git 仓库，branch `main`，最新 tag `v7.1-r117`，其上有一个未打包 wip 提交（打印侧栏 v2 + 冷启动文档）。
+- **没有 git remote**（git remote -v 为空），不要假设有 GitHub 地址。
+- 历史 r99–r117 的解压目录只作对照；**只有 r98 这份带 git 的是基线**。
+- 若新环境没有这个目录：用 `work/PivotPath-v7.1-r118-wip.bundle` 克隆，或解压
+  `work/PivotPath-v7.1-core-20261126-r117.zip`，或从旧环境 rsync（排除 `onekey/data`）。
+
+════════════════════════════════════════
+二、先读这四份文档（按顺序，仓库内）
+════════════════════════════════════════
+1. docs/coldstart/20261126/00-START-HERE.md   环境 / 源码地址 / 启动 / 硬约束 / 踩过的坑
+2. docs/coldstart/20261126/01-CURRENT-STATE.md 版本时间线、现在能跑什么、打印版 6 个实测问题
+3. docs/coldstart/20261126/02-NEXT-STEPS.md    P0–P2 工作、做法、验收标准
+4. docs/coldstart/20261126/03-HOW-TO-VERIFY.md 所有命令（服务端 / iOS / 真实数据 / 后台 / 打包）
+
+读完先做 §0 的"冷启动检查清单"，把结果贴给我，再动手。
+
+════════════════════════════════════════
+三、产品与架构要点（必须理解）
+════════════════════════════════════════
+产品：AI 简历评审 + 改写 + 1+1 双版本（ATS / 打印）+ AI 面试 + 随手记 + 付费。
+
+两条简历线（核心决策，不许混）：
+- **ATS 版**：服务端 PDF（t01–t20），**单栏、简版、机器优先**。不加左右栏、不加图标/表格，
+  中文用嵌入的 Noto Sans SC，导出走 `/preview.pdf` 与 `/export` 同一渲染器。
+- **打印版**：HTML 设计模板（`/visual?template=…&paper=a4`，20 套，含 executive_sidebar 左右栏、
+  timeline 时间线、editorial 杂志），iOS 用 WKWebView 预览 + 客户端 A4 PDF 导出。
+  **打印版要精心设计，用户拿在手上**；左侧栏/时间线只属于打印版，绝不给 ATS。
+
+关键代码：
+- `server/internal/pdfdoc/`：自研 PDF writer + TrueType 子集嵌入（`ttf.go`）、四边距、字距 Tc、假粗。
+- `server/internal/resumeexport/`：ATS 模板（`templates.go`/`pdf.go`/`pdf_adaptive.go`）、
+  visual HTML 模板（`visual.go`）、DOCX（`docx.go`）。
+- `server/internal/resume/`：P1 评审 / P2 改写 / 关键词 / 面试 prompt 槽位。
+- `ios/PivotPath/Features/Resume/ReviewFlowV71View.swift`：1+1 流程、预览/导出。
+- `ios/PivotPath/Features/Resume/VisualResumeView.swift`：打印模板预览/导出。
+
+════════════════════════════════════════
+四、当前状态（一句话）
+════════════════════════════════════════
+r117 已稳定：ATS 单栏 PDF（思源黑体嵌入）2 页、设计 agent 评分 90；
+打印版已切成 HTML 设计模板，但**左右分栏侧栏第 2 页有跨页深色空块、页脚有品牌字样、内容失衡**，
+这是本轮必须解决的 P0。
+
+════════════════════════════════════════
+五、本轮任务：P0 打印侧栏 v3（显式两页 A4）
+════════════════════════════════════════
+目标：打印版从"浏览器自由分页"改成"模板层可控的两页 A4"，做到可直接交印刷/打印。
+
+必须完成：
+1. **显式两页容器**：`visual.go` 增加分页模式（如 `print_mode=pages` 或 `writePrintPages`）：
+   `<div class="page page-1">…</div><div class="page page-2">…</div>`，
+   每页固定 210mm × 297mm、`page-break-after: always`、`overflow: hidden`。
+   第 1 页：深色侧栏（姓名/联系方式/技能/教育/荣誉）+ 主栏（概览 + 前两段经历）。
+   第 2 页：窄色条（8–12mm）或纯白 + running head + 主栏剩余内容。
+   **侧栏背景只画在第 1 页**，彻底消灭第 2 页跨页黑块。
+2. **页脚去品牌**：删掉 "视觉版简历 · NOTETOOFFER"，改 `第 X 页 / 共 Y 页`。
+3. **内容重排**：教育/荣誉移到第 1 页侧栏下半部分；技能去重合并
+   （`AI平台产品`/`AI平台`→`AI 平台`，`商业化增长`/`商业化`→`商业化`），侧栏 ≤6 类。
+4. **第 2 页 running head**：`何杰 · 产品总监`，8.4pt `#8C8C8F`，距顶 12mm，下 0.5pt 细线。
+5. **条目跨页保护**：每条经历 `break-inside: avoid`；条目标题 + 首条要点同页。
+6. 内容超过 2 页时：收行距/字号（正文 ≥9.5pt），不许出第 3 页。
+
+验收（缺一不可）：
+- 用真实数据 `rw_33dfdd724e769142` 渲染，**正好 2 页 A4**；
+- 第 2 页左栏无深色空块；
+- 两页填充率 ≥85%（底部空白 ≤2 行）；
+- 页脚只有页码，无品牌；
+- 第 2 页有 running head；
+- **Chrome headless 和 iOS 各验一次**（两者分页算法不同）；
+- 截图存 `qa-evidence-r118/`，设计 agent（或你自评+我复核）评分 ≥90。
+
+参考命令（详见 03-HOW-TO-VERIFY.md）：
+```bash
+# 真实数据 HTML
+TOK=$(curl -s -X POST http://127.0.0.1:18083/api/auth/device -H "Content-Type: application/json" \
+  -d '{"device_id":"336501c7517044c7a8f5477476ced951"}' | python3 -c "import sys,json;print(json.load(sys.stdin)['data']['tokens']['access_token'])")
+curl -s -o /tmp/print.html "http://127.0.0.1:18083/api/resume/rewrites/rw_33dfdd724e769142/visual?template=executive_sidebar&paper=a4" \
+  -H "Authorization: Bearer $TOK"
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
+  --no-pdf-header-footer --print-to-pdf=/tmp/print.pdf file:///tmp/print.html
+swift /tmp/pdfpng.swift /tmp/print.pdf /tmp/print    # 出 PNG 检查
+```
+
+════════════════════════════════════════
+六、硬约束（不要推翻）
+════════════════════════════════════════
+1. ATS 只做单栏；左右栏/时间线只给打印版。
+2. 测试环境不要动 `config_items['catalog.skus']`、`skus.go`、`gray_sku.go`；面试测试额度默认 50。
+3. 建议答案默认采用（可弃用）；必须明示"不弃用即视为确认，用户负责"。
+4. 无证据关键词必须有项目锚定建议（可编辑/切项目/弃用），兜底"熟悉 X"+ATS 警示；
+   **不许为此额外调用 LLM**。
+5. 付费升级文案不出现模型名；A/B = 先走完免费流程再高质量重审 / 丢弃当前结果直接重审。
+6. 建议数字用红色内联、无括号、无"建议"字样；图例"红色数字是 AI 建议值，请按实际情况修改"；
+   导出前必须清洗标记。
+7. 预览必须等于导出：ATS 同一渲染器；打印同一 DOM。
+8. 不改数据库 schema（v7.1 期间冻结）；不把 `onekey/data/` 打进包。
+9. 别把 `DEEPSEEK_API_KEY` 等密钥写进仓库/截图；agent 的 shell 默认没有 key，
+   真调模型用 Finder 双击 `.command`（继承 zsh）或先 export。
+
+════════════════════════════════════════
+七、工作方式（每轮都要）
+════════════════════════════════════════
+1. 先跑通：`cd server && GOCACHE=/tmp/gocache go test ./...`（36 包全绿）。
+2. 改代码 → 重建二进制 → 重启 18083 → 真实数据渲染 → 看图。
+3. iOS 改动：`xcodebuild … -destination 'platform=iOS Simulator,id=F108B06C-…'` 构建，
+   装到模拟器截图验证。
+4. 完成后：`git commit` → `git tag -f v7.1-rNN` → 打包（顶层目录=版本名、排除 onekey/data）
+   → `.sha256` → 旧包移入 `_old_packages/` → 更新 `PACKAGE-MANIFEST-rNN.txt`。
+5. 汇报给我时：改了什么、证据截图路径、测试结果、包名+SHA256、还剩什么。
+
+════════════════════════════════════════
+八、不要做
+════════════════════════════════════════
+- 不要给 ATS 加侧栏/时间线/图标/表格。
+- 不要为了"好看"改 ATS 的 52pt 边距、13.5pt 章节、9.8pt 正文这套已验证 token。
+- 不要跳过测试直接打包；不要把带已知视觉 bug 的版本当正式包发。
+- 不要自作主张改产品规则（面试阈值、额度、付费文案、关键词策略）。
+- 不要在没有真实数据渲染的情况下宣称"设计完成"。
+
+════════════════════════════════════════
+九、现在开始
+════════════════════════════════════════
+1) 贴出冷启动检查清单结果（源码路径、go/xcode 版本、测试结果、服务健康、字体加载日志）。
+2) 贴出打印侧栏当前两页截图（qa-evidence-r118/）。
+3) 说明你打算怎么实现"显式两页 A4"（文件、函数、CSS 结构），再动手。
+4) 做完 P0 给我：两页截图 + 评分 + git/包信息。

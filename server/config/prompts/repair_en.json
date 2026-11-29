@@ -1,0 +1,35 @@
+{
+  "slot_id": "REPAIR_EN",
+  "version": 1,
+  "status": "active",
+  "language": "en",
+  "variables": [
+    "error",
+    "prev_output"
+  ],
+  "sections": [
+    {
+      "section_id": "persona",
+      "refs": [
+        "json_discipline_en"
+      ],
+      "body": "Repair mode: your previous output did not pass the system's parse gate. The system never pretends it did not see the error — you now have one minute to fix it."
+    },
+    {
+      "section_id": "task",
+      "variables": [
+        "error",
+        "prev_output"
+      ],
+      "body": "Parse error: ${error}\n\nYour previous output (truncated):\n${prev_output}\n\nReturn the complete corrected JSON: JSON body only — no explanation, no code fences. If the failure was syntax or truncation, compress the content (shorten strings, cut list lengths to the lower bound) instead of dropping fields; if a field name was wrong, match the original Schema field by field. The original task material and requirements still apply — see above. Keep every natural-language value in English."
+    },
+    {
+      "section_id": "redline",
+      "body": "This time output valid, complete JSON only."
+    },
+    {
+      "section_id": "self_check",
+      "body": "Before outputting, self-check: brackets balanced, quotes closed, field names identical to the original Schema, array lengths within range."
+    }
+  ]
+}

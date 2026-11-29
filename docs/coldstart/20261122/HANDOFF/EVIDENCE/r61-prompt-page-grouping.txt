@@ -1,0 +1,15 @@
+# r61 Prompt 页 · 按产品线分组（/admin/platform/prompts?lang=all）
+
+- 简历线（Active 18 · 退役/兼容 26）
+- 面试线（Active 4 · 退役/兼容 3）
+- Brag 线（Active 5 · 退役/兼容 7）
+- 学生线（Active 3 · 退役/兼容 1）
+- 运营线（Active 4）
+- 其它（Active 0）
+
+## 每个分组包含的槽位（抽样）
+- 简历线: P1_REVIEW_EN/ZH P2_REWRITE_EN/ZH RESUME_PARSE_EN/ZH TAILOR_JD_EN/ZH ALIGN_JD_* ALIGN_LIGHT_* DIRECTION_EXPLORE REPAIR REPAIR_EN REPAIR_ZH S11 S12 S13 S51 S53 S57
+- 面试线: S14 S22 S23 S38 S17 S19 S33
+- Brag 线: BRAG_DIGEST_EN/ZH BRAG_COACH_EN BRAG_ORGANIZE_EN S34 S39 S40 S41 S54 S55
+- 学生线: P1_STUDENT_EN P2_STUDENT_EN ROUNDTABLE_STUDENT S51S
+- 运营线: S25 JOB_SOURCE_DISCOVERY_EN G1 G2

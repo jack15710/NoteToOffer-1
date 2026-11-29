@@ -1,0 +1,57 @@
+{
+  "id": "executive_sidebar_burgundy",
+  "name_en": "Burgundy Ledger",
+  "name_zh": "酒红账簿",
+  "group": "executive",
+  "lineage": "Private-bank annual report / ledger stationary: the rail moves to the right margin, every experience entry is ruled like an account line, dates end on the rail axis and the second sheet's axis is closed by a burgundy spine. Redrawn from scratch for PivotPath (no third-party code).",
+  "slots": {
+    "rail": {
+      "width": "28%",
+      "page": [
+        1,
+        2
+      ]
+    },
+    "spine": {
+      "width": "10mm",
+      "page": [
+        2
+      ]
+    },
+    "header": "rail"
+  },
+  "map": {
+    "summary": "main",
+    "highlights": "main",
+    "experience": "main",
+    "projects": "main",
+    "education": "main",
+    "skills": "rail",
+    "certs": "rail",
+    "awards": "main",
+    "other": "main"
+  },
+  "palette": {
+    "accent": "#6E2437",
+    "ink": "#1A1517",
+    "muted": "#6B5B60",
+    "line": "#D8C8CC",
+    "soft": "#F8F3F4"
+  },
+  "density": {
+    "body": "10pt",
+    "lead": 1.42,
+    "sec_gap": "6.4mm",
+    "entry_gap": "3.6mm",
+    "margin": "14mm",
+    "pages": {
+      "1": {
+        "body": "10.2pt",
+        "lead": 1.46,
+        "sec_gap": "8mm",
+        "entry_gap": "4.6mm",
+        "margin": "15mm"
+      }
+    }
+  }
+}

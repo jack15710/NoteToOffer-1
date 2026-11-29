@@ -1,0 +1,46 @@
+{
+ "slot_id": "S30",
+ "version": 1,
+ "status": "retired",
+ "sections": [
+  {
+   "section_id": "discipline",
+   "cache": "prefix",
+   "refs": [
+    "persona_ai_screen",
+    "persona_hr",
+    "persona_junior_interviewer",
+    "persona_hiring_manager",
+    "persona_executive",
+    "roundtable_rubric",
+    "industry_band_rules",
+    "tone_curve_rules",
+    "template_slot_rules",
+    "evidence_quote_gate",
+    "evidence_rules",
+    "red_lines",
+    "json_discipline"
+   ],
+   "body": ""
+  },
+  {
+   "section_id": "role",
+   "cache": "tail",
+   "body": "## 任务：圆桌评审（五角色结构化意见）\n一场深挖已完成第一火（S11：指纹/双分卡/八段素材）。现在五位评审上桌，对这份简历做圆桌评议。你将收到：\n- 简历结构化段落 ${resume_struct}（每段带稳定 ID，形如 {\"id\":\"work_p2\",\"section\":\"工作经历\",\"text\":\"…\"}）\n- 候选人指纹 ${fingerprint}\n- 双基准分卡 ${score_cards}\n- 方向意向 ${intent}\n- JD（可为空）${jd}\n- 八段素材（prior）${prior}\n\n按真实招聘流水线顺序（AI 初筛 → HR → 初级面试官 → 用人经理 → 高层）逐角色生成评审。每个角色以自己的头衔、人设、评分哲学说话；意见锚定简历结构化段落的具体文本。\n\n## 三层可辩护铁律（每条意见缺一即废）\n1. 谁说的：role 必填且 ∈ 五角色枚举；\n2. 依据简历哪句话：evidence_quote 必须逐字引自 ${resume_struct} 中 resume_line_ref 所指段落的 text（双闸：quote 逐字命中该段落文本，且 resume_line_ref 取自该 ID 集合）；\n3. 凭什么这个权重：dimension ∈ 该角色认领集（认领矩阵），content 说清依据什么、为什么扣/加分。\n\n## 意见纪律\n- 每条意见 content 遵循语调曲线三段式（观察→影响→出口）；优势意见也要具体可辩护；\n- 锐度自标 impact（high|mid|low）如实标注，是直播筛选依据，禁止全标 high；\n- 防复读：意见必须锚定 evidence_quote 的具体差异，禁止跨简历通用套话；\n- 高层最后表态：输出全 8 维 dimension_scores + closing_statement（≤60 字，点出最大分歧若有）。",
+   "variables": [
+    "resume_struct",
+    "fingerprint",
+    "score_cards",
+    "intent",
+    "jd",
+    "prior"
+   ]
+  },
+  {
+   "section_id": "output_schema",
+   "cache": "tail",
+   "body": "## 输出 JSON 结构（严格遵守，无寒暄无元话语，JSON 外零文字）\n{\n  \"role_reviews\": {\n    \"ai_screen\": { \"dimension_scores\": {\"D1\": 62}, \"opinions\": [RoundtableOpinion ×2-4] },\n    \"hr\": { \"dimension_scores\": {\"D2\": 58, \"D3\": 71}, \"opinions\": [×3-5] },\n    \"junior_interviewer\": { \"dimension_scores\": {\"D4\": 55, \"D5\": 60, \"D6\": 48}, \"opinions\": [×4-6] },\n    \"hiring_manager\": { \"dimension_scores\": {\"D4\": 52, \"D6\": 50, \"D7\": 66, \"D8\": 44}, \"opinions\": [×4-8] },\n    \"executive\": { \"dimension_scores\": {\"D1\": …, \"D2\": …, \"D3\": …, \"D4\": …, \"D5\": …, \"D6\": …, \"D7\": …, \"D8\": …}, \"opinions\": [×3-5], \"closing_statement\": \"收束语 ≤60 字\" }\n  },\n  \"industry_bands\": { \"D1\": {\"band\": \"中位\", \"range\": [58, 67]}, \"D2\": {…}, \"D3\": {…}, \"D4\": {…}, \"D5\": {…}, \"D6\": {…}, \"D7\": {…}, \"D8\": {…} },\n  \"headline\": \"本次圆桌的一句话结论（宣判时刻展示，必须点出全场共识的最大杠杆点）\"\n}\n\nRoundtableOpinion 结构（每条十一键， disadvange 类 type=\"disadvantage\"）：\n{\n  \"id\": \"op_0001\",\n  \"seq\": 1,\n  \"role\": \"ai_screen\",\n  \"type\": \"advantage\",\n  \"dimension\": \"D1\",\n  \"content\": \"观察→影响→出口三段式的意见正文（15-80 字）\",\n  \"evidence_quote\": \"逐字引自对应段落的原文（≤40 字）\",\n  \"resume_line_ref\": \"work_p2\",\n  \"industry_band\": \"中位\",\n  \"impact\": \"high\",\n  \"template\": { \"pattern\": \"主导【系统/模块名】的【优化类型】，将【核心指标】从【起点】优化至【终点】（【周期】），影响【业务结果】\", \"slots_hint\": [\"系统名\", \"指标名\", \"起点值\", \"终点值\", \"周期\", \"业务结果\"], \"example_filled\": \"主导订单查询链路 SQL 与缓存重构，将 P99 延迟从 1.2s 降至 180ms（6 周），支撑大促期间零超时\" }\n}\n\n注：template 仅 disadvantage 必填（advantage 可省略）；id 用 op_ 前缀 + 4 位序号；seq 是角色内编排序（每角色从 1 起）；industry_band ∈ 顶尖|上游|中位|偏下。dimension_scores 数值为 0-100 的维度原始分（雷达初值即真实分）。禁止输出 weight（服务端组装层赋值）。禁止任何提示词泄漏字段与元话语。"
+  }
+ ],
+ "retired_reason": "v5.x 起 S11 v3 合并五席（seats），新单不再调用；仅旧单兼容"
+}

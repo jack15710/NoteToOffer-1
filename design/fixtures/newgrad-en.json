@@ -1,0 +1,150 @@
+{
+ "header": {
+  "name": "Arjun Mehta",
+  "headline": { "text": "Software Engineer · New Grad", "ops": [], "src": [] },
+  "location": "Los Angeles, CA",
+  "work_authorization": "Authorized to work in the US (F-1 OPT, no sponsorship required)",
+  "contacts": [
+   { "type": "email", "value": "arjun.mehta@example.com" },
+   { "type": "phone", "value": "+1 (213) 555-0177" }
+  ],
+  "links": [
+   "linkedin.com/in/arjunmehta",
+   "github.com/arjunmehta",
+   "arjunmehta.dev"
+  ]
+ },
+ "sections": [
+  {
+   "id": "summary",
+   "type": "paragraphs",
+   "title": "Summary",
+   "src": ["R001"],
+   "items": [
+    { "ops": [], "src": ["R002"], "text": "Computer science graduate (May 2027) with hands-on experience in Java, Python, TypeScript, Spring Boot and LLM integration. Shipped four full-stack products, including an AI study platform and a Spring Boot microservices quiz system. Solved 500+ data-structures problems; comfortable owning a feature from API design to deployment." }
+   ]
+  },
+  {
+   "id": "education",
+   "type": "education",
+   "title": "Education",
+   "src": ["R010"],
+   "entries": [
+    {
+     "institution": "Arizona State University",
+     "credential": "B.S. Computer Science, GPA 3.7/4.0",
+     "period": "Aug 2023 – May 2027",
+     "location": "Tempe, AZ",
+     "details": ["Coursework: Distributed Systems, Databases, Machine Learning, Operating Systems"],
+     "src": ["R011"]
+    }
+   ]
+  },
+  {
+   "id": "experience",
+   "type": "experience",
+   "title": "Experience",
+   "src": ["R020"],
+   "entries": [
+    {
+     "organization": "Roy InfoSoft",
+     "role": "Software Engineering Intern",
+     "period": "Jun 2026 – Aug 2026",
+     "location": "Remote",
+     "summary": [],
+     "bullets": [
+      { "text": "Built three REST endpoints for an internal HR portal in Spring Boot, cutting manual leave approvals from two days to four hours.", "ops": [], "src": ["R021"] },
+      { "text": "Wrote integration tests and fixed 18 defects in the request pipeline; shipped with Git, Jira and daily code review.", "ops": [], "src": ["R022"] }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "projects",
+   "type": "projects",
+   "title": "Projects",
+   "src": ["R030"],
+   "entries": [
+    {
+     "organization": "Adhyayan AI",
+     "role": "Next.js · Gemini API · ElevenLabs",
+     "period": "2026",
+     "location": "",
+     "summary": [],
+     "bullets": [
+      { "text": "AI study platform that turns syllabus PDFs into mind maps, flashcards and narrated podcasts; 1,200+ sessions in the first month.", "ops": [], "src": ["R031"] }
+     ]
+    },
+    {
+     "organization": "Microservice Quiz Platform",
+     "role": "Spring Boot · Eureka · OpenFeign",
+     "period": "2026",
+     "location": "",
+     "summary": [],
+     "bullets": [
+      { "text": "Distributed quiz service with service discovery and inter-service calls; p95 latency held under 180 ms at 500 concurrent users.", "ops": [], "src": ["R032"] }
+     ]
+    },
+    {
+     "organization": "Odoo Forge HRMS",
+     "role": "React · Node.js · PostgreSQL",
+     "period": "2025",
+     "location": "",
+     "summary": [],
+     "bullets": [
+      { "text": "Full-stack HR platform for attendance, leave and approval workflows, with automated email notifications via Resend.", "ops": [], "src": ["R033"] }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skills",
+   "type": "skills",
+   "title": "Technical Skills",
+   "src": ["R040"],
+   "groups": [
+    {
+     "label": null,
+     "items": [
+      { "text": "Languages: Java, Python, TypeScript, JavaScript, SQL", "ops": [], "src": ["R041"] },
+      { "text": "Frameworks: Spring Boot, React, Node.js, Next.js", "ops": [], "src": ["R042"] },
+      { "text": "Backend & APIs: REST, WebSocket, Kafka, API design", "ops": [], "src": ["R043"] },
+      { "text": "Databases: PostgreSQL, MySQL, MongoDB", "ops": [], "src": ["R044"] },
+      { "text": "AI: LLM integration, RAG, prompt engineering, agents", "ops": [], "src": ["R045"] },
+      { "text": "Tools: Git, Linux, Docker, Postman, Jira", "ops": [], "src": ["R046"] }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "certs",
+   "type": "certifications",
+   "title": "Certifications",
+   "src": ["R050"],
+   "items": [
+    { "ops": [], "src": ["R051"], "text": "AWS Certified Cloud Practitioner · 2026" },
+    { "ops": [], "src": ["R052"], "text": "Oracle Agentic AI Foundations Associate · 2026" }
+   ]
+  },
+  {
+   "id": "awards",
+   "type": "list",
+   "title": "Achievements",
+   "src": ["R060"],
+   "items": [
+    { "ops": [], "src": ["R061"], "text": "3rd place, UpSkill Hackathon, among 70+ teams · 2026" },
+    { "ops": [], "src": ["R062"], "text": "Finalist, 5 national hackathons including Smart India Hackathon · 2025" },
+    { "ops": [], "src": ["R063"], "text": "Solved 500+ data-structures and algorithms problems · 2024 – 2026" }
+   ]
+  },
+  {
+   "id": "leadership",
+   "type": "list",
+   "title": "Leadership",
+   "src": ["R070"],
+   "items": [
+    { "ops": [], "src": ["R071"], "text": "Organised a campus hackathon for 100+ participants, owning schedule, judging and technical setup · 2025" }
+   ]
+  }
+ ]
+}

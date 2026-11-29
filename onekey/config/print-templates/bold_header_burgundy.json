@@ -1,0 +1,48 @@
+{
+  "id": "bold_header_burgundy",
+  "name_en": "Board Brief",
+  "name_zh": "董事简报",
+  "group": "executive",
+  "lineage": "Board-paper / governance-brief memo: a full-bleed burgundy masthead band, the body set in two ruled columns on the opening sheet, a single column on the same axis for the continuation, burgundy stamp bar on the running-head rule. Redrawn from scratch for PivotPath (no third-party code).",
+  "slots": {
+    "spine": {
+      "width": "0mm",
+      "page": []
+    },
+    "header": "main"
+  },
+  "map": {
+    "summary": "main",
+    "highlights": "main",
+    "experience": "main",
+    "projects": "main",
+    "education": "main",
+    "skills": "main",
+    "certs": "main",
+    "awards": "main",
+    "other": "main"
+  },
+  "palette": {
+    "accent": "#6E2437",
+    "ink": "#1A1517",
+    "muted": "#6B5B60",
+    "line": "#D8C8CC",
+    "soft": "#F8F3F4"
+  },
+  "density": {
+    "body": "10pt",
+    "lead": 1.42,
+    "sec_gap": "7mm",
+    "entry_gap": "4mm",
+    "margin": "14mm",
+    "pages": {
+      "1": {
+        "body": "10.2pt",
+        "lead": 1.46,
+        "sec_gap": "8mm",
+        "entry_gap": "4.8mm",
+        "margin": "15mm"
+      }
+    }
+  }
+}

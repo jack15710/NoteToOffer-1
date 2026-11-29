@@ -1,0 +1,50 @@
+/* _scaffold.css — 工程脚手架（单栏、无装饰）。
+   只证明 tplrender → Chrome → PDF 管线能出正好 1/2 页；不是设计稿，20 套模板不要抄这里。
+   契约：docs/design/00-PRINT-CONTRACT.md；字号阶梯：docs/design/01-DESIGN-SYSTEM-AND-MATRIX.md §2。 */
+
+/* 模板身份 + 色板（引擎注入的 .doc 变量是默认值；这里用更高优先级做模板级覆盖）。 */
+.doc[data-tpl="_scaffold"] {
+  --accent: #1F2A44;
+  --ink: #111827;
+  --muted: #5F6B7A;
+  --line: #CFD6E2;
+  --soft: #F6F7F9;
+  font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", sans-serif;
+}
+
+/* 页眉：一条 0.5pt 细线收口（契约 §6：细线 ≥0.4pt）。 */
+.doc[data-tpl="_scaffold"] .hdr {
+  border-bottom: 0.5pt solid var(--line);
+  padding-bottom: 3mm;
+  margin-bottom: 5mm;
+}
+.doc[data-tpl="_scaffold"] .hdr-title { color: var(--accent); font-weight: 500; letter-spacing: .02em; }
+
+/* 2 页状态：页眉保持紧凑，正文优先；不改编排高度（估算与渲染同源）。 */
+.doc[data-pages="2"] .hdr-title { letter-spacing: .06em; }
+.doc[data-pages="2"] .sec-n { letter-spacing: .08em; }
+
+/* 1 页状态：报头略强、章节呼吸更大（间距由 JSON density.pages.1 注入）。 */
+.doc[data-pages="1"] .hdr { border-bottom-width: 1pt; padding-bottom: 3.5mm; }
+.doc[data-pages="1"] .hdr-name { letter-spacing: -.02em; }
+.doc[data-pages="1"] .sec-t { border-bottom-color: var(--accent); }
+
+/* 1 页版不要页码/续页头（引擎本就不输出，这里再兜一层）。 */
+.doc[data-pages="1"] .pf,
+.doc[data-pages="1"] .rh { display: none; }
+
+/* 均衡器兜底：内容溢出时引擎/balancer 给 .doc 加 .dense / .denser，只收紧间距不换字号。
+   2 页模式只收紧 .pg2（引擎已用 --fill 把第 1 页铺满）；1 页模式只收紧 .pg1。 */
+.doc[data-pages="2"].dense .pg2 .sec { margin-bottom: calc(var(--sec-gap) * var(--fill, 1) * .8); }
+.doc[data-pages="2"].dense .pg2 .entry { margin-bottom: calc(var(--entry-gap) * var(--fill, 1) * .8); }
+.doc[data-pages="2"].dense .pg2 .bul li { margin-bottom: calc(var(--li-gap) * var(--fill, 1) * .75); }
+.doc[data-pages="2"].denser .pg2 .sec { margin-bottom: calc(var(--sec-gap) * var(--fill, 1) * .62); }
+.doc[data-pages="2"].denser .pg2 .entry { margin-bottom: calc(var(--entry-gap) * var(--fill, 1) * .62); }
+.doc[data-pages="2"].denser .pg2 .bul li { margin-bottom: calc(var(--li-gap) * var(--fill, 1) * .6); }
+
+.doc[data-pages="1"].dense .pg1 .sec { margin-bottom: calc(var(--sec-gap) * var(--fill, 1) * .8); }
+.doc[data-pages="1"].dense .pg1 .entry { margin-bottom: calc(var(--entry-gap) * var(--fill, 1) * .8); }
+.doc[data-pages="1"].dense .pg1 .bul li { margin-bottom: calc(var(--li-gap) * var(--fill, 1) * .75); }
+.doc[data-pages="1"].denser .pg1 .sec { margin-bottom: calc(var(--sec-gap) * var(--fill, 1) * .6); }
+.doc[data-pages="1"].denser .pg1 .entry { margin-bottom: calc(var(--entry-gap) * var(--fill, 1) * .6); }
+.doc[data-pages="1"].denser .pg1 .bul li { margin-bottom: calc(var(--li-gap) * var(--fill, 1) * .6); }

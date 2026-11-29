@@ -1,0 +1,43 @@
+Alex Chen
+Backend Engineer | alex@example.com | (415) 555-0100 | San Francisco, CA
+linkedin.com/in/alexchen | github.com/alexchen
+
+SUMMARY
+Backend engineer with 4 years building payment systems for high-growth fintech companies.
+
+EXPERIENCE
+Stripe — Software Engineer
+Jun 2022 – Present, San Francisco, CA
+- Built a fraud scoring service handling 1.2M requests/day, cutting chargebacks by 18%.
+- Led migration from a Rails monolith to 6 Go microservices, reducing p99 latency by 40%.
+- Mentored 3 junior engineers and ran the weekly design review.
+
+Plaid — Software Engineer Intern
+May 2021 – Aug 2021, San Francisco, CA
+- Implemented a bank-link retry queue that recovered 2,300 failed connections per week.
+
+PROJECTS
+Ledger Lens — Creator
+2023 – 2024
+- Built an open-source personal finance dashboard with 1,800 GitHub stars.
+- Stack: TypeScript, Next.js, PostgreSQL.
+
+EDUCATION
+University of California, Berkeley — B.S. Computer Science
+2018 – 2022 | GPA: 3.8/4.0
+Coursework: Data Structures, Operating Systems, Databases
+Honors: Dean's List (2019, 2020)
+
+SKILLS
+Languages: Python, Go, SQL, TypeScript
+Cloud: AWS, GCP
+Tools: Docker, Kubernetes, Terraform
+
+CERTIFICATIONS
+AWS Certified Solutions Architect – Associate | Amazon Web Services | 2023
+
+AWARDS
+Hackathon Winner | CalHacks | 2021 | First place among 120 teams
+
+LANGUAGES
+English (native), Mandarin (fluent)

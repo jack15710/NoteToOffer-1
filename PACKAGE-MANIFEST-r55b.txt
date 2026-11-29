@@ -1,0 +1,33 @@
+PivotPath v7.1 core package — r55b (slot audit / retirements)
+Build date: 2026-11-21 (Asia/Shanghai)
+Git: see final commit printed by `git log -1`
+Base: r54 (31cfb24) → r55 (0ca4ffe) → r55b (this package)
+
+What changed vs r54:
+- server/internal/config/config.go: old S* nodes -> retired
+- server/internal/httpapi/admin_prompt_page.go: fold retired runtime slots; r55 audit banner
+- server/internal/resume/variant.go: light mode uses ALIGN_JD (no separate ALIGN_LIGHT runtime)
+- server/internal/httpapi/admin_student_page.go / admin_sku_page.go: remove ROUNDTABLE_STUDENT labels
+- R55-AUDIT.md added
+- onekey/pivotpath-server-* rebuilt
+
+Expected admin Prompt page:
+  10 Active runtime slots
+  23 Active config slots
+  34 Retired/compat folded
+  banner: "r55 槽位审计"
+
+Key file digests (sha256):
+44db2f6f221390f04b849ae9e1c2ea050aff1fe48076379c8599e2cd569494f5  server/internal/config/config.go
+3f02364230724b9ee0eccfce1734a89c350498bed8bb3d77948433040999a5ef  server/internal/httpapi/admin_prompt_page.go
+87b097b70e04c435d6b9a55051db42b0dab666a5bfd77bcf536a16ee3c3cc175  server/internal/resume/variant.go
+b8fc702e2016a5ee4e0570e63e456bd3fca7ab9e03f0cfe095c5673788a6ec53  onekey/pivotpath-server-darwin-arm64
+
+IMPORTANT:
+- This is a SOURCE + SERVER BINARY package. It does not contain a prebuilt iOS .app.
+  The iOS UI is unchanged by r55; the changes are backend/admin prompt grouping.
+- Running an older `onekey/pivotpath-server-*` or `./run.sh` after replacing files will
+  still show old behavior. Restart the server from THIS package before comparing.
+- The admin page is at /admin/platform/prompts; log in with onekey/data/admin-token.txt.
+
+Package zip SHA256: see the sibling `.sha256` file.

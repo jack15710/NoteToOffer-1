@@ -1,0 +1,9 @@
+[Unit]
+Description=PivotPath daily ETL
+After=pivotpath.service
+
+[Service]
+Type=oneshot
+User=pivotpath
+EnvironmentFile=/etc/pivotpath/pivotpath.env
+ExecStart=/opt/pivotpath/deploy/etl.sh

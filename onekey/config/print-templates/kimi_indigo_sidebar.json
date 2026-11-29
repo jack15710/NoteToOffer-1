@@ -1,0 +1,56 @@
+{
+  "id": "kimi_indigo_sidebar",
+  "name_en": "Indigo",
+  "name_zh": "深靛",
+  "group": "swiss",
+  "lineage": "Data-team CV: a dark indigo name plate over a cool tinted rail, a 10 mm indigo spine carried through both sheets, every figure set in a monospace (SF Mono / Menlo) so the dates form a machine column. Redrawn from scratch for PivotPath (no third-party code).",
+  "slots": {
+    "rail": {
+      "width": "31%",
+      "page": [
+        1
+      ]
+    },
+    "spine": {
+      "width": "10mm",
+      "page": [
+        2
+      ]
+    },
+    "header": "rail"
+  },
+  "map": {
+    "summary": "main",
+    "highlights": "main",
+    "experience": "main",
+    "projects": "main",
+    "education": "main",
+    "skills": "rail",
+    "certs": "rail",
+    "awards": "main",
+    "other": "main"
+  },
+  "palette": {
+    "accent": "#2C3050",
+    "ink": "#14151F",
+    "muted": "#5C6070",
+    "line": "#D3D6E4",
+    "soft": "#F2F3F9"
+  },
+  "density": {
+    "body": "10pt",
+    "lead": 1.42,
+    "sec_gap": "6.8mm",
+    "entry_gap": "4mm",
+    "margin": "14mm",
+    "pages": {
+      "1": {
+        "body": "10.2pt",
+        "lead": 1.46,
+        "sec_gap": "8mm",
+        "entry_gap": "4.8mm",
+        "margin": "15mm"
+      }
+    }
+  }
+}

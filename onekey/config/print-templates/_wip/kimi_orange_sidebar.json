@@ -1,0 +1,53 @@
+{
+  "id": "kimi_orange_sidebar",
+  "name_en": "Amber CV",
+  "name_zh": "琥珀极简",
+  "group": "academic",
+  "lineage": "Japanese-minimal CV: no sidebar at all, a wide right margin that carries only the dates, generous margins, amber hairlines. Redrawn from scratch for PivotPath (no third-party code).",
+  "slots": {
+    "rail": {
+      "width": "32%",
+      "page": []
+    },
+    "spine": {
+      "width": "0mm",
+      "page": []
+    },
+    "header": "main"
+  },
+  "map": {
+    "summary": "main",
+    "highlights": "main",
+    "experience": "main",
+    "projects": "main",
+    "education": "main",
+    "skills": "main",
+    "certs": "main",
+    "awards": "main",
+    "other": "main"
+  },
+  "palette": {
+    "accent": "#8A5A2B",
+    "ink": "#1C1611",
+    "muted": "#6E6156",
+    "line": "#E0D2BF",
+    "soft": "#F8F4EE"
+  },
+  "density": {
+    "body": "10pt",
+    "lead": 1.46,
+    "sec_gap": "7.4mm",
+    "entry_gap": "4.6mm",
+    "margin": "16mm",
+    "pages": {
+      "1": {
+        "body": "10.2pt",
+        "lead": 1.5,
+        "sec_gap": "8.8mm",
+        "entry_gap": "5.4mm",
+        "margin": "17mm"
+      }
+    },
+    "pack": 0.93
+  }
+}

@@ -1,0 +1,6 @@
+/* v7.1 r31 — English Info.plist strings (App Store primary language) */
+"CFBundleDisplayName" = "NoteToOffer";
+"NSLocalNetworkUsageDescription" = "NoteToOffer connects to the NoteToOffer service running on your Mac over the same Wi-Fi network.";
+"NSMicrophoneUsageDescription" = "Microphone access is used for spoken interview answers and voice notes in Capture.";
+"NSSpeechRecognitionUsageDescription" = "Speech recognition turns your spoken interview answers and voice notes into text.";
+"NSCameraUsageDescription" = "Camera access is used for the optional video track in the interview room.";

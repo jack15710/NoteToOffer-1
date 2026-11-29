@@ -1,0 +1,38 @@
+appId: com.notetooffer.app
+---
+- scrollUntilVisible:
+    element:
+      text: "Confirm & generate"
+    direction: DOWN
+    timeout: 30000
+    visibilityPercentage: 80
+- swipe:
+    start: "50%,75%"
+    end: "50%,55%"
+- takeScreenshot: B12-template-confirm
+- tapOn: "Confirm & generate"
+- extendedWaitUntil:
+    visible: "Generating uses 1 generation credit."
+    timeout: 15000
+- takeScreenshot: B13-generate-confirm-alert
+- tapOn: "Continue"
+- extendedWaitUntil:
+    visible: "Full resume"
+    timeout: 300000
+- takeScreenshot: B14-result-top
+- scrollUntilVisible:
+    element:
+      text: "Export PDF"
+    direction: DOWN
+    timeout: 90000
+    visibilityPercentage: 80
+- swipe:
+    start: "50%,75%"
+    end: "50%,55%"
+- takeScreenshot: B15-export-panel
+- tapOn: "Export PDF"
+- extendedWaitUntil:
+    visible:
+      text: "Generated .*\\.pdf"
+    timeout: 180000
+- takeScreenshot: B16-exported

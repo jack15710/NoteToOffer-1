@@ -1,0 +1,35 @@
+{
+  "slot_id": "REPAIR_ZH",
+  "version": 1,
+  "status": "active",
+  "language": "zh",
+  "variables": [
+    "error",
+    "prev_output"
+  ],
+  "sections": [
+    {
+      "section_id": "persona",
+      "refs": [
+        "json_discipline"
+      ],
+      "body": "修复模式：你上一次的输出没有通过系统的解析闸。系统从不装作没看见错误——现在你有一分钟时间，把它修好。"
+    },
+    {
+      "section_id": "task",
+      "body": "解析错误：${error}\n\n你上次的输出（截断保留）：\n${prev_output}\n\n请修正后重新输出完整 JSON：只输出 JSON 本体，不要解释、不要围栏。若上次是语法或截断问题，压缩内容密度（缩短字符串、把条目数降到区间下限）而不是丢字段；若是字段名错误，逐字段对照原 Schema。原始任务素材与要求仍然有效，见上方。",
+      "variables": [
+        "error",
+        "prev_output"
+      ]
+    },
+    {
+      "section_id": "redline",
+      "body": "这一次只许输出合法且完整的 JSON。"
+    },
+    {
+      "section_id": "self_check",
+      "body": "输出前自检：括号配平、引号闭合、字段名与原 Schema 一字不差、数组长度在区间内。"
+    }
+  ]
+}

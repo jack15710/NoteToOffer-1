@@ -1,0 +1,105 @@
+{
+ "header": {
+  "name": "Maya Chen",
+  "headline": { "text": "Senior Product Manager, Growth", "ops": [], "src": [] },
+  "location": "Austin, TX",
+  "work_authorization": "US citizen",
+  "contacts": [
+   { "type": "email", "value": "maya.chen@example.com" },
+   { "type": "phone", "value": "+1 (512) 555-0188" }
+  ],
+  "links": [ "linkedin.com/in/mayachen" ]
+ },
+ "sections": [
+  {
+   "id": "summary",
+   "type": "paragraphs",
+   "title": "Summary",
+   "src": ["R001"],
+   "items": [
+    { "ops": [], "src": ["R002"], "text": "Growth-focused product manager with 7 years in consumer subscription and marketplace products. Shipped onboarding, pricing and lifecycle programs that lifted trial-to-paid conversion by 23% and cut churn 11%. Comfortable owning a funnel end to end, from research and experimentation to rollout and pricing." }
+   ]
+  },
+  {
+   "id": "experience",
+   "type": "experience",
+   "title": "Experience",
+   "src": ["R010"],
+   "entries": [
+    {
+     "organization": "Brightline",
+     "role": "Senior Product Manager, Growth",
+     "period": "2021 – Present",
+     "location": "Austin, TX",
+     "src": ["R011"],
+     "summary": [],
+     "bullets": [
+      { "text": "Rebuilt onboarding as a three-step guided flow, lifting trial-to-paid conversion from 8.4% to 10.3% and adding $2.1M in annual recurring revenue.", "ops": [], "src": ["R012"] },
+      { "text": "Launched usage-based pricing for teams; 31% of self-serve accounts adopted it within two quarters and expansion revenue grew 18%.", "ops": [], "src": ["R013"] },
+      { "text": "Ran a quarterly experimentation program across lifecycle messaging, cutting 30-day churn by 11% with 40+ A/B tests.", "ops": [], "src": ["R014"] }
+     ]
+    },
+    {
+     "organization": "Cardinal Health Tech",
+     "role": "Product Manager, Marketplace",
+     "period": "2018 – 2021",
+     "location": "Remote",
+     "src": ["R021"],
+     "summary": [],
+     "bullets": [
+      { "text": "Shipped seller analytics and inventory sync, reducing out-of-stock listings 24% and raising seller retention 9 points.", "ops": [], "src": ["R022"] },
+      { "text": "Partnered with data science on a search ranking revamp; search-to-cart conversion improved 14%.", "ops": [], "src": ["R023"] },
+      { "text": "Owned the marketplace roadmap and quarterly OKRs for a pod of 9 engineers and 2 designers.", "ops": [], "src": ["R024"] }
+     ]
+    },
+    {
+     "organization": "Northwind Labs",
+     "role": "Associate Product Manager",
+     "period": "2017 – 2018",
+     "location": "Chicago, IL",
+     "src": ["R031"],
+     "summary": [],
+     "bullets": [
+      { "text": "Shipped a self-serve reporting module adopted by 60% of enterprise accounts in the first quarter.", "ops": [], "src": ["R032"] }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skills",
+   "type": "skills",
+   "title": "Skills",
+   "src": ["R040"],
+   "groups": [
+    {
+     "label": null,
+     "items": [
+      { "text": "Growth: funnel analysis, onboarding, pricing and packaging, lifecycle messaging", "ops": [], "src": ["R041"] },
+      { "text": "Experimentation: A/B testing, sample sizing, holdout design, Amplitude, Optimizely", "ops": [], "src": ["R042"] },
+      { "text": "Analytics: SQL, dbt, Looker, cohort and retention modeling", "ops": [], "src": ["R043"] },
+      { "text": "Product: discovery interviews, JTBD, roadmap and OKR planning, Figma", "ops": [], "src": ["R044"] }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "education",
+   "type": "education",
+   "title": "Education",
+   "src": ["R050"],
+   "entries": [
+    { "institution": "University of Illinois Urbana-Champaign", "credential": "BS, Information Systems", "period": "2013 – 2017", "details": [], "src": ["R051"] }
+   ]
+  },
+  {
+   "id": "awards",
+   "type": "list",
+   "title": "Certifications",
+   "src": ["R060"],
+   "items": [
+    { "ops": [], "src": ["R061"], "text": "Reforge Growth Series · 2022" },
+    { "ops": [], "src": ["R062"], "text": "Pragmatic Institute Certified Product Manager · 2018" }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+  "name": "NoteToOffer / PivotPath r66 home color tokens",
+  "source": "ios/PivotPath/Core/Theme.swift (PP.* dynamic colors) + PPBrandMark gradient",
+  "notes": "All colors are adaptive (light/dark). Hex values are the exact UIColor seeds from Theme.swift.",
+  "color": {
+    "bg": {
+      "light": "#FAF8F5",
+      "dark": "#1C1917",
+      "usage": "page background, bottom fade"
+    },
+    "bgCard": {
+      "light": "#FFFFFF",
+      "dark": "#262220",
+      "usage": "main card, industry ticker, half cards, Today, job card"
+    },
+    "bgCardHi": {
+      "light": "#F3EEE7",
+      "dark": "#312B27",
+      "usage": "loading skeleton bars, chips, direction chip in industry detail"
+    },
+    "hairline": {
+      "light": "#E7E1D9",
+      "dark": "#3A332E",
+      "usage": "hairline borders (industry ticker, Today card, job card), dividers"
+    },
+    "textHi": {
+      "light": "#1C1917",
+      "dark": "#FAF8F5",
+      "usage": "brand wordmark, card titles, primary text"
+    },
+    "textMid": {
+      "light": "#57534E",
+      "dark": "#C9C0B8",
+      "usage": "slogan, meta, descriptions"
+    },
+    "textLow": {
+      "light": "#6B645E",
+      "dark": "#A79D94",
+      "usage": "greeting, captions, chevrons, quota notes"
+    },
+    "accent": {
+      "light": "#E85D2A",
+      "dark": "#ED7838",
+      "usage": "primary button fill, industry dot, brand mark gradient start"
+    },
+    "accentText": {
+      "light": "#B23A12",
+      "dark": "#F08050",
+      "usage": "brand \"To\", secondary link, main card icon, invite link"
+    },
+    "accentSoft": {
+      "light": "accent @ 14%",
+      "dark": "accent @ 14%",
+      "usage": "soft accent fills (not the main home surfaces)"
+    },
+    "onAccent": {
+      "light": "#1C1917",
+      "dark": "#1C1917",
+      "usage": "primary button label (PPPrimaryButton)"
+    },
+    "green": {
+      "light": "#116932",
+      "dark": "#4ADE80",
+      "usage": "Five-seat review badge, hiring badge, success/status"
+    },
+    "red": {
+      "light": "#B42318",
+      "dark": "#F87171",
+      "usage": "cutting-back badge, inline errors"
+    },
+    "yellow": {
+      "light": "#854D0E",
+      "dark": "#FACC15",
+      "usage": "brag task icon, restricted quota note"
+    },
+    "blue": {
+      "light": "#1D4ED8",
+      "dark": "#60A5FA",
+      "usage": "Resume variants icon tile, interview task icon"
+    },
+    "violet": {
+      "light": "#6D28D9",
+      "dark": "#A78BFA",
+      "usage": "Direction discovery icon tile, brand mark gradient end"
+    }
+  },
+  "brand": {
+    "mark_gradient": ["#E85D2A", "#6D28D9"],
+    "mark_letter": "#FFFFFF",
+    "wordmark": {
+      "Note": "textHi",
+      "To": "accentText",
+      "Offer": "textHi"
+    },
+    "seat_rings": ["blue", "yellow", "green", "accent", "violet"]
+  }
+}

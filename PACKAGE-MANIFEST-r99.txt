@@ -1,0 +1,70 @@
+PivotPath v7.1 · r99 包说明（2026-11-26 10:40）
+================================================
+
+基线 : work/PivotPath-v7.1-r98（git 仓库，tag v7.1-r98 → 本版升为 v7.1-r99）
+包内顶层目录：PivotPath-v7.1-r99
+DB   : schema 不变；包内不含 onekey/data。
+
+────────────────────────────────────────
+一、新增：后台「平台 → LLM 调用」页（看每次调用的请求与响应全文）
+────────────────────────────────────────
+入口：/admin/os/llm-logs  （管理后台 → 平台 → LLM 调用）
+
+功能：
+· 按日期筛选（下拉列出所有有留证的日期，默认最新）
+· 按槽位模糊筛选（P1_REVIEW / P2_REWRITE_ZH …），可「只看失败」
+· 列表：时间 / 槽位 / 模型 / 耗时 / 入 token / 出 token / 输出字符 / 结果(OK|FAIL + finish_reason)
+· 详情页三段：
+    ① 请求：发给模型的完整 body（格式化 JSON）
+    ② 响应正文：模型输出 content（格式化；非严格 JSON 原样展示）
+    ③ 响应元数据：tokens / 耗时 / http_status / finish_reason / 输出字符 / curl 复现命令
+· 只读页，不做任何写操作；密钥只出现脱敏掩码，curl 用 $LLM_API_KEY 占位
+· 目录穿越防护：date / base 参数拒绝 `/`、`\`、`..`
+
+数据源（已有能力，本次只是把它搬到后台）：
+  onekey/data/llm_logs/YYYY-MM-DD/{HHMMSSmmm}_{slot}_a{n}_body.json  ← 请求
+  onekey/data/llm_logs/YYYY-MM-DD/{HHMMSSmmm}_{slot}_a{n}_res.json   ← 元数据 + content
+保留期：server.json → model.llm_log { enabled, keep_files=200, keep_days=14 }，
+        写日志时自动裁剪（当天文件数 + 过期日期目录）。
+
+代码：
+  server/internal/llmlog/reader.go              读取/格式化/裁剪辅助（含穿越校验）
+  server/internal/httpapi/admin_llmlog_pages.go 列表页与详情页
+  server/internal/httpapi/router.go             Server 增加 DataDir（读留证目录）
+  server/internal/httpapi/admin_shell.go        平台导航新增「LLM 调用」
+  server/internal/httpapi/admin2_routes.go      两条 GET 路由
+
+────────────────────────────────────────
+二、配套文档
+────────────────────────────────────────
+docs/ADMIN-LLM-LOGS.md —— 入口、数据格式、页面字段、典型排查路径（
+  「失败」「截断」「模型编内容」「关键词没落地」「成本异常」分别看什么）。
+docs/README.md —— 文档库索引里加了这份运维文档的入口。
+
+────────────────────────────────────────
+三、验证
+────────────────────────────────────────
+· go test ./...（server）  EXIT=0，**36 个包全绿**（新增 internal/llmlog 包）
+· 新增用例：
+    llmlog：按日期/槽位列、OK/FAIL 判定、请求与 content 读取、路径穿越拒绝、JSON 格式化/截断
+    httpapi：未鉴权 302；列表含槽位与 token 数；详情含请求/正文/元数据；非法 base 展示错误不 500
+· 实机验证（18080，新二进制）：
+    列表「共 3 条，失败 0 条」，可见 P1_REVIEW_ZH ×3 / P2_REWRITE_EN ×1
+    详情页正确显示 请求全文（含 prompt）、tokens 13559/8083、耗时 34604ms、输出字符 22694
+· iOS 本版无改动（沿用 r98）
+
+────────────────────────────────────────
+四、用法
+────────────────────────────────────────
+1. 重启服务（onekey/run.sh 会先杀掉占用 18080 的旧进程）。
+2. 打开 http://127.0.0.1:18080/admin/os/llm-logs
+3. 选日期 → 需要时填槽位 / 勾「只看失败」→ 点「看请求/响应」。
+4. 想复现某次调用：详情页底部 curl，在 body 文件目录执行
+   export LLM_API_KEY=你的key 后原样粘贴即可。
+
+────────────────────────────────────────
+五、未完成 / 已知
+────────────────────────────────────────
+· 页面只展示**单个日期目录**（跨天对比需要切换日期；不做全文检索）
+· 超过 200 条的当天只展示最近 200 条（其余在文件里，keep_files 默认也是 200）
+· iOS 端没有入口（运营后台专用）

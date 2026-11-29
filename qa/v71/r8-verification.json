@@ -1,0 +1,199 @@
+{
+ "version": "v7.1.0-r8",
+ "date": "2026-11-16",
+ "scope": [
+  "prompt_versions.body runtime consumption for P1/P2/ALIGN_JD_EN/ALIGN_LIGHT_EN/DIRECTION_EXPLORE",
+  "p2_input_map_versions runtime consumption for P2 10-block order/enabled/source",
+  "admin publish invalidates runtime cache immediately",
+  "no schema/table migration; analytics/funnel tables untouched"
+ ],
+ "unit_tests": {
+  "command": "cd server && source ../goenv.sh && go test ./... -count=1",
+  "result": "all packages ok",
+  "new_packages": [
+   "internal/runtimecfg",
+   "internal/resume/runtime_prompt_test.go"
+  ],
+  "cases": [
+   "active prompt body overrides go:embed",
+   "publish new active prompt body -> next call uses it; old active retired, body preserved",
+   "empty body -> go:embed fallback",
+   "query failure -> go:embed fallback",
+   "p2 map order/enable-disable/source implemented",
+   "missing/empty/invalid map -> code default 10-block fallback",
+   "publish new map after cache warm -> next render uses it"
+  ]
+ },
+ "real_model_e2e": {
+  "database": "scratch copy /tmp/v71r8run of /tmp/v71run (main DB read-only; scratch deleted after run)",
+  "server": "127.0.0.1:18121, r8 binary",
+  "account": "v71-test-1 (std_monthly)",
+  "review_id": "rv_d6814c1a378806ca",
+  "approved_revision_ids": [
+   "E006",
+   "E007",
+   "E014"
+  ],
+  "model": "glm-5.3",
+  "runs": [
+   {
+    "run": 1,
+    "rewrite_id": "rw_12922622e6b903d5",
+    "status": "done",
+    "applied_count": 3,
+    "skipped_count": 0,
+    "warnings": 0,
+    "full_text_length": 1552,
+    "new_history_id": "ver_a06d5668b8ae3284",
+    "prompt_source": "embed",
+    "map": "v1",
+    "tokens_in": 5491,
+    "tokens_out": 1010
+   },
+   {
+    "run": 2,
+    "rewrite_id": "rw_9e50880bcd77cef3",
+    "status": "done",
+    "applied_count": 3,
+    "skipped_count": 0,
+    "warnings": 0,
+    "full_text_length": 1548,
+    "new_history_id": "ver_e6a0fb831939731a",
+    "prompt_source": "embed",
+    "map": "v2",
+    "tokens_in": 5271,
+    "tokens_out": 989
+   },
+   {
+    "run": 3,
+    "rewrite_id": "rw_43b3dcac39cca02b",
+    "status": "done",
+    "applied_count": 3,
+    "skipped_count": 0,
+    "warnings": 0,
+    "full_text_length": 1535,
+    "new_history_id": "ver_24e9ce24a9ed516c",
+    "prompt_source": "db:pv_p2_rewrite_en_v1",
+    "map": "v2",
+    "tokens_in": 5271,
+    "tokens_out": 1007
+   },
+   {
+    "run": 4,
+    "rewrite_id": "rw_0d037e906d64c189",
+    "status": "done",
+    "applied_count": 3,
+    "skipped_count": 0,
+    "warnings": 0,
+    "full_text_length": 1556,
+    "new_history_id": "ver_62ca80318f87ba8f",
+    "prompt_source": "db:pv_p2_rewrite_en_v2",
+    "map": "v2",
+    "tokens_in": 5271,
+    "tokens_out": 978
+   }
+  ],
+  "map_v2": {
+   "id": "p2map_v2_1794826356563228000",
+   "version": 2,
+   "status_after_publish": "published",
+   "blocks": [
+    {
+     "key": "TARGET",
+     "required": true,
+     "source": "target"
+    },
+    {
+     "key": "RESUME_UNITS",
+     "required": true,
+     "source": "resume_units"
+    },
+    {
+     "key": "APPROVED_OPERATIONS",
+     "required": true,
+     "source": "approved_operations"
+    },
+    {
+     "key": "PROFILE",
+     "required": true,
+     "source": "profile"
+    },
+    {
+     "key": "DO_NOT_CHANGE",
+     "required": true,
+     "source": "do_not_change"
+    },
+    {
+     "key": "TERMS_NOT_TO_CLAIM",
+     "required": true,
+     "source": "terms"
+    },
+    {
+     "key": "KEYWORD_GUIDANCE",
+     "required": true,
+     "source": "keyword_guidance"
+    },
+    {
+     "key": "STRUCTURE_GUIDANCE",
+     "required": true,
+     "source": "structure_guidance"
+    },
+    {
+     "key": "CANDIDATE_ANSWERS",
+     "required": false,
+     "source": "answers"
+    },
+    {
+     "enabled": false,
+     "key": "EMPHASIS_HINTS",
+     "source": "emphasis_hints"
+    }
+   ]
+  },
+  "prompt_switch": {
+   "slot": "P2_REWRITE_EN",
+   "v1": "db:pv_p2_rewrite_en_v1 (active -> retired after publish)",
+   "v2": "db:pv_p2_rewrite_en_v2 (published active)",
+   "log_evidence": "qa/evidence/v71-r8/runtime-e2e.log.txt"
+  },
+  "note": "all 4 P2 runs done; P2 output validation unchanged (applied 3 / skipped 0 / warnings 0)"
+ },
+ "integrity": {
+  "main_db_readonly": "/tmp/v71run/data/pivotpath.db",
+  "before": {},
+  "after": {},
+  "funnel_event_tables_unchanged": [
+   "agg_funnel_daily",
+   "fact_event",
+   "analytics_events",
+   "payment_events",
+   "event_dictionary",
+   "roundtable_events",
+   "student_events",
+   "user_actions"
+  ],
+  "scratch_copy_after": {}
+ },
+ "package": {
+  "path": "work/PivotPath-v7.1-core-20261116-r8.zip",
+  "schema": 54,
+  "accounts": 0,
+  "api_keys": 0,
+  "excludes": [
+   "qa/evidence",
+   "qa-evidence",
+   "node_modules",
+   ".DS_Store",
+   "onekey/data/{server.log,start.log,server.pid,llm_logs,traces}",
+   "onekey/data/{admin-token.txt,secret.key}",
+   "server/data/{admin-token.txt,secret.key}"
+  ],
+  "smoke_start": "packaged binary + clean DB on 127.0.0.1:18122 -> health ok; p2map_v1 published; 48 prompt bodies backfilled; accounts 0",
+  "sha256_file": "see sibling PivotPath-v7.1-core-20261116-r8.zip.sha256 (report does not embed its own archive hash)"
+ },
+ "caveats": [
+  "Current 48 prompt_versions rows are S* slots; P1/P2/ALIGN/DIRECTION rows are absent, so production P1/P2 uses embed fallback until such rows are registered (no rows added this round).",
+  "Runtime cache is in-process; multi-instance deployments need restart/broadcast on publish.",
+  "Custom prompt body without <KEY>...</KEY> MATERIALS markers will not get map ordering (template order fallback)."
+ ]
+}

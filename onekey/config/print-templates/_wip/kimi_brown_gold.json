@@ -1,0 +1,53 @@
+{
+  "id": "kimi_brown_gold",
+  "name_en": "Brown & Gold",
+  "name_zh": "棕金",
+  "group": "academic",
+  "lineage": "Ivy CV: a brown header block closed by a 4 pt gold rule, dates flush right, the block reduced to a single hairline on the continuation sheet. Redrawn from scratch for PivotPath (no third-party code).",
+  "slots": {
+    "rail": {
+      "width": "32%",
+      "page": []
+    },
+    "spine": {
+      "width": "0mm",
+      "page": []
+    },
+    "header": "main"
+  },
+  "map": {
+    "summary": "main",
+    "highlights": "main",
+    "experience": "main",
+    "projects": "main",
+    "education": "main",
+    "skills": "main",
+    "certs": "main",
+    "awards": "main",
+    "other": "main"
+  },
+  "palette": {
+    "accent": "#6B4A2A",
+    "ink": "#1C1611",
+    "muted": "#6E6156",
+    "line": "#E0D2BF",
+    "soft": "#F8F4EE"
+  },
+  "density": {
+    "body": "10pt",
+    "lead": 1.44,
+    "sec_gap": "6.8mm",
+    "entry_gap": "4.2mm",
+    "margin": "14mm",
+    "pages": {
+      "1": {
+        "body": "10.2pt",
+        "lead": 1.48,
+        "sec_gap": "8mm",
+        "entry_gap": "5mm",
+        "margin": "15mm"
+      }
+    },
+    "pack": 0.93
+  }
+}

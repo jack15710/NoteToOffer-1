@@ -1,0 +1,8 @@
+appId: com.notetooffer.app
+---
+- tapOn: "Export PDF"
+- extendedWaitUntil:
+    visible:
+      text: "Generated .*\\.pdf"
+    timeout: 180000
+- takeScreenshot: B16-exported

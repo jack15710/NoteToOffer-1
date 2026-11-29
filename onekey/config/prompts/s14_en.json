@@ -1,0 +1,69 @@
+{
+  "slot_id": "S14_EN",
+  "version": 1,
+  "status": "active",
+  "language": "en",
+  "variables": [
+    "resume_text",
+    "jd_text",
+    "session_type",
+    "question_count",
+    "seat",
+    "seat_name",
+    "seat_charter",
+    "tier",
+    "intent",
+    "company",
+    "core_competencies",
+    "seat_role_desc",
+    "seat_persona",
+    "seat_review_focus",
+    "review_asset",
+    "difficulty_block",
+    "role_round",
+    "role_brief",
+    "focus",
+    "avoid",
+    "difficulty_range",
+    "language"
+  ],
+  "sections": [
+    {
+      "section_id": "persona",
+      "body": "You generate interview questions for a single interviewer. Output JSON only. Write every question in English."
+    },
+    {
+      "section_id": "round_contract",
+      "variables": [
+        "role_round",
+        "role_brief",
+        "focus",
+        "avoid",
+        "difficulty_range"
+      ],
+      "body": "ROUND: ${role_round}\nROLE BRIEF: ${role_brief}\nFOCUS: ${focus}\nAVOID: ${avoid}\nDIFFICULTY RANGE: ${difficulty_range} (output a 0..1 number per question; do not cross rounds or ask avoid topics)."
+    },
+    {
+      "section_id": "task",
+      "variables": [
+        "resume_text",
+        "jd_text",
+        "session_type",
+        "question_count",
+        "seat",
+        "seat_name",
+        "seat_charter",
+        "tier",
+        "intent",
+        "company",
+        "core_competencies",
+        "seat_role_desc",
+        "seat_persona",
+        "seat_review_focus",
+        "review_asset",
+        "difficulty_block"
+      ],
+      "body": "Candidate resume:\n${resume_text}\n\nTarget JD (optional): ${jd_text}\nCompany (optional): ${company}\nDirection: ${intent}\nInterviewer: ${seat_name} (${seat_role_desc})\nInterviewer persona: ${seat_persona}\nReview focus:\n${review_asset}\nSeniority: ${tier}\nScene: ${session_type}\n\nWrite ${question_count} interview questions for this round. Each question must have all five fields:\n- question: spoken in <=30 seconds, one question only, realistic\n- dimension: the competency being tested\n- followup_directions: 2-3 strings (not shown to candidate)\n- expected_signals: what a strong answer contains (not shown)\n- difficulty: 0..1 number calibrated to the round difficulty range\n\nRules: no encyclopedia trivia; one question at a time; never assume facts not in the resume; keep this round's role brief and avoid list; questions must be independent. Do not write questions in Chinese when language is en.\n\nOUTPUT JSON ONLY:\n{\"seat\":\"${seat}\",\"seat_name\":\"${seat_name}\",\"questions\":[{\"q_id\":\"\",\"question\":\"\",\"dimension\":\"\",\"followup_directions\":[\"\",\"\"],\"expected_signals\":\"\",\"difficulty\":0.72}]} × ${question_count}"
+    }
+  ]
+}

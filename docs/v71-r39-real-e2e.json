@@ -1,0 +1,93 @@
+{
+  "date": "2026-11-18",
+  "environment": "local temp DB / 127.0.0.1:18191",
+  "env_DEEPSEEK_API_KEY": "unset",
+  "key_source": "entry:db",
+  "model": "deepseek/deepseek-chat",
+  "roundtable": {
+    "roundtable_id": "srt_7324d4ab42ad0b436555",
+    "review_id": "srv_e0f1606090d54e0e3a74",
+    "status": "done",
+    "prompt_version": "pv_roundtable_student_v1",
+    "tokens_in": 5471,
+    "tokens_out": 978,
+    "latency_ms": 5959,
+    "cost_usd": 0.0,
+    "panel": 4,
+    "opinions": 4,
+    "findings": 15,
+    "risks": 10,
+    "report_language": "en",
+    "resume_language": "en"
+  },
+  "quota_after_roundtable": {
+    "student_roundtable": {
+      "limit": 1,
+      "used": 1,
+      "remaining": 0,
+      "period": "month"
+    },
+    "student_review": {
+      "limit": 1,
+      "used": 1,
+      "remaining": 0,
+      "period": "month"
+    },
+    "student_generate": {
+      "limit": 1,
+      "used": 1,
+      "remaining": 0,
+      "period": "month"
+    },
+    "student_align": {
+      "limit": 1,
+      "used": 0,
+      "remaining": 1,
+      "period": "month"
+    }
+  },
+  "second_roundtable": {
+    "http_status": 429,
+    "error_code": "QUOTA_EXCEEDED"
+  },
+  "export": {
+    "history_id": "srh_cabb9c2fd9055d4dec2a",
+    "pdf": {
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 1444,
+      "text_layer_chars": 218,
+      "text_layer_has_student_content": true
+    },
+    "docx": {
+      "http_status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 2243,
+      "text_layer_chars": 206,
+      "text_layer_has_student_content": true
+    },
+    "template_default": "ats_classic",
+    "template_modern_docx": true
+  },
+  "ordinary_tables_written": 0,
+  "key_values_recorded": false,
+  "roundtable_get": {
+    "http_status": 200,
+    "roundtable_id": "srt_7324d4ab42ad0b436555",
+    "review_id": "srv_e0f1606090d54e0e3a74",
+    "status": "done",
+    "prompt_version": "pv_roundtable_student_v1",
+    "created_at": "2026-11-18T15:02:54Z",
+    "panel": 4,
+    "opinions": 4,
+    "findings": 15,
+    "risks": 10,
+    "quota_after_get": {
+      "limit": 1,
+      "used": 1,
+      "remaining": 0,
+      "period": "month"
+    },
+    "cross_account_http_status": 404
+  }
+}

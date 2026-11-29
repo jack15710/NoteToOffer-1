@@ -1,0 +1,54 @@
+{
+  "id": "kimi_navy_copper_sidebar",
+  "name_en": "Navy & Copper",
+  "name_zh": "藏青与铜",
+  "group": "executive",
+  "lineage": "Luxury annual-report / private-office stationery: a navy plates fills the upper half of the left rail, contacts pinned to its foot under a copper double rule, every entry on the body column drawn as a copper-lined drawer with a pull square. Redrawn from scratch for PivotPath (no third-party code).",
+  "slots": {
+    "rail": {
+      "width": "33%",
+      "page": [
+        1
+      ]
+    },
+    "spine": {
+      "width": "8mm",
+      "page": []
+    },
+    "header": "rail"
+  },
+  "map": {
+    "summary": "main",
+    "highlights": "main",
+    "experience": "main",
+    "projects": "main",
+    "education": "main",
+    "skills": "rail",
+    "certs": "rail",
+    "awards": "main",
+    "other": "main"
+  },
+  "palette": {
+    "accent": "#8A5A2B",
+    "ink": "#1C1611",
+    "muted": "#6E6156",
+    "line": "#E0D2BF",
+    "soft": "#F8F4EE"
+  },
+  "density": {
+    "body": "10pt",
+    "lead": 1.42,
+    "sec_gap": "6.6mm",
+    "entry_gap": "3.8mm",
+    "margin": "14mm",
+    "pages": {
+      "1": {
+        "body": "10.2pt",
+        "lead": 1.46,
+        "sec_gap": "7.6mm",
+        "entry_gap": "4.6mm",
+        "margin": "15mm"
+      }
+    }
+  }
+}

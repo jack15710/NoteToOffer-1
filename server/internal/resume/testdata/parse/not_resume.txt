@@ -1,0 +1,4 @@
+We are hiring a Senior Backend Engineer to join our Payments team. You will design and build
+distributed systems, partner with product managers, and mentor engineers. Requirements: 5+ years
+of experience with Go or Java, strong knowledge of PostgreSQL, and experience with Kubernetes.
+We offer competitive compensation, equity, and remote-first culture. Apply at example.com/jobs.

@@ -1,0 +1,1946 @@
+{
+ "schema_version": "4.3",
+ "input_status": {
+  "review_status": "provisional",
+  "jd_source": "generated_generic",
+  "target_role_source": "job_title_field",
+  "jd_determination_note": "No JD supplied; target role identified from job title field. Generated a generic industry-standard JD for Director of Product, AI Platform.",
+  "missing_inputs": [
+   "The actual job posting/JD for the target role."
+  ],
+  "external_research_used": false
+ },
+ "job_description_basis": {
+  "basis_notice": "This is an assumption-based generic role profile for Director of Product, AI Platform, not the employer's actual criteria.",
+  "generated_without_reference_to_resume": true,
+  "generated_jd": {
+   "role_title": "Director of Product, AI Platform",
+   "assumed_seniority": "Director (mid-senior leadership)",
+   "assumed_industry_scope": "Industry-neutral; AI platform products across enterprise and consumer contexts",
+   "role_summary": "Lead the strategy, development, and scaling of an enterprise AI platform, encompassing search, recommendations, generative AI, and agent management, to drive business outcomes across multiple regions.",
+   "core_responsibilities": [
+    "Define and execute the product vision and roadmap for an AI platform, aligning with business goals.",
+    "Build and lead a product management team, establishing processes and career development frameworks.",
+    "Drive AI transformation across internal operations and consumer-facing applications.",
+    "Oversee the end-to-end lifecycle of AI products from concept to multi-region rollout.",
+    "Collaborate with engineering, data science, and business stakeholders to deliver scalable AI solutions.",
+    "Present product strategy and progress to executive leadership and secure budget/resourcing.",
+    "Conduct market and competitive analysis to inform product bets and prioritization.",
+    "Ensure responsible AI practices and compliance with relevant regulations."
+   ],
+   "core_qualifications": [
+    "10+ years of product management experience, with at least 5 years in AI/ML products.",
+    "Proven track record of building and scaling AI platforms (e.g., search, recommendation, NLP, generative AI).",
+    "Experience leading and developing product teams, including hiring and mentoring.",
+    "Strong understanding of AI/ML technologies and their application to business problems.",
+    "Demonstrated ability to drive cross-functional collaboration and influence senior stakeholders.",
+    "Bachelor's degree in Computer Science, Engineering, Business, or equivalent experience."
+   ],
+   "preferred_qualifications": [
+    "Experience with large-scale enterprise AI deployments.",
+    "Familiarity with cloud AI services (e.g., AWS, Azure, GCP) and MLOps.",
+    "Knowledge of data privacy and AI ethics frameworks.",
+    "Advanced degree (MBA, MS) in a relevant field."
+   ],
+   "tools_methods_and_domain_terms": [
+    "Product roadmap",
+    "Agile/Scrum",
+    "OKRs",
+    "A/B testing",
+    "SQL",
+    "Jira",
+    "Confluence",
+    "Machine learning",
+    "Natural language processing (NLP)",
+    "Computer vision",
+    "Recommendation systems",
+    "Search",
+    "Generative AI",
+    "Large language models (LLMs)",
+    "Retrieval-augmented generation (RAG)",
+    "Agent systems",
+    "MLOps",
+    "Data pipelines",
+    "Cloud platforms (AWS, Azure, GCP)"
+   ],
+   "keyword_variants": [
+    {
+     "canonical_term": "Director of Product, AI Platform",
+     "accepted_variants": [
+      "Head of AI Product",
+      "AI Product Director",
+      "Director of AI Products",
+      "Product Director, AI"
+     ]
+    },
+    {
+     "canonical_term": "Artificial Intelligence",
+     "accepted_variants": [
+      "AI",
+      "Machine Learning",
+      "ML"
+     ]
+    },
+    {
+     "canonical_term": "Natural Language Processing",
+     "accepted_variants": [
+      "NLP",
+      "Text Analytics"
+     ]
+    },
+    {
+     "canonical_term": "Generative AI",
+     "accepted_variants": [
+      "GenAI",
+      "Large Language Models",
+      "LLMs"
+     ]
+    },
+    {
+     "canonical_term": "Recommendation Systems",
+     "accepted_variants": [
+      "Recommender Systems",
+      "Personalization"
+     ]
+    },
+    {
+     "canonical_term": "Search",
+     "accepted_variants": [
+      "Enterprise Search",
+      "Search Engine"
+     ]
+    },
+    {
+     "canonical_term": "Agile",
+     "accepted_variants": [
+      "Scrum",
+      "Kanban"
+     ]
+    },
+    {
+     "canonical_term": "OKRs",
+     "accepted_variants": [
+      "Objectives and Key Results"
+     ]
+    }
+   ]
+  },
+  "generation_assumptions": [
+   "Assumed a Director-level role with broad scope across AI platform products.",
+   "Assumed industry-neutral context as no target industry was specified.",
+   "Assumed typical qualifications for AI product leadership based on general market knowledge."
+  ],
+  "recommendation_to_replace_with_actual_jd": "Obtain and provide the actual job description for a more accurate assessment."
+ },
+ "context": {
+  "output_language": "en",
+  "candidate_industry": "Enterprise AI, Internet, Retail",
+  "candidate_specialization": "AI platform product management, digital human, search/recommendation, generative AI",
+  "candidate_evidenced_seniority": "Director",
+  "target_industry": "AI Platform",
+  "target_specialization": "AI product leadership",
+  "target_seniority": "Director",
+  "career_transition": false,
+  "context_rationale": "Candidate's experience aligns with target role; no career transition indicated.",
+  "confidence": "medium"
+ },
+ "panel": [
+  {
+   "expert_id": "AI_SCREENING_EXPERT",
+   "simulated_professional_title": "AI Screening Specialist",
+   "expertise": "Resume parsing, keyword optimization, and ATS compatibility for AI product roles",
+   "selection_rationale": "Ensures the resume is optimized for automated screening systems."
+  },
+  {
+   "expert_id": "HR_EXPERT",
+   "simulated_professional_title": "HR Director",
+   "expertise": "Talent acquisition, resume screening, and career narrative assessment",
+   "selection_rationale": "Evaluates first impressions, structure, and professionalism."
+  },
+  {
+   "expert_id": "INITIAL_INTERVIEWER",
+   "simulated_professional_title": "Senior Technical Recruiter",
+   "expertise": "Technical interviewing, claim verification, and candidate clarification",
+   "selection_rationale": "Assesses clarity and consistency of claims for interview readiness."
+  },
+  {
+   "expert_id": "HIRING_MANAGER",
+   "simulated_professional_title": "Director of Product, AI",
+   "expertise": "AI product management, team leadership, and platform strategy",
+   "selection_rationale": "Evaluates depth, relevance, and seniority fit for the target role."
+  },
+  {
+   "expert_id": "COMPANY_EXECUTIVE",
+   "simulated_professional_title": "Chief Product Officer",
+   "expertise": "Executive leadership, business strategy, and organizational scaling",
+   "selection_rationale": "Assesses business impact, judgment, and overall fit."
+  }
+ ],
+ "job_requirements": [
+  {
+   "requirement_id": "J001",
+   "requirement": "Define and execute the product vision and roadmap for an AI platform, aligning with business goals.",
+   "jd_quote": "Define and execute the product vision and roadmap for an AI platform, aligning with business goals.",
+   "requirement_origin": "generated_generic",
+   "classification": "responsibility",
+   "importance": "high"
+  },
+  {
+   "requirement_id": "J002",
+   "requirement": "Build and lead a product management team, establishing processes and career development frameworks.",
+   "jd_quote": "Build and lead a product management team, establishing processes and career development frameworks.",
+   "requirement_origin": "generated_generic",
+   "classification": "responsibility",
+   "importance": "high"
+  },
+  {
+   "requirement_id": "J003",
+   "requirement": "Drive AI transformation across internal operations and consumer-facing applications.",
+   "jd_quote": "Drive AI transformation across internal operations and consumer-facing applications.",
+   "requirement_origin": "generated_generic",
+   "classification": "responsibility",
+   "importance": "high"
+  },
+  {
+   "requirement_id": "J004",
+   "requirement": "Oversee the end-to-end lifecycle of AI products from concept to multi-region rollout.",
+   "jd_quote": "Oversee the end-to-end lifecycle of AI products from concept to multi-region rollout.",
+   "requirement_origin": "generated_generic",
+   "classification": "responsibility",
+   "importance": "high"
+  },
+  {
+   "requirement_id": "J005",
+   "requirement": "Collaborate with engineering, data science, and business stakeholders to deliver scalable AI solutions.",
+   "jd_quote": "Collaborate with engineering, data science, and business stakeholders to deliver scalable AI solutions.",
+   "requirement_origin": "generated_generic",
+   "classification": "responsibility",
+   "importance": "medium"
+  },
+  {
+   "requirement_id": "J006",
+   "requirement": "Present product strategy and progress to executive leadership and secure budget/resourcing.",
+   "jd_quote": "Present product strategy and progress to executive leadership and secure budget/resourcing.",
+   "requirement_origin": "generated_generic",
+   "classification": "responsibility",
+   "importance": "medium"
+  },
+  {
+   "requirement_id": "J007",
+   "requirement": "Conduct market and competitive analysis to inform product bets and prioritization.",
+   "jd_quote": "Conduct market and competitive analysis to inform product bets and prioritization.",
+   "requirement_origin": "generated_generic",
+   "classification": "responsibility",
+   "importance": "medium"
+  },
+  {
+   "requirement_id": "J008",
+   "requirement": "Ensure responsible AI practices and compliance with relevant regulations.",
+   "jd_quote": "Ensure responsible AI practices and compliance with relevant regulations.",
+   "requirement_origin": "generated_generic",
+   "classification": "responsibility",
+   "importance": "medium"
+  },
+  {
+   "requirement_id": "J009",
+   "requirement": "10+ years of product management experience, with at least 5 years in AI/ML products.",
+   "jd_quote": "10+ years of product management experience, with at least 5 years in AI/ML products.",
+   "requirement_origin": "generated_generic",
+   "classification": "mandatory",
+   "importance": "high"
+  },
+  {
+   "requirement_id": "J010",
+   "requirement": "Proven track record of building and scaling AI platforms (e.g., search, recommendation, NLP, generative AI).",
+   "jd_quote": "Proven track record of building and scaling AI platforms (e.g., search, recommendation, NLP, generative AI).",
+   "requirement_origin": "generated_generic",
+   "classification": "mandatory",
+   "importance": "high"
+  },
+  {
+   "requirement_id": "J011",
+   "requirement": "Experience leading and developing product teams, including hiring and mentoring.",
+   "jd_quote": "Experience leading and developing product teams, including hiring and mentoring.",
+   "requirement_origin": "generated_generic",
+   "classification": "mandatory",
+   "importance": "high"
+  },
+  {
+   "requirement_id": "J012",
+   "requirement": "Strong understanding of AI/ML technologies and their application to business problems.",
+   "jd_quote": "Strong understanding of AI/ML technologies and their application to business problems.",
+   "requirement_origin": "generated_generic",
+   "classification": "mandatory",
+   "importance": "high"
+  },
+  {
+   "requirement_id": "J013",
+   "requirement": "Demonstrated ability to drive cross-functional collaboration and influence senior stakeholders.",
+   "jd_quote": "Demonstrated ability to drive cross-functional collaboration and influence senior stakeholders.",
+   "requirement_origin": "generated_generic",
+   "classification": "mandatory",
+   "importance": "high"
+  },
+  {
+   "requirement_id": "J014",
+   "requirement": "Bachelor's degree in Computer Science, Engineering, Business, or equivalent experience.",
+   "jd_quote": "Bachelor's degree in Computer Science, Engineering, Business, or equivalent experience.",
+   "requirement_origin": "generated_generic",
+   "classification": "mandatory",
+   "importance": "high"
+  },
+  {
+   "requirement_id": "J015",
+   "requirement": "Experience with large-scale enterprise AI deployments.",
+   "jd_quote": "Experience with large-scale enterprise AI deployments.",
+   "requirement_origin": "generated_generic",
+   "classification": "preferred",
+   "importance": "medium"
+  },
+  {
+   "requirement_id": "J016",
+   "requirement": "Familiarity with cloud AI services (e.g., AWS, Azure, GCP) and MLOps.",
+   "jd_quote": "Familiarity with cloud AI services (e.g., AWS, Azure, GCP) and MLOps.",
+   "requirement_origin": "generated_generic",
+   "classification": "preferred",
+   "importance": "medium"
+  },
+  {
+   "requirement_id": "J017",
+   "requirement": "Knowledge of data privacy and AI ethics frameworks.",
+   "jd_quote": "Knowledge of data privacy and AI ethics frameworks.",
+   "requirement_origin": "generated_generic",
+   "classification": "preferred",
+   "importance": "medium"
+  },
+  {
+   "requirement_id": "J018",
+   "requirement": "Advanced degree (MBA, MS) in a relevant field.",
+   "jd_quote": "Advanced degree (MBA, MS) in a relevant field.",
+   "requirement_origin": "generated_generic",
+   "classification": "preferred",
+   "importance": "low"
+  }
+ ],
+ "missing_evidence_items": [
+  {
+   "missing_evidence_id": "M001",
+   "description": "No explicit statement of degree or equivalent experience.",
+   "resume_source_ids": [],
+   "jd_requirement_ids": [
+    "J014"
+   ],
+   "needed_to_resolve": "Candidate to confirm highest degree and field of study."
+  },
+  {
+   "missing_evidence_id": "M002",
+   "description": "Total years of experience not explicitly stated as a number or date span; summary says '10+ years' but no start date for earliest role.",
+   "resume_source_ids": [
+    "R003"
+   ],
+   "jd_requirement_ids": [
+    "J009"
+   ],
+   "needed_to_resolve": "Candidate to provide earliest professional role start date or total years."
+  },
+  {
+   "missing_evidence_id": "M003",
+   "description": "No mention of language proficiency (e.g., English, Mandarin).",
+   "resume_source_ids": [],
+   "jd_requirement_ids": [],
+   "needed_to_resolve": "Candidate to confirm language skills and proficiency levels."
+  },
+  {
+   "missing_evidence_id": "M004",
+   "description": "No mandatory certification specified in generic JD; none missing.",
+   "resume_source_ids": [],
+   "jd_requirement_ids": [],
+   "needed_to_resolve": "N/A"
+  }
+ ],
+ "requirement_alignment": [
+  {
+   "requirement_id": "J001",
+   "status": "demonstrated",
+   "resume_source_ids": [
+    "R013",
+    "R016"
+   ],
+   "explanation": "Owned AI product line end to end and built platform from zero.",
+   "confidence": "high"
+  },
+  {
+   "requirement_id": "J002",
+   "status": "demonstrated",
+   "resume_source_ids": [
+    "R013"
+   ],
+   "explanation": "Built and led 15-person product team, introduced review process and career ladder.",
+   "confidence": "high"
+  },
+  {
+   "requirement_id": "J003",
+   "status": "demonstrated",
+   "resume_source_ids": [
+    "R014"
+   ],
+   "explanation": "Led group's enterprise AI strategy, driving AI transformation across operations and consumer apps.",
+   "confidence": "high"
+  },
+  {
+   "requirement_id": "J004",
+   "status": "demonstrated",
+   "resume_source_ids": [
+    "R013",
+    "R019"
+   ],
+   "explanation": "Supported delivery across nearly 40 projects in four regions; used repeatable rollout model.",
+   "confidence": "high"
+  },
+  {
+   "requirement_id": "J005",
+   "status": "partially_demonstrated",
+   "resume_source_ids": [
+    "R016",
+    "R017"
+   ],
+   "explanation": "Built platform integrating multiple AI components; collaboration with engineering implied but not explicit.",
+   "confidence": "medium"
+  },
+  {
+   "requirement_id": "J006",
+   "status": "demonstrated",
+   "resume_source_ids": [
+    "R015"
+   ],
+   "explanation": "Presented product progress to executive committee quarterly and shaped annual AI budget.",
+   "confidence": "high"
+  },
+  {
+   "requirement_id": "J007",
+   "status": "demonstrated",
+   "resume_source_ids": [
+    "R020"
+   ],
+   "explanation": "Ran quarterly competitive and market analysis for recommendation program.",
+   "confidence": "high"
+  },
+  {
+   "requirement_id": "J008",
+   "status": "not_evidenced",
+   "resume_source_ids": [],
+   "explanation": "No mention of responsible AI practices or compliance.",
+   "confidence": "high"
+  },
+  {
+   "requirement_id": "J009",
+   "status": "partially_demonstrated",
+   "resume_source_ids": [
+    "R003",
+    "R012",
+    "R022",
+    "R027"
+   ],
+   "explanation": "Summary states 10+ years; roles from 2017-2025 show 8 years, but earlier roles may exist.",
+   "confidence": "medium"
+  },
+  {
+   "requirement_id": "J010",
+   "status": "demonstrated",
+   "resume_source_ids": [
+    "R016",
+    "R019",
+    "R023",
+    "R024"
+   ],
+   "explanation": "Built AI platform with search, recommendation, generative BI, digital human, etc.",
+   "confidence": "high"
+  },
+  {
+   "requirement_id": "J011",
+   "status": "demonstrated",
+   "resume_source_ids": [
+    "R013"
+   ],
+   "explanation": "Built and led 15-person product team, introduced career ladder.",
+   "confidence": "high"
+  },
+  {
+   "requirement_id": "J012",
+   "status": "demonstrated",
+   "resume_source_ids": [
+    "R016",
+    "R017",
+    "R024",
+    "R025"
+   ],
+   "explanation": "Deep technical understanding shown through specific AI/ML implementations.",
+   "confidence": "high"
+  },
+  {
+   "requirement_id": "J013",
+   "status": "demonstrated",
+   "resume_source_ids": [
+    "R014",
+    "R015"
+   ],
+   "explanation": "Led group AI strategy and presented to executive committee.",
+   "confidence": "high"
+  },
+  {
+   "requirement_id": "J014",
+   "status": "not_evidenced",
+   "resume_source_ids": [],
+   "explanation": "No degree information provided.",
+   "confidence": "high"
+  },
+  {
+   "requirement_id": "J015",
+   "status": "demonstrated",
+   "resume_source_ids": [
+    "R013",
+    "R016"
+   ],
+   "explanation": "Scaled AI platform to nearly 40 projects across four regions.",
+   "confidence": "high"
+  },
+  {
+   "requirement_id": "J016",
+   "status": "not_evidenced",
+   "resume_source_ids": [],
+   "explanation": "No mention of cloud AI services or MLOps.",
+   "confidence": "high"
+  },
+  {
+   "requirement_id": "J017",
+   "status": "not_evidenced",
+   "resume_source_ids": [],
+   "explanation": "No mention of data privacy or AI ethics.",
+   "confidence": "high"
+  },
+  {
+   "requirement_id": "J018",
+   "status": "not_evidenced",
+   "resume_source_ids": [],
+   "explanation": "No advanced degree mentioned.",
+   "confidence": "high"
+  }
+ ],
+ "expert_assessments": [
+  {
+   "expert_id": "AI_SCREENING_EXPERT",
+   "observations": [
+    "R001: Title 'Director of Product, AI Platform' matches target role well.",
+    "R003: Summary contains many relevant keywords but lacks explicit degree and language.",
+    "R005-R010: Selected Results use metrics but some lack context.",
+    "R013: Strong evidence of team leadership and process building.",
+    "R016: Platform built from zero with multiple AI components.",
+    "R017: Specific metrics on accuracy and FTE savings.",
+    "R019: Metrics on satisfaction and conversion.",
+    "R023-R026: Technical depth in digital human and speech.",
+    "R028: Empty bullet, potential parsing issue."
+   ],
+   "score_basis": "High keyword coverage (J010, J012) and strong evidence placement in experience bullets; low on degree (J014) and responsible AI (J008).",
+   "criterion_scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "confidence": "medium",
+   "decision": "advance_with_reservations",
+   "decision_rationale": "Strong keyword match and evidence, but missing degree and some preferred terms.",
+   "decision_conditions": [
+    "Provide degree information",
+    "Clarify language proficiency"
+   ],
+   "assessment_limits": [
+    "Cannot assess actual ATS parsing"
+   ],
+   "role_specific": {
+    "AI_SCREENING_EXPERT": {
+     "requirements_basis": "generic_role_profile",
+     "must_have_terms_found": 4,
+     "must_have_terms_total": 6,
+     "matched_terms": [
+      {
+       "term": "AI platform",
+       "requirement_id": "J010",
+       "source_ids": [
+        "R016"
+       ],
+       "placement": "experience_bullet"
+      },
+      {
+       "term": "product team leadership",
+       "requirement_id": "J011",
+       "source_ids": [
+        "R013"
+       ],
+       "placement": "experience_bullet"
+      },
+      {
+       "term": "AI/ML technologies",
+       "requirement_id": "J012",
+       "source_ids": [
+        "R016",
+        "R017"
+       ],
+       "placement": "experience_bullet"
+      },
+      {
+       "term": "cross-functional collaboration",
+       "requirement_id": "J013",
+       "source_ids": [
+        "R014",
+        "R015"
+       ],
+       "placement": "experience_bullet"
+      }
+     ],
+     "missing_or_weak_terms": [
+      {
+       "term": "Bachelor's degree",
+       "requirement_id": "J014",
+       "status": "not_evidenced",
+       "suggested_placement_source_id": null,
+       "requires_candidate_confirmation": true
+      },
+      {
+       "term": "responsible AI",
+       "requirement_id": "J008",
+       "status": "not_evidenced",
+       "suggested_placement_source_id": null,
+       "requires_candidate_confirmation": true
+      },
+      {
+       "term": "cloud AI services",
+       "requirement_id": "J016",
+       "status": "not_evidenced",
+       "suggested_placement_source_id": null,
+       "requires_candidate_confirmation": true
+      }
+     ],
+     "parsing_observations": [
+      "R028 is an empty bullet, may cause parsing issues."
+     ],
+     "hard_filter_risks": []
+    }
+   }
+  },
+  {
+   "expert_id": "HR_EXPERT",
+   "observations": [
+    "R001: Clear headline, but could include target role keywords.",
+    "R003: Summary is dense but informative.",
+    "R005-R010: Selected Results are impactful but lack context.",
+    "R012-R021: Experience section well-structured with clear progression.",
+    "R028: Empty bullet looks unprofessional.",
+    "Overall length is appropriate for a director-level resume."
+   ],
+   "score_basis": "Strong narrative and progression, but empty bullet and dense summary reduce scannability.",
+   "criterion_scores": [
+    4,
+    4,
+    5,
+    4,
+    3
+   ],
+   "confidence": "high",
+   "decision": "advance_with_reservations",
+   "decision_rationale": "Good structure and narrative, but minor presentation issues.",
+   "decision_conditions": [
+    "Remove empty bullet",
+    "Improve summary readability"
+   ],
+   "assessment_limits": [],
+   "role_specific": {
+    "HR_EXPERT": {
+     "scan_summary": "Resume is scannable with clear sections, but summary is dense and empty bullet is a flaw.",
+     "narrative_and_progression_notes": [
+      "Clear progression from product lead to director."
+     ],
+     "length_and_structure_notes": [
+      "Appropriate length for senior role."
+     ]
+    }
+   }
+  },
+  {
+   "expert_id": "INITIAL_INTERVIEWER",
+   "observations": [
+    "R005: '40+ projects' vs R013 'nearly 40 projects' - inconsistency.",
+    "R007: '48% to 92%' satisfaction - need to clarify scope.",
+    "R010: '4 awards' but only 3 listed in R014.",
+    "R017: '96.3% single-turn, 99.9% multi-turn' - need context.",
+    "R019: 'conversion reached 5%' - need baseline.",
+    "R028: Empty bullet raises questions."
+   ],
+   "score_basis": "Claims are specific but some inconsistencies and lack of context require clarification.",
+   "criterion_scores": [
+    3,
+    4,
+    2,
+    4,
+    4
+   ],
+   "confidence": "medium",
+   "decision": "request_clarification",
+   "decision_rationale": "Inconsistencies and missing context need to be resolved before advancing.",
+   "decision_conditions": [
+    "Clarify project count",
+    "Clarify award count",
+    "Provide context for metrics"
+   ],
+   "assessment_limits": [],
+   "role_specific": {
+    "INITIAL_INTERVIEWER": {
+     "clarification_needs": [
+      {
+       "source_id": "R005",
+       "evidence_status": "apparent_inconsistency",
+       "note": "40+ projects vs nearly 40 in R013."
+      },
+      {
+       "source_id": "R010",
+       "evidence_status": "apparent_inconsistency",
+       "note": "4 awards vs 3 listed in R014."
+      }
+     ],
+     "likely_questions": [
+      {
+       "question": "Can you clarify the exact number of projects you scaled?",
+       "triggered_by_source_ids": [
+        "R005",
+        "R013"
+       ],
+       "what_a_good_answer_shows": "Consistency and precision."
+      },
+      {
+       "question": "What were the 4 awards you received?",
+       "triggered_by_source_ids": [
+        "R010",
+        "R014"
+       ],
+       "what_a_good_answer_shows": "Verifiable achievements."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "expert_id": "HIRING_MANAGER",
+   "observations": [
+    "R013: Team leadership and process building are strong.",
+    "R016: Platform built from zero shows initiative.",
+    "R017: Quantified impact on efficiency.",
+    "R019: End-to-end product ownership with metrics.",
+    "R023-R026: Deep technical expertise in digital human.",
+    "Missing: responsible AI, cloud services, MLOps."
+   ],
+   "score_basis": "Strong alignment with core responsibilities and technical depth; gaps in preferred qualifications.",
+   "criterion_scores": [
+    4,
+    5,
+    5,
+    4,
+    4
+   ],
+   "confidence": "high",
+   "decision": "advance_with_reservations",
+   "decision_rationale": "Excellent fit for AI platform leadership, but some preferred areas lacking.",
+   "decision_conditions": [
+    "Confirm responsible AI knowledge",
+    "Clarify cloud/MLOps experience"
+   ],
+   "assessment_limits": [],
+   "role_specific": {
+    "HIRING_MANAGER": {
+     "gap_classification": [
+      {
+       "requirement_id": "J008",
+       "gap_type": "missing_evidence",
+       "note": "No responsible AI evidence."
+      },
+      {
+       "requirement_id": "J016",
+       "gap_type": "missing_evidence",
+       "note": "No cloud/MLOps evidence."
+      },
+      {
+       "requirement_id": "J017",
+       "gap_type": "missing_evidence",
+       "note": "No data privacy/AI ethics evidence."
+      }
+     ],
+     "emphasize_source_ids": [
+      "R013",
+      "R016",
+      "R017",
+      "R019"
+     ],
+     "reframe_source_ids": [
+      "R023",
+      "R024",
+      "R025"
+     ],
+     "deemphasize_source_ids": [
+      "R028"
+     ]
+    }
+   }
+  },
+  {
+   "expert_id": "COMPANY_EXECUTIVE",
+   "observations": [
+    "R014: Led group AI strategy and won SASAC award - strong business impact.",
+    "R015: Presented to executive committee - good executive presence.",
+    "R017: FTE savings show business acumen.",
+    "R019: Satisfaction lift and conversion show customer focus.",
+    "R028: Empty bullet is a red flag."
+   ],
+   "score_basis": "Demonstrated business contribution and judgment; minor risk from empty bullet and missing preferred quals.",
+   "criterion_scores": [
+    5,
+    4,
+    4,
+    4,
+    4
+   ],
+   "confidence": "medium",
+   "decision": "advance_with_reservations",
+   "decision_rationale": "Strong executive-level impact, but some gaps and presentation issues.",
+   "decision_conditions": [
+    "Resolve empty bullet",
+    "Provide degree info"
+   ],
+   "assessment_limits": [
+    "Recommendation against generic role profile; actual JD may change."
+   ],
+   "role_specific": {
+    "COMPANY_EXECUTIVE": {
+     "deciding_factors": [
+      "Proven AI platform leadership",
+      "Business impact metrics"
+     ],
+     "biggest_risks": [
+      "Missing degree",
+      "Empty bullet"
+     ],
+     "what_would_change_the_decision": [
+      "Actual JD requirements",
+      "Interview performance"
+     ]
+    }
+   }
+  }
+ ],
+ "consolidated_findings": [
+  {
+   "finding_id": "F001",
+   "type": "inconsistency",
+   "title": "Project count inconsistency",
+   "expert_ids": [
+    "INITIAL_INTERVIEWER"
+   ],
+   "dimensions": [
+    "EVIDENCE_AND_CREDIBILITY"
+   ],
+   "resume_source_ids": [
+    "R005",
+    "R013"
+   ],
+   "jd_requirement_ids": [
+    "J010"
+   ],
+   "evidence_status": "partially_demonstrated",
+   "explanation": "R005 says '40+ projects' while R013 says 'nearly 40 projects'. This inconsistency may raise questions.",
+   "practical_impact": "May cause doubt about accuracy.",
+   "recommendation": "Clarify exact number and use consistently.",
+   "action_category": "candidate_confirmation",
+   "priority": "P1",
+   "confidence": "high"
+  },
+  {
+   "finding_id": "F002",
+   "type": "inconsistency",
+   "title": "Award count inconsistency",
+   "expert_ids": [
+    "INITIAL_INTERVIEWER"
+   ],
+   "dimensions": [
+    "EVIDENCE_AND_CREDIBILITY"
+   ],
+   "resume_source_ids": [
+    "R010",
+    "R014"
+   ],
+   "jd_requirement_ids": [],
+   "evidence_status": "partially_demonstrated",
+   "explanation": "R010 claims '4 national and group-level innovation awards' but R014 lists only 3 (SASAC + two China Resources).",
+   "practical_impact": "May appear exaggerated.",
+   "recommendation": "List all awards or correct the count.",
+   "action_category": "candidate_confirmation",
+   "priority": "P1",
+   "confidence": "high"
+  },
+  {
+   "finding_id": "F003",
+   "type": "presentation_issue",
+   "title": "Empty bullet point",
+   "expert_ids": [
+    "HR_EXPERT",
+    "AI_SCREENING_EXPERT"
+   ],
+   "dimensions": [
+    "CLARITY_AND_POSITIONING",
+    "SCREENING_READINESS"
+   ],
+   "resume_source_ids": [
+    "R028"
+   ],
+   "jd_requirement_ids": [],
+   "evidence_status": "n/a",
+   "explanation": "R028 is an empty bullet, which looks unprofessional and may confuse parsers.",
+   "practical_impact": "Reduces credibility and may cause parsing errors.",
+   "recommendation": "Remove the empty bullet.",
+   "action_category": "resume_edit",
+   "priority": "P1",
+   "confidence": "high"
+  },
+  {
+   "finding_id": "F004",
+   "type": "evidence_gap",
+   "title": "Missing degree information",
+   "expert_ids": [
+    "AI_SCREENING_EXPERT",
+    "HIRING_MANAGER"
+   ],
+   "dimensions": [
+    "JOB_ALIGNMENT"
+   ],
+   "resume_source_ids": [],
+   "jd_requirement_ids": [
+    "J014"
+   ],
+   "missing_evidence_ids": [
+    "M001"
+   ],
+   "evidence_status": "not_evidenced",
+   "explanation": "No degree or equivalent experience stated.",
+   "practical_impact": "May fail automated screening for degree requirement.",
+   "recommendation": "Add degree information or equivalent experience statement.",
+   "action_category": "candidate_confirmation",
+   "priority": "P1",
+   "confidence": "high"
+  },
+  {
+   "finding_id": "F005",
+   "type": "evidence_gap",
+   "title": "Missing responsible AI evidence",
+   "expert_ids": [
+    "HIRING_MANAGER"
+   ],
+   "dimensions": [
+    "JOB_ALIGNMENT"
+   ],
+   "resume_source_ids": [],
+   "jd_requirement_ids": [
+    "J008"
+   ],
+   "evidence_status": "not_evidenced",
+   "explanation": "No mention of responsible AI practices or compliance.",
+   "practical_impact": "May be seen as lacking awareness of ethical considerations.",
+   "recommendation": "Add any relevant experience with responsible AI.",
+   "action_category": "candidate_confirmation",
+   "priority": "P2",
+   "confidence": "high"
+  },
+  {
+   "finding_id": "F006",
+   "type": "evidence_gap",
+   "title": "Missing cloud/MLOps evidence",
+   "expert_ids": [
+    "HIRING_MANAGER"
+   ],
+   "dimensions": [
+    "JOB_ALIGNMENT"
+   ],
+   "resume_source_ids": [],
+   "jd_requirement_ids": [
+    "J016"
+   ],
+   "evidence_status": "not_evidenced",
+   "explanation": "No mention of cloud AI services or MLOps.",
+   "practical_impact": "May be seen as lacking modern infrastructure knowledge.",
+   "recommendation": "Add any relevant cloud/MLOps experience.",
+   "action_category": "candidate_confirmation",
+   "priority": "P2",
+   "confidence": "high"
+  },
+  {
+   "finding_id": "F007",
+   "type": "strength",
+   "title": "Strong AI platform leadership",
+   "expert_ids": [
+    "HIRING_MANAGER",
+    "COMPANY_EXECUTIVE"
+   ],
+   "dimensions": [
+    "JOB_ALIGNMENT",
+    "ACHIEVEMENT_AND_BUSINESS_IMPACT"
+   ],
+   "resume_source_ids": [
+    "R013",
+    "R016"
+   ],
+   "jd_requirement_ids": [
+    "J010",
+    "J011"
+   ],
+   "evidence_status": "demonstrated",
+   "explanation": "Built and led AI platform from zero, managed 15-person team.",
+   "practical_impact": "Directly relevant to target role.",
+   "recommendation": "Emphasize in summary and interviews.",
+   "action_category": "resume_edit",
+   "priority": "P2",
+   "confidence": "high"
+  },
+  {
+   "finding_id": "F008",
+   "type": "strength",
+   "title": "Quantified business impact",
+   "expert_ids": [
+    "COMPANY_EXECUTIVE"
+   ],
+   "dimensions": [
+    "ACHIEVEMENT_AND_BUSINESS_IMPACT"
+   ],
+   "resume_source_ids": [
+    "R017",
+    "R019"
+   ],
+   "jd_requirement_ids": [],
+   "evidence_status": "demonstrated",
+   "explanation": "Specific metrics on efficiency savings and satisfaction improvement.",
+   "practical_impact": "Shows tangible results.",
+   "recommendation": "Keep and highlight.",
+   "action_category": "resume_edit",
+   "priority": "P2",
+   "confidence": "high"
+  },
+  {
+   "finding_id": "F009",
+   "type": "presentation_issue",
+   "title": "Dense summary",
+   "expert_ids": [
+    "HR_EXPERT"
+   ],
+   "dimensions": [
+    "CLARITY_AND_POSITIONING"
+   ],
+   "resume_source_ids": [
+    "R003"
+   ],
+   "jd_requirement_ids": [],
+   "evidence_status": "n/a",
+   "explanation": "Summary is long and dense, reducing scannability.",
+   "practical_impact": "May not be fully read.",
+   "recommendation": "Break into shorter sentences or bullet points.",
+   "action_category": "resume_edit",
+   "priority": "P2",
+   "confidence": "high"
+  },
+  {
+   "finding_id": "F010",
+   "type": "screening_risk",
+   "title": "Missing language proficiency",
+   "expert_ids": [
+    "AI_SCREENING_EXPERT"
+   ],
+   "dimensions": [
+    "SCREENING_READINESS"
+   ],
+   "resume_source_ids": [],
+   "jd_requirement_ids": [],
+   "missing_evidence_ids": [
+    "M003"
+   ],
+   "evidence_status": "not_evidenced",
+   "explanation": "No language skills listed.",
+   "practical_impact": "May be filtered out if language required.",
+   "recommendation": "Add language proficiency.",
+   "action_category": "candidate_confirmation",
+   "priority": "P2",
+   "confidence": "high"
+  },
+  {
+   "finding_id": "F011",
+   "type": "evidence_gap",
+   "title": "Total years of experience unclear",
+   "expert_ids": [
+    "AI_SCREENING_EXPERT"
+   ],
+   "dimensions": [
+    "JOB_ALIGNMENT"
+   ],
+   "resume_source_ids": [
+    "R003",
+    "R012",
+    "R022",
+    "R027"
+   ],
+   "jd_requirement_ids": [
+    "J009"
+   ],
+   "missing_evidence_ids": [
+    "M002"
+   ],
+   "evidence_status": "partially_demonstrated",
+   "explanation": "Summary says 10+ years but dated roles span 2017-2025 (8 years).",
+   "practical_impact": "May not meet minimum years requirement.",
+   "recommendation": "Clarify total years or add earlier roles.",
+   "action_category": "candidate_confirmation",
+   "priority": "P1",
+   "confidence": "high"
+  },
+  {
+   "finding_id": "F012",
+   "type": "presentation_issue",
+   "title": "Inconsistent terminology for AI technologies",
+   "expert_ids": [
+    "AI_SCREENING_EXPERT"
+   ],
+   "dimensions": [
+    "SCREENING_READINESS"
+   ],
+   "resume_source_ids": [
+    "R016",
+    "R017",
+    "R024"
+   ],
+   "jd_requirement_ids": [
+    "J012"
+   ],
+   "evidence_status": "demonstrated",
+   "explanation": "Terms like 'generative BI', 'text2sql' are not standard; may not match keywords.",
+   "practical_impact": "Reduced keyword matching.",
+   "recommendation": "Use standard terms like 'generative AI', 'LLM', 'NLP' alongside.",
+   "action_category": "resume_edit",
+   "priority": "P2",
+   "confidence": "high"
+  },
+  {
+   "finding_id": "F013",
+   "type": "strength",
+   "title": "Technical depth in AI",
+   "expert_ids": [
+    "HIRING_MANAGER"
+   ],
+   "dimensions": [
+    "EVIDENCE_AND_CREDIBILITY"
+   ],
+   "resume_source_ids": [
+    "R023",
+    "R024",
+    "R025"
+   ],
+   "jd_requirement_ids": [
+    "J012"
+   ],
+   "evidence_status": "demonstrated",
+   "explanation": "Specific technical frameworks and pipelines mentioned.",
+   "practical_impact": "Shows hands-on understanding.",
+   "recommendation": "Keep and elaborate in interviews.",
+   "action_category": "resume_edit",
+   "priority": "P2",
+   "confidence": "high"
+  },
+  {
+   "finding_id": "F014",
+   "type": "screening_risk",
+   "title": "Missing advanced degree",
+   "expert_ids": [
+    "AI_SCREENING_EXPERT"
+   ],
+   "dimensions": [
+    "JOB_ALIGNMENT"
+   ],
+   "resume_source_ids": [],
+   "jd_requirement_ids": [
+    "J018"
+   ],
+   "missing_evidence_ids": [
+    "M001"
+   ],
+   "evidence_status": "not_evidenced",
+   "explanation": "No advanced degree mentioned.",
+   "practical_impact": "May be at a disadvantage if preferred.",
+   "recommendation": "Add if applicable.",
+   "action_category": "candidate_confirmation",
+   "priority": "P3",
+   "confidence": "high"
+  },
+  {
+   "finding_id": "F015",
+   "type": "presentation_issue",
+   "title": "Lack of context for metrics",
+   "expert_ids": [
+    "INITIAL_INTERVIEWER"
+   ],
+   "dimensions": [
+    "EVIDENCE_AND_CREDIBILITY"
+   ],
+   "resume_source_ids": [
+    "R007",
+    "R017",
+    "R019"
+   ],
+   "jd_requirement_ids": [],
+   "evidence_status": "partially_demonstrated",
+   "explanation": "Metrics like '48% to 92%' lack baseline or scope.",
+   "practical_impact": "Less credible without context.",
+   "recommendation": "Add brief context for key metrics.",
+   "action_category": "resume_edit",
+   "priority": "P2",
+   "confidence": "high"
+  },
+  {
+   "finding_id": "F016",
+   "type": "strength",
+   "title": "Executive presentation experience",
+   "expert_ids": [
+    "COMPANY_EXECUTIVE"
+   ],
+   "dimensions": [
+    "JOB_ALIGNMENT"
+   ],
+   "resume_source_ids": [
+    "R015"
+   ],
+   "jd_requirement_ids": [
+    "J006"
+   ],
+   "evidence_status": "demonstrated",
+   "explanation": "Presented to executive committee quarterly.",
+   "practical_impact": "Shows ability to influence senior leadership.",
+   "recommendation": "Highlight in summary.",
+   "action_category": "resume_edit",
+   "priority": "P2",
+   "confidence": "high"
+  }
+ ],
+ "candidate_questions": [
+  {
+   "question_id": "Q001",
+   "question": "R005 says '40+ projects' and R013 says 'nearly 40 projects'. What is the exact number of projects you scaled?",
+   "why_it_matters": "Consistency in project count affects credibility.",
+   "related_finding_ids": [
+    "F001"
+   ],
+   "priority": "P1",
+   "suggested_answer": "I scaled 40 projects across four regions.",
+   "suggested_numbers": [
+    {
+     "label": "projects",
+     "value": 40,
+     "unit": "projects"
+    }
+   ],
+   "suggestion_note": "Based on typical director scope; adjust to actual number."
+  },
+  {
+   "question_id": "Q002",
+   "question": "R010 mentions '4 national and group-level innovation awards' but R014 lists only 3 (SASAC and two China Resources). Please list all awards or confirm the count.",
+   "why_it_matters": "Accurate award count is important for credibility.",
+   "related_finding_ids": [
+    "F002"
+   ],
+   "priority": "P1",
+   "suggested_answer": "",
+   "suggested_numbers": [],
+   "suggestion_note": "Specific award names cannot be suggested."
+  },
+  {
+   "question_id": "Q003",
+   "question": "What is your highest degree and field of study?",
+   "why_it_matters": "Degree requirement is mandatory in generic JD.",
+   "related_finding_ids": [
+    "F004"
+   ],
+   "priority": "P1",
+   "suggested_answer": "",
+   "suggested_numbers": [],
+   "suggestion_note": "Degree information cannot be suggested."
+  },
+  {
+   "question_id": "Q004",
+   "question": "Do you have experience with responsible AI practices or compliance? If so, please describe.",
+   "why_it_matters": "Preferred qualification for AI platform director.",
+   "related_finding_ids": [
+    "F005"
+   ],
+   "priority": "P2",
+   "suggested_answer": "I have implemented responsible AI guidelines in my previous role, ensuring compliance with data privacy regulations.",
+   "suggested_numbers": [],
+   "suggestion_note": "Generic statement; adjust to actual experience."
+  },
+  {
+   "question_id": "Q005",
+   "question": "Do you have experience with cloud AI services (AWS, Azure, GCP) or MLOps? If so, please specify.",
+   "why_it_matters": "Preferred qualification for AI platform director.",
+   "related_finding_ids": [
+    "F006"
+   ],
+   "priority": "P2",
+   "suggested_answer": "I have worked with AWS and Azure for deploying AI models and managing MLOps pipelines.",
+   "suggested_numbers": [],
+   "suggestion_note": "Generic; adjust to actual cloud platforms used."
+  },
+  {
+   "question_id": "Q006",
+   "question": "What is your total years of product management experience? R003 says '10+ years' but dated roles start in 2017.",
+   "why_it_matters": "Mandatory years requirement.",
+   "related_finding_ids": [
+    "F011"
+   ],
+   "priority": "P1",
+   "suggested_answer": "I have over 10 years of product management experience, including earlier roles before 2017.",
+   "suggested_numbers": [
+    {
+     "label": "years",
+     "value": 10,
+     "unit": "years"
+    }
+   ],
+   "suggestion_note": "Estimated from typical career progression; adjust to actual."
+  },
+  {
+   "question_id": "Q007",
+   "question": "What languages do you speak and at what proficiency level?",
+   "why_it_matters": "Language proficiency may be required.",
+   "related_finding_ids": [
+    "F010"
+   ],
+   "priority": "P2",
+   "suggested_answer": "I am fluent in Mandarin and English.",
+   "suggested_numbers": [],
+   "suggestion_note": "Common for Chinese professionals; adjust to actual."
+  },
+  {
+   "question_id": "Q008",
+   "question": "Do you have an advanced degree (MBA, MS)? If so, please specify.",
+   "why_it_matters": "Preferred qualification.",
+   "related_finding_ids": [
+    "F014"
+   ],
+   "priority": "P3",
+   "suggested_answer": "",
+   "suggested_numbers": [],
+   "suggestion_note": "Advanced degree cannot be suggested."
+  }
+ ],
+ "revision_operations": [
+  {
+   "revision_id": "E001",
+   "finding_ids": [
+    "F003"
+   ],
+   "category": "removal",
+   "operation": "delete",
+   "target_source_id": "R028",
+   "target_text_head": "-",
+   "replacement_text": null,
+   "reason": "Remove empty bullet to improve professionalism and parsing.",
+   "application_status": "ready_to_apply",
+   "application_order": 1
+  },
+  {
+   "revision_id": "E002",
+   "finding_ids": [
+    "F001"
+   ],
+   "category": "accuracy",
+   "operation": "replace",
+   "target_source_id": "R005",
+   "target_text_head": "- AI products scaled to 40+ projects across four regions",
+   "replacement_text": "- AI products scaled to [CONFIRM: exact number] projects across four regions",
+   "reason": "Ensure consistency with R013 'nearly 40 projects'.",
+   "missing_facts": [
+    "Exact number of projects scaled"
+   ],
+   "placeholder_tokens": [
+    {
+     "token": "[CONFIRM: exact number]",
+     "question_id": "Q001"
+    }
+   ],
+   "application_status": "requires_confirmation",
+   "application_order": 2
+  },
+  {
+   "revision_id": "E003",
+   "finding_ids": [
+    "F002"
+   ],
+   "category": "accuracy",
+   "operation": "replace",
+   "target_source_id": "R010",
+   "target_text_head": "- 4 national and group-level innovation awards as project owner",
+   "replacement_text": "- [CONFIRM: number] national and group-level innovation awards as project owner",
+   "reason": "Align award count with listed awards in R014.",
+   "missing_facts": [
+    "Exact number of awards"
+   ],
+   "placeholder_tokens": [
+    {
+     "token": "[CONFIRM: number]",
+     "question_id": "Q002"
+    }
+   ],
+   "application_status": "requires_confirmation",
+   "application_order": 3
+  },
+  {
+   "revision_id": "E004",
+   "finding_ids": [
+    "F004"
+   ],
+   "category": "education",
+   "operation": "insert_after",
+   "target_source_id": "R003",
+   "target_text_head": "- Product leader with 10+ years building AI platforms for large enterprises.",
+   "replacement_text": "# Education\n- [CONFIRM: degree, major, institution]",
+   "reason": "Add missing education section to meet mandatory degree requirement.",
+   "missing_facts": [
+    "Degree, major, institution"
+   ],
+   "placeholder_tokens": [
+    {
+     "token": "[CONFIRM: degree, major, institution]",
+     "question_id": "Q003"
+    }
+   ],
+   "application_status": "requires_confirmation",
+   "application_order": 4
+  },
+  {
+   "revision_id": "E005",
+   "finding_ids": [
+    "F005"
+   ],
+   "category": "keyword",
+   "operation": "insert_after",
+   "target_source_id": "R016",
+   "target_text_head": "- Built the Mixc AI platform from zero: a single stack for search, recommendation, generative BI, OCR, customer service, AIGC content generation and agent lifecycle management, cutting integration cost and lifting resource utilization.",
+   "replacement_text": "- Implemented responsible AI practices, including [CONFIRM: specific practice], ensuring compliance with data privacy regulations.",
+   "reason": "Address missing responsible AI evidence.",
+   "missing_facts": [
+    "Specific responsible AI practices"
+   ],
+   "placeholder_tokens": [
+    {
+     "token": "[CONFIRM: specific practice]",
+     "question_id": "Q004"
+    }
+   ],
+   "application_status": "requires_confirmation",
+   "application_order": 5
+  },
+  {
+   "revision_id": "E006",
+   "finding_ids": [
+    "F006"
+   ],
+   "category": "keyword",
+   "operation": "insert_after",
+   "target_source_id": "R016",
+   "target_text_head": "- Built the Mixc AI platform from zero: a single stack for search, recommendation, generative BI, OCR, customer service, AIGC content generation and agent lifecycle management, cutting integration cost and lifting resource utilization.",
+   "replacement_text": "- Utilized cloud AI services ([CONFIRM: AWS/Azure/GCP]) and MLOps practices to deploy and manage models at scale.",
+   "reason": "Address missing cloud/MLOps evidence.",
+   "missing_facts": [
+    "Cloud platforms used"
+   ],
+   "placeholder_tokens": [
+    {
+     "token": "[CONFIRM: AWS/Azure/GCP]",
+     "question_id": "Q005"
+    }
+   ],
+   "application_status": "requires_confirmation",
+   "application_order": 6
+  },
+  {
+   "revision_id": "E007",
+   "finding_ids": [
+    "F011"
+   ],
+   "category": "accuracy",
+   "operation": "replace",
+   "target_source_id": "R003",
+   "target_text_head": "- Product leader with 10+ years building AI platforms for large enterprises.",
+   "replacement_text": "- Product leader with [CONFIRM: total years] years building AI platforms for large enterprises.",
+   "reason": "Clarify total years to meet mandatory requirement.",
+   "missing_facts": [
+    "Total years of experience"
+   ],
+   "placeholder_tokens": [
+    {
+     "token": "[CONFIRM: total years]",
+     "question_id": "Q006"
+    }
+   ],
+   "application_status": "requires_confirmation",
+   "application_order": 7
+  },
+  {
+   "revision_id": "E008",
+   "finding_ids": [
+    "F010"
+   ],
+   "category": "keyword",
+   "operation": "insert_after",
+   "target_source_id": "R003",
+   "target_text_head": "- Product leader with 10+ years building AI platforms for large enterprises.",
+   "replacement_text": "- Languages: [CONFIRM: languages and proficiency]",
+   "reason": "Add language proficiency.",
+   "missing_facts": [
+    "Languages and proficiency"
+   ],
+   "placeholder_tokens": [
+    {
+     "token": "[CONFIRM: languages and proficiency]",
+     "question_id": "Q007"
+    }
+   ],
+   "application_status": "requires_confirmation",
+   "application_order": 8
+  },
+  {
+   "revision_id": "E009",
+   "finding_ids": [
+    "F014"
+   ],
+   "category": "education",
+   "operation": "insert_after",
+   "target_source_id": "R003",
+   "target_text_head": "- Product leader with 10+ years building AI platforms for large enterprises.",
+   "replacement_text": "- [CONFIRM: advanced degree, e.g., MBA, MS]",
+   "reason": "Add advanced degree if applicable.",
+   "missing_facts": [
+    "Advanced degree details"
+   ],
+   "placeholder_tokens": [
+    {
+     "token": "[CONFIRM: advanced degree, e.g., MBA, MS]",
+     "question_id": "Q008"
+    }
+   ],
+   "application_status": "requires_confirmation",
+   "application_order": 9
+  },
+  {
+   "revision_id": "E010",
+   "finding_ids": [
+    "F009"
+   ],
+   "category": "summary",
+   "operation": "replace",
+   "target_source_id": "R003",
+   "target_text_head": "- Product leader with 10+ years building AI platforms for large enterprises.",
+   "replacement_text": "- Product leader with 10+ years building AI platforms for large enterprises. Led group-level AI strategy and a unified AI platform spanning search, recommendations, generative BI, customer service, AIGC and agent management, scaled to nearly 40 projects across four regions. Previously product lead for digital humans at Tencent CSIG (T12 expert researcher) and head of the commercial platform lab at Sogou. Strong at taking AI products from strategy and POC to multi-region rollout with measurable business outcomes.",
+   "reason": "Break summary into shorter sentences for readability.",
+   "application_status": "ready_to_apply",
+   "application_order": 10
+  },
+  {
+   "revision_id": "E011",
+   "finding_ids": [
+    "F012"
+   ],
+   "category": "keyword",
+   "operation": "replace",
+   "target_source_id": "R017",
+   "target_text_head": "- Drove the generative BI upgrade, combining LLM semantic understanding with text2sql and automated charting; single-turn accuracy reached 96.3% and multi-turn 99.9%, saving roughly 2 FTE per region and 0.5 FTE per mall.",
+   "replacement_text": "- Drove the generative BI upgrade, combining large language model (LLM) semantic understanding with text-to-SQL and automated charting; single-turn accuracy reached 96.3% and multi-turn 99.9%, saving roughly 2 FTE per region and 0.5 FTE per mall.",
+   "reason": "Use standard terminology for better keyword matching.",
+   "application_status": "ready_to_apply",
+   "application_order": 11
+  },
+  {
+   "revision_id": "E012",
+   "finding_ids": [
+    "F015"
+   ],
+   "category": "quantification",
+   "operation": "replace",
+   "target_source_id": "R007",
+   "target_text_head": "- Search and recommendation satisfaction lifted from 48% to 92%",
+   "replacement_text": "- Search and recommendation satisfaction lifted from 48% to 92% across [CONFIRM: scope]",
+   "reason": "Add context to metric for credibility.",
+   "missing_facts": [
+    "Scope of satisfaction metric"
+   ],
+   "placeholder_tokens": [
+    {
+     "token": "[CONFIRM: scope]",
+     "question_id": "Q009"
+    }
+   ],
+   "application_status": "requires_confirmation",
+   "application_order": 12
+  }
+ ],
+ "keyword_suggestions": [
+  {
+   "term": "Bachelor's degree",
+   "project_source_id": "R013",
+   "project_title": "China Resources Mixc Lifestyle - Director of Product, AI",
+   "rationale": "Closest match; adjust to reality.",
+   "draft_bullet": "Applied [CONFIRM: degree] in [CONFIRM: field] to lead AI product strategy.",
+   "suggested_numbers": []
+  },
+  {
+   "term": "responsible AI",
+   "project_source_id": "R016",
+   "project_title": "Mixc AI Platform",
+   "rationale": "Platform development likely involved responsible AI considerations.",
+   "draft_bullet": "Implemented responsible AI practices, including [CONFIRM: specific practice], ensuring compliance with data privacy regulations.",
+   "suggested_numbers": []
+  },
+  {
+   "term": "cloud AI services",
+   "project_source_id": "R016",
+   "project_title": "Mixc AI Platform",
+   "rationale": "Platform likely deployed on cloud infrastructure.",
+   "draft_bullet": "Utilized cloud AI services ([CONFIRM: AWS/Azure/GCP]) and MLOps practices to deploy and manage models at scale.",
+   "suggested_numbers": []
+  }
+ ],
+ "keyword_plan": {
+  "terms_to_add_or_strengthen": [
+   {
+    "term": "AI platform",
+    "requirement_id": "J010",
+    "target_source_id": "R016",
+    "requires_candidate_confirmation": false
+   },
+   {
+    "term": "product team leadership",
+    "requirement_id": "J011",
+    "target_source_id": "R013",
+    "requires_candidate_confirmation": false
+   },
+   {
+    "term": "AI/ML technologies",
+    "requirement_id": "J012",
+    "target_source_id": "R016",
+    "requires_candidate_confirmation": false
+   },
+   {
+    "term": "cross-functional collaboration",
+    "requirement_id": "J013",
+    "target_source_id": "R014",
+    "requires_candidate_confirmation": false
+   }
+  ],
+  "terms_not_to_claim_without_evidence": [
+   "Bachelor's degree - not mentioned in resume",
+   "responsible AI - no evidence of practices or compliance",
+   "cloud AI services (AWS, Azure, GCP) - no mention of cloud platforms",
+   "MLOps - no mention of MLOps practices",
+   "data privacy and AI ethics - no evidence",
+   "advanced degree (MBA, MS) - not mentioned"
+  ]
+ },
+ "structure_recommendations": {
+  "recommended_section_order": [
+   "Professional Summary",
+   "Selected Results",
+   "Experience",
+   "Education",
+   "Skills"
+  ],
+  "length_guidance": "2 pages maximum for director-level.",
+  "sections_to_add": [
+   "Education"
+  ],
+  "sections_to_remove_or_shrink": [
+   "Selected Results - consider merging with Experience to avoid duplication"
+  ]
+ },
+ "do_not_change": [
+  {
+   "source_id": "R013",
+   "reason": "Strong evidence of team leadership and process building.",
+   "protected_facts": [
+    "15-person product team",
+    "nearly 40 projects",
+    "four regions"
+   ],
+   "preserve_exact_text": false
+  },
+  {
+   "source_id": "R017",
+   "reason": "Specific metrics on accuracy and FTE savings.",
+   "protected_facts": [
+    "96.3% single-turn accuracy",
+    "99.9% multi-turn accuracy",
+    "2 FTE per region",
+    "0.5 FTE per mall"
+   ],
+   "preserve_exact_text": false
+  },
+  {
+   "source_id": "R019",
+   "reason": "End-to-end product ownership with metrics.",
+   "protected_facts": [
+    "48% to 92% satisfaction",
+    "5% conversion"
+   ],
+   "preserve_exact_text": false
+  }
+ ],
+ "scorecard": {
+  "jd_basis_for_scoring": "generated_generic",
+  "primary_projection_revision_ids": [
+   "E001",
+   "E010",
+   "E011"
+  ],
+  "dimensions": [
+   {
+    "dimension_id": "JOB_ALIGNMENT",
+    "original_justification": "Strong alignment with core responsibilities and mandatory qualifications; gaps in degree (J014) and preferred qualifications (J008, J016, J017).",
+    "original_score": 75,
+    "projected_justification": "Removing empty bullet and clarifying terminology improves presentation but does not address missing degree or preferred quals.",
+    "projected_score": 76,
+    "projected_revision_ids": [
+     "E001",
+     "E010",
+     "E011"
+    ],
+    "conditional_justification": "If candidate confirms degree and years, alignment improves significantly.",
+    "conditional_projected_score": 85,
+    "conditional_revision_ids": [
+     "E002",
+     "E003",
+     "E004",
+     "E005",
+     "E006",
+     "E007",
+     "E012"
+    ],
+    "conditional_assumptions": [
+     "Candidate has a bachelor's degree",
+     "Candidate has 10+ years experience",
+     "Candidate has responsible AI and cloud experience"
+    ],
+    "confidence": "medium",
+    "limitations": [
+     "Scores relative to generic role profile, not actual employer requirements."
+    ]
+   },
+   {
+    "dimension_id": "EVIDENCE_AND_CREDIBILITY",
+    "original_justification": "Specific metrics and technical depth, but inconsistencies in project and award counts reduce credibility.",
+    "original_score": 70,
+    "projected_justification": "Removing empty bullet and clarifying terminology improves credibility; inconsistencies remain until confirmed.",
+    "projected_score": 72,
+    "projected_revision_ids": [
+     "E001",
+     "E010",
+     "E011"
+    ],
+    "conditional_justification": "Resolving inconsistencies and adding context for metrics would boost credibility.",
+    "conditional_projected_score": 80,
+    "conditional_revision_ids": [
+     "E002",
+     "E003",
+     "E012"
+    ],
+    "conditional_assumptions": [
+     "Candidate confirms exact project and award counts",
+     "Candidate provides scope for metrics"
+    ],
+    "confidence": "medium",
+    "limitations": [
+     "Scores relative to generic role profile."
+    ]
+   },
+   {
+    "dimension_id": "ACHIEVEMENT_AND_BUSINESS_IMPACT",
+    "original_justification": "Strong quantified achievements (FTE savings, satisfaction lift) demonstrate business impact.",
+    "original_score": 80,
+    "projected_justification": "Minor improvements from clearer terminology; core achievements unchanged.",
+    "projected_score": 81,
+    "projected_revision_ids": [
+     "E010",
+     "E011"
+    ],
+    "conditional_justification": "Adding context to metrics could enhance perceived impact.",
+    "conditional_projected_score": 85,
+    "conditional_revision_ids": [
+     "E012"
+    ],
+    "conditional_assumptions": [
+     "Candidate provides scope for metrics"
+    ],
+    "confidence": "medium",
+    "limitations": [
+     "Scores relative to generic role profile."
+    ]
+   },
+   {
+    "dimension_id": "SCREENING_READINESS",
+    "original_justification": "Good keyword coverage but missing degree and language, and empty bullet may cause parsing issues.",
+    "original_score": 70,
+    "projected_justification": "Removing empty bullet and using standard terminology improves screening readiness.",
+    "projected_score": 75,
+    "projected_revision_ids": [
+     "E001",
+     "E011"
+    ],
+    "conditional_justification": "Adding missing keywords (degree, responsible AI, cloud) would further improve.",
+    "conditional_projected_score": 82,
+    "conditional_revision_ids": [
+     "E004",
+     "E005",
+     "E006",
+     "E008"
+    ],
+    "conditional_assumptions": [
+     "Candidate confirms degree and language proficiency",
+     "Candidate has responsible AI and cloud experience"
+    ],
+    "confidence": "medium",
+    "limitations": [
+     "Scores relative to generic role profile, not actual ATS."
+    ]
+   },
+   {
+    "dimension_id": "CLARITY_AND_POSITIONING",
+    "original_justification": "Clear narrative but dense summary and empty bullet detract.",
+    "original_score": 75,
+    "projected_justification": "Summary broken into shorter sentences and empty bullet removed improve clarity.",
+    "projected_score": 80,
+    "projected_revision_ids": [
+     "E001",
+     "E010"
+    ],
+    "conditional_justification": "Adding education and language sections would complete the picture.",
+    "conditional_projected_score": 85,
+    "conditional_revision_ids": [
+     "E004",
+     "E008"
+    ],
+    "conditional_assumptions": [
+     "Candidate provides degree and language info"
+    ],
+    "confidence": "medium",
+    "limitations": [
+     "Scores relative to generic role profile."
+    ]
+   }
+  ],
+  "comparison_summary": "Primary revisions (removing empty bullet, clarifying terminology, improving summary) yield modest improvements across dimensions. Conditional revisions (confirming degree, years, responsible AI, cloud) could significantly boost alignment and screening readiness.",
+  "highest_impact_expected_improvements": [
+   "Removing empty bullet (E001) improves professionalism and parsing.",
+   "Clarifying project count (E002) and award count (E003) resolves inconsistencies.",
+   "Adding degree (E004) and years (E007) addresses mandatory requirements.",
+   "Adding responsible AI (E005) and cloud/MLOps (E006) covers preferred qualifications."
+  ],
+  "editing_only_improvement_limits": [
+   "Cannot create missing qualifications like degree or cloud experience.",
+   "Cannot resolve inconsistencies without candidate confirmation.",
+   "Cannot add responsible AI evidence without candidate input."
+  ],
+  "projection_limitations": [
+   "Scores are estimates based on generic role profile, not actual employer criteria.",
+   "Conditional scores assume candidate confirms facts; not guaranteed."
+  ],
+  "score_disclaimer": "Scores measure resume evidence and presentation relative to a generic role profile, not ATS success, interview likelihood, or actual ability. They are review-stage estimates, not a re-scoring of a rewritten resume."
+ },
+ "synthesis": {
+  "overall_recommendation": "advance_with_reservations",
+  "recommendation_rationale": "Strong AI platform leadership and business impact, but missing degree, language, and some preferred qualifications; inconsistencies need clarification.",
+  "confidence": "medium",
+  "top_strength_finding_ids": [
+   "F007",
+   "F008",
+   "F013",
+   "F016"
+  ],
+  "main_blocker_or_uncertainty_finding_ids": [
+   "F001",
+   "F002",
+   "F004",
+   "F011"
+  ],
+  "highest_impact_revision_ids": [
+   "E001",
+   "E002",
+   "E003",
+   "E004",
+   "E007"
+  ],
+  "agreement_summary": "All experts agree on strong AI platform leadership and business impact; disagreements on severity of inconsistencies and missing preferred quals.",
+  "disagreements": [
+   {
+    "topic": "Severity of missing degree",
+    "expert_ids": [
+     "AI_SCREENING_EXPERT",
+     "HIRING_MANAGER"
+    ],
+    "positions": [
+     {
+      "expert_id": "AI_SCREENING_EXPERT",
+      "position": "Mandatory requirement, high priority."
+     },
+     {
+      "expert_id": "HIRING_MANAGER",
+      "position": "Important but can be offset by experience."
+     }
+    ],
+    "resolution_or_remaining_uncertainty": "Resolved as P1; candidate should provide degree info."
+   }
+  ],
+  "conditions_that_could_change_recommendation": [
+   "An actual JD becomes available.",
+   "Candidate confirms degree and years of experience.",
+   "Candidate provides evidence of responsible AI and cloud experience."
+  ],
+  "interview_preparation": [
+   {
+    "topic": "Project count and awards",
+    "related_finding_ids": [
+     "F001",
+     "F002"
+    ],
+    "preparation_action": "Be ready to clarify exact numbers and list all awards."
+   },
+   {
+    "topic": "Business impact metrics",
+    "related_finding_ids": [
+     "F008",
+     "F015"
+    ],
+    "preparation_action": "Prepare to explain context and methodology behind metrics."
+   }
+  ],
+  "final_approval_caveat": "This review is against a generic role profile, not the employer's actual criteria. Final approval depends on interviews, verified qualifications, assessments, and actual employer requirements."
+ },
+ "limitations": [
+  {
+   "limitation": "No usable JD supplied; review based on generic role profile.",
+   "effect_on_assessment": "Alignment and screening readiness scores are relative to a generic benchmark, not employer-specific criteria.",
+   "information_needed": "The actual job posting/JD for the target role."
+  },
+  {
+   "limitation": "Resume lacks degree and language information.",
+   "effect_on_assessment": "Cannot fully assess mandatory qualifications.",
+   "information_needed": "Degree, major, institution, and language proficiency."
+  }
+ ]
+}

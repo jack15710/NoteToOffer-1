@@ -1,0 +1,193 @@
+PivotPath 完整包
+=====================
+
+Build ID : v9.15.3-student-edition-20261111
+构建时间 : 2026-11-11 CST
+基线     : pivotpath-v9.15.2-student-edition-20261111
+本轮范围 : 冷启动验收收口（真实埋点 / §10.6 ETL / 100 用户真实模拟器漏斗 / 标准 PDF→真实模型→报告→导出 PDF / 后台最终需求回归；增量，不重写）
+
+v9.15.3 增量（在 v9.15.2 之上）
+1. 真实埋点：app_open 冷启动补报；学生支付 purchase_succeeded、学生升级页 paywall_viewed 落库。
+2. §10.6 ETL 真跑：fact_user_day/fact_feature_day/fact_store_download/agg_daily_overview/agg_funnel_daily/job_runs；
+   同一天重跑幂等；数据页读 agg_*。
+3. 100 用户真实模拟器漏斗：120 下载 / 100 打开 / 80 onboarding / 60 使用 / 20 付费墙 / 10 付费（真实 UI 点击，
+   10 笔真实学生订单 $184.90；无 SQL 造数）。
+4. bug 修复（23 个）：SQLite BUSY_SNAPSHOT（_txlock=immediate）、interact 事务死锁、首页键盘挡住 CTA、
+   check.sh 版本断言、Anthropic SSE delta tag、logCall 静默失败、测试夹具缺列、收入/LLM 事实表重复键、
+   学生槽位未进节点目录、腾讯 PDF 乱序门漏检、Key 误填「环境变量」栏且被回显、流式试跑中文乱码、
+   后台配置按钮整页刷新回顶、表格行内表单丢字段（foster-parent + multipart）、
+   产品域假配置入口（调价/流程/模板写没人读的键）、模型绑定非法条目静默回退、实验页误导。
+5. 配置接线：新增调价/灰度开关两条 server.json 热下发通道（双签 + 审计 + 热重载）；
+   LLM 统一为「唯一全局默认绑定（DB wf_global_default，所有业务线共用）+ 逐节点覆盖」，
+   数据流页/AI 模型库页/生效视图同一份数据；逐域审计见 docs/CONFIG-WIRING-AUDIT-v9.15.3.md。
+5. LLM 统一 glm-5.3-flash（真实 key 只走 ZHIPU_API_KEY 环境变量）。
+6. 证据：qa/evidence/v9153/；报告 TEST-REPORT-v9.15.3.md；干净库 onekey/data/pivotpath.db（0 账号）。
+
+v9.15.2 增量（在 v9.15.1 之上）
+1. /admin /admin/os /admin/legacy 三套并存结束：6 个一级域；旧 URL 301/302；/admin/legacy 只读。
+2. 资产工坊下线：前端入口/流程图/API（410）；评审资产保留。
+3. 工作流校正：S30/S39/S40/S41/assets 不进主链；S34V2；课程 4–8；S57 v4；学生线 24 步。
+4. 内容：默认 3 RSS + F5Bot；30 条 → 5 簇；生产无 demo_cv_*。
+5. 运营：8 模板 + Duplicate + Reddit 默认 assisted。
+6. 数据：5 张事实表 + 20 事件 + 数据页 7 tab；成本 cap 0.002/0.01/0.05。
+7. 角色/审计/发布单（Product+Finance 双签）。
+
+v9.15.1 增量（在 v9.15.0 之上）
+1. Xcode 27.2 真编译 BUILD SUCCEEDED；iPhone 17 Pro 模拟器真安装、Maestro 点完整学生动线。
+2. 修复 MeView 职业方向卡从未加载（永远「还没有主方向」）：学生模式用档案 target_direction，
+   职场模式走 GET /api/me/direction；task/onAppear 双刷新。
+3. 证据 12 张截图：qa/evidence/v915/ios/。
+4. 备注：iOS 26.3 runtime 重启后系统级中文豆腐块（设置 App 同样），iOS 27.0 正常；
+   多模拟器同时启动时 install 必须用显式 UDID。
+
+v9.15.0 增量（在 v9.14.0 之上）
+1. 学生线工作流图 6 → 17 节点（字段级 in/out/调用/槽位；S51S/S34S/S57 提示词契约）；
+   图 API 学生合成节点 5 → 12（全部字段级）；3 个验收测试；docs/DATA-FLOW-RESUME-STUDENT.md 重写学生章节。
+2. 模型参数页：新增模型补 base_url；重复名/空 provider/空 model/参数范围校验（HTTP 400 + 红字）；
+   保存成功回显；validateModelInput 9 个子测试。
+3. 运营计划：America/New_York 8 默认计划 + EST/EDT DST 断言；无匹配 cron（2/30）创建/更新拒绝。
+4. 作战包：counter_asks 空数组确定性兜底 12 问（锚定深挖事实，不编造）。
+5. 内容推荐源：r/cscareerquestions（Reddit 403/429）换为 HN（Algolia）+ Google News RSS。
+6. 版本统一 v9.15.0；go test 18 包全绿；check.sh 17 步全绿。
+
+v9.14.0 增量（在 v9.13.0 之上）
+1. 面试线工作流图 6 → 23 节点：每节点字段级 in/out/调用点/槽位，判断节点带 Yes/No 分支；
+   新增 docs/DATA-FLOW-INTERVIEW.md；新增 server/internal/httpapi/workflow_interview_flow_test.go（5 测试）。
+2. 目录纠错（按代码真实调用点）：S38「终场终评」≠「方向画像」；s36b.Next→s51；s22.Next→s23/iv_tts；
+   S38 移出退役名单（图 API/配置页恢复展示，38 个可见节点）。
+3. SSE 真实流式：/admin/os/workflow/stream?slot=S22|S11；修复 reasoning_effort 丢失、
+   模型库 max_tokens=2048 截断（0=按槽位预算）、试跑变量样值缺失。
+4. 真实调用修复：roundtable_opinions 回填 history_id=NULL 导致重启起不来（深挖失败后必现）；
+   S12 counter_asks/calendar_14d 形状漂移（internal/jsonflex 容错）；S23/S38 成本归因（llm.WithBiz）。
+5. 版本统一 v9.14.0（此前二进制 v9.10.1 vs 文档 v9.13.0）；check.sh/qa 走查断言对齐当前产品。
+6. 三平台二进制重铸 v9.14.0；onekey/VERSION.txt 与本文件同步。
+
+验收（本机真实环境）：
+- go test ./... 16 个测试包全绿。
+- 页面 200（admin bearer）：/admin、/admin/os/workflow?line=interview|resume|student|assets|models、
+  /admin/os/settings?tab=ai、/admin/os/plans、/admin/content、/admin/legacy。
+- 真实智谱 key（仅环境变量）：面试快面 E2E S22 9.4s → S23 2.0s → S38 15.0s（报告 score 77.45 / 终评 52）；
+  S14 试发 10.0s；S11 SSE 7333 delta/约 145s；S12 解析修复后深挖续跑。
+- 证据：IMPLEMENTATION-STATUS.md 的 v9.14.0 章节 + data/llm_calls + data/llm_logs。
+
+---
+
+历史 Build（v6.6.0 及以前）：
+=====================
+
+Build ID : v6.6.0-student-edition-20261110
+构建时间 : 2026-11-10 CST
+基线     : pivotpath-v5.3.3-student-product-20261110-1050-full
+本轮范围 : Sprint 0 契约 + W1 学生端 M0 + W2 Growth OS + W3 Admin Console 2.0（增量，不重写）
+
+v6.6.0 增量（在 v6.5.0 之上）
+1. 学生身份验证（学校邮箱，三级）+ 迁移 #46 + 3 个 API + iOS 验证页。
+2. 学生价闸门配置 key（默认关）；合同 115/115。
+
+v6.5.0 增量（在 v6.4.1 之上）
+1. 学生面试深链 / Career Record 分享卡+推荐码 / 社团校园 code 兑换（升级页）。
+2. Home 返回自动刷新；TextEditor 无障碍标签。
+3. Maestro 扩到 8 条动线并全量实跑。
+
+v6.4.1 增量（在 v6.4.0 之上）
+1. StoreKit 配置写进 Xcode scheme（Xcode Run 即用本地商品，无需 App Store 账号）。
+2. 明确自动化边界：simctl/Maestro 不带 StoreKit 配置 → 走开发通道；真沙盒自动化需 XCTest UI Test + SKTestSession。
+
+v6.4.0 增量（在 v6.3.1 之上）
+1. Apple 内购：internal/applepay（StoreKit 2 JWS 验签 + 通知 V2）+ 迁移 #45 apple_subscriptions + 3 个 API。
+2. 客户端 StoreKitManager（购买/监听/恢复）+ 升级页按商品可用性切换「App Store 开通 / 开发通道」。
+3. 信任模式 strict / unverified-dev / not-configured；本地 StoreKit 配置与 docs/APPLE-IAP.md 接入清单。
+4. 回归：go test 14 包全绿；契约 109/109；Maestro 5 条全绿。
+
+v6.3.1 增量（在 v6.3.0 之上）
+1. Maestro 扩到 5 条动线（+ 投递板 / 升级页），全量 5/5 Passed in 3m 29s。
+2. 为可测性补 accessibilityLabel；头部「已投」→「已投递」避免选择器歧义。
+
+v6.3.0 增量（在 v6.2.1 之上）
+1. 30 条学生 Prompt 评测集（qa/prompt-eval/student_samples.json）+ go test 内置评测 30/30 PASS。
+2. 评测断言：cohort 闸门/引用学生输入/路径学期上限/课程 4–8 不覆盖/低 GPA 不隐藏/活动教练不承诺/学生 prompt 注册。
+
+v6.2.1 增量（在 v6.2 之上）
+1. Maestro 三条动线实跑通过（3/3 Flows Passed in 2m 17s；qa/maestro/*.yaml）。
+2. 修复：年份菜单「2,027」本地化分组；onboarding 后 Home 不刷新；简历 Tab 预加载不刷新。
+3. 证据：qa/evidence/maestro/（方向/路径/课程建议/Activities/导出）。
+
+v6.2 增量（在 v6.1 之上）
+1. 支付层：迁移 #44（订单/事件/优惠券/兑换/退款/锁价）；internal/payment + /api/student/payments/*（报价/下单/幂等）
+   + /api/admin/payments/*（订单/退款/优惠券）+ /api/payments/webhook/{provider}（Stripe 签名校验）+ /admin/os/payments 页面。
+2. 退款全额撤权益、部分退款保留；折扣四舍五入到分；老用户 grandfather 锁价。
+3. iOS StudentUpgradeView（套餐/优惠券试算/开通/锁价提示），学生首页「升级投递季」入口。
+4. 回归：go test 13 包全绿；契约 104/104；iOS BUILD SUCCEEDED。
+
+v6.1 增量（在 v6.0 之上）
+1. 学生投递板：迁移 #43 student_applications + /api/student/applications + /api/student/apply/checklist；
+   Home 的 apply_checklist 主 CTA 带 4 步 checklist；iOS StudentApplyView（列表/状态/新增/删除）+ 首页投递季进度卡。
+2. 校园/社团 code：种子 CREW2026（90 天）/ DATACLUB30（30 天）；POST /api/student/org-code 直达学生模式 + Pro 天数。
+3. 学生订阅：student_season / student_annual / student_interview_pack 进 pricing；mock 购买实测 plan=season 权益生效；
+   修复学生季卡误占职场 founding 名额（限 tier=pro）。
+4. 回归：go test 全绿；契约 90/90；iOS BUILD SUCCEEDED；模拟器实测投递季进度卡。
+
+v6.0 增量（详见 IMPLEMENTATION-STATUS.md / README-v6.0-学生版与运营平台.md）
+1. 迁移 #36–#42：schools/cohorts/student_profiles/school_memberships/school_admins/alumni_paths/
+   activity_opportunities/student_outcomes/consent_records/student_events/student_usage/share_cards/
+   referrals/campus_programs/student_plans + Growth OS 12 表 + 配置中心 5 表 + LLM 2 表 + 实验 3 表 + prompt 1 表。
+2. 学生端 API /api/student/*（入口/onboarding/home/方向/路径/brag/活动教练/简历/记录/分享/referral/权益/删除）。
+3. 学校 Console Lite：/school/login + overview|students|reports|content|settings，租户隔离 + 无私文。
+4. Growth OS：CRM/内容工坊/排期发布/人工待办中心/收件箱/自动化/归因。
+5. Admin Console 2.0：/admin/os（配置中心发布单状态机+影响模拟+双人审批+灰度+回滚+审计；实验；LLM 路由；指标字典）。
+6. Prompt：S51 v5 / S53 v7 / S57 v4 / S34v2 v5 / S14 v5 / S38 v4 + 新增 S58/S59/G1/G2；双目录同步。
+7. 测试：go test ./...；qa/contract_test.sh（68 条）；qa/maestro 3 条；qa/playwright 1 条；qa/screenshots.sh。
+
+===================== 历史（v5.2.0） =====================
+
+PivotPath 完整修复包
+=====================
+
+Build ID : v5.2.0-beta-20261110-0010
+构建时间 : 2026-11-09 17:30 CST
+基线     : pivotpath-v5.0.0-dev-20261107_副本（原包结构不变）
+解压目录 : pivotpath-v5.2.0-beta-20261110-0010-full（与压缩包同名）
+
+累计修复（从 v5.0.0-dev 起）
+1. 直播轮询 URL 被编码：/api/deepdig/roundtable%3Fcursor=21 → 404
+   修复 APIClient.requestURL（URLComponents + URLQueryItem），所有 query 接口同修。
+2. 打字机数组越界：RTTypewriter 打到最后一位 shown==count 时 fatalError
+   修复为 String(text.prefix(max(0, shown)))，AI 初筛句尾不再崩。
+3. 「评审团 · 修复」主线程自锁：baseResumeText() 用 DispatchSemaphore 等 @MainActor Task
+   修复为 async/await，进入修复页直接渲染 stage2 意见卡。
+4. 面试 Tab 导航/键盘：
+   - 移除 InterviewHomeV5View 内层嵌套 NavigationStack + ScrollView（否则推入面试间后底 Tab 消失、无返回、键盘错位）；
+   - 面试 Tab 增加 scrollDismissesKeyboard + 点空白收键盘；
+   - 面试间由外层栈 push，系统返回键与底部 5 Tab 保留。
+5. 数据模型（简历=方向岗位）：
+   - resume_history 新增 position 岗位快照（迁移 #31），全部写入路径落 position；
+   - 修复 direction_cards 列名误用（deep_dig_id 被写成 dig_id → 方向恒空）；
+   - GET /api/resume/history 返回 position/direction_id；
+   - 面试创建以所选简历 position 强制覆盖用户输入，resume_id=resume_version_id 落库；
+   - 旧版本行惰性回填 position。
+6. S35 跨模块幻觉：
+   - 提示词新增「禁止引用随手记/笔记/其他模块」红线；
+   - 服务端过滤 revised/reason/context/section_title 中的 随手记|随记|笔记|备忘录|记录本；
+   - 存量报告读取时同样过滤；全部命中则 stage2 failed。
+7. 3 分钟快面接入数字人：原 QuickFaceView 自绘 TextEditor 文本答题框（用户看到的空白大框），
+   与 InterviewRoomView（VisemeAvatarView + 语音状态机）完全没接线；现改为创建 quick 场次后
+   直接推入 InterviewRoomView，并把快面从 sheet 改为面试 Tab 栈内 push（底部 5 Tab 全程保留）；
+   选中简历时用其岗位方向预填快面目标岗位；服务端快面固定四题（四角色各一题，避免 mini 档 3 题漏掉高管席）。
+8. 随手记 ASR 增长式记录：原分段识别只显示最新段，前半段被覆盖；现 partial/final 合并、
+   段结束/错误/停止前落定，再次点麦克风为「继续补充」；文本框显示字数；时间线加搜索。
+   产品评审见 CAPTURE-PRODUCT-REVIEW.md。
+9. v5.1 方向探索 + 弹药库/盘点/教练卡 + s35 重写字段 + ask 闭环 + 三闸 + 48h 去重 + 市场提醒；QA 18 项 API 断言全 PASS。
+10. v5.1 alpha 第一刀：方向探索 P50-22/23/24 + discovery/role-profile + 首页钩子；弹药库/盘点/教练卡基础链路；S35 新字段。详见 V5.1-IMPLEMENTATION-STATUS.md。
+10. 服务端兼容垫片：旧客户端 %3F query 还原（不重装 App 也能看直播），含 Go 单测。
+11. 预编译三平台服务端二进制：darwin-arm64 / darwin-amd64 / linux-amd64。
+
+使用
+- 解压覆盖原目录；保留原 onekey/data（账号/历史报告）。
+- 启动：双击 启动.command（或 cd onekey && ./run.sh）。
+- 管理台：http://127.0.0.1:18080/admin，token 见 onekey/data/admin-token.txt。
+- iOS：Xcode 打开 ios/PivotPath.xcodeproj → Clean Build Folder → ⌘B → 删除旧 App 后 ⌘R。
+
+说明
+- onekey/config 已沿用你此前通过后台「模型库」配置的内容（含你的 Key）。
+  外发前请清空 Key；本包不包含 onekey/data 数据库。
+- 导航与数据模型审核详见 NAVIGATION-AUDIT.md / DATA-MODEL-AUDIT.md。

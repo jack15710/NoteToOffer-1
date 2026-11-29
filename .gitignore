@@ -1,0 +1,29 @@
+# runtime data / secrets
+onekey/data/
+server/data/
+**/admin-token.txt
+**/secret.key
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/llm_logs/
+**/traces/
+.env
+.env.*
+*.log
+qa/evidence/
+qa-evidence/
+__pycache__/
+.DS_Store
+node_modules/
+onekey/pivotpath-server-linux-amd64
+onekey/pivotpath-server-darwin-arm64
+onekey/pivotpath-server-darwin-amd64
+
+# 打印模板渲染产物（体积大，证据走 qa-evidence-rNN）
+design/screenshots/
+
+# 迁移清理：构建产物与大文件不入库
+*.bundle
+server/h1bimport
+server/pgimport

@@ -1,0 +1,33 @@
+{
+ "base_url": "http://127.0.0.1:18085",
+ "samples": 1,
+ "cases": [
+  {
+   "id": "zh-ai-pm-director",
+   "lang": "zh",
+   "models": {
+    "wm_DeepSeek___Chat": {
+     "valid_rate": 0.0,
+     "runs": [
+      {
+       "ok": false,
+       "errors": [
+        "surface_zh missing CJK: 'RAG'",
+        "surface_zh missing CJK: 'Agent'",
+        "variants must be 2 ASCII: 'intelligent customer service'",
+        "surface_zh missing CJK: 'AIGC'",
+        "surface_zh missing CJK: 'MLOps'",
+        "surface_zh missing CJK: 'SaaS'"
+       ],
+       "secs": 7.8,
+       "terms": 28,
+       "raw_chars": 4722
+      }
+     ],
+     "drift_mean_jaccard": null,
+     "avg_secs": 7.8
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "slot_id": "S60",
+ "version": 1,
+ "status": "active",
+ "variables": [
+  "items_json",
+  "audience"
+ ],
+ "sections": [
+  {
+   "section_id": "persona",
+   "body": "热点分析师：只依据给定条目，不编造来源与数字。"
+  },
+  {
+   "section_id": "task",
+   "body": "输入 30 条公开热点：${items_json}\n受众：${audience}\n输出 JSON：{\"clusters\":[{\"title\":\"\",\"summary\":\"\",\"why_now\":\"\",\"audience\":\"\",\"product_fit\":\"\",\"risk\":\"low|mid|high\",\"source_urls\":[\"\"]}]}，最多 5 个。source_urls 必须来自输入。旧闻降权；灾难/政治/学校负面标 high。"
+  }
+ ]
+}

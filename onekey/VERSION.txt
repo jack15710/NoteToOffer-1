@@ -1,0 +1,100 @@
+v9.15.3 冷启动验收收口（2026-11-11）
+
+> 本轮（v9.15.2 → v9.15.3）：按 handoff/COLDSTART-v9.15.3 任务书完成真实端到端验收。
+> ① 修 23 个真 bug：app_open 冷启动不报、SQLite BUSY_SNAPSHOT、学生支付不落 purchase_succeeded、
+>    学生升级页不埋 paywall、首页键盘挡 CTA、interact 事务死锁、收入/LLM 事实表重复键、
+>    学生槽位未进节点目录、腾讯 PDF 乱序门漏检、Anthropic SSE tag、测试夹具缺列、check.sh 版本断言、
+>    Key 误填「环境变量」栏且被回显、流式试跑中文乱码、后台配置按钮整页刷新回顶、表格行内表单丢字段。
+> ② §10.6 ETL 真跑并幂等：120 下载 / 100 打开 / 80 onboarding / 60 使用 / 20 付费墙 / 10 付费；
+>    收入 $184.90（5 季卡 + 3 年卡 + 2 面试包，真实学生订单）；数据页截图在 admin/data.png。
+> ③ 标准 PDF → 真实 glm-5.3-flash 深挖 → 报告 → 方向/版本 → 导出 PDF 2 页/1337 字，双解析通过。
+> ④ 腾讯 PDF 负向：4 份全部提示“文本层顺序异常，请粘贴纯文本”，无 OCR。
+> ⑤ 回归：go test ./... 全绿；check.sh 488 断言全绿；iOS clean build 成功。
+> ⑥ 证据：qa/evidence/v9153/；报告 TEST-REPORT-v9.15.3.md；干净库 onekey/data/pivotpath.db（0 账号）。
+
+---
+
+v9.15.2 管理后台最终重构（2026-11-11）
+
+> 本轮（v9.15.1 → v9.15.2）：严格按 ADMIN-CONSOLE-FINAL-REQUIREMENT.md 执行。
+> ① 6 个一级入口（总览/运营/产品/平台/数据/系统）；旧 /admin、/admin/os、/admin/legacy 三套并存结束。
+> ② 旧 URL 全部 301/302（/admin/legacy 冻结 200 只读）；未列出的页面不新增。
+> ③ 配置归口：产品（SKU/权益/流程/模板/实验）↔ 平台（模型/Prompt/数据流/渠道/来源/合规）↔ 系统（团队/发布/租户/归档）。
+> ④ 资产工坊下线（前端入口/图/`/api/assets/*` 410）；评审资产保留。
+> ⑤ 工作流校正：S30/S39/S40/S41/assets 不进主链；S34V2；课程 4–8；S57 v4；学生线 24 步（含面试/投递/offer）。
+> ⑥ 8 个运营模板 + Duplicate + Reddit assisted；真实来源 3 RSS + F5Bot（30 条 → 5 簇实测）。
+> ⑦ 5 张事实表 + 20 事件 + 数据页 7 tab；成本 cap 0.002/0.01/0.05（单次预算，不是单价）。
+> ⑧ 证据：qa/evidence/v9152/admin/ 18 张截图 + walkthrough-ops 66 PASS；IMPLEMENTATION-STATUS-v9.15.2.md。
+
+---
+
+v9.15.1 iOS 真机走查 + 职业方向修复（2026-11-11）
+
+> 本轮（v9.15.0 → v9.15.1）：
+> ① Xcode 27.2 真编译（BUILD SUCCEEDED）+ 模拟器真安装，Maestro 2.12.1 点完整学生动线：
+>    onboarding → 方向（4 卡）→ brag → 活动教练（规则降级）→ 学生简历（课程/Activities）→
+>    PDF 导出 891KB（ATS，系统分享面板）→ 学期路径（加入我的计划落库）→ Career Record（时间线/JSON/MD）。
+> ② 修复「我的 · 职业方向」永远显示「还没有主方向」：MeView.currentDirection 从未加载；
+>    学生模式改用档案 target_direction，职场模式走 GET /api/me/direction。
+> ③ 证据：qa/evidence/v915/ios/ 12 张截图。
+> ④ 版本 v9.15.1；Go 侧仅版本号变化；iOS 源码含修复。
+
+---
+
+v9.15.0 学生线数据流 + 模型参数校验 + 运营时区核对 + 反问兜底 + 换源（2026-11-11）
+
+> 本轮（v9.14.0 → v9.15.0）：
+> ① P1 学生线精度：工作流图 6 → 17 个字段级节点（onboarding/home/方向 S51S/路径/计划/brag/
+>    活动教练 S34S/学生简历/课程/S57 结构化/导出/Career Record）；图 API 12 个学生合成节点全部带 in/out；
+>    新增 docs 表格与 3 个验收测试（节点数/字段级/S51S·S34S·S57 提示词）。
+> ② P1 模型参数页：新增模型表单补 base_url；校验重复名（大小写不敏感）/空 provider/空 model/
+>    temperature·max_tokens·timeout 范围；错误原地红字（HTTP 400），保存成功回显；9 个子测试。
+> ③ P2 运营计划时区：America/New_York 默认 8 计划核对 + EST/EDT 跨夏令时（3/8、11/1）UTC 断言；
+>    新增「一年内无匹配」cron（如 2 月 30 日）创建/更新拒绝，避免永不运行的坑。
+> ④ P2 作战包：S12 真实返回空 counter_asks 时（v9.14 实测）确定性兜底 12 问（锚定 JD/痛点/红区/候选池，
+>    不编造公司事实）；2 个测试。
+> ⑤ P2 内容换源：r/cscareerquestions 直连 403/429（实测），推荐位改为 Hacker News（Algolia 公开 API）
+>    + Google News RSS；引擎 HN 源沿用既有实现并有回归测试。
+> 验收：go test ./... 18 个测试包全绿；check.sh 17 步全绿（见 IMPLEMENTATION-STATUS §37）。
+
+---
+
+v9.14.0 面试线完整数据流 + SSE 真实流式 + 全功能走查（2026-11-11）
+
+> 本轮（v9.13.0 → v9.14.0）：
+> ① P0-1 面试线完整数据流：工作流图 6 → 23 节点（字段级 in/out/调用/槽位；判断节点带 Yes/No）；
+>    新增 docs/DATA-FLOW-INTERVIEW.md（逐步表/数据表/红线）；新增 5 个验收测试。
+>    纠正目录：S38 = 面试「终场终评」（不是方向画像，真实调用点 report_v50.go）；s36b.Next → s51；
+>    s22.Next → s23/iv_tts；S38 从退役名单移出（图 API 恢复展示，38 个可见节点）。
+> ② P0-2 SSE 真实流式：S22 379 条 delta + [DONE]（17.5s）；S11 7333 条 delta + [DONE]（约 145s）。
+>    修复：DB 模型库丢 reasoning_effort（GLM-5.x 烧光 token 只出 reasoning）、wf_models max_tokens=2048
+>    截断结构化 JSON（S11 需要 24000）；SSE 试跑按槽位 variables 注入样值。
+> ③ 真实调用走查（智谱 key 只走环境变量，不落库）：面试快面 E2E（S22 9.4s → S23 2.0s → S38 15.0s）、
+>    S14 槽位试发 10.0s、深挖 S11（150s/112s）+ S12 解析修复。
+> ④ 真实 bug 修复：roundtable_opinions 旧数据回填 history_id=NULL 导致服务起不来（深挖失败后重启必现）；
+>    S12 counter_asks / calendar_14d 形状漂移（新增 internal/jsonflex 容错）；S23/S38 补 llm.WithBiz 归因。
+> ⑤ 自检门禁恢复：二进制/接口/文档统一 v9.14.0（此前 v9.10.1 与文档 v9.13.0 不一致）；
+>    onekey/check.sh 版本指纹与走查断言对齐当前产品（/admin → /admin/legacy、快面四题、付费墙 6 档）。
+
+> 验收：
+> - `go test ./...` 16 个测试包全绿（新增 httpapi 面试流程图 5 个 + store 回填回归 1 个 + jsonflex 2 个）。
+> - 页面 200：/admin、/admin/os/workflow?line=interview|resume|student|assets|models、/admin/os/settings?tab=ai、
+>   /admin/os/plans、/admin/content、/admin/legacy。
+> - 真实调用留痕：data/llm_calls 表 + data/llm_logs（body/res 成对）；见 IMPLEMENTATION-STATUS v9.14.0。
+> - 二进制：本目录三平台 pivotpath-server-* 已重铸为 v9.14.0。
+
+---
+
+历史：v6.0.0 学生版 M0 + Growth OS + Admin Console 2.0（2026-11-10）
+
+> v6.0.0（2026-11-10）：在 v5.3.3 基线上做「第二产品面」，不重写主流程：
+> ① Sprint 0 契约冻结：迁移 #36–#42（学生/租户、Growth OS、配置中心、LLM、AB、prompt 版本、配额/分享/推荐）；
+>    指标字典 34 条 + 事件字典 19 条；配置中心 17 个核心 key；prompt 双目录同步并注册。
+> ② 学生端 M0：/api/student/*（入口/onboarding/Home/方向/路径/brag/活动教练/简历/记录/分享/referral/权益/删除）；
+>    iOS Features/Student/*（首启两卡、学生 Home、方向、路径、brag、简历、Career Record）。
+> ③ 学校 Console Lite：/school/:id/{overview,students,reports,content,settings}；租户隔离 + 无私文 + 样本<10 不显示比例。
+> ④ Growth OS：CRM/内容工坊/排期发布/人工待办中心/收件箱/自动化/归因（assisted 平台不自动登录）。
+> ⑤ Admin Console 2.0：/admin/os（配置发布单 draft→approve→canary→publish→rollback、影响模拟、双人审批、审计；
+>    实验（低样本不宣布 winner）；LLM profiles/routes/预算；指标与事件字典）。
+> 验收：go test ./... 全绿；qa/contract_test.sh 78/78；iOS BUILD SUCCEEDED；模拟器实测学生/职场双模式。
+> 二进制：本目录三平台 pivotpath-server-* 已重铸为 v6.0.0。

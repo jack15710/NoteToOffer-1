@@ -1,0 +1,46 @@
+{
+  "id": "modern_grid",
+  "name_en": "Swiss Grid",
+  "name_zh": "瑞士网格",
+  "group": "swiss",
+  "lineage": "Josef Muller-Brockmann grid sheets: a strict twelve-column measure, no rules and no tints, a light oversized section numeral carrying the hierarchy, everything hung on one baseline. Redrawn from scratch for PivotPath (no third-party code).",
+  "slots": {
+    "rail": { "width": "33%", "page": [1] },
+    "spine": { "width": "0mm", "page": [] },
+    "header": "rail"
+  },
+  "map": {
+    "summary": "main",
+    "highlights": "main",
+    "experience": "main",
+    "projects": "main",
+    "education": "main",
+    "skills": "rail",
+    "certs": "rail",
+    "awards": "main",
+    "other": "main"
+  },
+  "palette": {
+    "accent": "#333333",
+    "ink": "#111111",
+    "muted": "#6B6B6B",
+    "line": "#D7D7D5",
+    "soft": "#F7F7F5"
+  },
+  "density": {
+    "body": "10pt",
+    "lead": 1.42,
+    "sec_gap": "7mm",
+    "entry_gap": "4.2mm",
+    "margin": "14mm",
+    "pages": {
+      "1": {
+        "body": "10.2pt",
+        "lead": 1.46,
+        "sec_gap": "8.4mm",
+        "entry_gap": "5mm",
+        "margin": "15mm"
+      }
+    }
+  }
+}

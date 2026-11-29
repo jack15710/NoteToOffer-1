@@ -1,0 +1,123 @@
+{
+  "version": "r11",
+  "date": "2026-11-16",
+  "environment": {
+    "server": "onekey/pivotpath-server-darwin-arm64 (built from r11 source)",
+    "test_instance": "127.0.0.1:18130, PIVOTPATH_DATA=/tmp/v71r11run/data (copy of /tmp/v71run; main DB read-only)",
+    "schema_version": 54,
+    "ios_changed": false
+  },
+  "unit_tests": {
+    "command": "cd server && source ../goenv.sh && go test ./...",
+    "result": "all packages ok; new tests: entitlements (tier/month/day/refund/cap hot/merge/feature), configcatalog (77->78 completeness/defaults/seed alias), commerce (5 params/includes/alias last-write-wins/purchase period), resume (budget hot/input truncation/seed idempotent)"
+  },
+  "catalog_api": {
+    "endpoint": "GET /api/admin/config/catalog",
+    "count": 78,
+    "domains": {"pricing": 42, "quota": 25, "model": 5, "feature": 6},
+    "missing_in_db": [],
+    "undefined_in_catalog": [],
+    "all_have_definition": true,
+    "legacy_keys": ["quota.review.rerun_soft_cap", "pricing.pro_quarterly", "pricing.campaign", "pricing.sprint_pack", "pricing.interview_pack"]
+  },
+  "coach_quota_hot": {
+    "endpoint": "POST /api/coach/generate",
+    "config_key": "quota.brag.coach_per_month",
+    "before": 50,
+    "changed_to": 60,
+    "real_request_after_change": {"generated": true, "tier": "brag", "limits": {"month": 60, "day": 10}, "remaining_by": {"month": 59, "day": 9}},
+    "month_boundary": {"config": 1, "used_cards": 1, "http": 429, "code": "QUOTA_EXCEEDED", "message_contains": "每月 1/1"},
+    "day_boundary": {"config": 1, "used_cards": 1, "http": 429, "code": "QUOTA_EXCEEDED", "message_contains": "每日 1/1"},
+    "restore_and_next_request": {"generated": true, "limits": {"month": 60, "day": 10}, "remaining_by": {"month": 58, "day": 8}},
+    "counting_source": "notes_coach_cards rows (month/day)"
+  },
+  "paywall_includes_hot": {
+    "endpoint": "GET /api/paywall/config",
+    "config_key": "quota.std.review_per_month",
+    "before": 13,
+    "changed_to": 15,
+    "includes_before": "完整评审 13 次/月 + 岗位对齐 10 次/月 + 简历体检 1 次/月 + 方向探索 3 次/月 + 教练卡 50 次/月（每日 10 次） + 完整简历生成（随评审） · 计费周期 30 天",
+    "includes_after": "完整评审 15 次/月 + 岗位对齐 10 次/月 + 简历体检 1 次/月 + 方向探索 3 次/月 + 教练卡 50 次/月（每日 10 次） + 完整简历生成（随评审） · 计费周期 30 天"
+  },
+  "price_hot": {
+    "endpoint": "GET /api/paywall/config + POST /api/purchase/mock",
+    "config_key": "pricing.brag_monthly (alias; last-write-wins vs pricing.brag_monthly.amount)",
+    "before": 3.99,
+    "changed_to": 4.49,
+    "paywall_after": {"id": "brag_monthly", "price": "$4.49", "amount": 4.49, "currency": "USD", "period_days": 30, "store_product_id": "com.pivotpath.brag.monthly"},
+    "mock_purchase": {"sku": "brag_monthly", "price": 4.49, "locked_price": 4.49, "already_owned": false}
+  },
+  "p1_budget_hot": {
+    "endpoint": "POST /api/resume/reviews (real P1, glm-5.3)",
+    "config_key": "model.p1_budget_out",
+    "before": 80000,
+    "changed_to": 60000,
+    "server_log": "[resume] P1 max_tokens=60000 (config model.p1_budget_out) input_chars=53727 budget_in=100000",
+    "llm_log": {"slot": "P1_REVIEW_EN", "max_tokens": 60000, "tokens_in": 10827, "tokens_out": 15258, "http_status": 200, "truncated": false},
+    "review_result": {"status": "done", "panel": 5, "findings": 15, "revision_operations": 12}
+  },
+  "p2_budget_hot": {
+    "endpoint": "POST /api/resume/reviews/{id}/generate",
+    "config_key": "model.p2_budget_out",
+    "default_call": {"max_tokens": 80000, "tokens_out": 1222, "http_status": 200},
+    "changed_to": 50000,
+    "next_call": {"max_tokens": 50000, "tokens_out": 1259, "http_status": 200},
+    "server_log": "[resume] P2 max_tokens=50000 (config model.p2_budget_out) input_chars=22137 budget_in=100000"
+  },
+  "hardcoded_levers": {
+    "discovery": {"keys": ["quota.discovery.total", "quota.discovery.daily"], "defaults": [50, 20], "read_point": "entitlements.Consume(feature=discovery) <- httpapi.handleDiscoveryMatch"},
+    "mining": {"key": "quota.mining.per_month", "default": 10, "read_point": "entitlements.Consume(feature=mining) <- httpapi.handleMiningRun; v51MiningGate"},
+    "interview_pack": {"keys": ["pricing.interview_pack.amount", "quota.interview_pack.size"], "defaults": [19.99, 10], "real_http": {"before": {"price": "$19.99", "size": 10}, "after": {"price": "$24.99", "size": 12}, "paywall_includes_after": "12 场完整模拟面试（单席位/场次制，含追问与终评诊断）"}, "read_point": "httpapi.handleInterviewPack + /api/paywall/config"},
+    "free_deep_analysis": {"key": "quota.free.mining_deep_per_month", "default": 1, "read_point": "entitlements.Consume(feature=mining_deep) <- httpapi.handleMiningDeepAnalysis"}
+  },
+  "feature_switches_wired": {
+    "feature.ask_ledger": "httpapi.handleReviewAsk -> 409 FEATURE_DISABLED",
+    "feature.direction_mining": "httpapi.handleMiningDeepAnalysis -> 409 FEATURE_DISABLED",
+    "feature.light_align": "resume.StartVariant(mode=light) -> FEATURE_DISABLED",
+    "feature.student_mode": "httpapi.handleStudentEntry/handleStudentMode -> 409 FEATURE_DISABLED (real HTTP verified; restored 200)",
+    "feature.merge": "entitlements.Check(feature=merge) <- resume.requireMergeTier",
+    "feature.merge_requires_standard": "entitlements.checkMerge"
+  },
+  "config_transaction": {
+    "draft_create": "cfgitemrel_1794830550738725000",
+    "item": "pricing.brag_monthly.period_days",
+    "publish": {"value": 31, "paywall_period_days": 31, "audit": "config_item_publish"},
+    "rollback": {"value": 30, "paywall_period_days": 30, "audit": "config_item_rollback"},
+    "audit_rows": ["config_item_draft", "config_item_publish", "config_item_rollback"]
+  },
+  "restart_idempotency": {
+    "before": {"config_items": 73, "prompt_versions": 53},
+    "after": {"config_items": 74, "prompt_versions": 53},
+    "notes": "重启只补 1 个新键（quota.free.mining_deep_per_month）；prompt 槽位 0 新增；已改配置（coach=60 / p1=60000 / price=4.49）持久生效"
+  },
+  "main_db_reconcile": {
+    "db": "/tmp/v71run/data/pivotpath.db",
+    "snapshot_tool": "qa/v71/integrity_snapshot.py",
+    "before": "/tmp/v71main-before-r11.json",
+    "after": "/tmp/v71main-after-r11.json",
+    "table_or_check_diffs": 0,
+    "prompt_rows_changed": 0,
+    "schema_version": 54,
+    "fact_event": {"before": 35, "after": 35},
+    "analytics_events": {"before": 13, "after": 13},
+    "work_events": {"before": 0, "after": 0},
+    "llm_calls": {"before": 26, "after": 26},
+    "config_items": {"before": 34, "after": 34}
+  },
+  "clean_db": {
+    "path": "onekey/data/pivotpath.db",
+    "schema_version": 54,
+    "accounts": 0,
+    "accounts_with_api_key": 0,
+    "prompt_versions": 53,
+    "config_items": 74,
+    "p2_input_map_versions": 1,
+    "restart_verification": {"prompt_rows_before": 53, "prompt_rows_after": 53, "prompt_rows_changed": 0, "config_items_before": 74, "config_items_after": 74, "fact_event": 0, "analytics_events": 0}
+  },
+  "real_model_calls": {
+    "p1": 1,
+    "p2": 2,
+    "coach_s34v2": 3,
+    "note": "全部在 /tmp/v71r11run 临时库副本执行；主库 /tmp/v71run 只读且 0 变化"
+  }
+}

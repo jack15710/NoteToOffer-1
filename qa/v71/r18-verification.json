@@ -1,0 +1,387 @@
+{
+  "round": "r18",
+  "date": "2026-11-16",
+  "theme": "中文简历 → 英文简历：中文报告 + 英文简历；语言字段拆分 / P1 中文报告 / B1 中文清洗 / P2 英文 + CJK 校验 / iOS 模式切换",
+  "contract": "docs/v71-r18-zh-to-en.md",
+  "requirement": "ZH-TO-EN-MODE-v7.1.md",
+  "test_report_section": "TEST-REPORT-v7.1.md §19",
+  "schema": {
+    "before": 55,
+    "after": 56,
+    "migration": "review_runs.report_language + review_runs.resume_language（只加列；output_language 保留）",
+    "old_tables_dropped": 0,
+    "old_rows_backfilled": 0
+  },
+  "config": {
+    "catalog_defs": 87,
+    "seeded": 83,
+    "new_keys": [],
+    "prompt_versions": 54,
+    "prompt_default_upgrade": {
+      "P1_REVIEW_EN": {
+        "old_checksum": "3101630cd721f72e",
+        "new_checksum": "91db2c620acad1c8",
+        "has_report_language_var": true
+      },
+      "P2_REWRITE_EN": {
+        "old_checksum": "9c6354bdbf306b9f",
+        "new_checksum": "ac6fd9fa9f010172",
+        "has_chinese_source_rules": true
+      },
+      "operator_edited_bodies_overwritten": 0
+    }
+  },
+  "api": {
+    "review_create": "POST /api/resume/reviews 接受 report_language / resume_language；缺省回退 output_language",
+    "review_get": "GET /api/resume/reviews/{id} 返回 report_language / resume_language / output_language",
+    "generate": "POST /api/resume/reviews/{id}/generate 接受 resume_language（缺省 review / output_language）",
+    "rewrite_get": "GET /api/resume/rewrites/{id} 返回 resume_language",
+    "legacy": "旧 output_language 保留；写新行时 = resume 语言；旧行读取回退，不回填"
+  },
+  "languages": {
+    "zh_mode": {
+      "report_language": "zh",
+      "resume_language": "en"
+    },
+    "en_mode": {
+      "report_language": "en",
+      "resume_language": "en"
+    },
+    "resume_other_languages": "归一为 en（字段保留扩展）"
+  },
+  "clean_db": {
+    "schema": 56,
+    "accounts": 0,
+    "nonempty_api_key": 0,
+    "config_items": 83,
+    "prompt_versions": 54,
+    "invite_codes": 0,
+    "undefined_in_catalog": 0
+  },
+  "unit": {
+    "packages": [
+      "internal/resume",
+      "internal/store",
+      "internal/httpapi",
+      "internal/resumeexport"
+    ],
+    "new_cases": [
+      "resume: TestNormalizeLanguages",
+      "resume: TestCJKResidue",
+      "resume: TestContainsHanName",
+      "resume: TestChineseCleanRemovesSensitiveFieldsKeepsContacts",
+      "resume: TestChineseCleanDoesNotDropLegitWords",
+      "resume: TestP1PromptLanguageRules",
+      "resume: TestP1PromptOldBodyGetsLanguageOverride",
+      "resume: TestReviewLanguagesLegacyFallbackAndPublic",
+      "resume: TestValidateReviewLanguagesWarnsNotFails",
+      "resume: TestStartRewriteRejectsChineseProfileName",
+      "resume: TestRenderResumeTextProjects",
+      "resume: 亿=100,000,000 数字用例",
+      "store: TestSchemaV56LanguageColumns"
+    ],
+    "full_suite": "go test ./... -> pass",
+    "notes": "Prompt 默认正文升级用 sha256 双重校验；projects 渲染修复有单测"
+  },
+  "e2e": {
+    "instance": "/tmp/v71r18run (port 18140), sqlite backup from clean work DB",
+    "model": "deepseek-chat",
+    "key_source": "process env only (/tmp/v71test/deepseek_env.sh + DEEPSEEK_API_KEY alias); not printed, not stored, not in package",
+    "p1_zh_samples": [
+      {
+        "sample": "陈宇",
+        "file": "qa/fixtures/zh_resumes/陈宇.txt",
+        "review_id": "rv_ac6940516656f9f2",
+        "status": "done",
+        "report_language": "zh",
+        "resume_language": "en",
+        "panel": 5,
+        "expert_assessments": 5,
+        "findings": 17,
+        "questions": 8,
+        "operations": 13,
+        "ready_requires_blocked": [
+          7,
+          6,
+          0
+        ],
+        "interview_preparation": 3,
+        "report_text_cjk_ratio": "115/115",
+        "replacement_text_cjk_ops": 0,
+        "target_text_head_chinese": "13/13",
+        "score": "62.6 -> 68.9",
+        "removed_sensitive_fields": [
+          "性别",
+          "出生年月"
+        ]
+      },
+      {
+        "sample": "周敏",
+        "file": "qa/fixtures/zh_resumes/周敏.txt",
+        "review_id": "rv_fae516a65e938c47",
+        "status": "done",
+        "report_language": "zh",
+        "resume_language": "en",
+        "panel": 5,
+        "expert_assessments": 5,
+        "findings": 18,
+        "questions": 9,
+        "operations": 12,
+        "ready_requires_blocked": [
+          4,
+          8,
+          0
+        ],
+        "interview_preparation": 3,
+        "report_text_cjk_ratio": "122/122",
+        "replacement_text_cjk_ops": 11,
+        "replacement_text_cjk_note": "模型未遵守『replacement_text 英文』；validation.replacement_text_cjk 已 warning（不失败）。本样本未跑 P2。",
+        "target_text_head_chinese": "11/12",
+        "score": "65.3 -> 69.2",
+        "removed_sensitive_fields": [
+          "性别",
+          "出生年月"
+        ]
+      },
+      {
+        "sample": "李静",
+        "file": "qa/fixtures/zh_resumes/李静.txt",
+        "review_id": "rv_80daf061a907f54a",
+        "status": "done",
+        "report_language": "zh",
+        "resume_language": "en",
+        "panel": 5,
+        "expert_assessments": 5,
+        "findings": 15,
+        "questions": 8,
+        "operations": 10,
+        "ready_requires_blocked": [
+          3,
+          7,
+          0
+        ],
+        "interview_preparation": 3,
+        "report_text_cjk_ratio": "111/111",
+        "replacement_text_cjk_ops": 0,
+        "target_text_head_chinese": "10/10",
+        "score": "61.9 -> 64.5",
+        "removed_sensitive_fields": [
+          "性别",
+          "出生年月"
+        ]
+      },
+      {
+        "sample": "王浩然",
+        "file": "qa/fixtures/zh_resumes/王浩然.txt",
+        "review_id": "rv_8d34e5a4b418a9d7",
+        "status": "done",
+        "report_language": "zh",
+        "resume_language": "en",
+        "panel": 5,
+        "expert_assessments": 5,
+        "findings": 19,
+        "questions": 9,
+        "operations": 9,
+        "ready_requires_blocked": [
+          5,
+          4,
+          0
+        ],
+        "interview_preparation": 3,
+        "report_text_cjk_ratio": "126/126",
+        "replacement_text_cjk_ops": 0,
+        "target_text_head_chinese": "9/9",
+        "score": "66.6 -> 73.2",
+        "removed_sensitive_fields": [
+          "性别",
+          "出生年月",
+          "政治面貌"
+        ]
+      }
+    ],
+    "p1_en_regression": {
+      "sample": "/tmp/v71test/resume_en.txt (Alex Chen)",
+      "review_id": "rv_90059b7fff62def1",
+      "status": "done",
+      "report_language": "en",
+      "resume_language": "en",
+      "panel": 5,
+      "expert_assessments": 5,
+      "findings": 20,
+      "questions": 10,
+      "operations": 12,
+      "interview_preparation": 3,
+      "report_text_cjk_ratio": "0/125",
+      "replacement_text_cjk_ops": 0,
+      "score": "68.2 -> 71.6"
+    },
+    "p2_en_resumes": [
+      {
+        "sample": "陈宇",
+        "review_id": "rv_ac6940516656f9f2",
+        "rewrite_id": "rw_8570cf1f23de69e1",
+        "status": "done",
+        "approved": 7,
+        "applied": 5,
+        "skipped": 2,
+        "skip_reason": "2 条同 unit 冲突（E003/E013），P2 保留后应用的 E012/E005",
+        "resume_language": "en",
+        "full_text_chars": 2789,
+        "cjk_residue": 0,
+        "conversions": {
+          "5万->50,000": true,
+          "2023.09->Sep 2023": true,
+          "至今->Present": true,
+          "2015.09->Sep 2015": true
+        },
+        "names": {
+          "name": "Yu Chen",
+          "company": "Shanghai Beichen Supply Chain Technology Co., Ltd.",
+          "school": "Hangzhou University",
+          "consistent": true
+        },
+        "sensitive_fields_present": [],
+        "number_warnings": 0,
+        "pdf": {
+          "bytes": 8216,
+          "pages": 2,
+          "cjk": false,
+          "has_50000": true,
+          "has_sep2023": true,
+          "has_projects": true,
+          "filename": "Yu-Chen-modern.pdf"
+        },
+        "docx": {
+          "bytes": 3821,
+          "cjk": false,
+          "has_50000": true,
+          "opens": true,
+          "filename": "Yu-Chen-modern.docx"
+        }
+      },
+      {
+        "sample": "李静",
+        "review_id": "rv_80daf061a907f54a",
+        "rewrite_id": "rw_28178ec39a9db6ad",
+        "status": "done",
+        "approved": 3,
+        "applied": 3,
+        "skipped": 0,
+        "resume_language": "en",
+        "full_text_chars": 3817,
+        "cjk_residue": 0,
+        "conversions": {
+          "2024.01->Jan 2024": true,
+          "至今->Present": true,
+          "80万元->RMB 800,000": true
+        },
+        "names": {
+          "name": "Jing Li",
+          "company": "Beijing Chengchuan Medical Devices Co., Ltd.",
+          "school": "A university in Beijing (generic source, no official English name)",
+          "consistent": true
+        },
+        "sensitive_fields_present": [],
+        "number_warnings": 0,
+        "warnings": [
+          "units not covered: R007（自我评价标题；内容已并入 summary）"
+        ],
+        "pdf": {
+          "bytes": 8824,
+          "pages": 2,
+          "cjk": false,
+          "filename": "Jing-Li-modern.pdf"
+        },
+        "docx": {
+          "bytes": 3859,
+          "cjk": false,
+          "opens": true,
+          "filename": "Jing-Li-modern.docx"
+        }
+      }
+    ],
+    "name_gate_http": {
+      "request": "PUT profile name=陈宇 -> POST /generate",
+      "http": 422,
+      "error_code": "VALIDATION_FAILED",
+      "message": "profile.name 需要英文/拼音写法再生成（当前为中文名：陈宇）；请先改成拼音或英文名，系统不自动翻译姓名",
+      "quota_consumed": 0
+    },
+    "llm_usage": {
+      "p1_review_en": {
+        "calls": 18,
+        "tokens_in": 121489,
+        "tokens_out": 126984,
+        "cost_usd": 0.4763
+      },
+      "p2_rewrite_en": {
+        "calls": 2,
+        "tokens_in": 13423,
+        "tokens_out": 3675,
+        "cost_usd": 0.0215
+      },
+      "total": {
+        "calls": 20,
+        "cost_usd": 0.4977
+      },
+      "note": "18 次 P1 包含首次供应商错误、失败重试与 JSON repair；可用报告输出 5 份（4 中文样本 + 1 英文回归）。失败评审均已退款。"
+    }
+  },
+  "ios": {
+    "build": "BUILD SUCCEEDED",
+    "ui_tests": {
+      "suite": "V71ZhToEnUITests",
+      "passed": 3,
+      "failed": 0,
+      "cases": [
+        "testChineseInputMode",
+        "testChineseReport",
+        "testEnglishResult"
+      ]
+    },
+    "device": "iPhone 17e / iOS 27.0 (D7E114DB-1CED-4FC2-9535-9EEABBACCFFC)",
+    "instance": "/tmp/v71r18run (port 18140)",
+    "deep_links": [
+      "PP_V71_INPUT=1",
+      "PP_V71_MODE=en",
+      "PP_V71_PREFILL_TEXT / PP_V71_PREFILL_ROLE",
+      "PP_V71_REVIEW_ID",
+      "PP_V71_REWRITE_ID"
+    ],
+    "screenshots": [
+      "docs/v71-zh-input.png",
+      "docs/v71-zh-report.png",
+      "docs/v71-en-result.png"
+    ]
+  },
+  "package": {
+    "path": "work/PivotPath-v7.1-core-20261116-r18.zip",
+    "sha256_file": "work/PivotPath-v7.1-core-20261116-r18.zip.sha256",
+    "unzip_verified": {
+      "schema": 56,
+      "accounts": 0,
+      "nonempty_api_key": 0,
+      "config_items": 83,
+      "prompt_versions": 54,
+      "invite_codes": 0,
+      "qa_evidence_excluded": true,
+      "admin_token_secret_excluded": true,
+      "wal_shm_excluded": true
+    }
+  },
+  "boundaries": [
+    "no OCR; scanned PDF still 422",
+    "no other languages (resume normalized to en; fields reserved)",
+    "invite/payment from r17 untouched",
+    "student mode not merged",
+    "no event/funnel table writes",
+    "Chinese name never auto-transliterated"
+  ],
+  "honest_limits": [
+    "周敏样本 11 条 replacement_text 含中文（模型未遵守）；只有 validation warning，P2 未在该样本上跑。",
+    "中文硬换行合并仍是空格连接（如“公文写 作”）；P2 可正确翻译，但 unit 文本未做 CJK-CJK 无空格合并。",
+    "英文-only 检查只覆盖 resume 正文；warnings/changes_summary 里引用中文源句是允许的。",
+    "P1 输出的报告语言比例校验是启发式 warning，不是硬校验。"
+  ],
+  "superseded_by": "qa/v71/r18b-verification.json（匿名机构 + ver_ 修复 + 周敏 P1 重跑；本文件保留 r18 原始记录）"
+}

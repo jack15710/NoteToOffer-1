@@ -1,0 +1,53 @@
+{
+  "id": "kimi_plum_band",
+  "name_en": "Plum Band",
+  "name_zh": "梅紫标题带",
+  "group": "editorial",
+  "lineage": "Exhibition catalogue: every section opens with a reversed-out plum band, body text in a measured serif column, dates flush right; the continuation repeats the bands for its section heads only. Redrawn from scratch for PivotPath (no third-party code).",
+  "slots": {
+    "rail": {
+      "width": "34%",
+      "page": []
+    },
+    "spine": {
+      "width": "0mm",
+      "page": []
+    },
+    "header": "main"
+  },
+  "map": {
+    "summary": "main",
+    "highlights": "main",
+    "experience": "main",
+    "projects": "main",
+    "education": "main",
+    "skills": "main",
+    "certs": "main",
+    "awards": "main",
+    "other": "main"
+  },
+  "palette": {
+    "accent": "#5B2A44",
+    "ink": "#1A1517",
+    "muted": "#6B5B60",
+    "line": "#D8C8CC",
+    "soft": "#F8F3F4"
+  },
+  "density": {
+    "body": "10pt",
+    "lead": 1.44,
+    "sec_gap": "6.6mm",
+    "entry_gap": "4mm",
+    "margin": "14mm",
+    "pages": {
+      "1": {
+        "body": "10.2pt",
+        "lead": 1.48,
+        "sec_gap": "7.8mm",
+        "entry_gap": "4.8mm",
+        "margin": "15mm"
+      }
+    },
+    "pack": 0.93
+  }
+}

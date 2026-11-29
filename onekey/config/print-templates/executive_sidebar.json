@@ -1,0 +1,56 @@
+{
+  "id": "executive_sidebar",
+  "name_en": "Executive Sidebar",
+  "name_zh": "高管侧栏",
+  "group": "executive",
+  "lineage": "North American investment-bank / C-suite resume: deep navy left rail with full-bleed spine, ruled letter-spaced section heads, right-aligned tabular dates, hanging-indent achievements. Redrawn from scratch for PivotPath (no third-party code).",
+  "slots": {
+    "rail": {
+      "width": "34%",
+      "page": [
+        1
+      ]
+    },
+    "spine": {
+      "width": "10mm",
+      "page": [
+        2
+      ]
+    },
+    "header": "rail"
+  },
+  "map": {
+    "summary": "main",
+    "highlights": "main",
+    "experience": "main",
+    "projects": "main",
+    "education": "main",
+    "skills": "rail",
+    "certs": "rail",
+    "awards": "main",
+    "other": "main"
+  },
+  "palette": {
+    "accent": "#1F2A44",
+    "ink": "#111827",
+    "muted": "#5F6B7A",
+    "line": "#CFD6E2",
+    "soft": "#F6F7F9"
+  },
+  "density": {
+    "body": "10pt",
+    "lead": 1.42,
+    "sec_gap": "7mm",
+    "entry_gap": "4.2mm",
+    "margin": "14mm",
+    "pages": {
+      "1": {
+        "body": "10.4pt",
+        "lead": 1.48,
+        "sec_gap": "8.5mm",
+        "entry_gap": "5.2mm",
+        "margin": "16mm"
+      }
+    }
+  }
+}

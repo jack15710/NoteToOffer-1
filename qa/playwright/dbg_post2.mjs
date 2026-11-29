@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const BASE='http://127.0.0.1:18090', TOKEN='testtok';
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const ctx = await browser.newContext({ viewport:{width:1280,height:900}, extraHTTPHeaders:{ Authorization:'Bearer '+TOKEN }});
+const page = await ctx.newPage();
+page.on('response', async r => { if (r.request().method()==='POST') { const b = await r.text().catch(()=> ''); console.log('RESP', r.status(), (b.match(/<div class="pp-card">([^<]*)/)||[])[1] || b.slice(0,200)); } });
+await page.goto(BASE+'/admin/platform/ai', {waitUntil:'networkidle'});
+const row = page.locator('.pp-card table tr').nth(1);
+await row.locator('input[name=temperature]').fill('0.55');
+await row.locator('button.pp-btn').first().click();
+await page.waitForTimeout(1200);
+await browser.close();

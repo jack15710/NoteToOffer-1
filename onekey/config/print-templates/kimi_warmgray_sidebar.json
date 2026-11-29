@@ -1,0 +1,46 @@
+{
+  "id": "kimi_warmgray_sidebar",
+  "name_en": "Warm Gray",
+  "name_zh": "暖灰",
+  "group": "swiss",
+  "lineage": "Nordic minimal: a light warm-gray rail instead of an ink block, hierarchy carried by three gray steps (plate / column / head band) and by hairlines only, dates set flush right. Redrawn from scratch for PivotPath (no third-party code).",
+  "slots": {
+    "rail": { "width": "32%", "page": [1] },
+    "spine": { "width": "0mm", "page": [] },
+    "header": "rail"
+  },
+  "map": {
+    "summary": "main",
+    "highlights": "main",
+    "experience": "main",
+    "projects": "main",
+    "education": "main",
+    "skills": "rail",
+    "certs": "rail",
+    "awards": "main",
+    "other": "main"
+  },
+  "palette": {
+    "accent": "#6B6257",
+    "ink": "#1A1714",
+    "muted": "#6E675E",
+    "line": "#DDD8D0",
+    "soft": "#F4F1EC"
+  },
+  "density": {
+    "body": "10pt",
+    "lead": 1.42,
+    "sec_gap": "7mm",
+    "entry_gap": "4.2mm",
+    "margin": "14mm",
+    "pages": {
+      "1": {
+        "body": "10.2pt",
+        "lead": 1.46,
+        "sec_gap": "8.2mm",
+        "entry_gap": "5mm",
+        "margin": "15mm"
+      }
+    }
+  }
+}

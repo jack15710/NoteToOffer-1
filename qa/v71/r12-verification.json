@@ -1,0 +1,815 @@
+{
+  "round": "r12",
+  "date": "2026-11-16",
+  "time_zone": "Asia/Shanghai",
+  "version": "v7.1.0",
+  "schema_version": 54,
+  "scope": [
+    "PDF/DOCX 服务端导出（3 模板）",
+    "结构化 resume 端点",
+    "换模板重渲染（不重跑 LLM）",
+    "iOS 结果页导出/换模板"
+  ],
+  "db": {
+    "temp_copy": "/tmp/v71r12run/data/pivotpath.db",
+    "source_test_db": "/tmp/v71run/data/pivotpath.db",
+    "main_db_last_write_utc": "2026-11-16T12:25:25Z",
+    "main_db_llm_calls": 29,
+    "snapshot_tracked_tables": 23,
+    "snapshot_table_diffs_main_vs_copy": [
+      "event_dictionary",
+      "fact_event",
+      "llm_calls",
+      "rewrite_runs"
+    ],
+    "prompt_rows_identical": true,
+    "main_db_files": {
+      "pivotpath.db_mtime": "2026-11-16 20:21",
+      "pivotpath.db-wal_mtime": "2026-11-16 20:25",
+      "llm_calls_last_row": "2026-11-16T12:25:25Z",
+      "note": "本会话 20:32 才复制；复制后未再写主库。副本差异仅来自 1 次 DeepSeek P2（llm_calls/fact_event）、测试 rewrite 行、服务启动刷新 event_dictionary。"
+    },
+    "snapshot_diff_reasons": {
+      "llm_calls": "副本 +1（DeepSeek P2），主库最后一条仍是 20:25 的 P1",
+      "fact_event": "同一次 LLM 调用产生的既有账本行（副本侧）",
+      "rewrite_runs": "副本插入 rw_r12_english / rw_r12_long / rw_r12_free / rw_r12_queued + 1 次 P2",
+      "event_dictionary": "服务启动刷新 updated_at（历史已记录的行为）",
+      "prompt_versions": "53 行 checksum 完全一致（0 变化）"
+    }
+  },
+  "resume_endpoint": {
+    "status": 200,
+    "keys": [
+      "applied_count",
+      "full_text",
+      "language",
+      "new_history_id",
+      "resume",
+      "rewrite_id",
+      "skipped_count",
+      "status",
+      "template_id",
+      "templates"
+    ],
+    "template_id": "modern",
+    "templates": [
+      {
+        "id": "ats_classic",
+        "name": "ATS Classic"
+      },
+      {
+        "id": "modern",
+        "name": "Modern"
+      },
+      {
+        "id": "executive",
+        "name": "Executive"
+      }
+    ],
+    "name": "Alex Chen",
+    "sections": [
+      [
+        "summary",
+        "Summary"
+      ],
+      [
+        "experience",
+        "Experience"
+      ],
+      [
+        "projects",
+        "Projects"
+      ],
+      [
+        "education",
+        "Education"
+      ],
+      [
+        "skills",
+        "Skills"
+      ]
+    ],
+    "full_text_chars": 1565
+  },
+  "resume_other_account": {
+    "status": 404,
+    "body": {
+      "error_code": "NOT_FOUND",
+      "message": "not found",
+      "ok": false
+    }
+  },
+  "template_switch": {
+    "status": 200,
+    "body": {
+      "note": "模板已保存；再次导出按新模板重渲染，不重跑模型",
+      "requires_llm": false,
+      "rerender": true,
+      "rewrite_id": "rw_r12_english",
+      "template_id": "modern"
+    },
+    "db_template_id": "modern",
+    "history_template_id": "modern"
+  },
+  "export": {
+    "no_template_param": {
+      "status": 200,
+      "x_pp_template": "modern",
+      "filename": "attachment; filename=\"Alex-Chen-modern.pdf\"",
+      "content_type": "application/pdf",
+      "bytes": 4429
+    },
+    "explicit_modern": {
+      "status": 200,
+      "bytes": 4429,
+      "x_pp_template": "modern"
+    },
+    "unknown_template_fallback": {
+      "status": 200,
+      "x_pp_template": "ats_classic",
+      "bytes": 4144,
+      "is_ats_size": true
+    },
+    "default_format": {
+      "status": 200,
+      "content_type": "application/pdf",
+      "bytes": 4429
+    },
+    "invalid_format": {
+      "status": 400,
+      "body": {
+        "error_code": "VALIDATION_FAILED",
+        "message": "format 只支持 pdf / docx",
+        "ok": false
+      }
+    },
+    "not_generated": {
+      "status": 409,
+      "body": {
+        "error_code": "CONFLICT",
+        "message": "该简历尚未生成完成，暂不能导出",
+        "ok": false
+      }
+    },
+    "no_llm_12_exports": {
+      "llm_calls_before": 30,
+      "llm_calls_after": 30,
+      "delta": 0,
+      "requests": 12
+    }
+  },
+  "gates": {
+    "free": {
+      "status": 402,
+      "body": {
+        "error_code": "PAYWALL_REQUIRED",
+        "message": "导出 PDF / DOCX 属于标准会员权益",
+        "ok": false
+      }
+    },
+    "free_docx": {
+      "status": 402,
+      "body": {
+        "error_code": "PAYWALL_REQUIRED",
+        "message": "导出 PDF / DOCX 属于标准会员权益",
+        "ok": false
+      }
+    },
+    "brag": {
+      "status": 402,
+      "body": {
+        "error_code": "PAYWALL_REQUIRED",
+        "message": "导出 PDF / DOCX 属于标准会员权益",
+        "ok": false
+      }
+    }
+  },
+  "pdf": {
+    "ats_classic": {
+      "file": "en-ats_classic.pdf",
+      "bytes": 4144,
+      "sha256": "9e301c9b35902bf69ad005fef7f0b8a5493e18d67e832fb7c78eb0d80f261c55",
+      "pages": 1,
+      "chars": 1585,
+      "contains": {
+        "Alex Chen": true,
+        "Summary": true,
+        "Experience": true,
+        "Education": true,
+        "Skills": true,
+        "Projects": true,
+        "Backend Engineer": true,
+        "alex.chen@example.com": true
+      },
+      "font_sizes": {
+        "10.0": 20,
+        "9.0": 5,
+        "11.5": 5,
+        "22.0": 1,
+        "8.0": 1
+      },
+      "body_size": 10.0,
+      "small_size": 9.0,
+      "section_size": 11.5,
+      "name_size": 22.0,
+      "colors": {
+        "0x0": 26,
+        "0x404040": 5,
+        "0x737373": 1
+      },
+      "min_x": 54.0,
+      "rule_count": 0,
+      "rules": [],
+      "first_lines": [
+        "Alex Chen",
+        "Backend Engineer | Shanghai, China",
+        "alex.chen@example.com",
+        "Summary",
+        "- Java backend engineer with 4 years of experience focused on reliability and performance; owns a",
+        "  50,000-msg/day inventory sync service (backlog down 90%) and cut P95 latency from 800ms to"
+      ]
+    },
+    "modern": {
+      "file": "en-modern.pdf",
+      "bytes": 4429,
+      "sha256": "9c9b2679bb723ea6c6997eaaef5821dab762eb5da93887cb0e7dd92031bccf47",
+      "pages": 1,
+      "chars": 1585,
+      "contains": {
+        "Alex Chen": true,
+        "Summary": true,
+        "Experience": true,
+        "Education": true,
+        "Skills": true,
+        "Projects": true,
+        "Backend Engineer": true,
+        "alex.chen@example.com": true
+      },
+      "font_sizes": {
+        "10.5": 20,
+        "9.0": 5,
+        "12.0": 5,
+        "24.0": 1,
+        "8.0": 1
+      },
+      "body_size": 10.5,
+      "small_size": 9.0,
+      "section_size": 12.0,
+      "name_size": 24.0,
+      "colors": {
+        "0x1b4f8a": 6,
+        "0x595e6b": 6,
+        "0x1a1a1f": 20
+      },
+      "min_x": 48.0,
+      "rule_count": 5,
+      "rules": [
+        {
+          "width": 0.9,
+          "color": [
+            0.106,
+            0.31,
+            0.541
+          ]
+        },
+        {
+          "width": 0.9,
+          "color": [
+            0.106,
+            0.31,
+            0.541
+          ]
+        },
+        {
+          "width": 0.9,
+          "color": [
+            0.106,
+            0.31,
+            0.541
+          ]
+        },
+        {
+          "width": 0.9,
+          "color": [
+            0.106,
+            0.31,
+            0.541
+          ]
+        },
+        {
+          "width": 0.9,
+          "color": [
+            0.106,
+            0.31,
+            0.541
+          ]
+        }
+      ],
+      "first_lines": [
+        "Alex Chen",
+        "Backend Engineer | Shanghai, China",
+        "alex.chen@example.com",
+        "Summary",
+        "- Java backend engineer with 4 years of experience focused on reliability and performance; owns",
+        "  a 50,000-msg/day inventory sync service (backlog down 90%) and cut P95 latency from 800ms to"
+      ]
+    },
+    "executive": {
+      "file": "en-executive.pdf",
+      "bytes": 4489,
+      "sha256": "6c4f0fd16bae338d3d01616c8b60c5fcf05a2bf31a729e1d234f0c1f1bef47b6",
+      "pages": 1,
+      "chars": 1587,
+      "contains": {
+        "Alex Chen": true,
+        "Summary": false,
+        "Experience": false,
+        "Education": false,
+        "Skills": false,
+        "Projects": false,
+        "Backend Engineer": true,
+        "alex.chen@example.com": true
+      },
+      "font_sizes": {
+        "10.8": 21,
+        "9.2": 5,
+        "12.5": 5,
+        "25.0": 1,
+        "8.0": 1
+      },
+      "body_size": 10.8,
+      "small_size": 9.2,
+      "section_size": 12.5,
+      "name_size": 25.0,
+      "colors": {
+        "0x212121": 1,
+        "0x666666": 6,
+        "0x333333": 5,
+        "0x141414": 21
+      },
+      "min_x": 62.0,
+      "rule_count": 5,
+      "rules": [
+        {
+          "width": 1.4,
+          "color": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        {
+          "width": 1.4,
+          "color": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        {
+          "width": 1.4,
+          "color": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        {
+          "width": 1.4,
+          "color": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        {
+          "width": 1.4,
+          "color": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        }
+      ],
+      "first_lines": [
+        "Alex Chen",
+        "Backend Engineer | Shanghai, China",
+        "alex.chen@example.com",
+        "SUMMARY",
+        "- Java backend engineer with 4 years of experience focused on reliability and",
+        "  performance; owns a 50,000-msg/day inventory sync service (backlog down 90%) and cut"
+      ]
+    }
+  },
+  "docx": {
+    "ats_classic": {
+      "file": "en-ats_classic.docx",
+      "bytes": 3019,
+      "sha256": "88be771b52ac77ad9ef45096353e63322cf13e15cb15c1cebf229e81fb5c5298",
+      "zip_entries": [
+        "[Content_Types].xml",
+        "_rels/.rels",
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "word/styles.xml"
+      ],
+      "paragraphs": 23,
+      "chars": 1534,
+      "first_paragraphs": [
+        "Alex Chen",
+        "Backend Engineer | Shanghai, China",
+        "alex.chen@example.com",
+        "Summary",
+        "- Java backend engineer with 4 years of experience focused on reliability and performance; owns a 50,000-msg/day inventory sync service (backlog down 90%) and cut P95 latency from 800ms to 300ms using Spring Boot, MySQL, Redis, and RabbitMQ",
+        "Experience"
+      ],
+      "contains": {
+        "Alex Chen": true,
+        "Summary": true,
+        "Experience": true,
+        "Education": true,
+        "Skills": true,
+        "Projects": true,
+        "Backend Engineer": true,
+        "alex.chen@example.com": true
+      },
+      "contains_ci": {
+        "Alex Chen": true,
+        "Summary": true,
+        "Experience": true,
+        "Education": true,
+        "Skills": true,
+        "Projects": true
+      },
+      "page_size_in": [
+        8.5,
+        11.0
+      ],
+      "margins_in": {
+        "top": 0.75,
+        "right": 0.75,
+        "bottom": 0.75,
+        "left": 0.75
+      },
+      "font_decl": "Calibri",
+      "headings": [
+        "Summary",
+        "Experience",
+        "Projects",
+        "Education",
+        "Skills"
+      ],
+      "colors": [
+        "000000",
+        "1A1A1A",
+        "555555"
+      ],
+      "border": []
+    },
+    "modern": {
+      "file": "en-modern.docx",
+      "bytes": 3065,
+      "sha256": "02b90a8de8f722309e6060f26387e5739bab922d7bd6c16d17c0895410db38f1",
+      "zip_entries": [
+        "[Content_Types].xml",
+        "_rels/.rels",
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "word/styles.xml"
+      ],
+      "paragraphs": 23,
+      "chars": 1534,
+      "first_paragraphs": [
+        "Alex Chen",
+        "Backend Engineer | Shanghai, China",
+        "alex.chen@example.com",
+        "Summary",
+        "- Java backend engineer with 4 years of experience focused on reliability and performance; owns a 50,000-msg/day inventory sync service (backlog down 90%) and cut P95 latency from 800ms to 300ms using Spring Boot, MySQL, Redis, and RabbitMQ",
+        "Experience"
+      ],
+      "contains": {
+        "Alex Chen": true,
+        "Summary": true,
+        "Experience": true,
+        "Education": true,
+        "Skills": true,
+        "Projects": true,
+        "Backend Engineer": true,
+        "alex.chen@example.com": true
+      },
+      "contains_ci": {
+        "Alex Chen": true,
+        "Summary": true,
+        "Experience": true,
+        "Education": true,
+        "Skills": true,
+        "Projects": true
+      },
+      "page_size_in": [
+        8.5,
+        11.0
+      ],
+      "margins_in": {
+        "top": 0.75,
+        "right": 0.75,
+        "bottom": 0.75,
+        "left": 0.75
+      },
+      "font_decl": "Calibri",
+      "headings": [
+        "Summary",
+        "Experience",
+        "Projects",
+        "Education",
+        "Skills"
+      ],
+      "colors": [
+        "1A1A1F",
+        "1B4F8A",
+        "555555"
+      ],
+      "border": [
+        [
+          "6",
+          "1B4F8A"
+        ]
+      ]
+    },
+    "executive": {
+      "file": "en-executive.docx",
+      "bytes": 3096,
+      "sha256": "19779e5cbe331028108668eadcae51b012575e8b5b2b7d905ac5d6104e05e8c2",
+      "zip_entries": [
+        "[Content_Types].xml",
+        "_rels/.rels",
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "word/styles.xml"
+      ],
+      "paragraphs": 23,
+      "chars": 1534,
+      "first_paragraphs": [
+        "Alex Chen",
+        "Backend Engineer | Shanghai, China",
+        "alex.chen@example.com",
+        "SUMMARY",
+        "- Java backend engineer with 4 years of experience focused on reliability and performance; owns a 50,000-msg/day inventory sync service (backlog down 90%) and cut P95 latency from 800ms to 300ms using Spring Boot, MySQL, Redis, and RabbitMQ",
+        "EXPERIENCE"
+      ],
+      "contains": {
+        "Alex Chen": true,
+        "Summary": false,
+        "Experience": false,
+        "Education": false,
+        "Skills": false,
+        "Projects": false,
+        "Backend Engineer": true,
+        "alex.chen@example.com": true
+      },
+      "contains_ci": {
+        "Alex Chen": true,
+        "Summary": true,
+        "Experience": true,
+        "Education": true,
+        "Skills": true,
+        "Projects": true
+      },
+      "page_size_in": [
+        8.5,
+        11.0
+      ],
+      "margins_in": {
+        "top": 1.0,
+        "right": 1.0,
+        "bottom": 1.0,
+        "left": 1.0
+      },
+      "font_decl": "Georgia",
+      "headings": [
+        "SUMMARY",
+        "EXPERIENCE",
+        "PROJECTS",
+        "EDUCATION",
+        "SKILLS"
+      ],
+      "colors": [
+        "141414",
+        "212121",
+        "333333",
+        "555555"
+      ],
+      "border": [
+        [
+          "8",
+          "333333"
+        ]
+      ]
+    }
+  },
+  "pagination": {
+    "file": "out-long2.pdf",
+    "bytes": 15958,
+    "sha256": "182da4da23c6475792466fa3095c9af182dbb40e9f26715982941f530521d462",
+    "pages": 3,
+    "page_chars": [
+      2530,
+      2796,
+      2111
+    ],
+    "page_first_lines": [
+      "Jordan Lee",
+      "- Designed idempotent retry and compensation workflows with an excepti...",
+      "Senior Backend Engineer | Northwind Technologies 11"
+    ],
+    "footer": "Page i of 3",
+    "note": "14 段经历 / 42 条 bullet 的长简历自动分页；keepNext 避免条目标题落在页尾"
+  },
+  "validations": {
+    "file_pdf": [
+      "PDF document, version 1.4, 1 pages (ats/modern/executive)",
+      "3 pages (long)"
+    ],
+    "pdfkit": {
+      "en-ats_classic.pdf": {
+        "pages": 1,
+        "chars": 1566,
+        "name": true,
+        "summary": true,
+        "experience": true
+      },
+      "en-modern.pdf": {
+        "pages": 1,
+        "chars": 1566,
+        "name": true,
+        "summary": true,
+        "experience": true
+      },
+      "en-executive.pdf": {
+        "pages": 1,
+        "chars": 1566,
+        "name": true,
+        "summary": true,
+        "experience": true
+      }
+    },
+    "textutil_docx": {
+      "file": "en-ats_classic.docx",
+      "type": "Office Open XML format",
+      "text_length": 1557,
+      "head": "Alex Chen / Backend Engineer | Shanghai, China"
+    },
+    "python_docx": {
+      "ats_classic": {
+        "paragraphs": 23,
+        "chars": 1534,
+        "page_size_in": [
+          8.5,
+          11.0
+        ],
+        "margins_in": {
+          "top": 0.75,
+          "right": 0.75,
+          "bottom": 0.75,
+          "left": 0.75
+        },
+        "font": "Calibri"
+      },
+      "modern": {
+        "paragraphs": 23,
+        "chars": 1534,
+        "page_size_in": [
+          8.5,
+          11.0
+        ],
+        "margins_in": {
+          "top": 0.75,
+          "right": 0.75,
+          "bottom": 0.75,
+          "left": 0.75
+        },
+        "font": "Calibri"
+      },
+      "executive": {
+        "paragraphs": 23,
+        "chars": 1534,
+        "page_size_in": [
+          8.5,
+          11.0
+        ],
+        "margins_in": {
+          "top": 1.0,
+          "right": 1.0,
+          "bottom": 1.0,
+          "left": 1.0
+        },
+        "font": "Georgia"
+      }
+    },
+    "unzip_docx": {
+      "entries": [
+        "[Content_Types].xml",
+        "_rels/.rels",
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "word/styles.xml"
+      ],
+      "document_xml_nonempty": true
+    },
+    "ios": {
+      "build": "BUILD SUCCEEDED (D7E114DB-1CED-4FC2-9535-9EEABBACCFFC)",
+      "ui_tests": {
+        "V71ExportUITests/testExportPanelVisible": "passed (24.9s)：结果页滚动到「导出与模板」，3 模板 + 导出 PDF/DOCX 可见",
+        "V71ExportUITests/testExportPDFOpensShareSheet": "passed (28.5s)：点导出 PDF 后出现「已生成 Alex-Chen-modern.pdf · 4 KB」+「分享」；点分享弹出系统 ShareSheet",
+        "server_evidence": "20:44:03 POST /template（modern）+ GET export?format=pdf&template_id=modern → 200"
+      },
+      "fixes": [
+        "iOS 17 onChange 闭包顺序 (oldValue,newValue) 修正：避免首屏把服务端 modern 模板回写 ats_classic"
+      ]
+    },
+    "screenshots": {
+      "panel": "docs/v71-export-panel.png",
+      "done": "docs/v71-export-done.png",
+      "share_sheet": "docs/v71-export-share-sheet.png"
+    }
+  },
+  "deepseek": {
+    "p2_call": {
+      "slot": "P2_REWRITE_EN",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "tokens_in": 5688,
+      "tokens_out": 1055,
+      "cost_usd": 0.008853,
+      "created_at": "2026-11-16T12:34:24Z"
+    },
+    "rewrite": {
+      "id": "rw_30b25010350c9d1a",
+      "status": "done",
+      "applied": 5,
+      "skipped": 0,
+      "template_id": "modern",
+      "language": "en",
+      "p2_json_chars": 2649
+    },
+    "llm_calls_total_on_copy": 30,
+    "note": "本轮只跑 1 次 P2（DeepSeek），在临时副本 /tmp/v71r12run；导出/换模板 12 次请求 llm_calls 0 增量"
+  },
+  "tests": {
+    "go_test_packages_ok": 25,
+    "go_test_packages_fail": 0,
+    "go_test_ok_list": [
+      "pivotpath/server/internal/admin2",
+      "pivotpath/server/internal/applepay",
+      "pivotpath/server/internal/campaign",
+      "pivotpath/server/internal/commerce",
+      "pivotpath/server/internal/config",
+      "pivotpath/server/internal/configcatalog",
+      "pivotpath/server/internal/contentintel",
+      "pivotpath/server/internal/deepdig",
+      "pivotpath/server/internal/entitlements",
+      "pivotpath/server/internal/growthos",
+      "pivotpath/server/internal/httpapi",
+      "pivotpath/server/internal/interview",
+      "pivotpath/server/internal/jsonflex",
+      "pivotpath/server/internal/ledger",
+      "pivotpath/server/internal/llm",
+      "pivotpath/server/internal/opsplan",
+      "pivotpath/server/internal/payment",
+      "pivotpath/server/internal/resume",
+      "pivotpath/server/internal/resumeexport",
+      "pivotpath/server/internal/roundtable",
+      "pivotpath/server/internal/runtimecfg",
+      "pivotpath/server/internal/school",
+      "pivotpath/server/internal/score",
+      "pivotpath/server/internal/store",
+      "pivotpath/server/internal/student"
+    ],
+    "new_unit_tests": [
+      "internal/resumeexport（PDF/DOCX/模板/分页/未知回退/XML 转义）",
+      "internal/httpapi（导出文件名/模板列表）",
+      "internal/pdfdoc（既有学校 PDF 用例回归）"
+    ],
+    "ios_build": "BUILD SUCCEEDED (D7E114DB-1CED-4FC2-9535-9EEABBACCFFC)",
+    "ios_uitest": "V71ExportUITests 2/2 passed (24.9s + 28.5s)"
+  },
+  "artifacts": {
+    "pdf": [
+      "/tmp/v71r12run/en-ats_classic.pdf",
+      "/tmp/v71r12run/en-modern.pdf",
+      "/tmp/v71r12run/en-executive.pdf",
+      "/tmp/v71r12run/out-long2.pdf"
+    ],
+    "docx": [
+      "/tmp/v71r12run/en-ats_classic.docx",
+      "/tmp/v71r12run/en-modern.docx",
+      "/tmp/v71r12run/en-executive.docx"
+    ],
+    "screenshot": "docs/v71-export-panel.png",
+    "note": "临时副本产物（不随包交付）；关键指标/哈希已写入本文件",
+    "screenshots": [
+      "docs/v71-export-panel.png",
+      "docs/v71-export-done.png",
+      "docs/v71-export-share-sheet.png"
+    ]
+  }
+}

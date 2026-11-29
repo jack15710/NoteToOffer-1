@@ -1,0 +1,95 @@
+{
+  "date": "2026-11-18",
+  "environment": "local temp DB / 127.0.0.1:18189",
+  "env_DEEPSEEK_API_KEY": "unset",
+  "key_source": "entry:db",
+  "model": "deepseek/deepseek-chat",
+  "p1": {
+    "review_id": "srv_e0f1606090d54e0e3a74",
+    "status": "done",
+    "prompt_version": "pv_p1_student_en_v1",
+    "input_language": "zh",
+    "report_language": "en",
+    "resume_language": "en",
+    "elapsed_seconds": 54,
+    "tokens_in": 11694,
+    "tokens_out": 11848,
+    "latency_ms": 52454,
+    "cost_usd": 0.0463164,
+    "findings": 15,
+    "questions": 10,
+    "operations": 8,
+    "ready_operations": 3,
+    "panel": 5,
+    "expert_assessments": 5,
+    "synthesis": 11,
+    "keyword_plan": 2,
+    "limitations": 2,
+    "scorecard": 8
+  },
+  "submit": {
+    "submission_id": "srsb_313f6b37c1a31da39d15",
+    "approved_count": 3,
+    "approved_ids": [
+      "E001",
+      "E006",
+      "E007"
+    ]
+  },
+  "p2": {
+    "rewrite_id": "srw_0393f594d2a5c7787bf0",
+    "status": "done",
+    "prompt_version": "pv_p2_student_en_v1",
+    "elapsed_seconds": 8,
+    "tokens_in": 5160,
+    "tokens_out": 613,
+    "latency_ms": 2950,
+    "cost_usd": 0.0030822,
+    "applied_count": 3,
+    "skipped_count": 0,
+    "new_history_id": "srh_cabb9c2fd9055d4dec2a",
+    "full_text_chars": 187,
+    "warnings": [
+      {
+        "code": "missing_profile_name",
+        "severity": "info"
+      }
+    ]
+  },
+  "quota_after": {
+    "student_review": {
+      "limit": 1,
+      "used": 1,
+      "remaining": 0,
+      "period": "month"
+    },
+    "student_generate": {
+      "limit": 1,
+      "used": 1,
+      "remaining": 0,
+      "period": "month"
+    },
+    "student_roundtable": {
+      "limit": 0,
+      "used": 0,
+      "remaining": 0,
+      "period": "month"
+    },
+    "student_align": {
+      "limit": 1,
+      "used": 0,
+      "remaining": 1,
+      "period": "month"
+    }
+  },
+  "review_asset": {
+    "id": "sra_b3ac3ca69673e19bc34b",
+    "review_id": "srv_e0f1606090d54e0e3a74",
+    "history_id": "srh_cabb9c2fd9055d4dec2a",
+    "source": "student_review"
+  },
+  "chinese_name": "accepted as-is; P2 warning missing_profile_name (info), no rejection",
+  "ordinary_tables_written": 0,
+  "key_values_recorded": false,
+  "total_cost_usd": 0.0493986
+}

@@ -1,0 +1,41 @@
+{
+ "slot_id": "S12",
+ "version": 2,
+ "status": "active",
+ "sections": [
+  {
+   "section_id": "role",
+   "refs": [
+    "persona_hunter",
+    "evidence_rules",
+    "red_lines",
+    "json_discipline"
+   ],
+   "body": "## 任务\n你将收到 JD 原文${jd}与候选人简历指纹${fingerprint}。执行「JD 解码 / 市场校准」第二火，产出结构化 JSON。",
+   "variables": [
+    "jd",
+    "fingerprint"
+   ]
+  },
+  {
+   "section_id": "output_schema",
+   "body": "## 输出 JSON 结构\n{\n  \"jd_decode\": {\n    \"surface\": [JD 字面写的条目],\n    \"real\": [ { \"jd_says\": \"\", \"actually_wants\": \"\", \"why\": \"\" } ] (标注失真处：JD写X实际要Y),\n    \"latent\": [JD没写但面试必问/入职必踩的盲区]\n  },\n  \"item_grades\": [ { \"item\": \"\", \"grade\": \"green|gray|gold|red\", \"note\": \"\" } ] (14+条目四级分级：绿=已覆盖/灰=模糊/金=JD没写但必问/红=硬缺口),\n  \"pain_card\": { \"why_hiring\": \"\", \"team_context\": \"\" } (JD痛点卡),\n  \"coverage_map\": [ { \"area\": \"\", \"status\": \"green|yellow|red\", \"detail\": \"\" } ],\n  \"prediction_list\": [ { \"question\": \"\", \"probability\": \"high|mid|low\", \"struck\": false } ] (押题清单，含划掉考点),\n  \"campaign_material\": { \"interviewer_profile\": \"\", \"calendar_14d\": [14天任务], \"negotiation\": \"\", \"counter_asks\": [12问按轮次分组] },\n  \"market_calibration\": { \"pool\": \"\", \"vs_pool\": [分项对比] }\n}\n## 关键纪律\n- 通用模式（无JD）：jd_decode/item_grades/pain_card/coverage_map 输出空，只产出 market_calibration 与 prediction_list\n- 「JD写X实际要Y」的每条判断必须锚定 JD 原文"
+  },
+  {
+   "section_id": "self_check",
+   "body": "## 输出前自检（按序过一遍再输出）\n1. JSON 语法完整，字段名与本结构一字不差\n2. item_grades 至少 14 条；gold 条目说清了「JD 没写但必问」的理由\n3. coverage_map 与 item_grades 结论一致（没有红口绿说的矛盾）\n4. prediction_list 每题标注 probability；被划掉的考点 struck=true\n5. campaign_material 的 14 天日历每天都是可执行动作\n确认无误后输出完整 JSON。"
+  }
+ ],
+ "variables": [
+  "jd",
+  "fingerprint"
+ ],
+ "compatible_shell": [
+  "v3-ios",
+  "v3-mac"
+ ],
+ "depends_on": [
+  "S11.fingerprint",
+  "S11.ability_profile"
+ ]
+}

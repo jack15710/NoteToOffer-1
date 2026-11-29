@@ -1,0 +1,451 @@
+/* ============================================================================
+   kimi_indigo_sidebar.css — "Indigo" · swiss family #4
+   ----------------------------------------------------------------------------
+   Contract: docs/design/00-PRINT-CONTRACT.md.  Engine DOM/classes are owned by
+   Go; this file is appearance only.  Design system: 01-DESIGN-SYSTEM §2–§6,
+   matrix row 1.  Palette P1 Ink Navy, type S1 (Helvetica Neue + PingFang SC).
+
+   COMPOSITION
+     p1  left rail (34 % track, full-bleed to the paper edge)
+         · nameplate = solid navy dossier tab, contacts pinned to its foot,
+           a 6 mm tongue dropping out of the tab into the tinted column
+         · below it a ruled capability index: hairline + tracked micro-label +
+           value, one rule per group, fixed 3.4 mm air (no flex growth)
+         · credentials (certs/awards when they live in the rail) are bottom-
+           anchored as a second, clearly separated cluster
+     p1  main = summary / selected results / experience; section numbers are
+         set flush RIGHT, on the same optical edge as the dates: the page has
+         one ledger edge, not two.
+     p2  no rail: a 10 mm navy spine (the rail's memory) + running head +
+         the same right-edge ledger + the same ruled section heads.
+
+   SIGNATURE  "one ledger edge": every section number and every date ends on
+   the same right edge, on both pages; the nameplate tab is the only tongue.
+
+   Why the rail is not 100 % solid navy: G10 caps solid dark at 20 % of the
+   sheet.  The nameplate (≈15 %) is the only solid ink block.
+   ---------------------------------------------------------------------------- */
+
+/* ---- 0. tokens ----------------------------------------------------------- */
+.doc[data-tpl="kimi_indigo_sidebar"] {
+  --rail-gap: 5mm;
+  --rail-pad-r: 6mm;
+  --rail-col: calc((100% - var(--ml) - var(--mr)) * .34); /* rail track in paper coords */
+  --rail-fs: 8.9pt;
+  --rail-lead: 1.42;
+  --rail-top: 9mm;               /* air between the plate and the index        */
+  --rail-row-pt: 3mm;          /* air above each ruled group (fixed, equal)  */
+  --rail-label-fs: 8.4pt;
+  --rail-label-ls: .09em;
+  --name-h: 90mm;               /* nameplate height incl. its top margin      */
+  --tab-w: 22mm;
+  --tab-h: 6mm;
+  --meta-fs: 8.6pt;
+  --link-fs: 8.4pt;
+  --gk: 1;                       /* gap key: one number for every same-level gap */
+  --rule: .5pt;
+  --rail-text: #FFFFFF;
+  --rail-dim: #C7CCE4;
+  --rail-rule: #4A4F72;
+  --rail-bg: #EDEFF7;
+  font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "kern" 1;
+}
+
+/* 1-page: independent composition — taller masthead, more air, rail a touch bigger */
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"] {
+  --rail-fs: 9.2pt;
+  --rail-lead: 1.5;
+  --rail-top: 10mm;
+  --rail-row-pt: 3.4mm;
+  --rail-label-fs: 8.4pt;
+  --name-h: 94mm;
+  --meta-fs: 8.8pt;
+  --link-fs: 8.6pt;
+}
+
+/* ---- 1. page-1 grid: rail | main ----------------------------------------- */
+.doc[data-tpl="kimi_indigo_sidebar"] .pg1:has(>.rail) {
+  display: grid;
+  grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: var(--rail-gap);
+  align-content: start;
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .pg1:has(>.rail)>.main {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  min-width: 0;
+}
+
+/* ---- 2. nameplate: the dossier tab --------------------------------------- */
+.doc[data-tpl="kimi_indigo_sidebar"] .pg1:has(>.rail)>.hdr {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--name-h);
+  margin: calc(-1 * var(--mt)) 0 0 calc(-1 * var(--ml));
+  padding: var(--mt) var(--rail-pad-r) 7mm var(--ml);
+  background: var(--accent);
+  color: var(--rail-text);
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .pg1:has(>.rail) .hdr-name {
+  font-size: 2.55em;
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -.015em;
+  color: var(--rail-text);
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .pg1:has(>.rail) .hdr-title {
+  margin-top: 3mm;
+  text-wrap: balance;
+  font-size: .98em;
+  line-height: 1.32;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--rail-dim);
+}
+/* contacts sit on the foot of the tab: the air belongs to the masthead */
+.doc[data-tpl="kimi_indigo_sidebar"] .pg1:has(>.rail) .hdr-contact {
+  margin: auto 0 0;
+  padding-top: 3.2mm;
+  border-top: var(--rule) solid var(--rail-rule);
+  font-size: 0;
+  line-height: 0;
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .pg1:has(>.rail) .hdr-contact .c {
+  display: block;
+  font-size: var(--meta-fs);
+  line-height: 1.55;
+  letter-spacing: .012em;
+  color: var(--rail-dim);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .pg1:has(>.rail) .hdr-links {
+  margin: 2.2mm 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0;
+  line-height: 0;
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .pg1:has(>.rail) .hdr-links li {
+  display: inline;
+  margin: 0;
+  font-size: var(--link-fs);
+  line-height: 1.6;
+  letter-spacing: .005em;
+  color: var(--rail-dim);
+  white-space: nowrap;
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .pg1:has(>.rail) .hdr-links li + li::before {
+  content: "·";
+  margin: 0 1.4mm;
+  color: #8C99B4;
+}
+
+/* ---- 3. the rail: tinted column + ruled capability index ----------------- */
+.doc[data-tpl="kimi_indigo_sidebar"] .pg1:has(>.rail)>.rail {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 calc(-1 * var(--mb)) calc(-1 * var(--ml));
+  padding: var(--rail-top) 0 22mm var(--ml);
+  background: var(--rail-bg);
+  font-size: var(--rail-fs);
+  line-height: var(--rail-lead);
+  color: var(--ink);
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+/* the outer edge of the rail is one hairline, top to bottom */
+.doc[data-tpl="kimi_indigo_sidebar"] .pg1:has(>.rail)>.rail::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 1.2mm;
+  background: var(--accent);
+}
+
+/* skills arrive as 4-row chunks: flatten them so every group is a rail item
+   and the ruled rhythm never resets at a chunk boundary */
+.doc[data-tpl="kimi_indigo_sidebar"] .rail>.blk[data-kind="skills"] { display: contents; }
+.doc[data-tpl="kimi_indigo_sidebar"] .rail .blk[data-kind="skills"]>.blk-t {
+  order: -1;
+  margin: 0 var(--rail-pad-r) 0 0;
+  padding: 0 0 2mm;
+  border: 0;
+  font-size: var(--rail-label-fs);
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+/* one ruled row per capability group — identical air above every row */
+.doc[data-tpl="kimi_indigo_sidebar"] .rail .blk-row {
+  margin: 0;
+  padding: var(--rail-row-pt) var(--rail-pad-r) 0 0;
+  border-top: var(--rule) solid var(--line);
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .rail .blk-l {
+  display: block;
+  margin: 0 0 1.2mm;
+  font-size: var(--rail-label-fs);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: var(--rail-label-ls);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .rail .blk-l::after { content: ""; }
+.doc[data-tpl="kimi_indigo_sidebar"] .rail .blk-v {
+  display: block;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+/* credentials: the second cluster — pinned to the foot of the column, with a
+   heavier rule so the two clusters are unmistakable */
+.doc[data-tpl="kimi_indigo_sidebar"] .rail>.blk:not([data-kind="skills"]) {
+  margin: auto 0 0;
+  padding: 3.6mm var(--rail-pad-r) 0 0;
+  border-top: var(--rule) solid var(--accent);
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .rail>.blk .blk-t {
+  margin: 0 0 2.4mm;
+  padding: 0;
+  border: 0;
+  font-size: var(--rail-label-fs);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .rail .blk-ul { list-style: none; margin: 0; padding: 0; }
+.doc[data-tpl="kimi_indigo_sidebar"] .rail .blk-ul li {
+  position: relative;
+  margin: 0 0 1.6mm;
+  padding-left: 3.2mm;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .rail .blk-ul li:last-child { margin-bottom: 0; }
+.doc[data-tpl="kimi_indigo_sidebar"] .rail .blk-ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .68em;
+  width: 1.8mm;
+  height: var(--rule);
+  background: var(--accent);
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .rail .blk-e { margin: 0 0 2.6mm; }
+.doc[data-tpl="kimi_indigo_sidebar"] .rail .blk-e:last-child { margin-bottom: 0; }
+.doc[data-tpl="kimi_indigo_sidebar"] .rail .blk-e-t { display: block; font-weight: 700; line-height: 1.3; }
+.doc[data-tpl="kimi_indigo_sidebar"] .rail .blk-e-m { display: block; color: var(--muted); line-height: 1.38; }
+
+/* ---- 4. section heads: tracked caps left, section number on the ledger edge */
+.doc[data-tpl="kimi_indigo_sidebar"] .sec {
+  margin: 0 0 max(var(--sec-floor, 0mm), calc(var(--sec-gap) * var(--fill, 1) * var(--gk)));
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .sec-t {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 4mm;
+  margin: 0 0 var(--sec-head-gap);
+  padding-bottom: 1mm;
+  border-bottom: var(--rule) solid var(--line);
+  font-size: .92em;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .sec-l { grid-column: 1; grid-row: 1; }
+.doc[data-tpl="kimi_indigo_sidebar"] .sec-n {
+  grid-column: 2;
+  grid-row: 1;
+  display: block;
+  font-family: "SF Mono", Menlo, "Courier New", monospace;
+  font-size: .78em;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .sec-p {
+  margin: 0 0 1.4mm;
+  line-height: var(--lead);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .sec-p:last-child { margin-bottom: 0; }
+
+/* ---- 5. ledger rows: org + date on line one, role on line two (all pages) - */
+.doc[data-tpl="kimi_indigo_sidebar"] .entry {
+  margin: 0 0 max(var(--entry-floor, 0mm), calc(var(--entry-gap) * var(--fill, 1) * var(--gk)));
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .entry:last-child { margin-bottom: 0; }
+.doc[data-tpl="kimi_indigo_sidebar"] .e-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 2.6mm;
+  margin: 0 0 1.3mm;
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .e-org {
+  order: 1;
+  font-size: 1.06em;
+  line-height: 1.28;
+  font-weight: 700;
+  letter-spacing: -.003em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .e-meta {
+  order: 2;
+  margin-left: auto;
+  font-family: "SF Mono", Menlo, "Courier New", monospace;
+  font-size: 8pt;
+  line-height: 1.3;
+  letter-spacing: .015em;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .e-role {
+  order: 3;
+  flex: 1 0 100%;
+  font-size: max(9.5pt, .98em);
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: .004em;
+  color: var(--accent);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .e-p {
+  margin: 0 0 1.2mm;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/* ---- 6. bullets: hanging dash + optical hanging indent ------------------- */
+.doc[data-tpl="kimi_indigo_sidebar"] .bul {
+  margin: 1.3mm 0 0;
+  padding: 0;
+  list-style: none;
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .bul li {
+  position: relative;
+  margin: 0 0 calc(var(--li-gap) * var(--fill, 1) * var(--gk));
+  padding-left: 3.4mm;
+  font-size: max(9.5pt, .98em);
+  line-height: 1.33;
+  color: var(--ink);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .bul li:last-child { margin-bottom: 0; }
+.doc[data-tpl="kimi_indigo_sidebar"] .bul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .72em;
+  width: 2.2mm;
+  height: var(--rule);
+  background: var(--accent);
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .sec[data-type="highlights"] .bul li::before { width: 3.2mm; }
+
+/* ---- 7. page 2: spine (rail's memory) + running head + page number ------- */
+.doc[data-tpl="kimi_indigo_sidebar"] .spine { background: var(--accent); }
+.doc[data-tpl="kimi_indigo_sidebar"] .rh {
+  padding-bottom: 2.2mm;
+  border-bottom: var(--rule) solid var(--line);
+  font-size: 8.4pt;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: #8C8C8F;
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .pf {
+  padding-top: 1.4mm;
+  border-top: var(--rule) solid var(--line);
+  font-size: 7.6pt;
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: .08em;
+  color: #8C8C8F;
+  text-align: right;
+}
+.doc[data-tpl="kimi_indigo_sidebar"] .pg1:has(>.rail)>.pf {
+  left: calc(var(--ml) + var(--rail-col) + var(--rail-gap));
+}
+
+/* ---- 8. state guards ---------------------------------------------------- */
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"] .pf,
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"] .rh { display: none; }
+
+/* p2 has no engine --fill of its own in the estimate; the balancer writes both */
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="2"] .pg2 { --fill: 1; }
+
+/* Every same-level gap is one coefficient of the engine's --fill: the ratios
+   can never drift apart. */
+/* 2 page: the balancer re-stretches both sheets, so the base is damped a little
+   (it keeps the engine's estimated --fill a safe lower bound). */
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="2"] .main { --gk: .85; }
+/* 1 page, sparse sheet (<=3 main sections): more air between groups */
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"] .pg1 .main:not(:has(> .sec:nth-of-type(4))) { --gk: 1.3; }
+/* 1 page, dense sheet (the engine already dropped to 9.5 pt): one key tightens
+   every gap at once — never any one of them alone */
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"] .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1.03; }
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"].denser .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: .2; }
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"].dense .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: .72; }
+
+/* in the emergency one-pager the rail gives back width to the body column and
+   the micro-type drops to the contract floor (8.4 pt) */
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"].denser .pg1:has(>.rail) {
+  grid-template-columns: 26% minmax(0, 1fr);
+  --rail-fs: 8.4pt;
+  --rail-lead: 1.28;
+  --rail-row-pt: 1.8mm;
+  --rail-pad-r: 5mm;
+  --rail-gap: 3.5mm;
+  --sec-floor: 3.4mm;
+  --entry-floor: 1.8mm;
+  --rail-label-fs: 8.4pt;
+  --rail-label-ls: .04em;
+  --rail-gap: 4mm;
+}
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"].denser .pg1:has(>.rail)>.hdr { min-height: 84mm; }
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"].denser .pg1:has(>.rail) { --rail-top: 11mm; }
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"].denser .bul li { line-height: 1.16; padding-left: 3mm; }
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"].denser .e-head { flex-wrap: wrap; }
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"].denser .e-role { order: 2; flex: 0 1 auto; }
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"].denser .e-meta { order: 3; }
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"].denser .hdr-name { font-size: 2.05em; letter-spacing: -.02em; }
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"].denser .e-p { line-height: 1.15; margin-bottom: .6mm; }
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"].denser .bul { margin-top: .9mm; }
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"].denser .sec-t { font-size: .86em; line-height: 1.12; padding-bottom: .3mm; }
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"].denser .e-head { margin-bottom: .5mm; }
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"].denser .e-org { font-size: 1.02em; }
+.doc[data-tpl="kimi_indigo_sidebar"][data-pages="1"].denser .e-role { font-size: max(9.5pt, .96em); }
+

@@ -1,0 +1,38 @@
+你是继续 PivotPath / NoteToOffer v7.1 的工程 agent。
+
+冷启动材料路径（唯一入口）：
+/Users/hejie/Documents/deepseek-harness/default-workspace/work/PivotPath-v7.1-COLDSTART-20261121/
+
+先按顺序读：
+00-START-HERE.md
+01-CURRENT-STATE.md
+02-DECISIONS.md
+03-NEXT-STEPS.md
+04-HOW-TO-VERIFY.md
+FROZEN-MANIFEST.md
+
+工作目录：
+/Users/hejie/Documents/deepseek-harness/default-workspace/work/PivotPath-v7.1-dev
+
+最新状态：
+- git 32be639（r60）
+- schema 71
+- 最新包：/Users/hejie/Documents/deepseek-harness/default-workspace/work/PivotPath-v7.1-COLDSTART-20261121/LATEST/PivotPath-v7.1-core-20261121-r60-clean.zip
+  SHA256 8e9ddb023af3ef063aa91f6a11284cdcc1327263bb218be9274afdbb30a4053a
+- 后端 go test ./... EXIT=0
+- iOS BUILD SUCCEEDED
+
+约束：
+- 不要从旧 PRD/阶段文档/旧 COLDSTART/旧 zip 推断需求；只信本目录。
+- 不要从头重写，不要猜产品；先读代码和最新报告。
+- 不部署、不 push、不提交 App Store/TestFlight，未经用户明确确认。
+- 改动必须带测试；涉及 UI 要截图；涉及数据/迁移要说明兼容。
+- 不要覆盖 master/旧数据；不要删除历史，只新增/修复。
+- 密钥/token 不进代码和报告。
+
+第一步：
+1) 读 01/02/03/04；
+2) `git status`、`git log -5`；
+3) 跑后端全量测试和 iOS 构建；
+4) 从 03-NEXT-STEPS.md 的第 1 项开始，不要自行扩大范围。
+报告时给出：改了什么、怎么验证、包/SHA/未完成项。

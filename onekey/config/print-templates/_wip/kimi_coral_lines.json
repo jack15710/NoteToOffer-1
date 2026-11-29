@@ -1,0 +1,53 @@
+{
+  "id": "kimi_coral_lines",
+  "name_en": "Coral Rules",
+  "name_zh": "珊瑚横线",
+  "group": "tech",
+  "lineage": "Modern CV with a coral rule above and below every entry like a framed note card, dates flush right, the rules running on into the second sheet and closing with a terminal rule. Redrawn from scratch for PivotPath (no third-party code).",
+  "slots": {
+    "rail": {
+      "width": "32%",
+      "page": []
+    },
+    "spine": {
+      "width": "0mm",
+      "page": []
+    },
+    "header": "main"
+  },
+  "map": {
+    "summary": "main",
+    "highlights": "main",
+    "experience": "main",
+    "projects": "main",
+    "education": "main",
+    "skills": "main",
+    "certs": "main",
+    "awards": "main",
+    "other": "main"
+  },
+  "palette": {
+    "accent": "#C4553B",
+    "ink": "#1C1615",
+    "muted": "#6E5B57",
+    "line": "#E6CFC8",
+    "soft": "#FAF4F2"
+  },
+  "density": {
+    "body": "10pt",
+    "lead": 1.42,
+    "sec_gap": "6mm",
+    "entry_gap": "3.6mm",
+    "margin": "14mm",
+    "pages": {
+      "1": {
+        "body": "10.2pt",
+        "lead": 1.46,
+        "sec_gap": "7mm",
+        "entry_gap": "4.4mm",
+        "margin": "15mm"
+      }
+    },
+    "pack": 0.93
+  }
+}

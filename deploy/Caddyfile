@@ -1,0 +1,26 @@
+# PivotPath v7.1 — TLS + reverse proxy
+# 环境变量：DOMAIN=www.notetooffer.com  ADMIN_ALLOW_CIDR=203.0.113.0/24
+{$DOMAIN} {
+    encode zstd gzip
+
+    # 管理台/管理 API：只允许办公 IP/VPN 网段
+    @admin path /admin* /api/admin*
+    handle @admin {
+        @blocked not remote_ip {$ADMIN_ALLOW_CIDR}
+        respond @blocked "forbidden" 403
+        reverse_proxy 127.0.0.1:18080
+    }
+
+    # 其余 API / 健康检查
+    reverse_proxy 127.0.0.1:18080 {
+        health_uri /api/health
+        health_interval 30s
+        health_timeout 5s
+    }
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        -Server
+    }
+}

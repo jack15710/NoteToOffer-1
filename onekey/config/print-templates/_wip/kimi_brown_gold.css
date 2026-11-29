@@ -1,0 +1,75 @@
+
+/* kimi_brown_gold.css — "Brown & Gold" · academic family #4
+   Brown header block closed by a 4 pt gold rule; p2 keeps only the hairline. */
+.doc[data-tpl="kimi_brown_gold"] {
+  --gk: 1; --eff: calc(1 + (var(--fill, 1) - 1) * .3); --rule: .5pt; --meta-fs: 8.6pt; --link-fs: 8.4pt;
+  --gold: #B08A4F;
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
+}
+.doc[data-tpl="kimi_brown_gold"] .hdr {
+  margin: calc(-1 * var(--mt)) calc(-1 * var(--mr)) 6mm calc(-1 * var(--ml));
+  padding: var(--mt) var(--mr) 5mm var(--ml);
+  background: #5B3F26;
+  border-bottom: 4pt solid var(--gold);
+  color: #FFFFFF;
+}
+.doc[data-tpl="kimi_brown_gold"] .hdr-name { font-size: 2.55em; line-height: 1; font-weight: 700; letter-spacing: -.01em; color: #FFFFFF; }
+.doc[data-tpl="kimi_brown_gold"] .hdr-title { margin-top: 2.2mm; font-size: 1em; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase; color: #EBD9C2; }
+.doc[data-tpl="kimi_brown_gold"] .hdr-contact { margin: 2.8mm 0 0; font-size: 0; line-height: 0; }
+.doc[data-tpl="kimi_brown_gold"] .hdr-contact .c { display: inline; font-size: var(--meta-fs); line-height: 1.6; color: #EBD9C2; }
+.doc[data-tpl="kimi_brown_gold"] .hdr-contact .c + .c::before { content: "  ·  "; color: #B08A4F; }
+.doc[data-tpl="kimi_brown_gold"] .hdr-links { margin: 1mm 0 0; padding: 0; list-style: none; font-size: 0; line-height: 0; }
+.doc[data-tpl="kimi_brown_gold"] .hdr-links li { display: inline; font-size: var(--link-fs); color: #EBD9C2; }
+.doc[data-tpl="kimi_brown_gold"] .hdr-links li + li::before { content: "·"; margin: 0 1.6mm; color: #B08A4F; }
+.doc[data-tpl="kimi_brown_gold"] .sec { margin: 0 0 max(0mm, calc(var(--sec-gap) * var(--fill, 1) * var(--gk))); }
+.doc[data-tpl="kimi_brown_gold"] .sec-t { display: flex; align-items: baseline; gap: 3mm; margin: 0 0 var(--sec-head-gap); padding-bottom: 1.2mm; border-bottom: var(--rule) solid var(--gold); font-size: .96em; line-height: 1.2; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); }
+.doc[data-tpl="kimi_brown_gold"] .sec-n { order: 3; margin-left: auto; font-size: .78em; font-weight: 400; color: var(--accent); }
+.doc[data-tpl="kimi_brown_gold"] .sec-p { margin: 0 0 1.6mm; line-height: var(--lead); text-wrap: pretty; overflow-wrap: break-word; }
+.doc[data-tpl="kimi_brown_gold"] .sec-p:last-child { margin-bottom: 0; }
+.doc[data-tpl="kimi_brown_gold"] .entry { margin: 0 0 max(0mm, calc(var(--entry-gap) * var(--fill, 1) * var(--gk))); break-inside: avoid; page-break-inside: avoid; }
+.doc[data-tpl="kimi_brown_gold"] .entry:last-child { margin-bottom: 0; }
+.doc[data-tpl="kimi_brown_gold"] .e-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 2.6mm; margin: 0 0 1.3mm; }
+.doc[data-tpl="kimi_brown_gold"] .e-org { order: 1; font-size: 1.05em; line-height: 1.28; font-weight: 700; color: var(--ink); overflow-wrap: break-word; }
+.doc[data-tpl="kimi_brown_gold"] .e-role { order: 2; flex: 0 1 auto; font-size: max(9.5pt, .97em); line-height: 1.3; font-style: italic; color: var(--accent); overflow-wrap: break-word; }
+.doc[data-tpl="kimi_brown_gold"] .e-meta { order: 3; margin-left: auto; font-size: var(--meta-fs); line-height: 1.3; color: var(--muted); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.doc[data-tpl="kimi_brown_gold"] .e-p { margin: 0 0 1.2mm; text-wrap: pretty; overflow-wrap: break-word; }
+.doc[data-tpl="kimi_brown_gold"] .bul { margin: 1.3mm 0 0; padding: 0; list-style: none; }
+.doc[data-tpl="kimi_brown_gold"] .bul li { position: relative; margin: 0 0 max(0mm, calc(var(--li-gap) * var(--fill, 1) * var(--gk))); padding-left: 3.4mm; font-size: max(9.5pt, .97em); line-height: 1.38; color: var(--ink); text-wrap: pretty; overflow-wrap: break-word; hyphens: manual; }
+.doc[data-tpl="kimi_brown_gold"] .bul li:last-child { margin-bottom: 0; }
+.doc[data-tpl="kimi_brown_gold"] .bul li::before { content: ""; position: absolute; left: 0; top: .74em; width: 2mm; height: var(--rule); background: var(--gold); }
+.doc[data-tpl="kimi_brown_gold"] .sk-l { font-weight: 700; color: var(--accent); }
+.doc[data-tpl="kimi_brown_gold"] .sk-l::after { content: ":"; }
+.doc[data-tpl="kimi_brown_gold"] .sk-v { color: var(--ink); }
+/* p2: the block shrinks to one hairline */
+.doc[data-tpl="kimi_brown_gold"] .rh { padding-bottom: 2mm; border-bottom: 2pt solid var(--gold); font-size: 8.4pt; line-height: 1.2; letter-spacing: .08em; color: var(--accent); }
+.doc[data-tpl="kimi_brown_gold"] .pf { padding-top: 1.4mm; border-top: var(--rule) solid var(--gold); font-size: 7.6pt; line-height: 1.05; letter-spacing: .06em; color: var(--muted); text-align: right; }
+.doc[data-tpl="kimi_brown_gold"] .spine { background: transparent; }
+.doc[data-tpl="kimi_brown_gold"][data-pages="1"] .pf, .doc[data-tpl="kimi_brown_gold"][data-pages="1"] .rh { display: none; }
+.doc[data-tpl="kimi_brown_gold"][data-pages="2"] .pg1 .main { --gk: .95; }
+.doc[data-tpl="kimi_brown_gold"][data-pages="2"] .pg2 .main { --gk: .9; }
+.doc[data-tpl="kimi_brown_gold"][data-pages="1"] .pg1 .main:not(:has(> .sec:nth-of-type(4))) { --gk: 1; }
+.doc[data-tpl="kimi_brown_gold"][data-pages="1"] .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1; }
+.doc[data-tpl="kimi_brown_gold"][data-pages="1"].dense .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1; }
+.doc[data-tpl="kimi_brown_gold"][data-pages="1"].denser .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1; }
+.doc[data-tpl="kimi_brown_gold"][data-pages="1"].denser .bul li { line-height: 1.18; }
+.doc[data-tpl="kimi_brown_gold"][data-pages="1"].denser .e-p { line-height: 1.15; margin-bottom: .6mm; }
+.doc[data-tpl="kimi_brown_gold"][data-pages="1"].denser .hdr-name { font-size: 2.1em; }
+
+/* the engine clones a "（continued）" head when a section spills over:
+   keep it in ink, never in opacity (G8). */
+.doc[data-tpl="kimi_brown_gold"] .sec[data-cont] .sec-cont { opacity: 1; color: var(--muted); font-style: italic; }
+.doc[data-tpl="kimi_brown_gold"].dense .pg2 .bul li { line-height: 1.28; }
+.doc[data-tpl="kimi_brown_gold"].denser .pg2 .bul li { line-height: 1.2; }
+.doc[data-tpl="kimi_brown_gold"].denser .pg2 .e-p { line-height: 1.16; margin-bottom: .6mm; }
+.doc[data-tpl="kimi_brown_gold"].denser .pg2 .e-head { margin-bottom: .5mm; }
+.doc[data-tpl="kimi_brown_gold"].denser .pg2 .sec-t { margin-bottom: 1.4mm; }
+
+.doc[data-tpl="kimi_brown_gold"][data-pages="1"] .main { font-size: .97em; }
+.doc[data-tpl="kimi_brown_gold"][data-pages="1"] .e-head { margin-bottom: 1.1mm; }
+.doc[data-tpl="kimi_brown_gold"][data-pages="1"].dense .pg1 .bul li { line-height: 1.26; }
+.doc[data-tpl="kimi_brown_gold"][data-pages="1"].dense .pg1 .e-p { line-height: 1.2; margin-bottom: .8mm; }
+.doc[data-tpl="kimi_brown_gold"][data-pages="1"].denser .pg1 .bul li { line-height: 1.2; }
+.doc[data-tpl="kimi_brown_gold"][data-pages="1"].denser .pg1 .e-p { line-height: 1.16; margin-bottom: .6mm; }
+.doc[data-tpl="kimi_brown_gold"][data-pages="1"].denser .pg1 .sec-t { margin-bottom: 1.4mm; }
+.doc[data-tpl="kimi_brown_gold"][data-pages="1"].denser .pg1 .e-head { margin-bottom: .4mm; }

@@ -1,0 +1,55 @@
+{
+  "id": "modern_grid_navy",
+  "name_en": "Atlas",
+  "name_zh": "阿特拉斯",
+  "group": "swiss",
+  "lineage": "Annual-report contents page: one continuous vertical axis at the one-third mark, the pedigree and contacts on the left of it, the record on the right, a 6 mm tick on every section head pointing at the axis. Redrawn from scratch for PivotPath (no third-party code).",
+  "slots": {
+    "rail": {
+      "width": "33%",
+      "page": [
+        1,
+        2
+      ]
+    },
+    "spine": {
+      "width": "0mm",
+      "page": []
+    },
+    "header": "rail"
+  },
+  "map": {
+    "summary": "main",
+    "highlights": "main",
+    "experience": "main",
+    "projects": "main",
+    "education": "rail",
+    "skills": "main",
+    "certs": "rail",
+    "awards": "rail",
+    "other": "main"
+  },
+  "palette": {
+    "accent": "#1F2A44",
+    "ink": "#111827",
+    "muted": "#5F6B7A",
+    "line": "#CFD6E2",
+    "soft": "#F6F7F9"
+  },
+  "density": {
+    "body": "10pt",
+    "lead": 1.42,
+    "sec_gap": "7.4mm",
+    "entry_gap": "4.4mm",
+    "margin": "14mm",
+    "pages": {
+      "1": {
+        "body": "10.2pt",
+        "lead": 1.46,
+        "sec_gap": "8.6mm",
+        "entry_gap": "5.2mm",
+        "margin": "15mm"
+      }
+    }
+  }
+}

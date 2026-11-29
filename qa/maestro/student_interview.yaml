@@ -1,0 +1,37 @@
+# student_interview.yaml — Maestro 动线 6：学生主 CTA「练一场」→ 面试 Tab（复用现有面试阵容）
+appId: com.pivotpath.app
+---
+- runFlow:
+    file: student_onboarding.yaml
+# 方向
+- tapOn: "找方向"
+- tapOn:
+    text: "选这个方向"
+    index: 0
+# 证据（随手记）
+- tapOn:
+    point: "70%,95%"          # 底部第 4 个 Tab：随手记（按坐标避免与 App 标题「简历随手记」歧义）
+- tapOn: "记录内容"
+- inputText: "48h 数据分析比赛，3 人队，我负责 SQL，排名前 10"
+- hideKeyboard
+- tapOn: "保存这条记录"
+# 简历（教育保存即算完成）
+- tapOn:
+    point: "30%,95%"          # 底部第 2 个 Tab：简历
+- extendedWaitUntil:
+    visible: "保存教育信息"
+    timeout: 20000
+- tapOn: "保存教育信息"
+# 回首页：主 CTA 应变成「练一场」
+- tapOn:
+    point: "10%,95%"          # 底部第 1 个 Tab：首页
+- extendedWaitUntil:
+    visible: "练一场"
+    timeout: 25000
+- takeScreenshot: student_cta_practice
+- tapOn: "练一场"
+# 深链切到面试 Tab（现有面试阵容，不新建面试功能）
+- extendedWaitUntil:
+    visible: "面试阵容"
+    timeout: 20000
+- takeScreenshot: student_interview_tab

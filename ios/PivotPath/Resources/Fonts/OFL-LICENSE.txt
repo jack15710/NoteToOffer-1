@@ -1,0 +1,6 @@
+Fonts in this directory are from google/fonts (https://github.com/google/fonts), licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
+
+Families: Lato, Inter, Source Sans 3, EB Garamond, Merriweather.
+Full license text: https://openfontlicense.org/open-font-license-official-text/
+
+CJK fallback uses the iOS system font (PingFang SC) when bundled Noto subsets are absent.

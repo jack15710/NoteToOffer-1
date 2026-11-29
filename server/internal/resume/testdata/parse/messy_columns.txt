@@ -1,0 +1,27 @@
+JORDAN LEE
+jordan.lee@example.com | 646-555-0199 | New York, NY
+
+EXPERIENCE
+2021 - Present
+Data Analyst
+Spotify
+New York, NY
+• Built dashboards in Looker used by 40+ stakeholders.
+• Automated a weekly report, saving 6 hours per week.
+
+2019 - 2021
+Business Analyst
+Deloitte
+• Supported 3 Fortune 500 clients with SQL analysis.
+• Created a churn model that identified $2.1M at risk.
+
+EDUCATION
+New York University
+B.A. Economics
+2015 - 2019
+
+SKILLS
+SQL, Python, Tableau, Excel, A/B testing
+
+CERTIFICATIONS
+Google Data Analytics Certificate, 2022

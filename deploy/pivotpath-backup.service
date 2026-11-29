@@ -1,0 +1,9 @@
+[Unit]
+Description=PivotPath daily SQLite backup
+After=pivotpath.service
+
+[Service]
+Type=oneshot
+User=pivotpath
+EnvironmentFile=/etc/pivotpath/pivotpath.env
+ExecStart=/opt/pivotpath/deploy/backup.sh

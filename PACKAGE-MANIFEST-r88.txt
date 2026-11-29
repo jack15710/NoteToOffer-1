@@ -1,0 +1,67 @@
+PivotPath v7.1 core package — r88 (interview single-clock rewrite + text-input interview + VAD threshold guard)
+Build date: 2026-11-25 (Asia/Shanghai)
+Schema: 89 (no migration)
+Default model: deepseek-chat (unchanged)
+
+Why r88 — r87 P0 (question TTS ends, user speaks, never enters answering; interview dies ~1 min
+later with no three-choice confirm bar). Root causes found in static audit:
+1) VAD threshold poisoned to 0: since r84 the server.json vad block no longer carries
+   noise_mult/thresh_min/thresh_max; Go zero values went straight into the catalog and the iOS
+   client copied them raw -> speechThresh = max(0,min(0,floor*0)) = 0 -> EVERY non-zero rms counts
+   as voice -> lastVoiceAt refreshed by room tone -> the 6s silence submit could never fire ->
+   only the 120s hard cap could end an answer. This is the r87 P0 chain on the local-TTS track.
+2) State machine was not a single silence clock: 2 clocks, 3 timers, 2 work items, 4 evidence
+   entry points with different gating, ASR extend quota (2x1.5s), VAD-gated ASR refresh,
+   confirm bar froze forever once paused (no resume path), 35s hard-end skipped while the bar
+   was visible, keepText:false wiped transcript on VAD-first entry, tail echo window dead code.
+
+r88a hotfix (same day, supersedes the first r88 cut): the 15s wait reminder TTS leaked into the
+ASR transcript (speaker -> mic -> recognizer; the text-level echo filter misses when the synthetic
+voice transcribes >40% off the source). FlowEngine now hard-mutes ASR for the WHOLE self-play
+window (question tail + reminder playback), unmutes echoGuardMs(500) after each; beginAnswering
+force-unmutes immediately. Zero cost: during double-talk (user + TTS mixed) recognition is
+unusable anyway; flow recovery is preserved via VAD evidence after the bounded echo window.
+
+Changed (interview flow only; no other modules touched):
+- ios FlowEngine.swift: REWRITTEN around one silence clock. Evidence = VAD sustained stream
+  (>=250ms, gaps <=300ms) OR new ASR text (after echo filter); transitions happen only in the
+  0.25s tick. waiting 15/25/35 unconditional (bar countdown = 35 - silence, no more pause/freeze);
+  evidence during the bar -> answering (keeps text); answering silence >=6s -> submit, finish
+  phrase arms a 2s silence window, 120s hard cap kept as the only non-silence backstop.
+  Reminder TTS no longer mutes ASR nor boosts VAD threshold; bounded self-echo windows for
+  question/reminder TTS. New params: voice_sustain_ms/vad_gap_grace_ms/vad_arbitration_ms
+  (defaults 250/300/10000, not yet in catalog).
+- ios FlowClock.swift (new): pure timing core (no side effects) — 45 assertions verified
+  standalone via swiftc (15/25/35 transitions, ceil countdown, evidence->answering incl. during
+  the bar, 6s submit, phrase+2s, disarm, continue-window restart, 120s cap, sustain/echo/
+  arbitration rules).
+- ios InterviewRoomView.swift: configureVAD clamps catalog noise_mult/thresh_min/thresh_max to
+  built-in defaults when <=0 (positive values still honored); removed dead r84 param plumbing
+  (rounds/revive*/asr_extend*/min_answer_ms/wait_confirm_timeout_ms); engine.asrSilenceEnabled
+  wiring removed (engine owns ASR feed control directly); text room keeps server sweeper alive
+  (typing uploads /partial) and disables the 40s client idle watch for text-only sessions;
+  PP_QA_INTERVIEW_TEXT=1 QA layout.
+- ios InterviewHomeV5View.swift: start entry split into two buttons — "Voice interview" (primary,
+  interview.start.voice) and "Text-input interview" (secondary, interview.start.text); text path
+  creates the session with text_only=true (server already stored voice=false; room auto-falls
+  back to the text editor while the interviewer still speaks questions via TTS).
+- ios PivotPathApp.swift: QA route list gains PP_QA_INTERVIEW_TEXT.
+- ios PivotPathUITests/R88FlowClockUITests.swift (new): real-engine QA clock test (20s injection
+  -> 6s silence -> submitted), text room layout test, home dual-button test (live 18082).
+- server internal/config/config.go: fillDefaults backfills VAD NoiseMult=2.2 / ThreshMin=0.0045 /
+  ThreshMax=0.035 when absent/<=0 (root cause 1 removed at the source).
+- server internal/interview/r84_test.go: asserts the threshold trio stays sane.
+- onekey binaries recompiled (darwin-arm64 + linux-amd64, -trimpath -ldflags "-s -w").
+
+Verification:
+- cd server && GOCACHE=/tmp/gocache go test ./...  -> EXIT=0
+- FlowClock standalone assertions (swiftc harness) -> ALL PASS (45 checks)
+- iOS BUILD SUCCEEDED (iPhone 17e sim F108B06C)
+- xcodebuild test -only-testing:PivotPathUITests/R88FlowClockUITests -> 3/3 passed
+- Simulator evidence: QA clock "停止说话 6 秒后已提交", confirm bar with 0:07 countdown +
+  继续本题/跳过此题/结束面试 rendered mid-screen, text room editor+submit bar, home dual buttons.
+- NOT yet done (needs a real user with a live mic): device-level validation of
+  speak->answer->6s auto submit and silent->15s nudge/25s bar/35s end on hardware.
+
+Git: local working tree (r87 = c07dceb); r88 changes uncommitted locally, nothing pushed,
+nothing deployed, no App Store submission.

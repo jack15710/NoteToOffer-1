@@ -1,0 +1,41 @@
+appId: com.notetooffer.app
+---
+# 冷启动后 Tab 会恢复上次所在页（产品既有行为），先回到首页再验首页动线。
+- tapOn: "Home"
+- extendedWaitUntil:
+    visible: "Backend / Microservices Engineer"
+    timeout: 20000
+- assertVisible: "5-seat panel"
+- takeScreenshot: A01-home
+- tapOn: "Resume"
+- extendedWaitUntil:
+    visible: "Version history"
+    timeout: 15000
+- takeScreenshot: A02-tab-resume
+- tapOn: "Interview"
+- extendedWaitUntil:
+    visible: "Interview lineup"
+    timeout: 15000
+- takeScreenshot: A03-tab-interview
+- tapOn: "Journal"
+- extendedWaitUntil:
+    visible: "Merge Brag into resume"
+    timeout: 15000
+- takeScreenshot: A04-tab-journal
+- tapOn: "Me"
+- extendedWaitUntil:
+    visible: "Career direction"
+    timeout: 15000
+- takeScreenshot: A05-tab-me
+- tapOn: "Home"
+- extendedWaitUntil:
+    visible: "Backend / Microservices Engineer"
+    timeout: 15000
+- takeScreenshot: A06-home-back
+- swipe:
+    start: "50%,25%"
+    end: "50%,75%"
+- extendedWaitUntil:
+    visible: "Backend / Microservices Engineer"
+    timeout: 20000
+- takeScreenshot: A07-pull-refresh

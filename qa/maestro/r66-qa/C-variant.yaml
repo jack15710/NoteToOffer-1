@@ -1,0 +1,11 @@
+appId: com.notetooffer.app
+---
+# 入口：首页 → Resume variants；版本默认选中 Master，JD 已由 QA 预填（走真实生成接口）。
+- assertVisible: "Select main resume version"
+- takeScreenshot: C01-align-selected-version
+- tapOn: "Generate variant resume"
+- takeScreenshot: C02-generating
+- extendedWaitUntil:
+    visible: "Alignment completed"
+    timeout: 300000
+- takeScreenshot: C03-variant-done

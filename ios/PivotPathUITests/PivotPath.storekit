@@ -1,0 +1,177 @@
+{
+  "identifier": "6F1A2B3C-1111-2222-3333-444455556666",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "9.99",
+      "familyShareable": false,
+      "internalID": "9000000001",
+      "localizations": [
+        {
+          "description": "5 场学生模拟面试（行为面 + 项目深挖），含报告与下一步建议。",
+          "displayName": "面试包 · 5 场",
+          "locale": "zh_CN"
+        }
+      ],
+      "productID": "com.notetooffer.app.student.interviewpack",
+      "referenceName": "Student Interview Pack",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "9.99",
+      "familyShareable": false,
+      "internalID": "9000000002",
+      "localizations": [
+        {
+          "description": "5 场完整模拟面试；用完后可再买。",
+          "displayName": "面试包 · 5 场",
+          "locale": "zh_CN"
+        }
+      ],
+      "productID": "com.notetooffer.app.pack.interview",
+      "referenceName": "Interview Pack 5",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "0000000000",
+    "_developerTeamID": "",
+    "_failTransactionsEnabled": false,
+    "_lastSynchronizedDate": 0,
+    "_locale": "zh_CN",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "20000001",
+      "localizations": [],
+      "name": "Student Plans",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "14.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "30000001",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "90 天：AI 教练 60 次、方向 3 次、简历无限导出、20 套模板、模拟面试 6 场。",
+              "displayName": "投递季通行证",
+              "locale": "zh_CN"
+            }
+          ],
+          "productID": "com.notetooffer.app.student.season",
+          "recurringSubscriptionPeriod": "P3M",
+          "referenceName": "Student Season 90d",
+          "subscriptionGroupID": "20000001",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "29.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "30000002",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "一年：AI 教练 150 次、方向 6 次、简历无限导出、模拟面试 12 场。",
+              "displayName": "学生年卡",
+              "locale": "zh_CN"
+            }
+          ],
+          "productID": "com.notetooffer.app.student.annual",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Student Annual",
+          "subscriptionGroupID": "20000001",
+          "type": "RecurringSubscription"
+        }
+      ]
+    },
+    {
+      "id": "20000002",
+      "localizations": [],
+      "name": "Standard Plans",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "19.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "30000011",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "标准会员月付：完整评审 + 完整简历生成 + 模板/PDF/DOCX。",
+              "displayName": "标准会员 · 月付",
+              "locale": "zh_CN"
+            }
+          ],
+          "productID": "com.notetooffer.app.std.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Standard Monthly",
+          "subscriptionGroupID": "20000002",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "99.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "30000012",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "标准会员年付：覆盖全年求职季。",
+              "displayName": "标准会员 · 年付",
+              "locale": "zh_CN"
+            }
+          ],
+          "productID": "com.notetooffer.app.std.annual",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Standard Annual",
+          "subscriptionGroupID": "20000002",
+          "type": "RecurringSubscription"
+        }
+      ]
+    },
+    {
+      "id": "20000003",
+      "localizations": [],
+      "name": "Brag Plans",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "3.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "30000021",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Brag 会员月付：证据/亮点记录、岗位对齐、简历体检。",
+              "displayName": "Brag 会员 · 月付",
+              "locale": "zh_CN"
+            }
+          ],
+          "productID": "com.notetooffer.app.brag.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Brag Monthly",
+          "subscriptionGroupID": "20000003",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

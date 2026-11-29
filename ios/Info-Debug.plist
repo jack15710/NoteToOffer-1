@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+        <!-- 本键与构建设置 INFOPLIST_KEY_UIApplicationSceneManifest_Generation=YES 由 Xcode 自动生成，勿手动重复 -->
+        <!-- D6-1（01 §3 定版，r29 改名）：App Store 显示名与 Info.plist 一致——PivotPath → NoteToOffer（仅显示名） -->
+        <key>CFBundleDisplayName</key>
+        <string>NoteToOffer</string>
+        <!-- v7.1 r31 i18n：App Store 主语言 English；中文为可选第二语言包 -->
+        <key>CFBundleDevelopmentRegion</key>
+        <string>en</string>
+        <key>CFBundleLocalizations</key>
+        <array>
+                <string>en</string>
+                <string>zh-Hans</string>
+        </array>
+        <!-- 生产后端地址（Release 唯一来源，r29 方案 3）：API 走 api 子域，www 即将切 Pages。
+             留空 / 非法时 App 显示明确配置错误，绝不回退到局域网 192.168 地址。 -->
+        <key>PPAPIBaseURL</key>
+        <string>https://api.notetooffer.com</string>
+        <key>NSAppTransportSecurity</key>
+        <dict>
+                <!-- Debug only: local HTTP to Mac .local / LAN IP / simulator loopback.
+                     Release uses Info.plist (NSAllowsArbitraryLoads=false + HTTPS-only client). -->
+                <key>NSAllowsLocalNetworking</key>
+                <true/>
+                <key>NSAllowsArbitraryLoads</key>
+                <true/>
+        </dict>
+        <key>NSLocalNetworkUsageDescription</key>
+        <string>NoteToOffer connects to the NoteToOffer service running on your Mac over the same Wi-Fi network.</string>
+        <key>NSMicrophoneUsageDescription</key>
+        <!-- v4.5 一次写全（D6-1 逐字）：面试语音作答 + 随手记语音笔记两轨 -->
+        <string>Microphone access is used for spoken interview answers and voice notes in Capture.</string>
+        <key>NSSpeechRecognitionUsageDescription</key>
+        <!-- v4.5 一次写全（D6-1 逐字） -->
+        <string>Speech recognition turns your spoken interview answers and voice notes into text.</string>
+        <key>NSCameraUsageDescription</key>
+        <string>Camera access is used for the optional video track in the interview room.</string>
+        <key>UIBackgroundModes</key>
+        <array>
+                <string>audio</string>
+        </array>
+</dict>
+</plist>

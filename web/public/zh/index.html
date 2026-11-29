@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+
+<html data-lang="zh" lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="dark" name="color-scheme"/>
+<meta content="#FAF7F2" name="theme-color"/>
+<title>NoteToOffer — AI 简历评审、简历生成与职业记录</title>
+<meta content="面向全球求职者、早期职业候选人与转行者的 AI 简历评审与简历生成。把值得说的事记进职业记录，按目标岗位生成简历，再匹配岗位、练习面试。" name="description"/>
+<meta content="index,follow" name="robots"/>
+<link href="https://www.notetooffer.com/zh/" rel="canonical"/><link href="https://www.notetooffer.com/" hreflang="en" rel="alternate"/><link href="https://www.notetooffer.com/zh/" hreflang="zh-Hans" rel="alternate"/><link href="https://www.notetooffer.com/" hreflang="x-default" rel="alternate"/>
+<meta content="website" property="og:type"/>
+<meta content="NoteToOffer" property="og:site_name"/>
+<meta content="https://www.notetooffer.com/zh/" property="og:url"/>
+<meta content="NoteToOffer — AI 简历评审与职业记录" property="og:title"/>
+<meta content="面向全球求职者的 AI 简历评审与简历生成：职业记录、以证据为准的改写、岗位匹配与面试练习。" property="og:description"/>
+<meta content="https://www.notetooffer.com/assets/og-image-zh.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="NoteToOffer — 职业生涯，随时记录。App 真实截图，英文界面。示例数据。" property="og:image:alt"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="NoteToOffer — AI 简历评审与职业记录" name="twitter:title"/>
+<meta content="面向全球求职者的 AI 简历评审与简历生成：职业记录、以证据为准的改写、岗位匹配与面试练习。" name="twitter:description"/>
+<meta content="https://www.notetooffer.com/assets/og-image-zh.png" name="twitter:image"/>
+<meta content="NoteToOffer — 职业生涯，随时记录。App 真实截图，英文界面。示例数据。" name="twitter:image:alt"/>
+<link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/favicon.ico" rel="shortcut icon"/>
+<link href="/assets/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/assets/apple-touch-icon.png" rel="apple-touch-icon"/>
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.notetooffer.com/#organization",
+      "name": "NoteToOffer",
+      "url": "https://www.notetooffer.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.notetooffer.com/assets/favicon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "support@notetooffer.com",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "客户支持",
+        "email": "support@notetooffer.com",
+        "availableLanguage": [
+          "Chinese",
+          "English"
+        ]
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.notetooffer.com/zh/#software",
+      "name": "NoteToOffer",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "iOS",
+      "inLanguage": "zh-Hans",
+      "url": "https://www.notetooffer.com/zh/",
+      "description": "面向全球求职者、早期职业候选人与转行者的 AI 简历评审与简历生成。把值得说的事记进职业记录，按目标岗位生成简历，再匹配岗位、练习面试。",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "全球求职者、早期职业候选人与转行者"
+      },
+      "publisher": {
+        "@id": "https://www.notetooffer.com/#organization"
+      },
+      "featureList": [
+        "职业记录",
+        "五席 AI 简历评审",
+        "按目标岗位生成简历",
+        "带 H-1B 历史信号的岗位匹配",
+        "由一位主面试官主导的面试练习"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/PreOrder",
+        "description": "邀请制内测。请发邮件到 support@notetooffer.com 申请邀请；目前没有公开的 App Store 下载。"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.notetooffer.com/zh/#faq",
+      "url": "https://www.notetooffer.com/zh/",
+      "inLanguage": "zh-Hans",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "NoteToOffer 适合谁？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "面向全球求职者、早期职业候选人与转行者。可用来投美国岗位；产品默认英文界面，同时提供可选中文语言包。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎么加入内测？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "内测是邀请制，规模很小。发邮件到 support@notetooffer.com，写上目标岗位和时间线。有名额时，我们会分批加入求职者、早期职业候选人与转行者。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支持什么格式？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以粘贴英文、中文或其他语言，也可以上传 PDF、DOCX 或 TXT（PDF 在设备上解析）。简历至少 50 字。报告可以保持你选择的语言；最终简历为英文。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "保证面试或 offer 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不保证。NoteToOffer 改善材料和练习，但控制不了招聘决定、ATS 结果或签证赞助。任何承诺 offer 的说法都值得警惕。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "简历会被公开或出售吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。不公开、不出售、不展示给招聘方。服务商如何处理数据，见 隐私政策。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "H-1B 数据是法律建议吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不是。那是 USCIS FY2023 公开数据里的公司层面历史，只作为信号展示，不能预测某个岗位是否提供 H-1B 赞助。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我的数据安全吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "我们使用 HTTPS 传输加密、访问控制和生产环境的最小权限原则。没有系统是绝对安全的；如果发现异常，请发邮件到 support@notetooffer.com。详见 隐私政策。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎么联系你们？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "发邮件到 support@notetooffer.com。隐私或删号问题也用这个地址。"
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+<link as="image" fetchpriority="high" href="/assets/app-review-light.webp" rel="preload"/><link href="/styles.css" rel="stylesheet"/><link href="/theme-warm.css" rel="stylesheet"/>
+<script defer="" src="/app.js"></script>
+</head>
+<body data-page="home" id="top">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header" data-header="">
+<div class="wrap header__inner">
+<a aria-label="NoteToOffer 首页" class="brand" href="/zh/">
+<svg aria-hidden="true" class="brand__mark" fill="none" focusable="false" viewbox="0 0 32 32">
+<path d="M5.5 26.5 14 18V5.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M14 18 26.5 5.5" opacity=".38" stroke="currentColor" stroke-linecap="round" stroke-width="1.4"></path>
+<circle cx="14" cy="18" fill="#f4efe6" r="2.3"></circle>
+</svg>
+<span class="brand__word">NoteToOffer</span>
+</a>
+<nav aria-label="主导航" class="site-nav">
+<a href="/zh/#why"><span>为什么</span></a>
+<a href="/zh/#review"><span>五席评审</span></a>
+<a href="/zh/#rewrite"><span>多语言支持</span></a>
+<a href="/zh/#jobs"><span>岗位</span></a>
+<a href="/zh/#interview"><span>面试</span></a>
+<a href="/zh/#faq"><span>常见问题</span></a>
+</nav>
+<div class="header__actions">
+<div aria-label="语言" class="lang" role="group"><a data-lang-switch="en" href="/" hreflang="en" lang="en">EN</a><a aria-current="page" data-lang-switch="zh" href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a></div>
+<a class="btn btn--ghost btn--header" href="mailto:support@notetooffer.com?subject=NoteToOffer%20beta%20invite%20request&amp;body=Hi%20NoteToOffer%20team%2C%0A%0AI%27d%20like%20to%20join%20the%20invite-only%20beta.%0A%0ATarget%20role%3A%20%0ATimeline%3A%20%0AWhat%20I%27m%20working%20with%3A%20%0A%0AThanks">
+<span>加入内测</span>
+</a>
+<button aria-controls="mobile-nav" aria-expanded="false" class="menu-btn" data-menu-btn="" type="button">
+<span aria-hidden="true" class="menu-btn__box"><span></span><span></span></span>
+<span class="sr-only">菜单</span>
+</button>
+</div>
+</div>
+<div class="mobile-nav" hidden="" id="mobile-nav">
+<nav aria-label="移动导航" class="mobile-nav__links">
+<a href="/zh/#why"><span class="mobile-nav__num">01</span><span>为什么</span></a>
+<a href="/zh/#review"><span class="mobile-nav__num">02</span><span>五席评审</span></a>
+<a href="/zh/#rewrite"><span class="mobile-nav__num">03</span><span>多语言支持</span></a>
+<a href="/zh/#jobs"><span class="mobile-nav__num">04</span><span>岗位</span></a>
+<a href="/zh/#interview"><span class="mobile-nav__num">05</span><span>面试</span></a>
+<a href="/zh/#faq"><span class="mobile-nav__num">06</span><span>常见问题</span></a>
+</nav>
+<div class="mobile-nav__foot">
+<a class="btn btn--primary" href="mailto:support@notetooffer.com?subject=NoteToOffer%20beta%20invite%20request&amp;body=Hi%20NoteToOffer%20team%2C%0A%0AI%27d%20like%20to%20join%20the%20invite-only%20beta.%0A%0ATarget%20role%3A%20%0ATimeline%3A%20%0AWhat%20I%27m%20working%20with%3A%20%0A%0AThanks">
+<span>加入邀请制内测</span>
+</a>
+<a class="mobile-nav__mail" href="mailto:support@notetooffer.com">support@notetooffer.com</a>
+</div>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<!-- Hero -->
+<section aria-labelledby="hero-title" class="hero">
+<div class="wrap hero__grid">
+<div class="hero__copy">
+<p class="eyebrow">邀请制内测 · 面向求职者、早期职业候选人与转行者</p>
+<h1 class="display hero__title" id="hero-title">你的职业生涯，<br/>随时变成<em>最强简历</em>。</h1>
+<p class="lead">平时记下每一件值得说的事。需要时，让 AI 专家评审团把你的整段职业生涯变成最强的那版简历。随时模拟面试，提前练到不慌。</p>
+<div class="hero__cta">
+<a class="btn btn--primary" href="mailto:support@notetooffer.com?subject=NoteToOffer%20beta%20invite%20request&amp;body=Hi%20NoteToOffer%20team%2C%0A%0AI%27d%20like%20to%20join%20the%20invite-only%20beta.%0A%0ATarget%20role%3A%20%0ATimeline%3A%20%0AWhat%20I%27m%20working%20with%3A%20%0A%0AThanks">
+<span>加入邀请制内测</span>
+<span aria-hidden="true" class="btn__arrow">→</span>
+</a>
+<a class="btn btn--text" href="/zh/#review"><span>看看它怎么工作</span></a>
+</div>
+<ul class="hero__meta">
+<li>简历不公开</li>
+<li>不自动投递</li>
+<li>岗位匹配与 H-1B 历史</li>
+</ul>
+</div>
+<div class="hero__visual">
+<div class="hero__stage">
+<figure aria-label="App 真实截图：简历评审设置页，英文界面。示例数据。" class="device hero__main">
+<div class="device__frame">
+<img alt="App 真实截图：简历评审设置页，英文界面。示例数据。" decoding="async" fetchpriority="high" height="1818" src="/assets/app-review-light.webp" width="840"/></div>
+<figcaption class="device__cap"><span>01</span><span>评审设置 · App 真实截图 · 英文</span></figcaption>
+</figure>
+<div class="hero__thumbs">
+<figure aria-label="App 真实截图：首页，英文界面。示例数据。" class="device device--thumb">
+<div class="device__frame">
+<img alt="App 真实截图：首页，英文界面。示例数据。" decoding="async" height="1818" loading="lazy" src="/assets/app-home-light.webp" width="840"/></div>
+<figcaption class="device__cap"><span>02</span><span>首页 · App 真实截图 · 英文</span></figcaption>
+</figure>
+<figure aria-label="App 真实截图：面试阵容页，英文界面。示例数据。" class="device device--thumb">
+<div class="device__frame">
+<img alt="App 真实截图：面试阵容页，英文界面。示例数据。" decoding="async" height="1818" loading="lazy" src="/assets/app-interview-light.webp" width="840"/></div>
+<figcaption class="device__cap"><span>03</span><span>面试阵容 · App 真实截图 · 英文</span></figcaption>
+</figure>
+</div>
+</div>
+<p class="stage-note"><span aria-hidden="true" class="stage-note__dot"></span><span>App 真实截图 · 英文 · 示例数据</span></p>
+</div>
+</div>
+</section><section aria-labelledby="scenarios-title" class="section section--line scenarios" id="scenarios">
+<div class="wrap">
+<header class="section-head">
+<p class="kicker"><span class="kicker__num">00</span><span>使用场景</span></p>
+<h2 class="display h2" id="scenarios-title">三个场景，一份记录。</h2>
+<p class="section-intro">投递、面试，以及中间的工作。记录始终是同一条。</p>
+</header>
+<div class="scenario-grid">
+<article class="scenario">
+<div class="scenario__top"><span class="scenario__num">01</span><h3 class="scenario__label">投递</h3></div>
+<p>真实筛选流程和你想的不同。由资深招聘标准训练的 AI 专家评审团，按真实招聘流程评审并优化简历。</p>
+</article>
+<article class="scenario">
+<div class="scenario__top"><span class="scenario__num">02</span><h3 class="scenario__label">面试</h3></div>
+<p>需要面试时，用 24 小时在线的 AI 专家团，按真实面试标准流程模拟。</p>
+</article>
+<article class="scenario">
+<div class="scenario__top"><span class="scenario__num">03</span><h3 class="scenario__label">日常工作</h3></div>
+<p>工作难的时候，24 小时在线 AI 指导并留底；需要时，立刻把完整职业经历变成最全、最生动的简历。</p>
+</article>
+</div>
+</div>
+</section>
+<!-- 01 Problem -->
+<section aria-labelledby="why-title" class="section section--line" id="why">
+<div class="wrap">
+<header class="section-head reveal">
+<p class="kicker"><span class="kicker__num">01</span><span>问题</span></p>
+<h2 class="display h2" id="why-title">美国招聘评审桌，<br/>看简历的方式不一样。</h2>
+<p class="section-intro">不是你的经历更弱，而是这份文件原本是写给另一套招聘系统的。</p>
+</header>
+<ol class="problem-list">
+<li class="problem reveal">
+<span class="problem__num">01</span>
+<div>
+<h3>一眼看上去，<br class="br-mobile"/>就是一份本地简历。</h3>
+<p>照片、出生日期、身份证号、婚姻状况，四年经验写两页。美国简历去掉个人信息，早期职业通常一页，开头先讲结果。</p>
+</div>
+<span class="problem__tag">格式与个人信息</span>
+</li>
+<li class="problem reveal">
+<span class="problem__num">02</span>
+<div>
+<h3>写的是职责，不是证据。</h3>
+<p>“负责库存同步”只说明你被分配了什么；“日均处理 5 万条，P95 从 800ms 降到 300ms”才说明你改变了什么。</p>
+</div>
+<span class="problem__tag">规模、数字、结果</span>
+</li>
+<li class="problem reveal">
+<span class="problem__num">03</span>
+<div>
+<h3>词都对，读法不对。</h3>
+<p>头衔、日期、技术名词、句子顺序，都沿用了你熟悉的写法。一条后端工程师的经历可以翻译得一字不差，却仍然像岗位说明书，不像候选人。</p>
+</div>
+<span class="problem__tag">头衔、日期、术语</span>
+</li>
+<li class="problem reveal">
+<span class="problem__num">04</span>
+<div>
+<h3>第一轮，只有六秒。</h3>
+<p>招聘官只看前三分之一，以及最近一段经历的头几行。如果匹配点被埋在自我评价和技能墙下面，简历就到不了那个能说“是”的人手里。</p>
+</div>
+<span class="problem__tag">首屏与关键词</span>
+</li>
+</ol>
+<div class="pull reveal">
+<p>要修的不是模板，而是同一批事实在美国招聘里的读法。</p>
+<p class="pull__aside">NoteToOffer 不改事实，只改变事实被挑选、排序和表述的方式。</p>
+</div>
+</div>
+</section>
+<!-- 02 Five-seat review -->
+<section aria-labelledby="review-title" class="section section--line section--table" id="review">
+<div class="wrap">
+<header class="section-head reveal">
+<p class="kicker"><span class="kicker__num">02</span><span>五席评审</span></p>
+<h2 class="display h2" id="review-title">五个评审，<br class="br-mobile"/>五种拒绝你的理由。</h2>
+<p class="section-intro">一个模型只给一个意见。一张评审桌，会先把招聘官可能的反驳替你想一遍。</p>
+</header>
+<div class="table-layout">
+<div class="table-aside reveal">
+<figure aria-label="产品预览：五席评审详情，英文界面。" class="device table-aside__device">
+<div class="device__frame">
+<img alt="产品预览：五席评审详情，英文界面。" decoding="async" height="1232" loading="lazy" src="/assets/mock-seat.webp" width="568"/></div>
+<figcaption class="device__cap"><span>01</span><span>五席评审 · 产品预览</span></figcaption>
+</figure>
+<p class="aside-note">分数衡量的是材料与呈现，不代表能力，也不是 ATS 通过率、面试概率或 offer 概率。</p>
+</div>
+<div class="seat-list">
+<article class="seat reveal">
+<p class="seat__id">01 / RUTH</p>
+<div class="seat__body">
+<div class="seat__top">
+<h3 class="seat__name">Ruth</h3>
+<p class="seat__role">守门人 · HR 初筛</p>
+</div>
+<p class="seat__quote">“六秒。过，或者不过。”</p>
+<p class="seat__focus">全景匹配、排雷、硬性门槛。她按第一位真人筛选者的方式读这份简历。</p>
+</div>
+</article>
+<article class="seat reveal">
+<p class="seat__id">02 / VERA</p>
+<div class="seat__body">
+<div class="seat__top">
+<h3 class="seat__name">Vera</h3>
+<p class="seat__role">测谎仪 · 领域资深评审</p>
+</div>
+<p class="seat__quote">“有意思。证明给我看。”</p>
+<p class="seat__focus">指标矛盾、只有宣称没有实证的技能、对不上的时间线。每条质疑都引用简历里的两处原文。</p>
+</div>
+</article>
+<article class="seat reveal">
+<p class="seat__id">03 / DEAN</p>
+<div class="seat__body">
+<div class="seat__top">
+<h3 class="seat__name">Dean</h3>
+<p class="seat__role">Bar Raiser · 用人经理</p>
+</div>
+<p class="seat__quote">“这摊活，90 天后你接得住吗？”</p>
+<p class="seat__focus">把岗位核心能力逐条映射到你的证据，深挖承重墙经历，并直接告诉你哪些经历对这个方向是噪音。</p>
+</div>
+</article>
+<article class="seat reveal">
+<p class="seat__id">04 / STERLING</p>
+<div class="seat__body">
+<div class="seat__top">
+<h3 class="seat__name">Sterling</h3>
+<p class="seat__role">高管镜头 · 最后一关</p>
+</div>
+<p class="seat__quote">“最后一关。让我记住你。”</p>
+<p class="seat__focus">成长轨迹、天花板、战略成色。早期候选人只会得到一句旁观收尾和资历档说明，不会硬凑一段高管点评。</p>
+</div>
+</article>
+<article class="seat seat--synthesis reveal">
+<p class="seat__id">05 / 综合席</p>
+<div class="seat__body">
+<div class="seat__top">
+<h3 class="seat__name">综合席</h3>
+<p class="seat__role">AI 筛选官 · 综合席</p>
+</div>
+<p class="seat__quote">“先逐词对齐，再给出结论。”</p>
+<p class="seat__focus">对照目标岗位与方向画像逐词核查，再把五席的分歧收成一个明确建议——不是把意见平均掉。第五席不是一个人格，而是机器逐词对照加最终综合。</p>
+</div>
+</article>
+</div>
+</div>
+<p class="section-foot reveal">五席的领域视角会随主方向特化：数据候选人遇到的是数据方向的 Vera，后端候选人遇到的是工程方向的 Vera。</p>
+</div>
+</section>
+<!-- 03 Chinese to English -->
+<section aria-labelledby="rewrite-title" class="section section--line" id="rewrite">
+<div class="wrap">
+<header class="section-head section-head--split reveal">
+<div>
+<p class="kicker"><span class="kicker__num">03</span><span>多语言支持</span></p>
+<h2 class="display h2" id="rewrite-title">多语言支持。目标岗位可用输出。</h2>
+</div>
+<p class="section-intro">从你现有的简历开始——英文、中文或其他语言。评审团会按目标岗位生成简历；报告可以保持你选择的语言。</p>
+</header>
+<div class="compare reveal">
+<div class="compare__pane">
+<div class="compare__head">
+<span class="compare__label">原始 · 中文原文</span>
+<span class="compare__tag">未修改</span>
+</div>
+<div class="resume src" lang="zh-Hans">
+<p class="resume__name">陈宇</p>
+<p class="resume__role">Java 后端工程师</p>
+<p class="resume__meta">2023.09 — 至今</p>
+<ul>
+<li>参与库存同步系统开发，日均处理库存变更消息约 <mark>5 万</mark>条。</li>
+<li>优化库存查询接口，P95 响应时间由约 <mark>800ms</mark> 降至 <mark>300ms</mark> 左右。</li>
+</ul>
+</div>
+<ul class="annot">
+<li>中文日期、中文头衔、中文句式</li>
+<li>数字是原始事实，必须保留</li>
+</ul>
+</div>
+<div aria-hidden="true" class="compare__arrow">→</div>
+<div class="compare__pane compare__pane--out">
+<div class="compare__head">
+<span class="compare__label">结果 · 英文简历</span>
+<span class="compare__tag compare__tag--copper">仅英文</span>
+</div>
+<div class="resume out" lang="en">
+<p class="resume__name">Yu Chen</p>
+<p class="resume__role">Java Backend Engineer</p>
+<p class="resume__meta">Sep 2023 — Present</p>
+<ul>
+<li>Contributed to an inventory sync system processing <mark>~50,000</mark> inventory-change events per day.</li>
+<li>Optimized the inventory query interface; P95 latency dropped from <mark>~800 ms</mark> to <mark>~300 ms</mark>.</li>
+</ul>
+</div>
+<ul class="annot">
+<li>日期改成目标市场的写法，职责不夸大</li>
+<li>不新增数字、公司、学校或技能</li>
+</ul>
+</div>
+</div>
+<div class="rules">
+<article class="rule reveal">
+<span class="rule__num">01</span>
+<h3>不编数字</h3>
+<p>原文和你的回答里没有的数字，不会出现。缺证据时，系统提问，不替你猜。</p>
+</article>
+<article class="rule reveal">
+<span class="rule__num">02</span>
+<h3>不编学校，不编公司</h3>
+<p>匿名学校就保持泛化：“杭州的一所大学”，绝不会补一个你没给过的校名。</p>
+</article>
+<article class="rule reveal">
+<span class="rule__num">03</span>
+<h3>简历英文，报告可以保持中文。</h3>
+<p>报告、问题、面试准备可以保持你选择的语言；离开 App 的简历只有英文。</p>
+</article>
+</div>
+<div class="proof-row proof-row--pair">
+<figure aria-label="App 真实截图：简历评审设置页，英文界面。示例数据。" class="device proof-row__device reveal">
+<div class="device__frame">
+<img alt="App 真实截图：简历评审设置页，英文界面。示例数据。" decoding="async" height="1818" loading="lazy" src="/assets/app-review-light.webp" width="840"/></div>
+<figcaption class="device__cap"><span>01</span><span>评审设置 · App 真实截图 · 英文</span></figcaption>
+</figure>
+<figure aria-label="App 真实截图：语言设置页，英文界面。示例数据。" class="device proof-row__device reveal"><div class="device__frame"><img alt="App 真实截图：语言设置页，英文界面。示例数据。" decoding="async" height="1818" loading="lazy" src="/assets/app-language-light.webp" width="840"/></div><figcaption class="device__cap"><span>02</span><span>语言 · App 真实截图 · 英文</span></figcaption></figure><figure aria-label="App 真实截图：外观设置页，英文界面。示例数据。" class="device proof-row__device"><div class="device__frame"><img alt="App 真实截图：外观设置页，英文界面。示例数据。" decoding="async" height="1818" loading="lazy" src="/assets/app-appearance-light.webp" width="840"/></div><figcaption class="device__cap"><span>03</span><span>外观 · App 真实截图 · 英文</span></figcaption></figure>
+</div>
+</div>
+</section>
+<!-- 04 Jobs + H-1B -->
+<section aria-labelledby="jobs-title" class="section section--line" id="jobs">
+<div class="wrap split">
+<div class="split__copy">
+<p class="kicker reveal"><span class="kicker__num">04</span><span>岗位</span></p>
+<h2 class="display h2 reveal" id="jobs-title">真实岗位，真实 ATS，<br class="br-mobile"/>去公司官网投递。</h2>
+<p class="section-intro reveal">岗位来自公司自己的 ATS 招聘页，不是二次转载的信息流。如果公司在 USCIS 公开数据里有 H-1B 历史，你在花一小时改简历之前就能看到。</p>
+<div class="features">
+<article class="feature reveal">
+<span aria-hidden="true" class="feature__mark">↗</span>
+<div>
+<h3>ATS 原生岗位</h3>
+<p>来自 Greenhouse 与 Lever 的原始岗位和 JD，投递链接回到公司官网。</p>
+</div>
+</article>
+<article class="feature reveal">
+<span aria-hidden="true" class="feature__mark">◎</span>
+<div>
+<h3>匹配理由可以检查</h3>
+<p>看得到哪些技能匹配、为什么匹配。匹配基于关键词，不是录用概率。</p>
+</div>
+</article>
+<article class="feature reveal">
+<span aria-hidden="true" class="feature__mark">◔</span>
+<div>
+<h3>H-1B 历史，明确标注</h3>
+<p>USCIS FY2023 公开数据里的公司层面获批记录。是信号，不是赞助承诺。</p>
+</div>
+</article>
+</div>
+<div class="callout reveal">
+<p class="callout__label">H-1B 标记是什么，不是什么</p>
+<p>USCIS 会按雇主公布历史 H-1B 获批数量。NoteToOffer 把公司层面的历史标在岗位上。它不代表这个岗位、这个团队、这一年一定会提供 H-1B 赞助；不构成法律建议；没有标记也不等于公司不会提供赞助。</p>
+<p class="callout__foot">投递在公司 ATS 完成。NoteToOffer 不代投，也不抓取 LinkedIn / Indeed。</p>
+</div>
+</div>
+<div class="duo jobs__duo"><figure aria-label="App 真实截图：职位发现页，英文界面。示例数据。" class="device duo__device"><div class="device__frame"><img alt="App 真实截图：职位发现页，英文界面。示例数据。" decoding="async" height="1818" loading="lazy" src="/assets/app-jobs-light.webp" width="840"/></div><figcaption class="device__cap"><span>01</span><span>职位发现 · App 真实截图 · 英文</span></figcaption></figure><figure aria-label="App 真实截图：职位详情页，英文界面。示例数据。" class="device duo__device"><div class="device__frame"><img alt="App 真实截图：职位详情页，英文界面。示例数据。" decoding="async" height="1818" loading="lazy" src="/assets/app-job-detail-light.webp" width="840"/></div><figcaption class="device__cap"><span>02</span><span>职位详情 · App 真实截图 · 英文</span></figcaption></figure></div>
+</div>
+</section>
+<!-- 05 Interview -->
+<section aria-labelledby="interview-title" class="section section--line section--studio" id="interview">
+<div class="wrap">
+<header class="section-head reveal">
+<p class="kicker"><span class="kicker__num">05</span><span>面试</span></p>
+<h2 class="display h2" id="interview-title">和真正跑完整面试流程的 AI 面试官练。</h2>
+<p class="section-intro">每场只选一位 AI 主面试官。AI 会保持人设、追问，并写这场报告——不是四轮表演，也不是轮流上场的评审团。</p>
+</header>
+<div class="studio">
+<div class="studio__copy">
+<div aria-label="面试席位" class="seat-chips">
+<span class="chip"><b>Ruth</b> <span>初筛与排雷</span></span>
+<span class="chip"><b>Vera</b> <span>技术真实性</span></span>
+<span class="chip"><b>Dean</b> <span>90 天落地</span></span>
+<span class="chip"><b>Sterling</b> <span>资历与气场</span></span>
+</div>
+<ul class="studio__list">
+<li class="reveal">
+<h3>一位 AI 主面试官，一条主线</h3>
+<p>整场由你选的主面试官主导，追问能真正接上，不会每几题就换一个人格。</p>
+</li>
+<li class="reveal">
+<h3>不能语音时，用文字答完</h3>
+<p>麦克风或语音识别不可用时，切到文字模式也能答完整场；跳过和提前结束仍然可用。</p>
+</li>
+<li class="reveal">
+<h3>一份能拿去练的报告</h3>
+<p>维度档位、最强与最弱信号、下一场练什么——不是给你一个人格判词。</p>
+</li>
+</ul>
+<p class="studio__note">练习不是预测。面试分数不是录用概率。</p>
+</div>
+<div class="studio__visual">
+<div class="duo">
+<figure aria-label="App 真实截图：面试阵容页，英文界面。示例数据。" class="device duo__device reveal">
+<div class="device__frame">
+<img alt="App 真实截图：面试阵容页，英文界面。示例数据。" decoding="async" height="1818" loading="lazy" src="/assets/app-interview-light.webp" width="840"/></div>
+<figcaption class="device__cap"><span>01</span><span>面试阵容 · App 真实截图 · 英文</span></figcaption>
+</figure>
+<figure aria-label="产品预览：面试报告，英文界面。" class="device duo__device reveal">
+<div class="device__frame">
+<img alt="产品预览：面试报告，英文界面。" decoding="async" height="1038" loading="lazy" src="/assets/mock-report.webp" width="480"/></div>
+<figcaption class="device__cap"><span>02</span><span>本场报告 · 产品预览</span></figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 06 Brag / evidence -->
+<section aria-labelledby="evidence-title" class="section section--line" id="evidence">
+<div class="wrap">
+<header class="section-head section-head--split reveal">
+<div>
+<p class="kicker"><span class="kicker__num">06</span><span>职业记录</span></p>
+<h2 class="display h2" id="evidence-title">你最好的证据，<br class="br-mobile"/>其实就在这一周里。</h2>
+</div>
+<p class="section-intro">你的职业生涯，不止上一版简历里写的那几行。趁事情还具体的时候记下来，再变成简历能用的素材。</p>
+</header>
+<div class="steps">
+<article class="step reveal">
+<span class="step__num">01</span>
+<h3>记录</h3>
+<p>先记下粗糙的版本。随手记、一段话、当下的一行字，不用简历腔。</p>
+</article>
+<article class="step reveal">
+<span class="step__num">02</span>
+<h3>整理</h3>
+<p>NoteToOffer 把记录对到方向上：建议段落、英文简历要点、为什么匹配，以及还缺哪些事实。</p>
+</article>
+<article class="step reveal">
+<span class="step__num">03</span>
+<h3>证据卡</h3>
+<p>每张证据卡都带来源和缺口。由你决定合并哪些。缺的数字会被标出来，不会被填进去。</p>
+</article>
+</div>
+<div class="proof-row proof-row--offset">
+<figure aria-label="App 真实截图：成长记录页，英文界面。示例数据。" class="device proof-row__device reveal">
+<div class="device__frame">
+<img alt="App 真实截图：成长记录页，英文界面。示例数据。" decoding="async" height="1818" loading="lazy" src="/assets/app-brag-light.webp" width="840"/></div>
+<figcaption class="device__cap"><span>01</span><span>成长记录 · App 真实截图 · 英文</span></figcaption>
+</figure>
+</div>
+<p class="section-foot reveal">只显示你自己的记录。不借用别人的战绩，也不把团队成果写成个人战绩。</p>
+</div>
+</section>
+<!-- 07 Privacy / trust -->
+<section aria-labelledby="trust-title" class="section section--line section--trust" id="trust">
+<div class="wrap">
+<header class="section-head reveal">
+<p class="kicker"><span class="kicker__num">07</span><span>信任</span></p>
+<h2 class="display h2" id="trust-title">默认私密，刻意不花哨。</h2>
+<p class="section-intro">简历是一份关于你生活的文件。我们对它做的最无聊的事，才是对的事。</p>
+</header>
+<div class="trust-grid">
+<article class="trust-item reveal">
+<svg aria-hidden="true" class="trust-item__icon" fill="none" viewbox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 9 4.5 9 7 0 .9-.4 2-1.2 3.1M6.2 6.3C3.9 7.9 3 10 3 12c0 2.5 4 7 9 7 1.3 0 2.5-.3 3.6-.8" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path></svg>
+<p class="trust-item__tag">不公开</p>
+<h3>你的简历不公开</h3>
+<p>没有公开主页、分享链接或招聘方市场。你的文件只用于为你运行产品。</p>
+</article>
+<article class="trust-item reveal">
+<svg aria-hidden="true" class="trust-item__icon" fill="none" viewbox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3" stroke="currentColor" stroke-width="1.5"></ellipse><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3 1.2 0 2.4-.1 3.4-.4" stroke="currentColor" stroke-width="1.5"></path><path d="M16 19l5-5m0 0v3.5M21 14h-3.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+<p class="trust-item__tag">不出售</p>
+<h3>我们不卖你的数据</h3>
+<p>不卖给数据中间商。本站没有广告追踪器。银行卡信息由应用商店或支付服务商处理。</p>
+</article>
+<article class="trust-item reveal">
+<svg aria-hidden="true" class="trust-item__icon" fill="none" viewbox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"></path><path d="M14 3v4h4" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"></path><path d="m9.5 12.5 5 5m0-5-5 5" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path></svg>
+<p class="trust-item__tag">不代投</p>
+<h3>我们不替你投递</h3>
+<p>你在公司 ATS 上投递。NoteToOffer 准备材料，绝不替你提交申请。</p>
+</article>
+<article class="trust-item reveal">
+<svg aria-hidden="true" class="trust-item__icon" fill="none" viewbox="0 0 24 24"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+<p class="trust-item__tag">可带走</p>
+<h3>可以导出，也可以删除</h3>
+<p>在 App 的“数据与隐私”里导出简历原文和随手记，或删除账号及其数据。卡住了就发邮件给我们。</p>
+</article>
+</div>
+<div class="trust-links reveal">
+<a class="link-arrow" href="/zh/privacy.html"><span>阅读隐私政策</span><span aria-hidden="true">→</span></a>
+<a class="link-arrow" href="/zh/terms.html"><span>阅读服务条款</span><span aria-hidden="true">→</span></a>
+</div>
+</div>
+</section>
+<!-- 08 FAQ -->
+<section aria-labelledby="faq-title" class="section section--line" id="faq">
+<div class="wrap">
+<header class="section-head reveal">
+<p class="kicker"><span class="kicker__num">08</span><span>常见问题</span></p>
+<h2 class="display h2" id="faq-title">常见问题，<br class="br-mobile"/>不用销售腔回答。</h2>
+</header>
+<div class="faq">
+<details class="reveal" open=""><summary><h3 class="faq__q">NoteToOffer 适合谁？</h3></summary><p>面向全球求职者、早期职业候选人与转行者。可用来投美国岗位；产品默认英文界面，同时提供可选中文语言包。</p></details><details class="reveal">
+<summary><h3 class="faq__q">怎么加入内测？</h3></summary>
+<p>内测是邀请制，规模很小。发邮件到 <a href="mailto:support@notetooffer.com">support@notetooffer.com</a>，写上目标岗位和时间线。有名额时，我们会分批加入求职者、早期职业候选人与转行者。</p>
+</details>
+<details class="reveal">
+<summary><h3 class="faq__q">支持什么格式？</h3></summary>
+<p>可以粘贴英文、中文或其他语言，也可以上传 PDF、DOCX 或 TXT（PDF 在设备上解析）。简历至少 50 字。报告可以保持你选择的语言；最终简历为英文。</p>
+</details>
+<details class="reveal">
+<summary><h3 class="faq__q">保证面试或 offer 吗？</h3></summary>
+<p>不保证。NoteToOffer 改善材料和练习，但控制不了招聘决定、ATS 结果或签证赞助。任何承诺 offer 的说法都值得警惕。</p>
+</details>
+<details class="reveal">
+<summary><h3 class="faq__q">简历会被公开或出售吗？</h3></summary>
+<p>不会。不公开、不出售、不展示给招聘方。服务商如何处理数据，见<a href="/zh/privacy.html">隐私政策</a>。</p>
+</details>
+<details class="reveal">
+<summary><h3 class="faq__q">H-1B 数据是法律建议吗？</h3></summary>
+<p>不是。那是 USCIS FY2023 公开数据里的公司层面历史，只作为信号展示，不能预测某个岗位是否提供 H-1B 赞助。</p>
+</details>
+<details class="reveal">
+<summary><h3 class="faq__q">我的数据安全吗？</h3></summary>
+<p>我们使用 HTTPS 传输加密、访问控制和生产环境的最小权限原则。没有系统是绝对安全的；如果发现异常，请发邮件到 <a href="mailto:support@notetooffer.com">support@notetooffer.com</a>。详见<a href="/zh/privacy.html">隐私政策</a>。</p>
+</details><details class="reveal">
+<summary><h3 class="faq__q">怎么联系你们？</h3></summary>
+<p>发邮件到 <a href="mailto:support@notetooffer.com">support@notetooffer.com</a>。隐私或删号问题也用这个地址。</p>
+</details>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section aria-labelledby="final-title" class="final">
+<div class="wrap final__inner">
+<div>
+<p class="kicker"><span class="kicker__num">09</span><span>加入</span></p>
+<h2 class="display final__title" id="final-title">内测规模小，<br class="br-mobile"/>是故意的。</h2>
+<p class="final__copy">我们分批加入求职者、早期职业候选人与转行者，保证评审质量和支持力度。告诉我们你瞄准的岗位和投递时间。</p>
+</div>
+<div class="final__actions">
+<a class="btn btn--primary btn--large" href="mailto:support@notetooffer.com?subject=NoteToOffer%20beta%20invite%20request&amp;body=Hi%20NoteToOffer%20team%2C%0A%0AI%27d%20like%20to%20join%20the%20invite-only%20beta.%0A%0ATarget%20role%3A%20%0ATimeline%3A%20%0AWhat%20I%27m%20working%20with%3A%20%0A%0AThanks">
+<span>加入邀请制内测</span>
+<span aria-hidden="true" class="btn__arrow">→</span>
+</a>
+<p class="final__alt">没有应用商店下载，没有排队表单，只有邮件。</p>
+<a class="final__mail" href="mailto:support@notetooffer.com">support@notetooffer.com</a>
+</div>
+</div>
+<div class="wrap final__proof"><div class="duo final__duo"><figure aria-label="App 真实截图：邀请制内测页，英文界面。示例数据。" class="device duo__device"><div class="device__frame"><img alt="App 真实截图：邀请制内测页，英文界面。示例数据。" decoding="async" height="1818" loading="lazy" src="/assets/app-invite-light.webp" width="840"/></div><figcaption class="device__cap"><span>01</span><span>邀请制内测 · App 真实截图 · 英文</span></figcaption></figure><figure aria-label="App 真实截图：会员页，英文界面。示例数据。" class="device duo__device"><div class="device__frame"><img alt="App 真实截图：会员页，英文界面。示例数据。" decoding="async" height="1818" loading="lazy" src="/assets/app-paywall-light.webp" width="840"/></div><figcaption class="device__cap"><span>02</span><span>会员 · App 真实截图 · 英文</span></figcaption></figure></div></div></section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer__grid">
+<div class="footer__brand">
+<a aria-label="NoteToOffer 首页" class="brand" href="/zh/">
+<svg aria-hidden="true" class="brand__mark" fill="none" focusable="false" viewbox="0 0 32 32">
+<path d="M5.5 26.5 14 18V5.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M14 18 26.5 5.5" opacity=".38" stroke="currentColor" stroke-linecap="round" stroke-width="1.4"></path>
+<circle cx="14" cy="18" fill="#f4efe6" r="2.3"></circle>
+</svg>
+<span class="brand__word">NoteToOffer</span>
+</a>
+<p class="footer__tag">职业生涯，随时记录。最强简历，随需而生。事实始终是你的。</p>
+<a class="footer__mail" href="mailto:support@notetooffer.com">support@notetooffer.com</a>
+</div>
+<nav aria-label="产品" class="footer__col">
+<p class="footer__head">产品</p>
+<a href="/zh/#review"><span>五席评审</span></a>
+<a href="/zh/#rewrite"><span>多语言支持</span></a>
+<a href="/zh/#jobs"><span>岗位与 H-1B</span></a>
+<a href="/zh/#interview"><span>面试练习</span></a>
+<a href="/zh/#evidence"><span>职业记录</span></a>
+</nav>
+<nav aria-label="公司与法律" class="footer__col">
+<p class="footer__head">关于</p>
+<a href="/zh/#trust"><span>隐私与信任</span></a>
+<a href="/zh/privacy.html"><span>隐私政策</span></a>
+<a href="/zh/terms.html"><span>服务条款</span></a>
+<a href="mailto:support@notetooffer.com"><span>联系我们</span></a>
+</nav>
+</div>
+<div class="footer__bottom">
+<p>© 2026 <span class="brand-case">NoteToOffer</span>. <span>保留所有权利。</span></p>
+<p class="footer__note">截图与产品预览使用示例数据。H-1B 数据来自 USCIS 公开记录，不构成法律建议。</p>
+</div>
+</div>
+</footer>
+</body>
+</html>
+

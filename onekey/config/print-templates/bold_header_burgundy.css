@@ -1,0 +1,358 @@
+/* ============================================================================
+   bold_header_burgundy.css — "Board Brief" · executive family #3
+   ----------------------------------------------------------------------------
+   Contract: docs/design/00-PRINT-CONTRACT.md (appearance only).  Matrix row 3,
+   palette P2 Burgundy, type S1.  No rail at all: the page is a board memo.
+     · a full-width burgundy masthead band (name / title / two contact lines)
+       bleeding to the top, left and right paper edges;
+     · p1 body set in two equal columns with a 0.5 pt column rule — the brief
+       is read like a memo sheet, not like a resume with a sidebar;
+     · p2 returns to ONE column on the same left axis, under a burgundy
+       running-head rule that re-states the masthead;
+     · section heads are marked with a 3 mm burgundy square hung in the gutter.
+
+   SIGNATURE  the burgundy masthead band, re-stated on p2 as a 6 mm burgundy
+   bar at the head of the running-head rule: the brief is stamped twice.
+   ---------------------------------------------------------------------------- */
+
+/* ---- 0. tokens ----------------------------------------------------------- */
+.doc[data-tpl="bold_header_burgundy"] {
+  --band-h: 30mm;
+  --col-gap: 7mm;
+  --meta-fs: 8.6pt;
+  --link-fs: 8.4pt;
+  --gk: 1;
+  --rule: .5pt;
+  --mark: 3mm;
+  font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "kern" 1;
+}
+
+.doc[data-tpl="bold_header_burgundy"][data-pages="1"] {
+  --band-h: 32mm;
+  --col-gap: 8mm;
+  --meta-fs: 8.8pt;
+  --link-fs: 8.6pt;
+}
+
+/* ---- 1. masthead band ---------------------------------------------------- */
+.doc[data-tpl="bold_header_burgundy"] .hdr {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name title" "name contact" "name links";
+  align-content: space-between;
+  column-gap: 8mm;
+  min-height: var(--band-h);
+  margin: calc(-1 * var(--mt)) calc(-1 * var(--mr)) 0 calc(-1 * var(--ml));
+  padding: var(--mt) var(--mr) 0 var(--ml);
+  background: var(--accent);
+  color: #FFFFFF;
+}
+.doc[data-tpl="bold_header_burgundy"] .hdr-name {
+  grid-area: name;
+  align-self: start;
+  font-size: 2.62em;
+  line-height: .96;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: #FFFFFF;
+}
+.doc[data-tpl="bold_header_burgundy"] .hdr-title {
+  grid-area: title;
+  align-self: start;
+  max-width: 74mm;
+  font-size: .96em;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-align: right;
+  color: #E4CBD2;
+}
+.doc[data-tpl="bold_header_burgundy"] .hdr-contact {
+  grid-area: contact;
+  align-self: end;
+  margin: 0;
+  padding-top: 3mm;
+  font-size: 0;
+  line-height: 0;
+  text-align: right;
+}
+.doc[data-tpl="bold_header_burgundy"] .hdr-contact .c {
+  display: inline;
+  font-size: var(--meta-fs);
+  line-height: 1.55;
+  letter-spacing: .01em;
+  color: #E4CBD2;
+  white-space: nowrap;
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="bold_header_burgundy"] .hdr-contact .c + .c::before {
+  content: "  ·  ";
+  color: #A87A88;
+}
+.doc[data-tpl="bold_header_burgundy"] .hdr-links {
+  grid-area: links;
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0;
+  line-height: 0;
+  text-align: right;
+}
+.doc[data-tpl="bold_header_burgundy"] .hdr-links li {
+  display: inline;
+  font-size: var(--link-fs);
+  line-height: 1.6;
+  color: #E4CBD2;
+  white-space: nowrap;
+}
+.doc[data-tpl="bold_header_burgundy"] .hdr-links li + li::before {
+  content: "·";
+  margin: 0 1.6mm;
+  color: #A87A88;
+}
+/* the band's foot: one burgundy hairline across the full measure */
+.doc[data-tpl="bold_header_burgundy"] .pg1>.hdr::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--rule);
+  background: var(--accent);
+}
+
+/* ---- 2. two-column brief body (p1) --------------------------------------- */
+.doc[data-tpl="bold_header_burgundy"] .pg1>.main {
+  position: relative;
+  margin-top: 7mm;
+}
+/* COLUMN-LEVEL, not a flow: each sheet-1 column must be readable on its own.
+   Left  = Summary / Selected Results / Education (the brief)
+   Right = Experience, whole, its head at the top of the column
+   A one-sheet memo stays at full measure (short bodies still reach the foot). */
+.doc[data-tpl="bold_header_burgundy"][data-pages="2"] .pg1>.main {
+  columns: 2;
+  column-gap: var(--col-gap);
+  column-rule: var(--rule) solid var(--line);
+  column-fill: auto;
+}
+/* COLUMN-LEVEL READING: the experience always opens column two with its own
+   head; the brief (summary + results) owns column one from top to bottom. */
+.doc[data-tpl="bold_header_burgundy"][data-pages="2"] .pg1 .sec[data-type="experience"],
+.doc[data-tpl="bold_header_burgundy"][data-pages="2"] .pg1 .sec[data-type="projects"],
+.doc[data-tpl="bold_header_burgundy"][data-pages="2"] .pg1 .sec[data-type="leadership"] {
+  break-before: column;
+}
+/* the brief column is set looser than the record column — a standfirst, not a body */
+.doc[data-tpl="bold_header_burgundy"][data-pages="2"] .pg1 .sec[data-type="summary"] .sec-p,
+.doc[data-tpl="bold_header_burgundy"][data-pages="2"] .pg1 .sec[data-type="highlights"] .bul li,
+.doc[data-tpl="bold_header_burgundy"][data-pages="2"] .pg1 .sec[data-type="summary"] .bul li {
+  line-height: 2.02;
+  margin-bottom: 3.4mm;
+}
+.doc[data-tpl="bold_header_burgundy"][data-pages="2"] .pg1 .sec[data-type="highlights"] .bul li::before {
+  top: 1.02em;
+}
+/* COLUMN-LEVEL READING: a section never straddles the column rule — the brief
+   (summary + results) fills column one, the whole experience section starts at
+   the top of column two with its own head. Each column reads alone. */
+.doc[data-tpl="bold_header_burgundy"][data-pages="2"] .pg1 .sec,
+.doc[data-tpl="bold_header_burgundy"][data-pages="2"] .pg1 .entry,
+.doc[data-tpl="bold_header_burgundy"][data-pages="2"] .pg1 .bul li {
+  break-inside: avoid;
+}
+/* p2: one column, on the same left axis */
+.doc[data-tpl="bold_header_burgundy"] .pg2>.main {
+  margin-top: 2mm;
+}
+
+
+/* ---- 3. section heads: burgundy square in the gutter + rule --------------- */
+.doc[data-tpl="bold_header_burgundy"] .sec {
+  margin: 0 0 max(0mm, calc(var(--sec-gap) * var(--fill, 1) * var(--gk)));
+  break-inside: auto;
+}
+.doc[data-tpl="bold_header_burgundy"] .sec-t {
+  display: flex;
+  align-items: baseline;
+  gap: 2.6mm;
+  margin: 0 0 var(--sec-head-gap);
+  padding-bottom: 1.2mm;
+  border-bottom: var(--rule) solid var(--line);
+  font-size: .92em;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  color: var(--ink);
+  break-after: avoid;
+}
+.doc[data-tpl="bold_header_burgundy"] .sec-t::before {
+  content: "";
+  align-self: center;
+  flex: 0 0 auto;
+  width: var(--mark);
+  height: var(--mark);
+  margin-right: .6mm;
+  background: var(--accent);
+}
+.doc[data-tpl="bold_header_burgundy"] .sec-n {
+  order: 3;
+  margin-left: auto;
+  display: block;
+  font-size: .78em;
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.doc[data-tpl="bold_header_burgundy"] .sec-p {
+  margin: 0 0 1.4mm;
+  line-height: var(--lead);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="bold_header_burgundy"] .sec-p:last-child { margin-bottom: 0; }
+/* skills live in the main column on this template: label + value, colon-set */
+.doc[data-tpl="bold_header_burgundy"] .sk-l {
+  font-weight: 700;
+  color: var(--accent);
+}
+.doc[data-tpl="bold_header_burgundy"] .sk-l::after { content: ":"; }
+.doc[data-tpl="bold_header_burgundy"] .sk-v { color: var(--ink); }
+
+/* ---- 4. entries: org + role in one flow, date on the column's right edge -- */
+.doc[data-tpl="bold_header_burgundy"] .entry {
+  margin: 0 0 max(0mm, calc(var(--entry-gap) * var(--fill, 1) * var(--gk)));
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.doc[data-tpl="bold_header_burgundy"] .entry:last-child { margin-bottom: 0; }
+.doc[data-tpl="bold_header_burgundy"] .e-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 2.4mm;
+  margin: 0 0 1.3mm;
+}
+.doc[data-tpl="bold_header_burgundy"] .e-org {
+  order: 1;
+  font-size: 1.04em;
+  line-height: 1.26;
+  font-weight: 700;
+  letter-spacing: -.004em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="bold_header_burgundy"] .e-role {
+  order: 2;
+  flex: 0 1 auto;
+  font-size: max(9.5pt, .96em);
+  line-height: 1.28;
+  font-weight: 500;
+  letter-spacing: .004em;
+  color: var(--accent);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="bold_header_burgundy"] .e-meta {
+  order: 3;
+  margin-left: auto;
+  font-size: var(--meta-fs);
+  line-height: 1.3;
+  letter-spacing: .015em;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.doc[data-tpl="bold_header_burgundy"] .e-p {
+  margin: 0 0 1.2mm;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/* ---- 5. bullets ---------------------------------------------------------- */
+.doc[data-tpl="bold_header_burgundy"] .bul {
+  margin: 1.3mm 0 0;
+  padding: 0;
+  list-style: none;
+}
+.doc[data-tpl="bold_header_burgundy"] .bul li {
+  position: relative;
+  margin: 0 0 max(0mm, calc(var(--li-gap) * var(--fill, 1) * var(--gk)));
+  padding-left: 3.3mm;
+  font-size: max(9.5pt, .96em);
+  line-height: 1.32;
+  color: var(--ink);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+.doc[data-tpl="bold_header_burgundy"] .bul li:last-child { margin-bottom: 0; }
+.doc[data-tpl="bold_header_burgundy"] .bul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .72em;
+  width: 2mm;
+  height: var(--rule);
+  background: var(--accent);
+}
+
+/* ---- 6. page 2: the stamp, the running head, the folio ------------------- */
+.doc[data-tpl="bold_header_burgundy"] .rh {
+  padding: 3mm 0 2mm 8mm;
+  border-top: 2.6mm solid var(--accent);
+  border-bottom: var(--rule) solid var(--line);
+  font-size: 8.4pt;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: .07em;
+  color: #8C8C8F;
+}
+.doc[data-tpl="bold_header_burgundy"] .rh::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6mm;
+  height: 2.6mm;
+  background: var(--accent);
+}
+.doc[data-tpl="bold_header_burgundy"] .pf {
+  padding-top: 1.4mm;
+  border-top: var(--rule) solid var(--line);
+  font-size: 7.6pt;
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: .08em;
+  color: #8C8C8F;
+  text-align: right;
+}
+
+/* ---- 7. state guards ---------------------------------------------------- */
+.doc[data-tpl="bold_header_burgundy"][data-pages="1"] .pf,
+.doc[data-tpl="bold_header_burgundy"][data-pages="1"] .rh { display: none; }
+
+/* gap keys: one number for every same-level gap */
+.doc[data-tpl="bold_header_burgundy"][data-pages="2"] .pg1 .main { --gk: .6; }
+.doc[data-tpl="bold_header_burgundy"][data-pages="2"] .pg2 .main { --gk: .38; }
+.doc[data-tpl="bold_header_burgundy"][data-pages="1"] .pg1 .main:not(:has(> .sec:nth-of-type(4))) { --gk: 2.55; }
+.doc[data-tpl="bold_header_burgundy"][data-pages="1"] .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1.38; }
+.doc[data-tpl="bold_header_burgundy"][data-pages="1"].dense .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: .8; }
+.doc[data-tpl="bold_header_burgundy"][data-pages="1"].denser .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: .55; }
+/* the fullest one-sheet (education with three detail lines) keeps the tight key */
+.doc[data-tpl="bold_header_burgundy"][data-pages="1"].denser .pg1 .main:has(> .sec:nth-of-type(4)):has(.sec[data-type="education"] .e-p:nth-of-type(3)) { --gk: .18; }
+
+/* the emergency one-pager packs the columns a notch tighter */
+.doc[data-tpl="bold_header_burgundy"][data-pages="1"].denser .bul li { line-height: 1.22; }
+.doc[data-tpl="bold_header_burgundy"][data-pages="1"].denser .pg1 .main:has(.sec[data-type="education"] .e-p:nth-of-type(3)) .bul li { line-height: 1.16; }
+.doc[data-tpl="bold_header_burgundy"][data-pages="1"].denser .sec-t { font-size: .84em; padding-bottom: .5mm; }
+.doc[data-tpl="bold_header_burgundy"][data-pages="1"].denser .e-p { line-height: 1.16; margin-bottom: .7mm; }
+.doc[data-tpl="bold_header_burgundy"][data-pages="1"].denser .hdr-name { font-size: 2.1em; }
+.doc[data-tpl="bold_header_burgundy"][data-pages="1"].denser .hdr { --band-h: 22mm; }

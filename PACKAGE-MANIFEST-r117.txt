@@ -1,0 +1,43 @@
+PivotPath v7.1 · r117 包说明（2026-11-26 18:45）
+================================================
+
+基线 : work/PivotPath-v7.1-r98（git tag v7.1-r116 → 本版 v7.1-r117）
+包内顶层目录：PivotPath-v7.1-r117
+DB   : schema 不变；包内不含 onekey/data。
+
+────────────────────────────────────────
+本版：思源黑体（Noto Sans SC）子集嵌入
+────────────────────────────────────────
+· 字体：onekey/config/fonts/NotoSansSC.ttf（OFL，17MB，可变字重，默认 Regular 实例）
+· 启动时加载（`-config` 目录下的 fonts/，缺失回退 onekey/config/fonts，再缺失退回 STSong）
+· 自研 TrueType 子集化（pdfdoc/ttf.go）：
+    - 只保留 head/hhea/maxp/hmtx/loca/glyf 六张表；
+    - 复合字形递归带上依赖并重映射 GID；
+    - 每份 PDF 只嵌入实际用到的字形（约 200–400 个），PDF 体积 40–120KB。
+· PDF 字体对象：
+    - Type0 + Identity-H，CID = 原 GID；
+    - CIDFontType2 + CIDToGIDMap（oldGID→子集 newGID）；
+    - /W 宽度数组来自 hmtx（真实字宽）；
+    - ToUnicode：GID→Unicode，严格 ATS 也能正确回读中文。
+· 中文不再用 STSong + 描边假粗：
+    - 现在是真·黑体（与 App UI 一致的观感）；
+    - 假粗（2 Tr）保留用于标题层级，描边颜色与填充同色（修掉标题发灰）。
+· 修掉的两个坑：
+    - cmap format 4/12 偏移错误 → 部分汉字缺字（"何杰"只剩"杰"）；
+    - loca 记录在 4 字节对齐之前 → 字形数据错位（整段中文空白）。
+
+────────────────────────────────────────
+验证
+────────────────────────────────────────
+· go test ./...：36 包全绿
+· 真实简历 rw_33dfdd…：t01/t07 均 2 页
+· PDFKit 解析正常；文本提取完整（何杰/产品总监/职业概览/工作经历…）
+· 截图 qa-evidence-r117/ats-page1-noto.png（黑体、章节标题加粗、层级清晰）
+· PDF 体积：121KB（嵌入子集后；未嵌入时 39KB）
+
+────────────────────────────────────────
+说明
+────────────────────────────────────────
+· 打印版仍走 HTML 设计模板（r116），本版只影响服务端 ATS PDF 的字体。
+· 中文字体来自 Noto Sans SC（OFL 许可，可随包分发）。
+· 若删除 onekey/config/fonts/NotoSansSC.ttf，服务会自动退回 STSong-Light（不崩溃）。

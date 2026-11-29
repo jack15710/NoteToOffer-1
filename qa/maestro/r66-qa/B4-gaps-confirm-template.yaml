@@ -1,0 +1,32 @@
+appId: com.notetooffer.app
+---
+- scrollUntilVisible:
+    element:
+      text: "Continue to confirm edits"
+    direction: DOWN
+    timeout: 90000
+    visibilityPercentage: 90
+- swipe:
+    start: "50%,75%"
+    end: "50%,50%"
+- takeScreenshot: B08-gaps-bottom
+- tapOn: "Continue to confirm edits"
+- extendedWaitUntil:
+    visible: "Confirm edits"
+    timeout: 30000
+- takeScreenshot: B09-confirm-top
+- scrollUntilVisible:
+    element:
+      text: "Confirm modifications and select template"
+    direction: DOWN
+    timeout: 90000
+    visibilityPercentage: 90
+- swipe:
+    start: "50%,75%"
+    end: "50%,50%"
+- takeScreenshot: B10-confirm-bottom
+- tapOn: "Confirm modifications and select template"
+- extendedWaitUntil:
+    visible: "Choose a template"
+    timeout: 45000
+- takeScreenshot: B11-template

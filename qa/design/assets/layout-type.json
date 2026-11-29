@@ -1,0 +1,227 @@
+{
+  "name": "NoteToOffer / PivotPath r66 home radius, spacing and type scale (v3 / final8)",
+  "source": "HomeHeader.swift (HomeType), HomeView.swift, HomeTodayCard.swift, HomeIndustry.swift, Theme.swift",
+  "units": "pt at 390x844pt (iPhone 17e)",
+  "radius": {
+    "mainCard": 18,
+    "halfCard": 18,
+    "todayCard": 18,
+    "jobCard": 18,
+    "industryTicker": 12,
+    "iconTile": 12,
+    "primaryButton": 15,
+    "tabIsland": 29,
+    "pill": 999
+  },
+  "spacing": {
+    "pageHorizontal": 16,
+    "pageTop": 0,
+    "pageBottom": 90,
+    "sectionGap": 8,
+    "headerMark": 36,
+    "headerInnerGap": 4,
+    "headerContentHeight": 36,
+    "industryTickerHeight": 84,
+    "industryTickerPaddingH": 10,
+    "mainCardPadding": 10,
+    "mainCardInnerSpacing": 5,
+    "mainCardHeight": 225,
+    "mainTitleReservedHeight": 68,
+    "halfCardGap": 12,
+    "halfCardPadding": 6,
+    "halfCardMinHeight": 96,
+    "halfCardIconTile": 24,
+    "todayCardHeight": 107,
+    "todayHeaderTop": 6,
+    "todayHeaderBottom": 2,
+    "todayRowHeight": 26,
+    "jobCardPadding": 12,
+    "jobCardHeaderGap": 0,
+    "jobRowSpacing": 8,
+    "jobRowHeight": 28,
+    "jobCardHeight": 380,
+    "tabBarContentInset": 68,
+    "jobCardHeightMin": 380,
+    "jobCardHeightMax": 420,
+    "jobCardSearchHeight": 34
+  },
+  "type": {
+    "greeting": {
+      "size": 12,
+      "weight": "regular",
+      "color": "textLow",
+      "lineLimit": 1
+    },
+    "brand": {
+      "size": 18,
+      "weight": "semibold",
+      "color": "textMid",
+      "lineLimit": 1
+    },
+    "slogan": {
+      "size": 11,
+      "weight": "regular",
+      "color": "textLow",
+      "lineLimit": 1
+    },
+    "industryTicker": {
+      "size": 13,
+      "weight": "regular / semibold for company",
+      "color": "textHi / textMid / textLow",
+      "lineLimit": 1
+    },
+    "mainKicker": {
+      "size": 13,
+      "weight": "bold",
+      "color": "textHi",
+      "lineLimit": 1
+    },
+    "mainTitle": {
+      "size": 28,
+      "weight": "bold",
+      "color": "textHi",
+      "lineLimit": 2,
+      "reservedHeight": 68,
+      "minimumScaleFactor": 0.9
+    },
+    "mainMeta": {
+      "size": 11,
+      "weight": "regular",
+      "color": "textMid",
+      "lineLimit": 1
+    },
+    "mainBadge": {
+      "size": 11,
+      "weight": "semibold",
+      "color": "green / yellow / accent",
+      "lineLimit": 1
+    },
+    "primaryButton": {
+      "size": 17,
+      "weight": "semibold",
+      "height": 52,
+      "radius": 15
+    },
+    "mainSecondary": {
+      "size": 13,
+      "weight": "semibold",
+      "color": "accentText"
+    },
+    "halfCardTitle": {
+      "size": 16,
+      "weight": "semibold",
+      "color": "textHi",
+      "lineLimit": 1,
+      "minimumScaleFactor": 0.8
+    },
+    "halfCardBody": {
+      "size": 11,
+      "weight": "regular",
+      "color": "textMid",
+      "lineLimit": 2
+    },
+    "todayTitle": {
+      "size": 15,
+      "weight": "medium",
+      "color": "textMid"
+    },
+    "todayCount": {
+      "size": 11,
+      "weight": "semibold",
+      "color": "textLow / green"
+    },
+    "todayRowTitle": {
+      "size": 13,
+      "weight": "regular",
+      "color": "textHi / textMid (done)",
+      "lineLimit": 1
+    },
+    "jobTitle": {
+      "size": 14,
+      "weight": "regular",
+      "color": "textHi",
+      "lineLimit": 1
+    },
+    "jobMeta": {
+      "size": 11,
+      "weight": "regular",
+      "color": "textMid",
+      "lineLimit": 1
+    },
+    "caption": {
+      "size": 11,
+      "weight": "regular",
+      "color": "textLow"
+    },
+    "jobSearch": {
+      "size": 13,
+      "weight": "regular",
+      "color": "textHi / textLow placeholder"
+    }
+  },
+  "tabBar": {
+    "islandHeight": 58,
+    "horizontalMargin": 16,
+    "bottomGap": 10,
+    "hitHeight": 46,
+    "iconSize": 20,
+    "labelSize": 10.5,
+    "contentInset": 68
+  },
+  "measured_y": {
+    "screen": "iPhone 17e, 390x844pt, 3x screenshot",
+    "header_height": 36.0,
+    "industry_ticker": {
+      "y": 93.0,
+      "height": 84.0
+    },
+    "main_card": {
+      "top": 185.0,
+      "height": 225.0
+    },
+    "half_row": {
+      "y": 418.0,
+      "height": 96.0
+    },
+    "today_card": {
+      "y": 522.0,
+      "height": 107.0
+    },
+    "job_card": {
+      "top": 637.0,
+      "height": 380.0,
+      "bottom": 1017.0
+    },
+    "job_rows": [
+      {
+        "row": 1,
+        "y": 689.0,
+        "height": 28
+      },
+      {
+        "row": 2,
+        "y": 725.0,
+        "height": 28
+      },
+      {
+        "row": 3,
+        "y": 761.0,
+        "height": 28
+      }
+    ],
+    "tab_bar_top": 742.0,
+    "visible_job_rows": "1 full + 17pt of row 2 (~1.6)",
+    "page_bottom_blank": 90,
+    "content_bottom": 1107
+  },
+  "notes": [
+    "Home v3: greeting removed; brand row 36pt with invite at trailing edge.",
+    "Main card ~225pt, title 28 bold, two-line reserved 68pt, primary button 52.",
+    "Industry ticker is three 28pt rows (84pt); whole block tappable, no visible header.",
+    "Half cards use fixed usage copy; no invite/tier copy.",
+    "Home tab removes the root 68pt inset; page scrolls naturally and ends with 90pt blank. Other tabs keep 68pt.",
+    "Jobs: fixed 380pt (380–420 adaptive) card with top search (300ms debounce, GET /api/jobs?q=), 10-row internal ScrollView, no View all; row title 14 regular + company/location 11.",
+    "First screen: search + ~1.6 job rows above the 742pt island.",
+    "Today card 107pt; Review draft only shows an explicit one-line restore."
+  ]
+}

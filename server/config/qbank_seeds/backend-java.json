@@ -1,0 +1,2469 @@
+[
+ {
+  "text": "说说你理解的服务端高并发治理：一个请求进来，从接入层到存储，你会分哪几层看容量？",
+  "intent": "考察容量分层思维",
+  "test_points": [
+   "容量分层",
+   "接入层",
+   "存储瓶颈"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "structure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你把接口 P99 从几百毫秒优化到几十毫秒的经历：瓶颈定位用了什么证据？",
+  "intent": "考察性能优化的证据链",
+  "test_points": [
+   "测量先行",
+   "瓶颈定位",
+   "量化收益"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "你们的服务是怎么做灰度发布的？出问题时的回滚半径有多大，怎么定的？",
+  "intent": "考察发布工程与风险控制",
+  "test_points": [
+   "灰度策略",
+   "回滚设计",
+   "风险半径"
+  ],
+  "dimension_hints": [
+   "delivery",
+   "reasoning_agility"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "数据库分库分表你们是怎么切的？切完之后跨分片的查询和事务怎么处理？",
+  "intent": "考察数据层架构取舍",
+  "test_points": [
+   "分片键选择",
+   "跨片查询",
+   "分布式事务"
+  ],
+  "dimension_hints": [
+   "depth",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你处理的线上事故：从告警到恢复多久？事后做了什么防止再发？",
+  "intent": "考察应急响应与复盘质量",
+  "test_points": [
+   "止血优先",
+   "根因分析",
+   "防复发机制"
+  ],
+  "dimension_hints": [
+   "composure",
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "缓存和数据库的一致性你们怎么保证？说说你们最终选择的那套方案的失败场景。",
+  "intent": "考察一致性方案的深度理解",
+  "test_points": [
+   "一致性方案",
+   "失败场景",
+   "取舍认知"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "如果一个慢查询把整个库拖垮了，你的第一分钟会做什么？",
+  "intent": "考察应急动作的优先级",
+  "test_points": [
+   "止血动作",
+   "权限准备",
+   "定位路径"
+  ],
+  "dimension_hints": [
+   "composure",
+   "reasoning_agility"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "你怎么评估一个第三方依赖该不该引入？举一个你拒绝过的例子。",
+  "intent": "考察技术选型判断力",
+  "test_points": [
+   "选型标准",
+   "维护成本",
+   "说不的能力"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "collaboration"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "消息队列在你的系统里承担了什么？如果 MQ 宕机半小时，业务会怎样？",
+  "intent": "考察异步链路的韧性认知",
+  "test_points": [
+   "削峰解耦",
+   "故障传导",
+   "降级预案"
+  ],
+  "dimension_hints": [
+   "depth",
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲讲你写过的最难的一段代码：难在哪？后来怎么验证它是对的？",
+  "intent": "考察复杂度处理与验证意识",
+  "test_points": [
+   "复杂度拆解",
+   "验证手段",
+   "测试策略"
+  ],
+  "dimension_hints": [
+   "depth",
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "你说熟悉 JVM 调优——讲一次真实的 GC 问题排查，别讲八股。",
+  "intent": "考察 JVM 实战（反八股）",
+  "test_points": [
+   "GC 日志",
+   "真实案例",
+   "参数取舍"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "服务雪崩你见过吗？当时是哪一层先崩的？熔断和限流你更信任哪个？",
+  "intent": "考察稳定性手段的实战理解",
+  "test_points": [
+   "雪崩链路",
+   "熔断限流",
+   "实战偏好"
+  ],
+  "dimension_hints": [
+   "composure",
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "如果让你给团队定后端代码规范，前三条会是什么？为什么是它们？",
+  "intent": "考察工程价值观",
+  "test_points": [
+   "规范优先级",
+   "理由充分",
+   "团队视角"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "structure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "你的接口幂等是怎么做的？举一个幂等没做对导致的事故或险情。",
+  "intent": "考察幂等设计的实战痕迹",
+  "test_points": [
+   "幂等键设计",
+   "重试语义",
+   "事故教训"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "无状态服务说了很多年——你们服务里还留着哪些状态？为什么去不掉？",
+  "intent": "考察架构现状与妥协认知",
+  "test_points": [
+   "状态清单",
+   "去不掉的原因",
+   "演进路径"
+  ],
+  "dimension_hints": [
+   "depth",
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "新人入职你们组，你会让他先看哪块代码？为什么？",
+  "intent": "考察代码组织与带人视角",
+  "test_points": [
+   "代码可读性",
+   "上手路径",
+   "传帮带"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "structure"
+  ],
+  "difficulty": "L1",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一个你和测试同学争论过的边界问题：最后怎么达成一致的？",
+  "intent": "考察跨职能协作",
+  "test_points": [
+   "分歧定位",
+   "对齐方式",
+   "结果"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "如果明天流量涨十倍，你们系统最先死的是哪个组件？你现在就能说清楚吗？",
+  "intent": "考察容量水位意识",
+  "test_points": [
+   "水位认知",
+   "单点识别",
+   "容量规划"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "你们的技术债是怎么管理的？举一个你主动还掉的债。",
+  "intent": "考察技术债治理意识",
+  "test_points": [
+   "债清单",
+   "偿还决策",
+   "收益量化"
+  ],
+  "dimension_hints": [
+   "delivery",
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "一个需求说「加个字段」，从代码到线上你要动多少地方？这个成本你怎么让产品方感知？",
+  "intent": "考察全链路成本意识与沟通",
+  "test_points": [
+   "链路认知",
+   "成本透明",
+   "跨职能沟通"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "structure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲讲 HashMap 的底层结构：什么时候链表会转成红黑树？",
+  "intent": "考察基础数据结构掌握",
+  "test_points": [
+   "数据结构",
+   "树化阈值",
+   "基础功"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L1",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "equals 和 hashCode 为什么要一起重写？只重写一个会出什么事？",
+  "intent": "考察集合正确性基础",
+  "test_points": [
+   "契约关系",
+   "哈希桶",
+   "基础功"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L1",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "String 为什么设计成不可变？这个设计在你们场景里带来过什么好处？",
+  "intent": "考察语言设计理解",
+  "test_points": [
+   "不可变收益",
+   "线程安全",
+   "设计动机"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L1",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "TCP 三次握手和四次挥手各自解决什么问题？TIME_WAIT 是干嘛的？",
+  "intent": "考察网络基础",
+  "test_points": [
+   "握手语义",
+   "挥手流程",
+   "TIME_WAIT"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L1",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "HTTP 状态码里你们服务日志出现最多的是哪几个？分别意味着什么？",
+  "intent": "考察日常观察与基础",
+  "test_points": [
+   "状态码语义",
+   "日志习惯",
+   "观察力"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L1",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "进程和线程的区别，用一个你熟悉的业务场景说说什么时候该用多进程。",
+  "intent": "考察概念与场景映射",
+  "test_points": [
+   "隔离与共享",
+   "场景选择",
+   "概念落地"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L1",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "事务的 ACID 分别靠什么机制保证？挑一个你熟悉的数据库说。",
+  "intent": "考察数据库基础",
+  "test_points": [
+   "ACD含义",
+   "实现机制",
+   "数据库认知"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L1",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "聚簇索引和二级索引的区别是什么？什么叫回表？",
+  "intent": "考察索引基础",
+  "test_points": [
+   "索引组织",
+   "回表",
+   "查询路径"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L1",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "什么是幂等？举一个你们系统里天然幂等和一个天然不幂等的操作。",
+  "intent": "考察概念与业务映射",
+  "test_points": [
+   "幂等定义",
+   "业务举例",
+   "概念落地"
+  ],
+  "dimension_hints": [
+   "structure",
+   "depth"
+  ],
+  "difficulty": "L1",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "GET 和 POST 在语义和实现上有什么差别？GET 会被缓存带来什么风险？",
+  "intent": "考察 Web 基础与风险意识",
+  "test_points": [
+   "语义差异",
+   "缓存风险",
+   "基础功"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L1",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "JVM 运行时内存怎么分区？哪一块和你平时写的代码关系最大？",
+  "intent": "考察 JVM 基础",
+  "test_points": [
+   "内存区域",
+   "堆栈分工",
+   "基础功"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L1",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "消息队列解决的核心问题是什么？没有它你们哪条链路会先出问题？",
+  "intent": "考察中间件定位理解",
+  "test_points": [
+   "解耦削峰",
+   "链路依赖",
+   "系统观"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L1",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲讲你对 BIO、NIO、AIO 的理解差别，Netty 属于哪一类？",
+  "intent": "考察 IO 模型基础",
+  "test_points": [
+   "IO模型",
+   "Netty定位",
+   "基础功"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L1",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "数据库连接池为什么存在？连接数是不是越多越好，为什么？",
+  "intent": "考察资源模型理解",
+  "test_points": [
+   "池化动机",
+   "连接成本",
+   "资源观"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L1",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "synchronized 和 ReentrantLock 你在项目里分别用在什么场景？选型依据是什么？",
+  "intent": "考察锁选型判断",
+  "test_points": [
+   "锁语义",
+   "选型依据",
+   "实际场景"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你排查死锁或线程饥饿的经历：现象、用了什么工具、根因是什么。",
+  "intent": "考察并发排障实证",
+  "test_points": [
+   "现场工具",
+   "根因分析",
+   "排查链路"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "线程池的核心参数你们线上是怎么定的？后来改过吗？为什么改？",
+  "intent": "考察参数背后的依据",
+  "test_points": [
+   "参数依据",
+   "线上调优",
+   "可证伪"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "线程池队列打满之后系统会发生什么？你们是怎么发现的、怎么处置的？",
+  "intent": "考察故障预演与处置",
+  "test_points": [
+   "队列语义",
+   "监控发现",
+   "处置动作"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "volatile 解决过你们代码里的什么问题？什么场景下它明显不够用？",
+  "intent": "考察可见性边界认知",
+  "test_points": [
+   "可见性",
+   "适用边界",
+   "踩坑经验"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你用原子类或 CAS 替代锁的改造：为什么值得改？收益怎么量化？",
+  "intent": "考察改造的性价比论证",
+  "test_points": [
+   "CAS适用",
+   "收益量化",
+   "改造论证"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "ConcurrentHashMap 的实现从分段锁演进到了什么？工程上你依赖过它什么语义？",
+  "intent": "考察并发容器理解深度",
+  "test_points": [
+   "实现演进",
+   "弱一致性",
+   "工程语义"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "ThreadLocal 你们用在哪些链路？踩过泄漏或串值的坑吗，怎么治理的？",
+  "intent": "考察上下文管理实战",
+  "test_points": [
+   "使用场景",
+   "泄漏治理",
+   "坑与修复"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "高并发写热点（秒杀库存、计数器这类）你们是怎么拆的？说一个分片或合并方案。",
+  "intent": "考察热点治理架构",
+  "test_points": [
+   "热点拆分",
+   "方案设计",
+   "量化效果"
+  ],
+  "dimension_hints": [
+   "depth",
+   "structure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "CompletableFuture 编排异步调用你们用在哪些地方？超时和异常怎么兜住？",
+  "intent": "考察异步编排实战",
+  "test_points": [
+   "编排场景",
+   "异常传播",
+   "超时兜底"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你用生产者消费者模型解耦的实践：队列满了你们怎么办？",
+  "intent": "考察背压设计",
+  "test_points": [
+   "解耦动机",
+   "背压策略",
+   "实践细节"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "数据双写的不一致窗口你在线上遇到过吗？说一次从发现到收敛的完整过程。",
+  "intent": "考察一致性排障",
+  "test_points": [
+   "双写风险",
+   "发现手段",
+   "收敛闭环"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "composure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "你们的 JVM 参数是谁定的？依据是什么？做过对照实验吗？",
+  "intent": "考察参数治理意识",
+  "test_points": [
+   "参数来源",
+   "依据论证",
+   "实验习惯"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次线上 Full GC 频繁的排查：从告警到根因的完整链路。",
+  "intent": "考察 GC 排障全链路",
+  "test_points": [
+   "告警响应",
+   "工具链",
+   "根因定位"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "G1 和 CMS 你们用过哪个？切换或选择的时候看了哪些指标？",
+  "intent": "考察 GC 器选型",
+  "test_points": [
+   "GC器特性",
+   "选型指标",
+   "决策依据"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "你分析过堆 dump 吗？说一次从对象直方图定位到业务代码的经历。",
+  "intent": "考察内存分析实证",
+  "test_points": [
+   "dump工具",
+   "直方图解读",
+   "代码定位"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "内存泄漏你们怎么定义、怎么设防？举一个你们项目里的真实例子。",
+  "intent": "考察泄漏治理",
+  "test_points": [
+   "定义边界",
+   "防护手段",
+   "真实案例"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "给一个新服务定初始堆大小和垃圾回收器，你的方法论和验证手段是什么？",
+  "intent": "考察容量方法论",
+  "test_points": [
+   "初始定参",
+   "验证手段",
+   "方法论"
+  ],
+  "dimension_hints": [
+   "structure",
+   "depth"
+  ],
+  "difficulty": "L4",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "类加载冲突你们碰到过吗？讲一次依赖版本打架的排查。",
+  "intent": "考察依赖治理",
+  "test_points": [
+   "冲突现象",
+   "隔离手段",
+   "排查路径"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "压测时的吞吐拐点你观察到过吗？你把原因归到了哪里、怎么验证的？",
+  "intent": "考察性能归因能力",
+  "test_points": [
+   "拐点观察",
+   "归因验证",
+   "压测方法"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "你们核心表的索引是怎么设计的？拿执行计划验证过吗？",
+  "intent": "考察索引设计纪律",
+  "test_points": [
+   "索引设计",
+   "执行计划",
+   "验证习惯"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次慢查询治理：从哪个指标发现、怎么定位、最终怎么改的？",
+  "intent": "考察慢查治理闭环",
+  "test_points": [
+   "发现指标",
+   "定位过程",
+   "整改验证"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "事务隔离级别你们线上用哪个？有业务依赖特定级别的语义吗？",
+  "intent": "考察隔离级别业务映射",
+  "test_points": [
+   "级别选择",
+   "业务语义",
+   "权衡意识"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "间隙锁或临键锁引发过你们线上问题吗？怎么复现和规避的？",
+  "intent": "考察锁机制实战",
+  "test_points": [
+   "锁范围",
+   "问题复现",
+   "规避方案"
+  ],
+  "dimension_hints": [
+   "depth",
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你用乐观锁解决并发更新的实践：版本号怎么设计、重试策略是什么？",
+  "intent": "考察并发控制落地",
+  "test_points": [
+   "版本设计",
+   "重试策略",
+   "落地细节"
+  ],
+  "dimension_hints": [
+   "depth",
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "binlog 你们在业务里用过吗（订阅、同步、审计）？说一个实际用法。",
+  "intent": "考察日志管道应用",
+  "test_points": [
+   "binlog用法",
+   "场景举例",
+   "实现细节"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "主从延迟影响过业务吗？说一次你们读写分离相关的改造或修复。",
+  "intent": "考察复制链路治理",
+  "test_points": [
+   "延迟现象",
+   "读写策略",
+   "修复过程"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "explain 的输出里你最关注哪几列？举一个扫描行数很大但仍然合理的例子。",
+  "intent": "考察执行计划判读",
+  "test_points": [
+   "关键列",
+   "合理全扫",
+   "判读能力"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "大事务你们治理过吗？讲一次把大事务拆小的改造和验证方式。",
+  "intent": "考察事务治理",
+  "test_points": [
+   "大事务危害",
+   "拆分方案",
+   "验证手段"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "深分页（limit 翻到十万行以后）你们是怎么处理的？说落地方案。",
+  "intent": "考察分页优化",
+  "test_points": [
+   "深分页代价",
+   "游标方案",
+   "落地效果"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "唯一索引冲突引发过业务层面的重复或失败吗？说一次定位过程。",
+  "intent": "考察约束与业务交互",
+  "test_points": [
+   "冲突现象",
+   "定位路径",
+   "业务影响"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "大批量数据订正（刷数）你们的标准流程是什么？讲一次风险控制。",
+  "intent": "考察高危操作治理",
+  "test_points": [
+   "流程设计",
+   "回滚预案",
+   "风险控制"
+  ],
+  "dimension_hints": [
+   "delivery",
+   "composure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "连接池参数你们怎么定的？出过池耗尽的事故吗？当时的链条是什么？",
+  "intent": "考察池化调优与事故",
+  "test_points": [
+   "参数依据",
+   "耗尽链条",
+   "事故复盘"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲讲你们对热点行的处理：有没有从应用层绕开行锁竞争的实践？",
+  "intent": "考察热点行治理",
+  "test_points": [
+   "行锁竞争",
+   "应用层绕行",
+   "实践效果"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "分布式锁你们用什么实现？说一次锁超时但业务没跑完的问题与修复。",
+  "intent": "考察分布式锁坑位",
+  "test_points": [
+   "锁实现",
+   "超时风险",
+   "修复方案"
+  ],
+  "dimension_hints": [
+   "depth",
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "幂等键你们是怎么设计的？重复请求的窗口期怎么覆盖？",
+  "intent": "考察幂等设计细节",
+  "test_points": [
+   "键设计",
+   "窗口覆盖",
+   "边界思考"
+  ],
+  "dimension_hints": [
+   "structure",
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次分布式事务的选型：TCC、本地消息表、事务消息你们最终选了什么？",
+  "intent": "考察分布式事务选型",
+  "test_points": [
+   "方案对比",
+   "选型理由",
+   "业务适配"
+  ],
+  "dimension_hints": [
+   "depth",
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "脑裂或双主你们遇到过吗（缓存、消息队列、注册中心任一）？说一次处置。",
+  "intent": "考察分布式异常处置",
+  "test_points": [
+   "脑裂识别",
+   "处置动作",
+   "恢复验证"
+  ],
+  "dimension_hints": [
+   "composure",
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "设计一个上下游对账系统：检查、告警、收敛的闭环你会怎么做？",
+  "intent": "考察一致性闭环设计",
+  "test_points": [
+   "对账维度",
+   "告警设计",
+   "收敛路径"
+  ],
+  "dimension_hints": [
+   "structure",
+   "depth"
+  ],
+  "difficulty": "L4",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "发号器你们用雪花还是号段？时钟回拨处理了吗？",
+  "intent": "考察发号设计",
+  "test_points": [
+   "发号方案",
+   "时钟回拨",
+   "实现细节"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你处理的重复消费问题：消费端幂等是怎么补上的？",
+  "intent": "考察消费幂等治理",
+  "test_points": [
+   "重复来源",
+   "幂等补位",
+   "验证方式"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "一致性哈希或分片路由你们用在哪一层？讲一次扩容迁移的过程。",
+  "intent": "考察分片与迁移",
+  "test_points": [
+   "分片策略",
+   "迁移过程",
+   "数据校验"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "分布式链路追踪你们接了吗？讲一个靠 trace 定位跨服务问题的案例。",
+  "intent": "考察可观测性应用",
+  "test_points": [
+   "trace接入",
+   "跨服务定位",
+   "案例实证"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "核心链路 P99 要求降三成，你会从哪几层下手？说排查顺序和验证方法。",
+  "intent": "考察优化路线图",
+  "test_points": [
+   "分层排查",
+   "优先级",
+   "验证闭环"
+  ],
+  "dimension_hints": [
+   "structure",
+   "reasoning_agility"
+  ],
+  "difficulty": "L4",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次缓存与数据库双写不一致的排查：从现象到证据链。",
+  "intent": "考察双写排障",
+  "test_points": [
+   "现象识别",
+   "证据收集",
+   "结论论证"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "跨服务的多步编排你们怎么做补偿？讲一个实际设计。",
+  "intent": "考察补偿设计",
+  "test_points": [
+   "编排状态",
+   "补偿逻辑",
+   "边界处理"
+  ],
+  "dimension_hints": [
+   "structure",
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "服务拆分的边界你们是怎么定的？有没有事后觉得拆错的地方？",
+  "intent": "考察拆分决策与反思",
+  "test_points": [
+   "拆分依据",
+   "复盘反思",
+   "演进意识"
+  ],
+  "dimension_hints": [
+   "structure",
+   "direction_alignment"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次熔断误触发的事故：阈值怎么定的、后来怎么调的？",
+  "intent": "考察熔断参数治理",
+  "test_points": [
+   "误触发根因",
+   "阈值调整",
+   "验证方式"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你们靠流量染色把一次发布问题控制在局部的故事。",
+  "intent": "考察精细化发布",
+  "test_points": [
+   "染色方案",
+   "影响半径",
+   "实战效果"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "接口的不兼容变更你们怎么管理？讲一次引发事故的教训。",
+  "intent": "考察契约治理",
+  "test_points": [
+   "版本管理",
+   "事故教训",
+   "机制建设"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你们做单元化或按租户隔离的实践。",
+  "intent": "考察隔离架构落地",
+  "test_points": [
+   "隔离维度",
+   "实施过程",
+   "收益验证"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "两个耦合严重的服务，合并还是彻底解耦？说你的分析框架和实施步骤。",
+  "intent": "考察架构权衡",
+  "test_points": [
+   "耦合评估",
+   "方案对比",
+   "实施路径"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "structure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "网关层你们承担了哪些职责？讲一次网关成为瓶颈的经历。",
+  "intent": "考察网关治理",
+  "test_points": [
+   "职责边界",
+   "瓶颈定位",
+   "扩容处理"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "服务降级的预案你们怎么维护？说一次真实降级的执行复盘。",
+  "intent": "考察预案与执行",
+  "test_points": [
+   "预案维护",
+   "执行过程",
+   "复盘改进"
+  ],
+  "dimension_hints": [
+   "composure",
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲讲你们的契约测试或联调机制，挡住过上游的破坏性变更吗？",
+  "intent": "考察协作机制",
+  "test_points": [
+   "契约测试",
+   "联调机制",
+   "防回归实证"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "依赖方把你们拖垮的场景经历过吗？讲一次线程池或信号量隔离的落地。",
+  "intent": "考察故障隔离",
+  "test_points": [
+   "依赖故障",
+   "隔离手段",
+   "落地细节"
+  ],
+  "dimension_hints": [
+   "depth",
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "消息队列的选型你们做过吗？当时的关键考量是什么？",
+  "intent": "考察选型论证",
+  "test_points": [
+   "候选对比",
+   "考量维度",
+   "决策过程"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次消息积压的处理：发现指标、扩容方案、消费端改造。",
+  "intent": "考察积压治理",
+  "test_points": [
+   "发现指标",
+   "扩容方案",
+   "消费改造"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "顺序消息你们需要吗？讲一次保证局部顺序的实现。",
+  "intent": "考察顺序语义落地",
+  "test_points": [
+   "局部顺序",
+   "实现手段",
+   "代价评估"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "事务消息的回查机制你们踩过坑吗？说一次半消息悬挂的问题。",
+  "intent": "考察事务消息细节",
+  "test_points": [
+   "回查机制",
+   "悬挂问题",
+   "修复方式"
+  ],
+  "dimension_hints": [
+   "depth",
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "消费位点你们怎么管理？有没有重置位点导致的重放事故？",
+  "intent": "考察位点治理",
+  "test_points": [
+   "位点语义",
+   "重放风险",
+   "事故教训"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "死信队列你们怎么运营？讲一次从死信里捞回数据的流程。",
+  "intent": "考察死信运营",
+  "test_points": [
+   "死信分类",
+   "捞回流程",
+   "预防改进"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "消息队列整体不可用时的降级路径是什么？说一次实际执行。",
+  "intent": "考察极端场景预案",
+  "test_points": [
+   "降级路径",
+   "数据补偿",
+   "执行复盘"
+  ],
+  "dimension_hints": [
+   "composure",
+   "structure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "消费端幂等与去重表，说一个你们的实际方案和边界情况。",
+  "intent": "考察消费幂等实现",
+  "test_points": [
+   "去重表设计",
+   "边界情况",
+   "过期清理"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你们把同步调用改成异步消息的改造：一致性怎么兜底的？",
+  "intent": "考察异步化改造",
+  "test_points": [
+   "改造动机",
+   "一致性兜底",
+   "验证方式"
+  ],
+  "dimension_hints": [
+   "delivery",
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "缓存穿透、击穿、雪崩你们的防线分别是什么？各举一个真实配置或代码。",
+  "intent": "考察缓存三防落地",
+  "test_points": [
+   "三防区分",
+   "真实防线",
+   "配置细节"
+  ],
+  "dimension_hints": [
+   "structure",
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次大 key 治理：发现手段、拆分方案、收益。",
+  "intent": "考察大key治理",
+  "test_points": [
+   "发现工具",
+   "拆分策略",
+   "收益量化"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "热 key 探测你们怎么做？讲一次热点突发的处理。",
+  "intent": "考察热点应对",
+  "test_points": [
+   "探测手段",
+   "突发处置",
+   "效果验证"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "composure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "你们缓存失效的触发时机是怎么设计的？说一次失效风暴的教训。",
+  "intent": "考察失效策略治理",
+  "test_points": [
+   "失效时机",
+   "风暴根因",
+   "改进方案"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "Redis 的内存淘汰策略你们配的什么？内存打满过吗？当时现象是什么？",
+  "intent": "考察淘汰策略认知",
+  "test_points": [
+   "策略选择",
+   "打满现象",
+   "处置过程"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你们用 Lua 脚本保证原子性的场景：为什么必须原子？",
+  "intent": "考察脚本原子性应用",
+  "test_points": [
+   "原子需求",
+   "脚本设计",
+   "替代对比"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "多级缓存（本地加远程）你们搭过吗？一致性怎么权衡的？",
+  "intent": "考察多级缓存架构",
+  "test_points": [
+   "分层设计",
+   "一致性权衡",
+   "失效联动"
+  ],
+  "dimension_hints": [
+   "structure",
+   "depth"
+  ],
+  "difficulty": "L4",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "Redis 阻塞（慢命令、大批量删除、fork）你们排查过吗？说一次完整过程。",
+  "intent": "考察阻塞排障",
+  "test_points": [
+   "阻塞来源",
+   "排查工具",
+   "处理过程"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "Redis 集群和哨兵你们用哪种？讲一次主从切换时的业务影响。",
+  "intent": "考察高可用架构",
+  "test_points": [
+   "架构选择",
+   "切换过程",
+   "业务影响"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "读流量每秒几十万的接口，你的缓存分层与失效策略会怎么设计？",
+  "intent": "考察大规模缓存设计",
+  "test_points": [
+   "分层策略",
+   "失效设计",
+   "容量规划"
+  ],
+  "dimension_hints": [
+   "structure",
+   "reasoning_agility"
+  ],
+  "difficulty": "L4",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "你们调过操作系统的 TCP 参数吗？讲一次调了什么、效果如何。",
+  "intent": "考察系统层调优",
+  "test_points": [
+   "参数选择",
+   "调优依据",
+   "效果验证"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你用抓包工具定位网络问题的经历：抓到了什么、怎么读的。",
+  "intent": "考察抓包实战",
+  "test_points": [
+   "工具使用",
+   "报文解读",
+   "结论推导"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "连接池或长连接复用的配置不当引发过问题吗？说一次。",
+  "intent": "考察连接治理",
+  "test_points": [
+   "配置陷阱",
+   "问题现象",
+   "修复方式"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "长连接推送你们做过吗？心跳和断线重连怎么设计的？",
+  "intent": "考察长连接设计",
+  "test_points": [
+   "心跳设计",
+   "重连策略",
+   "状态恢复"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲讲你们的超时体系：连接、读、整体预算分别是多少、怎么定的。",
+  "intent": "考察超时体系设计",
+  "test_points": [
+   "超时分层",
+   "预算推导",
+   "级联风险"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "跨机房调用你们怎么优化？讲一次你做的同城双活或链路收敛。",
+  "intent": "考察地理级架构",
+  "test_points": [
+   "延迟治理",
+   "双活设计",
+   "流量调度"
+  ],
+  "dimension_hints": [
+   "structure",
+   "depth"
+  ],
+  "difficulty": "L4",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "证书或域名解析引发过服务异常吗？说一次排查路径。",
+  "intent": "考察基础设施工单",
+  "test_points": [
+   "解析异常",
+   "排查路径",
+   "恢复过程"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "设计一个短链服务：存储、发号、跳转、统计你会怎么做？",
+  "intent": "考察经典系统设计",
+  "test_points": [
+   "存储选型",
+   "发号方案",
+   "统计链路"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "设计支撑一万人同时下单的库存系统：扣减路径、一致性、兜底分别怎么做？",
+  "intent": "考察高并发设计",
+  "test_points": [
+   "扣减路径",
+   "一致性方案",
+   "兜底设计"
+  ],
+  "dimension_hints": [
+   "structure",
+   "depth"
+  ],
+  "difficulty": "L4",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "设计站内消息通知：扇出、触达、已读状态你会怎么分层？",
+  "intent": "考察扇出型系统设计",
+  "test_points": [
+   "扇出策略",
+   "触达通道",
+   "状态存储"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "设计一个分布式任务调度：依赖编排、失败重试、资源隔离。",
+  "intent": "考察调度系统设计",
+  "test_points": [
+   "依赖编排",
+   "重试语义",
+   "资源隔离"
+  ],
+  "dimension_hints": [
+   "structure",
+   "depth"
+  ],
+  "difficulty": "L4",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "设计评论系统：楼中楼、热度排序、审核流你怎么安排？",
+  "intent": "考察内容系统设计",
+  "test_points": [
+   "结构建模",
+   "排序方案",
+   "审核链路"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "设计搜索联想：词库、召回、排序你怎么组织？",
+  "intent": "考察搜索链路设计",
+  "test_points": [
+   "词库建设",
+   "召回策略",
+   "排序逻辑"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "给现有业务设计一个灰度实验平台：分流、指标、护栏怎么设计？",
+  "intent": "考察实验平台设计",
+  "test_points": [
+   "分流 Hash",
+   "指标体系",
+   "护栏机制"
+  ],
+  "dimension_hints": [
+   "structure",
+   "depth"
+  ],
+  "difficulty": "L4",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "延迟任务系统：轮询、时间轮、延迟消息你选哪个、为什么？",
+  "intent": "考察延迟方案选型",
+  "test_points": [
+   "方案对比",
+   "量级适配",
+   "选型理由"
+  ],
+  "dimension_hints": [
+   "depth",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "设计一个通用限流组件：单机与集群维度怎么统一？",
+  "intent": "考察限流组件设计",
+  "test_points": [
+   "限流算法",
+   "集群同步",
+   "接口抽象"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "设计文件直传方案：预签名、断点续传、垃圾回收。",
+  "intent": "考察对象存储设计",
+  "test_points": [
+   "预签名安全",
+   "分片续传",
+   "生命周期"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "设计防重复提交的通用方案：从前端到存储的分层拦截。",
+  "intent": "考察横切方案设计",
+  "test_points": [
+   "分层拦截",
+   "键设计",
+   "用户体验"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "设计数据同步管道：从变更日志到搜索或缓存，延迟与一致性怎么平衡？",
+  "intent": "考察数据管道设计",
+  "test_points": [
+   "CDC链路",
+   "延迟权衡",
+   "对账兜底"
+  ],
+  "dimension_hints": [
+   "structure",
+   "depth"
+  ],
+  "difficulty": "L4",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "设计一个抽奖系统：概率、库存、风控、审计你怎么安排？",
+  "intent": "考察营销系统设计",
+  "test_points": [
+   "概率控制",
+   "库存联动",
+   "风控审计"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你处理线上 CPU 飙高的完整过程：从告警到代码行。",
+  "intent": "考察 CPU 排障全链路",
+  "test_points": [
+   "工具使用",
+   "定位路径",
+   "代码归因"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次内存溢出事故：dump 分析、根因、事后防线。",
+  "intent": "考察 OOM 排障",
+  "test_points": [
+   "dump分析",
+   "根因定位",
+   "防线建设"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "你们的告警是怎么分级的？讲一条你觉得设计得好的规则。",
+  "intent": "考察告警治理",
+  "test_points": [
+   "分级标准",
+   "规则设计",
+   "降噪意识"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你十分钟内定位的线上问题：靠的是什么方法和信息？",
+  "intent": "考察快速定位能力",
+  "test_points": [
+   "信息渠道",
+   "方法套路",
+   "经验沉淀"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "发布流程里防回归的关卡你们有哪些？讲一次关卡起作用的例子。",
+  "intent": "考察发布质量门",
+  "test_points": [
+   "关卡设计",
+   "真实拦截",
+   "流程坚持"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次连环故障：一个组件挂掉拖垮一片，怎么找到根源的？",
+  "intent": "考察连环故障解剖",
+  "test_points": [
+   "依赖梳理",
+   "根源判别",
+   "止损顺序"
+  ],
+  "dimension_hints": [
+   "composure",
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "你的故障复盘方法论是什么？举一次复盘带来的长期改进。",
+  "intent": "考察复盘体系化",
+  "test_points": [
+   "复盘框架",
+   "改进落地",
+   "长期主义"
+  ],
+  "dimension_hints": [
+   "structure",
+   "delivery"
+  ],
+  "difficulty": "L4",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次容量不足的紧急处置：压力之下你做了什么取舍？",
+  "intent": "考察应急处置取舍",
+  "test_points": [
+   "容量判断",
+   "取舍决策",
+   "事后补课"
+  ],
+  "dimension_hints": [
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "慢接口治理你们的机制是什么？说一个从指标到整改的闭环。",
+  "intent": "考察慢接口治理",
+  "test_points": [
+   "指标发现",
+   "整改闭环",
+   "效果验证"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "大促前的稳定性准备，你的清单是什么？按优先级说。",
+  "intent": "考察大备战战",
+  "test_points": [
+   "准备清单",
+   "优先级",
+   "演练验证"
+  ],
+  "dimension_hints": [
+   "structure",
+   "direction_alignment"
+  ],
+  "difficulty": "L4",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次隐蔽的数据错误（不报错但算错）的发现与定位。",
+  "intent": "考察数据正确性敏感",
+  "test_points": [
+   "发现渠道",
+   "定位手段",
+   "防再发"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "你们的单元测试策略是什么？哪类代码强制测、哪类不强制？",
+  "intent": "考察测试策略",
+  "test_points": [
+   "分层策略",
+   "强制边界",
+   "投入产出"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你们偿还技术债的专项：怎么量化收益、怎么排优先级。",
+  "intent": "考察还债方法论",
+  "test_points": [
+   "收益量化",
+   "优先级",
+   "专项推进"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "code review 你们主要看什么？讲一个 review 挡住的隐患。",
+  "intent": "考察评审质量",
+  "test_points": [
+   "评审重点",
+   "隐患案例",
+   "评审文化"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你们把构建或部署时间大幅缩短的实践。",
+  "intent": "考察效能优化",
+  "test_points": [
+   "瓶颈定位",
+   "优化手段",
+   "量化收益"
+  ],
+  "dimension_hints": [
+   "delivery",
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "分支管理和发布节奏你们怎么定的？踩过合并或漏合的坑吗？",
+  "intent": "考察分支治理",
+  "test_points": [
+   "分支模型",
+   "节奏设计",
+   "踩坑教训"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "接口文档和代码的一致性你们怎么保障？讲一次漂移引发的代价。",
+  "intent": "考察文档治理",
+  "test_points": [
+   "一致性机制",
+   "漂移代价",
+   "改进措施"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你用压测环境复现线上问题的实践。",
+  "intent": "考察复现能力",
+  "test_points": [
+   "环境构造",
+   "复现过程",
+   "差异控制"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "值班轮值你们怎么安排？讲一次你值班处理的典型问题。",
+  "intent": "考察值班体系",
+  "test_points": [
+   "轮值设计",
+   "典型处置",
+   "交接质量"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你们补齐可观测性（日志、指标、追踪）的过程。",
+  "intent": "考察可观测建设",
+  "test_points": [
+   "缺口识别",
+   "建设路径",
+   "使用文化"
+  ],
+  "dimension_hints": [
+   "structure",
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "越权（水平和垂直）你们怎么防？讲一次测试发现的问题。",
+  "intent": "考察权限防线",
+  "test_points": [
+   "越权类型",
+   "防护层次",
+   "真实案例"
+  ],
+  "dimension_hints": [
+   "depth",
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你们处理敏感数据风险的经历：发现、加密、审计。",
+  "intent": "考察数据安全治理",
+  "test_points": [
+   "风险发现",
+   "加密改造",
+   "审计闭环"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "SQL 注入的风险你们现在怎么看待？除了参数化还有什么口子？",
+  "intent": "考察注入面认知",
+  "test_points": [
+   "参数化",
+   "动态SQL口子",
+   "风险边界"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲讲你们的密钥管理：从硬编码到集中管理的迁移过程。",
+  "intent": "考察密钥治理",
+  "test_points": [
+   "密钥生命周期",
+   "迁移路径",
+   "轮换机制"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "接口签名和防重放你们做了吗？说一个实现细节。",
+  "intent": "考察接口安全实现",
+  "test_points": [
+   "签名算法",
+   "防重放",
+   "实现细节"
+  ],
+  "dimension_hints": [
+   "depth"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次三方回调验签的坑与修复。",
+  "intent": "考察回调安全",
+  "test_points": [
+   "验签缺陷",
+   "问题现象",
+   "修复验证"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你和产品在需求边界上分歧的处理：最后怎么收场的？",
+  "intent": "考察跨职能协作",
+  "test_points": [
+   "分歧点",
+   "解决方式",
+   "关系维护"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你把技术债讲给非技术老板听并要到资源的经历。",
+  "intent": "考察向上沟通",
+  "test_points": [
+   "翻译能力",
+   "论证方式",
+   "资源争取"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你带新人排查问题的做法：怎么做到授人以渔？",
+  "intent": "考察带人方法",
+  "test_points": [
+   "引导方式",
+   "边界把握",
+   "成长验证"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L3",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "讲一次你跨团队推动一个技术改造的完整过程。",
+  "intent": "考察横向推动",
+  "test_points": [
+   "利益梳理",
+   "推动策略",
+   "落地闭环"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ },
+ {
+  "text": "业务目标和技术理想冲突时你做过什么取舍？举真实例子。",
+  "intent": "考察价值观与取舍",
+  "test_points": [
+   "冲突场景",
+   "取舍逻辑",
+   "事后评价"
+  ],
+  "dimension_hints": [
+   "direction_alignment",
+   "reasoning_agility"
+  ],
+  "difficulty": "L4",
+  "direction_id": "backend",
+  "role_family": "java-backend"
+ }
+]

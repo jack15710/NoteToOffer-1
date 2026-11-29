@@ -1,0 +1,96 @@
+PivotPath v7.1 core package — r68 (language auto-detect, page-fit export, keyword flow simplified)
+Build date: 2026-11-21 (Asia/Shanghai)
+Git: 15d8cec (r68) — see `git log -10`
+Schema: 71 (no migration)
+Default model: deepseek-chat (both server.json copies are byte-identical; s33/s34 no longer bind zhipu)
+
+Since r60 (32be639) — 9 commits, highlights:
+- llm: retry backoff int64 overflow fixed (network errors/429/5xx used to sleep ~49 years
+  → digest stuck queued, organize credit never refunded).
+- jsonout (new package): strict → structural repair → lenient → required-key field extraction;
+  re-request only when required keys really missing. Truncated output (Report.Truncated) is
+  retried for P2/variant/tailor (never ship half a bullet); P1 keeps cost-first policy.
+- zh prompts: removed leftover "write in English / no CJK" rules (the whole zh chain used to
+  output English); zh P2 output-schema language fixed to "zh".
+- profile round-trip: /api/resume/parse returns the merged account profile; reuse path also
+  backfills; PUT /api/resume/profile is now RFC7386 merge-patch (only sent keys update);
+  iOS save no longer clobbers work_authorization / email / phone / project links / location.
+- brag: POST /api/brag/digests/{id}/save-version (deterministic, [R001] line numbers, brag+ only,
+  no LLM, no quota); iOS "Save as direction version" + "Import saved brag materials" into context.
+- admin Prompt page grouped by product line (简历线/面试线/Brag 线/学生线/运营线/其它), each slot
+  rendered once; slots: 74 total, 0 duplicate DOM ids.
+- S51 discovery prompts split into S51_EN / S51_ZH with extensible S51_<LANG> selection.
+- student line: P1_STUDENT_ZH / P2_STUDENT_ZH + language routing (falls back to professional).
+- P2 education retention hard rule (retry once, then needs_attention + high-severity warning).
+- phone regex no longer captures date ranges; `(415) 555-0100` kept intact.
+- student roundtable shape gate; root-array JSON rejected; readback paths pass required keys.
+- legacy admin page lists REPAIR / REPAIR_EN / REPAIR_ZH.
+
+
+Since r64 (added):
+- home rebuilt: brand row (gradient N + wordmark + slogan) -> industry ticker (single line, hidden when empty)
+  -> 5-seat main card -> Resume variants / Direction discovery half cards -> Today -> jobs card -> floating tab bar.
+  Remaining-quota lines removed from home; quota now shows on the first screen of review/direction/interview flows.
+  Type hierarchy: main title 26 bold, half-card 16 semibold, section 15 medium mid, job 14 regular, body 13, meta 11.
+- app icon: gradient N (E85D2A -> 6D28D9) exported 1024x1024 opaque into AppIcon.appiconset.
+- keyword gap closing (r65): P1 output -> KEYWORD_GAP_EN/ZH slot -> REQUIRED_KEYWORDS into P2 and tailor;
+  deterministic coverage check + Skills append (no re-generation); "补齐缺口" page + PUT keyword-gaps API.
+- home UI tests rewritten to new anchors (4/4 green).
+
+
+Since r66 (added):
+- home v3: no greeting; taller main card (225pt); 3-item industry ticker; half cards with usage copy;
+  whole page scrolls under the floating island; jobs card = 380pt fixed with in-card search (300ms debounce
+  -> GET /api/jobs?q=) + 10 rows + inner scroll; no View all; adaptive heights.
+- boot: 8s total budget (health 4s, device login 5s), skeleton before gate, parallel post-gate loads;
+  stale-token detection + automatic device re-login; DEBUG PP_RESET_AUTH=1.
+- review entry no longer auto-loads the previous draft (explicit "Last draft available · Restore").
+- streaming: no total timeouts anywhere for LLM calls; own idle watchdog = 60s without any bytes.
+- keyword gap: every gap gets a statement (tolerant matching + one targeted backfill call for missing terms),
+  compound-term variants, partial status with explicit missing list; P2 coverage never silent.
+- QA fixes: variant text rendering (string skills / organization-role education), discovery 3-question reachability,
+  tab bar language refresh, review refund path verified.
+- QA evidence: qa/evidence/r66-qa/ (54 screenshots + PDF), replay scripts qa/maestro/r66-qa/*.yaml.
+
+
+Since r67 (added, this round):
+- DB schema 71 -> 72 (auto-migrates on startup, additive only): rewrite_runs gains
+  condense_attempts / condense_ratio / condensed_history_id. No data rewrite.
+- Language: the input picker is gone. Language is auto-detected from the resume text (CJK ratio >= 30% -> zh,
+  else en) and drives report/resume language; prompts stay English (configure per-slot in admin).
+- Keywords simplified: only keyword_plan.terms_not_to_claim_without_evidence is handled.
+  Review exposes no_evidence_terms + no_evidence_materials; the app asks the user to add real experience;
+  one pre-P2 call (KEYWORD_FAMILIAR_EN/ZH) writes a "familiar with" capability line only for terms still
+  lacking material. Requirement-gap derivation, coverage enforcement and the pending/partial state machine
+  were removed.
+- Page fitting: target pages come from P1 structure_recommendations.length_guidance (parsed, not configured).
+  The PDF export adapts margins (24pt floor), paragraph gap (0.40 floor), line height (0.90 floor) and body
+  font (9.5pt floor); if it still overflows, a strict condense pass (CONDENSE_EN/ZH, new history version
+  source=condensed, max 2 attempts) shrinks wording under invariant checks (keywords, numbers, companies,
+  schools, education count, skills groups, section order). Still overflowing -> lowest layout + over_length
+  flag (never silently drop content).
+- 1+1/tailor: UI entries removed; /api/resume/tailor* now returns 410 ENDPOINT_RETIRED; service code kept.
+- Keyboard: the floating tab bar no longer moves when the keyboard appears; one shared "Done" accessory
+  (ppKeyboardDone, v71.keyboard.done) is used app-wide.
+
+Key file digests (sha256):
+86302172dc7a34f02019b91902b26f0f82185a0c246cb1392b10f4fc1afddce7  onekey/pivotpath-server-darwin-arm64
+17b429be4e4e80c32c3abca052dfcee6e1d2f24143889bd3a08202b197aafc66  onekey/pivotpath-server-linux-amd64
+
+Verification at build time:
+- cd server && GOCACHE=/tmp/gocache go test -count=1 ./...   → EXIT=0 (34 packages ok)
+- xcodebuild ... -scheme PivotPath ... build               → BUILD SUCCEEDED
+- Simulator E2E (real DeepSeek): resume review → 5-seat panel → report → template → generate
+  → export PDF; contacts auto-filled (4/4) without typing them.
+- Admin prompt page: 74 slots, 0 duplicates; lang=en hides ZH slots.
+
+Contents note:
+- SOURCE + SERVER BINARY package; no prebuilt iOS .app.
+- Excludes .git, onekey/data (DB / admin token / secret.key), docs/, old stage docs.
+- Not deployed, not pushed.
+
+Open items:
+- Brag tier still cannot merge into review (feature.merge_requires_standard) — by design; the path
+  is digest → save direction version → (upgrade) import into review context.
+- Prompt bodies are cached in-process: editing prompt_versions requires 后台发布/恢复默认 or restart.
+- growthos has 3 pre-existing go vet warnings (untouched).

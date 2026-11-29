@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--bg:#FAF8F5;--card:#fff;--card2:#F3EEE7;--hi:#1C1917;--mid:#57534E;--low:#8B857E;--accent:#E85D2A;--accent-soft:#FBE7DE;--line:#EDE7DF;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+body{background:#E9E4DC;font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,"PingFang SC",sans-serif;padding:40px;display:flex;gap:40px;justify-content:center}
+.wrap{position:relative}.label{position:absolute;top:-30px;left:0;font-size:13px;font-weight:700;color:#6B645C}
+.phone{width:390px;background:var(--bg);border-radius:44px;padding:14px 0 0;box-shadow:0 20px 60px rgba(0,0,0,.18);position:relative;overflow:hidden}
+.status{display:flex;justify-content:space-between;padding:6px 26px 2px;font-size:13px;font-weight:600;color:var(--hi)}
+.screen{height:820px;overflow:hidden;padding:8px 20px 0}
+.h1{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.sub{font-size:12px;color:var(--mid);margin-top:2px}
+.nav{display:flex;align-items:center;margin:14px 0 18px}.nav .r{margin-left:auto;font-size:12.5px;color:var(--accent);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 14px 8px;margin-bottom:16px}
+.head{display:flex;align-items:center;margin-bottom:10px}
+.head h2{font-size:15px}.head .n{font-size:11px;color:var(--low);margin-left:6px}
+.head .m{margin-left:auto;color:var(--low);font-size:16px}
+.row{display:flex;align-items:center;gap:9px;background:var(--card2);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13.5px}
+.row .co{font-weight:600}.row .ti{color:var(--mid)}.row .loc{margin-left:auto;font-size:11px;color:var(--low)}
+.more{font-size:12.5px;color:var(--accent);font-weight:600;padding:4px 0 8px}
+.add{border:1.5px dashed #DCD3C8;border-radius:16px;padding:14px;text-align:center;color:var(--accent);font-size:13px;font-weight:600}
+.island{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;width:330px;height:66px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);border:1px solid rgba(0,0,0,.06);box-shadow:0 10px 30px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:space-around}
+.island div{font-size:10px;color:var(--low);text-align:center}.island .on{color:var(--accent);font-weight:700}.island .ic{display:block;font-size:17px;margin-bottom:1px}
+.note{max-width:520px;font-size:13px;color:#5A544C;line-height:1.65}.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#fff;border:1px solid var(--line);color:#6B645C;margin-bottom:10px}
+</style></head><body>
+<div class="wrap"><span class="label">J1 · 岗位页（按方向卡，最多 5 张）</span>
+<div class="phone"><div class="status"><span>9:41</span><span>◆ ◆ ▮</span></div>
+<div class="screen">
+  <div class="h1">Jobs</div><div class="sub">Grouped by your directions</div>
+  <div class="nav"><span style="font-size:12.5px;color:var(--mid)">2 of 5 directions</span><span class="r">Edit directions ›</span></div>
+
+  <div class="card">
+    <div class="head"><h2>Backend / Microservices</h2><span class="n">24 jobs</span><span class="m">⋯</span></div>
+    <div class="row"><span class="co">Stripe</span><span class="ti">· Backend Engineer</span><span class="loc">SF</span></div>
+    <div class="row"><span class="co">DoorDash</span><span class="ti">· Backend Engineer</span><span class="loc">Austin</span></div>
+    <div class="row"><span class="co">Airbnb</span><span class="ti">· Backend Engineer</span><span class="loc">SF</span></div>
+    <div class="row"><span class="co">Notion</span><span class="ti">· Platform Engineer</span><span class="loc">NY</span></div>
+    <div class="row"><span class="co">Ramp</span><span class="ti">· Software Engineer</span><span class="loc">NY</span></div>
+    <div class="more">View all 24 in this direction ›</div>
+  </div>
+
+  <div class="card">
+    <div class="head"><h2>AI Product</h2><span class="n">11 jobs</span><span class="m">⋯</span></div>
+    <div class="row"><span class="co">Anthropic</span><span class="ti">· Product Manager, API</span><span class="loc">SF</span></div>
+    <div class="row"><span class="co">OpenAI</span><span class="ti">· Product Manager</span><span class="loc">SF</span></div>
+    <div class="row"><span class="co">Databricks</span><span class="ti">· PM, AI Platform</span><span class="loc">Remote</span></div>
+    <div class="more">View all 11 in this direction ›</div>
+  </div>
+
+  <div class="add">+ Add a direction (3 left)</div>
+</div>
+<div class="island"><div><span class="ic">◉</span>Home</div><div><span class="ic">▤</span>Resume</div><div><span class="ic">◍</span>Interview</div><div><span class="ic">✎</span>Journal</div><div><span class="ic">◯</span>Me</div></div>
+</div></div>
+
+<div class="note"><span class="badge">设计稿 · 未动线上</span><br>
+<b>为什么不做「卡内滚动」</b>：5 张卡各自带滚动条 + 页面本身滚动，iOS 上会抢手势，用户很容易「滚错层」。<br><br>
+<b>J1 的做法</b>：每张方向卡固定展示 5 条；卡头右侧「⋯」= 删除/更换方向；卡底「View all N in this direction ›」进入该方向的完整列表（带搜索/筛选，10 条一页）。<br><br>
+搜索放在<b>方向详情页</b>，一张卡一个搜索框（不在总页放 5 个搜索框）。<br><br>
+方向来源：Direction discovery 已保存的方向 + 手动添加（角色名/关键词）；上限 5 张，可删可换。
+</div>
+</body></html>

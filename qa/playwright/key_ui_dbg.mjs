@@ -1,0 +1,15 @@
+import { chromium } from 'playwright';
+const B='http://127.0.0.1:18102', T='ku';
+const br=await chromium.launch({channel:'chrome',headless:true});
+const ctx=await br.newContext({viewport:{width:1400,height:900},extraHTTPHeaders:{Authorization:'Bearer '+T}});
+const p=await ctx.newPage();
+p.on('request', r=>{ if(r.url().includes('models/save') && r.method()==='POST') console.log('POST BODY:', r.postData()); });
+await p.goto(B+'/admin/platform/ai',{waitUntil:'networkidle'});
+const name=p.locator('input[name=name][value*="GLM-5.3"]').first();
+const row=name.locator('xpath=ancestor::tr');
+await name.fill('智谱 · GLM-5.3-Flash');
+await row.locator('input[name=api_key]').fill('sk-live-TESTONLY0000000000000000.deadbeef');
+await row.locator('button.pp-btn').first().click();
+await p.waitForTimeout(1500);
+console.log('TOAST:', JSON.stringify(await p.locator('#ppToast').innerText()));
+await br.close();

@@ -1,0 +1,96 @@
+{
+  "version": "v7.1.0-r7",
+  "date": "2026-11-16",
+  "scope": [
+    "admin config center (config_items drafts/publish/rollback)",
+    "p2 input map read/publish",
+    "prompt_versions.body edit/publish",
+    "v7.1 SKU paywall + mock purchase",
+    "entitlement gates free/brag/standard"
+  ],
+  "admin_config": {
+    "items_count": 34,
+    "pricing": {
+      "brag_monthly": 3.99,
+      "brag_intro_first_month": 1.99,
+      "brag_annual": 29.99,
+      "std_monthly": 19.99,
+      "std_quarterly": 39.99,
+      "std_annual": 99.99
+    },
+    "draft_flow": {
+      "draft_id": "cfgitemrel_1794825198381143000",
+      "published": {"pricing.brag_monthly": 4.49, "quota.std.review_per_month": 14},
+      "paywall_after_publish": 4.49,
+      "rolled_back": {"pricing.brag_monthly": 3.99, "quota.std.review_per_month": 13},
+      "audit_actions": ["config_item_draft", "config_item_publish", "config_item_rollback", "config_item_set"]
+    },
+    "validation": {
+      "number_to_string": {"http": 400, "code": "BAD_REQUEST"},
+      "unknown_key": {"http": 404, "code": "NOT_FOUND"},
+      "price_zero": {"rejected": true}
+    },
+    "admin_page": {
+      "path": "/admin/product/skus",
+      "card_present": true,
+      "form_actions": ["config-item/save", "config-item/draft", "config-item/draft/publish", "config-item/draft/rollback"]
+    },
+    "p2_input_map": {
+      "seed_version": "p2map_v1",
+      "seed_status": "published",
+      "seed_blocks": 10,
+      "draft_version": 2,
+      "publish_result": "published",
+      "previous_status": "archived"
+    },
+    "prompt_versions": {
+      "rows": 48,
+      "body_backfilled": 48,
+      "body_edit": "ok",
+      "publish": "active; same-slot previous active -> retired (rows/body preserved)"
+    }
+  },
+  "v71_skus": {
+    "paywall_endpoint": "GET /api/paywall/config",
+    "field": "v71_skus",
+    "purchase_endpoint": "POST /api/purchase/mock",
+    "purchased": [
+      {"sku": "brag_monthly", "price": 3.99, "tier": "brag", "period_end": "2026-12-16T10:37:56Z"},
+      {"sku": "brag_intro_first_month", "price": 1.99, "tier": "brag", "period_end": "2026-12-16T10:34:28Z"},
+      {"sku": "brag_annual", "price": 29.99, "tier": "brag", "period_end": "2027-11-16T10:34:28Z"},
+      {"sku": "std_monthly", "price": 19.99, "tier": "standard", "period_end": "2026-12-16T10:37:56Z"},
+      {"sku": "std_quarterly", "price": 39.99, "tier": "standard", "period_end": "2027-02-14T10:34:28Z"},
+      {"sku": "std_annual", "price": 99.99, "tier": "standard", "period_end": "2027-11-16T10:34:28Z"}
+    ],
+    "entitlements_written": true,
+    "analytics_purchase_events": 0,
+    "note": "v7.1 mock purchase writes purchases/subscriptions/entitlements/ledger_entries only; no fake analytics"
+  },
+  "gate_verification": {
+    "free_generate": {"http": 402, "code": "PAYWALL_REQUIRED", "message": "生成完整主简历需要标准会员（$19.99/月）"},
+    "brag_full_review": {"http": 402, "code": "PAYWALL_REQUIRED", "message": "Brag 会员不含完整评审；升级标准会员"},
+    "brag_generate": {"http": 402, "code": "PAYWALL_REQUIRED", "message": "生成完整主简历需要标准会员（$19.99/月）"},
+    "standard_generate": {"http": 202, "rewrite_id": "rw_5192c8ef2123367f"},
+    "standard_rewrite": {
+      "status": "done",
+      "applied_count": 8,
+      "skipped_count": 0,
+      "warnings": 0,
+      "new_history_id": "ver_eed11d1fb867e4d0",
+      "resume_sections": 4
+    },
+    "p1_tokens": {"in": 10817, "out": 20956, "model": "glm-5.3"},
+    "p2_tokens": {"in": 6095, "out": 1308, "model": "glm-5.3"}
+  },
+  "build": {
+    "go_test": "go test ./... all green",
+    "ios_xcodebuild": "BUILD SUCCEEDED",
+    "simulator": "D7E114DB-1CED-4FC2-9535-9EEABBACCFFC"
+  },
+  "clean_db": {
+    "schema": 54,
+    "accounts": 0,
+    "wf_models_with_api_key": 0,
+    "social_accounts": 0
+  }
+}

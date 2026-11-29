@@ -1,0 +1,40 @@
+{"ts": "04:33:19", "check": "E2E-0 health v4.2.0（真实配置启动）", "ok": true}
+{"ts": "04:38:38", "check": "②-1 真实深挖 reported（S11+S30+S12 真模型全链路）", "ok": true}
+{"ts": "04:38:38", "event": "dig_a", "data": {"state": "reported", "elapsed_hint": "见 server.log llm_calls"}}
+{"ts": "04:38:38", "check": "②-2 真实 S30 意见在场（可编辑对象存在）", "ok": true}
+{"ts": "04:38:38", "check": "②-2b 编辑落地（含特征词）", "ok": true}
+{"ts": "04:38:38", "check": "②-3 mock 购买（真实动线触发重评）", "ok": true}
+{"ts": "04:41:05", "check": "②-4 续评 job done（真实 S30 织入重评）", "ok": true}
+{"ts": "04:41:05", "check": "②-5 购后 minutes second_round（items>0 + based_on=snapshot + 哈希）", "ok": true}
+{"ts": "04:41:05", "check": "②-6 首回合组 based_on=original（双角标数据源）", "ok": true}
+{"ts": "04:46:43", "check": "③-1 零编辑前置：真实深挖 reported（含失败重启兜底）", "ok": false}
+{"ts": "04:51:43", "check": "①-1 埋点通道对账（18 rt_ + 8 scr_ 全字典入库）", "ok": true}
+{"ts": "04:51:43", "event": "analytics_all", "data": {"stored": 26}}
+{"ts": "05:08:56", "check": "④-1 grandfather：到期后已 reveal 意见全文仍在", "ok": true}
+{"ts": "05:08:56", "check": "④-2 到期后第二回合已 reveal 意见仍在", "ok": true}
+{"ts": "05:23:22", "event": "timeline_D", "data": {"max_t_ms": 76025, "events": 19, "paid_pair": 3}}
+{"ts": "05:23:22", "event": "timeline_E", "data": {"max_t_ms": 109345, "events": 26, "paid_pair": 6}}
+{"ts": "05:28:29", "event": "timeline_F", "data": {"max_t_ms": 109383, "events": 26, "paid_pair": 6}}
+{"ts": "05:37:00", "event": "timeline_H", "data": {"max_t_ms": 82773, "events": 19, "paid_pair": 3}}
+{"ts": "05:46:37", "event": "timeline_I", "data": {"max_t_ms": 109448, "events": 26, "paid_pair": 6}}
+{"ts": "05:46:37", "check": "⑤-1 五场免费视角时间轴上界 ≤110s（真实模型产物重定时）", "ok": true}
+{"ts": "05:48:05", "event": "timeline_all", "data": {"runs": [["D", 76025], ["E", 109345], ["F", 109383], ["H", 82773], ["I", 109448]]}}
+{"ts": "05:47:48", "check": "⑥-1 失败注入：S30 绑错 Key → 深挖 failed（失败态可达的服务端半边）", "ok": true}
+{"ts": "05:50:58", "check": "⑦-1 灰度开关：rt_live_enabled=false 下发（客户端切静态简版）", "ok": true}
+{"ts": "05:51:09", "check": "⑧-1 可预演对象列表（真实 dig 织入修订稿 is_default）", "ok": true}
+{"ts": "05:51:09", "check": "⑧-2 POST 预演 201（first_free）", "ok": true}
+{"ts": "05:51:21", "check": "⑧-3 真实 S33 预演 reported（flash 快档）", "ok": true}
+{"ts": "05:51:21", "check": "⑧-4 对照报告全量（七区 + 吻合度 + 免责声明）", "ok": true}
+{"ts": "05:51:21", "check": "⑧-5 AI 初筛官评语口吻在场（verdict_comment 非空）", "ok": true}
+{"ts": "05:51:21", "check": "⑧-6 吻合度为 0-100 整数（服务端纯函数）", "ok": true}
+{"ts": "05:51:21", "event": "screening_1", "data": {"score": 15, "counts": {"hits": 3, "misses": 5, "redundant": 1}, "verdict": "扫描完成：8 条 JD 要求命中 3 条，且全部 weak——简历里 Python、框架、英语三个关键词零命中，这是资深 Python 岗最扎眼的缺口。掉单率万"}}
+{"ts": "05:51:35", "check": "⑨-1 首免全量（gated=false）", "ok": true}
+{"ts": "05:52:06", "check": "⑨-2 同对象第二次出闸（gated=true + 免费可见集）", "ok": true}
+{"ts": "05:52:21", "check": "⑩-1 改稿新指纹 → 重置首免（免费层 gated=false 全量）", "ok": true}
+{"ts": "05:52:21", "check": "⑩-2 used_text_hash 已变化（织入修订稿为新对象）", "ok": true}
+{"ts": "05:52:21", "check": "⑩-3 同 JD 改稿前后吻合度对比可呈现（教育时刻数据在场）", "ok": true}
+{"ts": "05:52:21", "event": "score_bounce", "data": {"before": 7, "after_edit": 6}}
+{"ts": "05:52:21", "check": "⑨-3 购买后全量展开（gated=false + verdict_comment）", "ok": true}
+{"ts": "05:53:56", "check": "⑫-1 R8 对账：预演 matches.evidence_quote 全部逐字命中 used_text（真实模型产物）", "ok": true}
+{"ts": "05:53:56", "check": "⑫-2 R8 对账：重评 dop_ 意见 evidence_quote 全部逐字命中织入文本", "ok": true}
+{"ts": "05:53:56", "check": "⑪-1 7 天复用（归一化变体 reused=true）", "ok": true}

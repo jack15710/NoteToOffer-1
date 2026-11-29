@@ -1,0 +1,124 @@
+{
+  "round": "r19",
+  "scope": "server-only analytics events + 12-step daily funnel",
+  "date": "2026-11-17",
+  "schema": 56,
+  "schema_changes": 0,
+  "new_migrations": 0,
+  "real_llm_calls": 0,
+  "package": "not packaged by this agent (parent packs r19)",
+  "event_whitelist": {
+    "file": "server/internal/analytics/analytics.go",
+    "baseline": 20,
+    "net_new_v71": 15,
+    "total": 35,
+    "dictionary_file": "server/internal/admin2/metrics.go",
+    "dictionary_new_rows": 22,
+    "dictionary_rows": [
+      "resume_snapshot_created", "review_started", "review_completed", "review_failed",
+      "report_viewed", "confirmation_submitted", "template_selected",
+      "resume_generated", "resume_generation_failed", "resume_exported",
+      "merge_created", "merge_confirmed", "brag_organized",
+      "variant_created", "direction_explored", "diagnostic_completed",
+      "app_open", "onboarding_completed", "feature_used",
+      "paywall_viewed", "purchase_started", "purchase_succeeded"
+    ]
+  },
+  "funnel": {
+    "file": "server/internal/analytics/funnel.go",
+    "etl_file": "server/internal/analytics/etl.go",
+    "scheduler_changed": false,
+    "steps": [
+      {"ord": 1, "step": "open", "event": "app_open"},
+      {"ord": 2, "step": "onboarding", "event": "onboarding_completed"},
+      {"ord": 3, "step": "snapshot", "event": "resume_snapshot_created"},
+      {"ord": 4, "step": "review_started", "event": "review_started"},
+      {"ord": 5, "step": "review_completed", "event": "review_completed"},
+      {"ord": 6, "step": "report_viewed", "event": "report_viewed"},
+      {"ord": 7, "step": "confirmation", "event": "confirmation_submitted"},
+      {"ord": 8, "step": "template", "event": "template_selected"},
+      {"ord": 9, "step": "generated", "event": "resume_generated"},
+      {"ord": 10, "step": "exported", "event": "resume_exported"},
+      {"ord": 11, "step": "paywall", "event": "paywall_viewed"},
+      {"ord": 12, "step": "purchase", "event": "purchase_succeeded"}
+    ]
+  },
+  "e2e": {
+    "harness": "go test ./internal/httpapi -run TestV71AnalyticsHTTPChainAndFunnel",
+    "db": "temp SQLite (t.TempDir), store.Open + configcatalog.Seed",
+    "llm": "fake LLM via resume.Service.LLM (no network)",
+    "http": "httptest.NewServer(Server.Handler())",
+    "accounts": 2,
+    "flows": [
+      "snapshot -> review(done) -> report x2 -> submit -> generate(done) -> template x2 -> export(pdf)",
+      "submit#2 -> generate(fail) => resume_generation_failed",
+      "review(fail) => review_failed (error_code=llm_error)",
+      "diagnostics(done) -> report => diagnostic_completed + report_viewed",
+      "merge create -> review with merge => merge_created + merge_confirmed",
+      "brag organize(done) + brag organize(fail) => brag_organized status=done/failed",
+      "variant light(done) => variant_created",
+      "direction(done) => direction_explored (cards=2)"
+    ],
+    "agg_funnel_daily": {
+      "date": "UTC today at run time",
+      "rows": 12,
+      "users_by_step": {
+        "open": 1,
+        "onboarding": 1,
+        "snapshot": 2,
+        "review_started": 1,
+        "review_completed": 1,
+        "report_viewed": 1,
+        "confirmation": 1,
+        "template": 1,
+        "generated": 1,
+        "exported": 1,
+        "paywall": 1,
+        "purchase": 0
+      },
+      "rerun_idempotent": true
+    },
+    "event_rows": {
+      "resume_snapshot_created": 2,
+      "review_started": 4,
+      "review_completed": 3,
+      "review_failed": 1,
+      "report_viewed": 2,
+      "confirmation_submitted": 1,
+      "template_selected": 1,
+      "resume_generated": 1,
+      "resume_generation_failed": 1,
+      "resume_exported": 1,
+      "merge_created": 1,
+      "merge_confirmed": 1,
+      "brag_organized": 2,
+      "variant_created": 1,
+      "direction_explored": 1,
+      "diagnostic_completed": 1
+    },
+    "report_viewed_dedup": "repeat GET did not add a row (deterministic event_id)",
+    "template_selected_dedup": "repeat save did not add a row",
+    "pii_blacklist_assert": ["alex.chen@example.com", "example.com", "@", "555 0123", "Alex Chen", "Northwind Commerce"],
+    "admin_funnel_page": "GET /admin/data?tab=funnel renders ord + 12 fixed rows"
+  },
+  "tests": {
+    "go_build": "ok",
+    "go_test_all": "all packages ok (27 packages with tests)",
+    "new_files": [
+      "server/internal/analytics/analytics_test.go",
+      "server/internal/analytics/etl_test.go",
+      "server/internal/admin2/analytics_dictionary_test.go",
+      "server/internal/httpapi/analytics_v71_test.go"
+    ],
+    "race": "go test -race ./internal/httpapi -run TestV71AnalyticsHTTPChainAndFunnel ok"
+  },
+  "honest_gaps": [
+    "funnel is same-day distinct-account participation, not cross-day cohort conversion",
+    "report_viewed counts first read only (by design)",
+    "exported counts all resume_exported events incl. legacy student export (same event name)",
+    "brag_organized only records runs that actually reached the model (422/402/429 gates excluded)",
+    "client events (app_open etc.) still come from iOS; not changed in this round",
+    "no new index/migration 57",
+    "e2e asserts UTC today; run near UTC midnight may split events across two days"
+  ]
+}

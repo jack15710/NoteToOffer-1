@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-18",
+  "env_DEEPSEEK_API_KEY": "unset",
+  "no_key_initial": {
+    "ok": false,
+    "key_source": "none",
+    "error": "provider deepseek missing DEEPSEEK_API_KEY"
+  },
+  "direct_entry_key": {
+    "ok": true,
+    "key_source": "entry",
+    "key_source_detail": "entry:db",
+    "latency_ms": 614,
+    "tokens_in": 8,
+    "tokens_out": 1,
+    "cost_yuan": 1.1e-05
+  },
+  "invalid_key_next_call": {
+    "ok": false,
+    "http": "401 auth fail",
+    "key_source_detail": "entry:db",
+    "no_restart": true
+  },
+  "cleared_key_next_call": {
+    "ok": false,
+    "key_source": "none",
+    "error": "provider deepseek missing key"
+  },
+  "ui_probe": {
+    "ok": true,
+    "latency_ms": 1559,
+    "tokens_in": 8,
+    "tokens_out": 1,
+    "key_source_detail": "entry:db",
+    "navigated": false
+  },
+  "decision": "use DB entry key; env only deploy; no env hotload/file watcher",
+  "key_values_recorded": false
+}

@@ -1,0 +1,92 @@
+{
+ "name": "NoteToOffer / PivotPath r66 design tokens",
+ "source": "sampled from r65 home + existing app tokens (PP.*)",
+ "color": {
+  "accent": "#ED7838",
+  "accent_soft_dark": "#3E291E",
+  "accent_soft_light": "#FFECE2",
+  "bg_dark": "#1C1917",
+  "bg_light": "#FAF8F5",
+  "card_dark": "#262220",
+  "card_light": "#FFFFFF",
+  "card_hi_dark": "#322D2A",
+  "hairline_dark": "#3A3430",
+  "hairline_light": "#E4DCD4",
+  "text_hi_dark": "#FAF8F5",
+  "text_hi_light": "#1C1917",
+  "text_mid": "#B0A8A0",
+  "text_low": "#807871",
+  "logo_orange": "#E65028",
+  "logo_violet": "#785AC8"
+ },
+ "radius": {
+  "card": 16,
+  "hero": 22,
+  "button": 12,
+  "pill": 999,
+  "icon_tile": 10
+ },
+ "spacing": {
+  "page_h": 16,
+  "card_gap": 12,
+  "card_pad": 14,
+  "row_gap": 8
+ },
+ "type": {
+  "greeting": {
+   "size": 12,
+   "weight": "regular"
+  },
+  "brand": {
+   "size": 19,
+   "weight": "bold"
+  },
+  "slogan": {
+   "size": 10,
+   "weight": "regular"
+  },
+  "card_label": {
+   "size": 8.5,
+   "weight": "bold",
+   "tracking": 0.6
+  },
+  "card_title": {
+   "size": 15,
+   "weight": "bold"
+  },
+  "body": {
+   "size": 11,
+   "weight": "regular"
+  },
+  "meta": {
+   "size": 9,
+   "weight": "regular"
+  },
+  "job_title": {
+   "size": 9.5,
+   "weight": "bold"
+  }
+ },
+ "components": {
+  "primary_button": {
+   "height": 38,
+   "fill": "accent",
+   "text": "#FFFFFF",
+   "radius": 12
+  },
+  "secondary_button": {
+   "height": 38,
+   "fill": "transparent",
+   "border": "hairline",
+   "text": "accent",
+   "radius": 12
+  },
+  "tabbar_island": {
+   "height": 56,
+   "margin_h": 16,
+   "margin_bottom": 18,
+   "fill": "material",
+   "radius": 28
+  }
+ }
+}

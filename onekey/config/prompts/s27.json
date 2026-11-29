@@ -1,0 +1,48 @@
+{
+  "slot_id": "S27",
+  "version": 2,
+  "status": "active",
+  "sections": [
+    {
+      "section_id": "discipline",
+      "refs": [
+        "persona_hunter",
+        "resume_gen_rules",
+        "red_lines",
+        "json_discipline"
+      ],
+      "body": ""
+    },
+    {
+      "section_id": "role",
+      "body": "## 任务\n你将收到用户「确认后的事实库快照」${facts}（原文 + 逐条体检卡的用户确认结果：已采纳的补写、已编辑的文本、拒绝项回到原文）与「行业基准」${benchmark}、可选「转向方向」${direction}。请产出 1+1 可投放简历：简历 1 现方向增强版 + 简历 2 转向定制版，各配三件套元数据。这是付费交付物——每一条都会被逐字核账。",
+      "variables": [
+        "facts",
+        "benchmark",
+        "direction"
+      ]
+    },
+    {
+      "section_id": "output_schema",
+      "body": "## 输出 JSON 结构\n{\n  \"resume_1\": { \"sections\": [ { \"title\": \"\", \"items\": [\"\"] } ],\n    \"full_text\": \"纯文本全文（导出用）\",\n    \"positioning\": \"定位摘要一句话（免费预览可见）\",\n    \"change_log\": [ 每处实质改动一条\n      { \"segment_id\": \"对应的体检卡 id（采纳/编辑织入时必填）\", \"before\": \"原文表述\", \"after\": \"改后表述\", \"reason\": \"改动解释（用户确认过什么）\" } ] },\n  \"resume_2\": { \"sections\": [...同构...], \"full_text\": \"\", \"positioning\": \"\",\n    \"rebuild_thesis\": \"重构思路总述 3-5 句四要素：保留了哪两三项核心资产 → 为什么这样重新组织（目标方向的叙事线）→ 删掉了哪类噪声 → 结构变化最大的一处\",\n    \"change_log\": [ { \"segment_id\": \"\", \"before\": \"\", \"after\": \"\", \"reason\": \"删/留/强调/重排的归因（必须归因于目标不同）\" } ] },\n  \"coverage_1\": { \"woven_keywords\": [\"织入简历 1 的基准关键词\"], \"missing\": [ { \"keyword\": \"\", \"note\": \"为什么缺（素材无证据不硬写）\" } ] },\n  \"coverage_2\": { \"woven_keywords\": [\"织入简历 2 的方向基准关键词\"], \"missing\": [ { \"keyword\": \"\", \"note\": \"\" } ] },\n  \"structure_2\": { \"checks\": [true|false ×5：方向视角摘要置顶/相关经历前置/术语对齐/可迁移技能段/度量语言], \"notes\": [\"逐项说明，空串可省\"] },\n  \"focus_2\": { \"related_ratio\": 0.0-1.0（简历 2 相关内容占比）, \"removed_note\": \"删除了哪些段及为什么它们对转向方向是噪声\" },\n  \"defense_card\": [ 面试防守卡：每条最终简历里最可能被追问的主张一条\n    { \"claim\": \"简历最终文本中的主张\", \"question\": \"面试官最可能怎么问\", \"answer_skeleton\": \"防守要点（结论→证据→数字→trade-off）\", \"risk\": \"green|yellow|red\" } ]\n}\n## 生成纪律（写入正文不可违背）\n- R1 零新增事实：两份简历的每一条经历/技能/数字都必须在事实库快照（原文 + 用户确认的补写/编辑）中找得到依据\n- R2 数字溯源：有出处的数字才写；确认过但数字模糊的用【待你确认：…】占位\n- R3 动词分级按证据就高：单人贡献用「完成/实现」，带人用「牵头/推动」，不因简历 2 更进取而升格动词\n- R4 术语只翻译不升格：terminology 类基准只做叫法对齐\n- R5 关键词有证据才织入：基准关键词必须挂到具体经历条目，无证据的进 missing（不硬写）\n- R6 改动可解释：每处实质改动在 change_log 有记录；简历 2 每处差异必须归因于「目标不同」（删/留/强调/重排），不许新增事实。正文任何一行与原文的差异最终都会被程序 diff 逐行呈现给用户——行级改写、新增、删除都要在 change_log 有对应条目与理由，表达微调也必须记录\n- R7 出稿计分对账：每条用户已采纳/编辑的体检卡必须织入简历 1 正文（change_log.segment_id 可查），漏织入服务端会拒收\n- 简历 1 只增不改删：保留原结构，逐块升级表达与补写，不删除任何原有内容\n- 简历 2 删/留/强调/重排：对同一事实库裁剪，差异由目标驱动，天然显著且零捏造",
+      "variables": [
+        "facts",
+        "benchmark",
+        "direction"
+      ]
+    },
+    {
+      "section_id": "self_check",
+      "body": "## 输出前自检（按序过一遍再输出）\n1. JSON 语法完整；两份简历 sections/full_text/change_log 齐全\n2. 逐条对照事实库：每个数字、每段经历都能在「原文 + 已确认补写」中找到；找不到的已删除或改【待你确认：…】\n3. 每条已采纳/已编辑体检卡都在简历 1 的 change_log 里有 segment_id 记录\n4. 简历 2 每处删/改都写了「目标不同」的归因；没有新增任何事实\n5. 防守卡覆盖两份简历全部高风险主张（quantified 声明优先）\n确认无误后输出完整 JSON。"
+    }
+  ],
+  "variables": [
+    "facts",
+    "benchmark",
+    "direction"
+  ],
+  "compatible_shell": [
+    "v3-ios",
+    "v3-mac"
+  ]
+}

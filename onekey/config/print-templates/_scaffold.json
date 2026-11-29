@@ -1,0 +1,46 @@
+{
+  "id": "_scaffold",
+  "name_en": "Scaffold (engineering only)",
+  "name_zh": "工程脚手架",
+  "group": "swiss",
+  "lineage": "engineering pipeline scaffold, not a design",
+  "slots": {
+    "rail": null,
+    "spine": null,
+    "header": "main"
+  },
+  "map": {
+    "summary": "main",
+    "highlights": "main",
+    "experience": "main",
+    "projects": "main",
+    "education": "main",
+    "skills": "main",
+    "certs": "main",
+    "awards": "main",
+    "other": "main"
+  },
+  "palette": {
+    "accent": "#1F2A44",
+    "ink": "#111827",
+    "muted": "#5F6B7A",
+    "line": "#CFD6E2",
+    "soft": "#F6F7F9"
+  },
+  "density": {
+    "body": "10pt",
+    "lead": 1.42,
+    "sec_gap": "7mm",
+    "entry_gap": "4.2mm",
+    "margin": "14mm",
+    "pages": {
+      "1": {
+        "body": "10.4pt",
+        "lead": 1.48,
+        "sec_gap": "8.5mm",
+        "entry_gap": "5.2mm",
+        "margin": "16mm"
+      }
+    }
+  }
+}

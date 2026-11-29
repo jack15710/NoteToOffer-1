@@ -1,0 +1,34 @@
+appId: com.notetooffer.app
+---
+# 入口：我的 → 职业方向 → Re-scan；3 问（可跳过/可作答）→ 英文方向卡。
+- tapOn: "Me"
+- scrollUntilVisible:
+    element:
+      text: "Re-scan"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Re-scan"
+- extendedWaitUntil:
+    visible: "Ava · Career Coach"
+    timeout: 15000
+- takeScreenshot: D01-intro
+- tapOn: "Start chatting"
+- extendedWaitUntil:
+    visible: "Question 1 / 3"
+    timeout: 60000
+- takeScreenshot: D02-question1
+- tapOn: "Skip this question"
+- extendedWaitUntil:
+    visible: "Question 2 / 3"
+    timeout: 20000
+- takeScreenshot: D03-question2
+- tapOn: "Skip this question"
+- extendedWaitUntil:
+    visible: "Question 3 / 3"
+    timeout: 20000
+- takeScreenshot: D04-question3
+- tapOn: "Look at the direction"
+- extendedWaitUntil:
+    visible: "Java/Spring Boot Microservices Backend Engineer"
+    timeout: 180000
+- takeScreenshot: D05-directions-en

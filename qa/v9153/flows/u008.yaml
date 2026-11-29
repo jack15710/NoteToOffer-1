@@ -1,0 +1,62 @@
+appId: com.pivotpath.app
+---
+- launchApp
+- tapOn:
+    text: "我知道了"
+    optional: true
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "进入学生模式"
+    timeout: 30000
+- tapOn: "进入学生模式"
+- extendedWaitUntil:
+    visible: "你在哪所学校？"
+    timeout: 30000
+- tapOn: "下一步"
+- extendedWaitUntil:
+    visible: "专业与毕业时间"
+    timeout: 20000
+- tapOn: "Computer Science"
+- tapOn: "选择年份"
+- extendedWaitUntil:
+    visible: "2027"
+    timeout: 15000
+- tapOn: "2027"
+- waitForAnimationToEnd
+- tapOn: "下一步"
+- waitForAnimationToEnd
+- tapOn: "下一步"
+- waitForAnimationToEnd
+- tapOn: "完成，进入学生模式"
+- extendedWaitUntil:
+    visible: "找方向"
+    timeout: 30000
+- tapOn: "找方向"
+- extendedWaitUntil:
+    visible: "选这个方向"
+    timeout: 30000
+- tapOn: "选这个方向"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "主方向"
+    timeout: 20000
+- tapOn: "首页"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "升级投递季"
+    direction: DOWN
+    centerElement: true
+    timeout: 30000
+- tapOn: "升级投递季"
+- extendedWaitUntil:
+    visible: "投递季通行证"
+    timeout: 30000
+- tapOn: "学生年卡"
+- waitForAnimationToEnd
+- tapOn:
+    text: "开发通道开通.*"
+- extendedWaitUntil:
+    visible: "已开通.*"
+    timeout: 60000
+- waitForAnimationToEnd

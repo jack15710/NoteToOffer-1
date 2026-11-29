@@ -1,0 +1,50 @@
+{
+ "base_url": "http://127.0.0.1:18085",
+ "samples": 3,
+ "cases": [
+  {
+   "id": "zh-ai-pm-director",
+   "lang": "zh",
+   "models": {
+    "wm_DeepSeek___Chat": {
+     "valid_rate": 0.0,
+     "runs": [
+      {
+       "ok": false,
+       "errors": [
+        "term has slash: 'A/B testing'"
+       ],
+       "secs": 17.8,
+       "terms": 28,
+       "raw_chars": 4575
+      },
+      {
+       "ok": false,
+       "errors": [
+        "term has slash: 'A/B testing'",
+        "surface_zh missing CJK: 'AIGC'",
+        "surface_zh missing CJK: 'Hadoop'",
+        "surface_zh missing CJK: 'Hive'"
+       ],
+       "secs": 16.6,
+       "terms": 28,
+       "raw_chars": 4456
+      },
+      {
+       "ok": false,
+       "errors": [
+        "term has slash: 'A/B testing'",
+        "surface_zh missing CJK: 'AIGC'"
+       ],
+       "secs": 21.5,
+       "terms": 28,
+       "raw_chars": 4578
+      }
+     ],
+     "drift_mean_jaccard": 0.668,
+     "avg_secs": 18.6
+    }
+   }
+  }
+ ]
+}

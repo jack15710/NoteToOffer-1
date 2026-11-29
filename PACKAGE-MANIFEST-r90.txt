@@ -1,0 +1,60 @@
+PivotPath v7.1 core package — r90 (journal×coach page rebuilt from r88 base · quick face time cap removed · lineup rename)
+Build date: 2026-11-25 (Asia/Shanghai)
+Schema: 89 (no migration)
+Base: r89 (server unchanged in this cut — binaries rebuilt from identical source)
+
+r90 rev2 (same day, supersedes the first r90 cut) — the "entitlements still 1" gap closed:
+the interview full/quick free fallback reads DIFFERENT keys than the ones changed in r89:
+quota.free.interview_full_total / quota.free.interview_quick_total (config_items, live-read
+via cfgval, code fallback 1). Now: code fallbacks -> 50, ALL quota.free.* catalog defaults -> 50
+(10 keys: review/generate/organize/coach month+day/mining/direction/align/diag/tailor), and the
+live config_items rows set to 50 in all three local DBs (/tmp/pp-r61, r90 tree, r88 tree).
+config_parameters free.* rows were already 50 since r89. Paid SKU packs untouched.
+Note: 50 interviews = 100 half-credit units in /api/interview/quota.
+Server on 18082 restarted with the r90 binary (same data dir /tmp/pp-r61/data) and verified:
+quota full/quick = 100 units (50 场), catalog default_tier=basic, an OLD quick session report
+returns report_unlocked=true / session_owner / tier=pro.
+Also fixed 12 tests that asserted the old 1/2/3/5 defaults (pinned quotas for mechanism tests,
+updated default-dependent assertions).
+
+Why r90 — r89 audit findings fixed per user decisions:
+
+A) Journal × Ava coach page REBUILT from the r88 base (r89's version abandoned):
+   - Fixed my duplicate-embed bug: CaptureRecorderView rendered CoachDetailCardView TWICE
+     (body line 88 + coachAskSection line 346) — the "two Ava coach cards".
+   - Structure now exactly (top to bottom): 「说给 App 听」header → 「点击开始」record card
+     (original big-button card, unchanged) → 「转成文字」editable card → date row →
+     「问 Ava 教练」one-row button card (accent orange; becomes 「再问一次 Ava 教练」 once asked)
+     → original Ava coach card (CoachDetailCardView, all sections 1:1) → 「保存」 pinned at the
+     very bottom as the ONLY save action (saves note + coach draft in one tap via saveToken).
+   - Removed: 「再记一条/结束这批」, continuous-recording toggle, savedConversationView and the
+     old BragCoachInlineSection on this page (student line keeps its own usage).
+   - Ask flow stays on the gate-free modern endpoint POST /api/brag/{note_id}/coach
+     (fixes "ask coach produced nothing": the legacy /api/coach/generate relevance gate is
+     Chinese-keyword-only and silently dropped English notes with generated:false/irrelevant).
+   - CoachDetailCardView gains only embedding params (hideAskButton/hideSaveButton/saveToken/
+     onCardStateChanged) — content sections unchanged; suggestion consume (r89) kept: adding an
+     item to the note removes it from the card persistently (no duplicates).
+
+B) Interview:
+   - Quick face time cap REMOVED (user decision): the client no longer starts the 180s
+     whole-session countdown, so a quick session can no longer die mid-waiting with
+     finish(reason:"timeout") (the r89-audit root cause of "question 2 ended after ~10s").
+     Four questions, everything else = normal flow; the product name stays 「三分钟快面」.
+     Safety nets unchanged: server 160s inactivity sweep + 30-min session expiry.
+     The 「Quick · mm:ss left」 badge is removed from the room header.
+   - 「面试阵容」 renamed 「模拟面试」 (nav title + in-page text; zh-Hans key "Mock interview").
+   - Fixed my r89 regression: the 「文本输入面试」 button no longer shows
+     「添加简历以后开始」 when no resume is selected (only the voice button keeps that hint).
+
+Verification:
+- go test ./... unchanged server (r89 already green); no server code changes in r90.
+- iOS BUILD SUCCEEDED; UI tests R88(3) + R89(2) = 5/5 passed on this cut, including the
+  merged-page assertions: record.start card present, capture.save present at bottom,
+  coach.card.save ABSENT (hidden inside merged mode), coach ask button + credits hint present.
+- Evidence screenshots: qa evidence dir r89-merged-capture-coach.png / r89-capture-list.png
+  (updated for r90).
+- Real-device checklist unchanged (voice loop, reminder no longer leaking into transcript).
+
+Git: working tree PivotPath-v7.1-r88/ (post-r89 content); git history still lost with the old
+dev tree — re-init recommended. Nothing pushed, nothing deployed, no App Store submission.

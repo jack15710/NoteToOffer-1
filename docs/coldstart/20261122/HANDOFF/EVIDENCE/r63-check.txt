@@ -1,0 +1,254 @@
+================================================================================
+r63 复验：A brag→方向版本→评审 context / B profile merge patch / C S51 英文方向卡
+================================================================================
+时间         : 2026-11-21 22:55–23:15 (Asia/Shanghai)
+模拟器        : iPhone 17e / id=F108B06C-C63C-4D92-8C9C-E1B2B93D459C (iOS 27.2)
+服务端        : 127.0.0.1:18082，f658dd4 源码重新构建并重启（PID 24928，22:55:23）
+               config=onekey/config（slots=57，含 S51_EN/S51_ZH），data=/tmp/pp-r61/data
+账号          : 设备号 r61-std-1 → acct_c1ed…44e9（standard）
+测试代码      : ios/PivotPathUITests/R63VerifyUITests.swift（本次新增；未改业务代码，未 commit）
+
+--------------------------------------------------------------------------------
+结论
+--------------------------------------------------------------------------------
+A. Brag 整理成果 → 方向版本 → 评审 context                         **PASS**
+B. Profile merge patch
+   B1 服务端 PUT /api/resume/profile 只更新传入字段（curl）           **PASS**
+   B2 iOS 个人信息卡「只改 Email，其它保持」  初测 FAIL（见 B2）；断言补强后在工作树修复版复跑 **PASS**（见文末追加）
+      - links 4 → 3：https://github.com/Shovon004/micro 被误删
+      - contacts 里的 location 从 "Kolkata, West Bengal, India" 变成 "Kolkata, West Bengal"
+      - phone/headline/work_authorization 未变；email 按预期改变
+C. 英文简历 → S51 英文方向卡（S51_EN）                              **PASS**
+
+--------------------------------------------------------------------------------
+A. Brag digest → Save as direction version → 导入评审 context
+--------------------------------------------------------------------------------
+测试：R63VerifyUITests.testA_BragDigestSavedVersionAndReviewImport  **passed (95.714s)**
+数据：digest bdg_4e5b57dc734c58924262（seq=1, done, 30 notes, prompt=BRAG_DIGEST_EN）
+      overall.fit_directions = ["backend engineering", "platform engineering", "site reliability engineering",
+                                "frontend engineering", "data engineering"]
+
+1) digest 详情页选 5 条（Selected 5/15），方向默认值来自 digest：
+   DEFAULT_DIRECTION = backend engineering
+2) 点 Save as direction version 成功：
+   SAVE_NOTE = Saved as direction version · 21 lines · 1397 characters
+3) resume_history 新增一行（SQL）：
+   id=ver_5db60b4b4a2466ad  source=brag_digest  dig_id=''  position=backend engineering
+   length(full_text)=1397  created_at=2026-11-21T15:00:28Z
+   首行：Selected brag materials · backend engineering
+   行号：[R001] [R002] … [R020] 连续（20 条编号行 + 1 条标题行；脚本校验 continuous from R001 = True）
+4) 评审输入页「Import saved brag materials」卡片 → 点击：
+   CONTEXT_AFTER_FIRST_LEN = 1397，context 含 "Selected brag materials" 与 "backend engineering"
+   再点一次：CONTEXT_AFTER_SECOND_LEN = 2839（1397 → 2839）
+   context 含分隔行 "--- Imported from saved brag materials ---"，且 hasPrefix(第一次内容) = true（旧内容保留）
+截图：
+  qa/evidence/r61/r63-A1-save-version.png   保存成功提示（Selected 5/15 / 21 lines / 1397 chars）
+  qa/evidence/r61/r63-A2-import-context.png context 首次导入后的内容 + 导入卡片
+  qa/evidence/r61/r63-A3-import-append.png  第二次点击后的同屏（context 顶部未滚动，像素与 A2 相同；
+                                            追加/分隔行由上面的长度与 hasPrefix 断言证明）
+注：导入只写本地 candidate_context，不新建评审、不扣权益；本次未调用 save/提交。
+
+--------------------------------------------------------------------------------
+B. Profile merge patch
+--------------------------------------------------------------------------------
+测试：R63VerifyUITests.testB_ProfileEmailOnlyPatch  **passed (96.456s)**
+注意：这条 XCUITest 在 UI 层断言了 email 改变、phone/LinkedIn 回显不变，**没有**断言 links/contacts；
+      「其它字段不变」的 FAIL 是跑完后查库对比 BEFORE/AFTER 发现的（见 B2）。测试 passed ≠ 验收 passed。
+UI 操作：真实解析 Shovon 简历 → 个人信息卡只把 Email 改成 r63.mergepatch@example.com → Save personal info → 显示 "Saved"
+截图：qa/evidence/r61/r63-B1-profile-saved.png（Email 新值、Phone/LinkedIn/GitHub 回显、Saved）
+
+B1) 服务端 merge-patch 语义（curl，账号登录 token，未打印）
+  PUT {"name":"Shovon Halder"}：
+    除 email 外的所有字段 diff = {}（phone/contacts/links/headline/work_authorization/location 全部不变）
+  PUT {"email":""}：
+    email = ''（真正清空）；phone/links/headline/work_authorization/location 不变；
+    contacts 只移除 email 那一条（phone/location 保留）——符合派生关系
+  再 PUT {"email":"shovonhalder00@gmail.com"} 恢复成功
+  → 服务端「只更新传入字段」PASS
+
+B2) iOS 个人信息卡保存后的 DB 前后对比（干净重跑：只改 Email 的一次保存）
+  BEFORE（保存前，2026-11-21T15:05:33Z）
+    name              : Shovon Halder
+    email             : shovonhalder00@gmail.com
+    phone             : +91-9800567487
+    contacts_json     : [email shovonhalder00@gmail.com, phone +91-9800567487, location "Kolkata, West Bengal, India"]
+    links_json        : 4 条
+      - https://www.linkedin.com/in/shovon-halder-5ab775266
+      - https://github.com/Shovon004
+      - https://adhyayan-ai.vercel.app
+      - https://github.com/Shovon004/micro
+    headline_override : (空)
+    work_authorization: unknown
+    location          : Kolkata, West Bengal, India
+  AFTER（保存后，2026-11-21T15:07:17Z）
+    name              : Shovon Halder
+    email             : r63.mergepatch@example.com          ← 预期改变
+    phone             : +91-9800567487                      ← 不变 ✅
+    contacts_json     : [email r63.mergepatch@example.com, phone +91-9800567487,
+                         location "Kolkata, West Bengal"]   ← ❌ location contact 变了（丢了 ", India"）
+    links_json        : 3 条                                 ← ❌ 少一条
+      - https://adhyayan-ai.vercel.app
+      - LinkedIn  https://www.linkedin.com/in/shovon-halder-5ab775266
+      - GitHub    https://github.com/Shovon004
+      （https://github.com/Shovon004/micro 被删除）
+    headline_override : (空)                                 ← 不变 ✅
+    work_authorization: unknown                              ← 不变 ✅
+    location          : Kolkata, West Bengal                 ← 被覆盖（丢国家）
+  → 「其它字段不变」FAIL（links + contacts；location 同时被改）
+
+  原因定位（iOS，非服务端）：
+    ios/PivotPath/Features/Resume/ReviewFlowV71View.swift:1273 mergePersonalLinks()
+      apply("github", …) 用 `text.contains("github")` 删除既有链接；
+      micro 项目链接的 URL 是 https://github.com/Shovon004/micro，也含 "github" → 被一起删除。
+    ios/PivotPath/Features/Resume/ReviewFlowV71View.swift:1249-1251
+      location 只拼 city/state（"Kolkata, West Bengal"），非空时覆盖账号原 location，
+      于是 country（India）丢失，SaveProfile 又把 location 同步进 contacts。
+
+  说明：服务端 PUT 的 merge-patch 本身是按传入键更新，curl 已证明；
+       这次 FAIL 来自客户端「read-modify-write 时把 links/location 算错」，不是服务端整行 upsert。
+
+--------------------------------------------------------------------------------
+C. 英文简历 → 英文方向卡（S51_EN）
+--------------------------------------------------------------------------------
+测试：R63VerifyUITests.testC_EnglishDirectionCards  **passed (32.695s)**
+日志：C_STATIC_COUNT=31  CJK_COUNT=0  PCT_COUNT=8
+卡片标题（截图可见，英文）：
+  [1] Java/Spring Boot Microservices Backend Developer  | typical_roles=['Backend Java Developer', 'Spring Boot Developer', 'Microservices Developer']
+  [2] Full-Stack Web Application Developer  | typical_roles=['Full-Stack Developer', 'Web Application Developer', 'Software Engineer (Full-Stack)']
+  [3] AI/LLM Integration Engineer (Applied AI Features)  | typical_roles=['AI Integration Engineer', 'Applied AI Engineer', 'LLM Application Developer']
+  [4] Software Development Engineer Intern / Entry-Level SDE (API & Database Focus)  | typical_roles=['Software Development Engineer (Entry-Level)', 'Associate Software Engineer', 'Software Engineer Intern']
+截图：qa/evidence/r61/r63-C1-english-directions.png
+  标题/典型岗位/证据/差距全部英文，无中文（CJK 计数 0）。
+
+接口证据（POST /api/discovery/match，同一账号）：
+  generated = True   prompt_slot = S51_EN   language = en
+  cards = 4 张（英文标题见上）
+DB 证据（llm_calls）：
+  slot=S51_EN  provider=deepseek  model=deepseek-chat  ok=1
+    2026-11-21T14:57:31Z（接口验证）
+    2026-11-21T15:04:56Z（本次 UI 点击 Start chatting）
+服务端启动日志：slots=57（S51_EN 与 S51_ZH 已加载）。
+
+--------------------------------------------------------------------------------
+环境准备 / 复现
+--------------------------------------------------------------------------------
+1) 重建 + 重启 18082（当前工作树 f658dd4）：
+   cd server && GOCACHE=/tmp/gocache go build -o /tmp/pp-r61/pivotpath-server ./cmd/pivotpath
+   PIVOTPATH_ADDR=127.0.0.1:18082 PIVOTPATH_CONFIG=<repo>/onekey/config \
+   PIVOTPATH_DATA=/tmp/pp-r61/data PIVOTPATH_ADMIN_TOKEN="$(cat <repo>/onekey/data/admin-token.txt)" \
+   /tmp/pp-r61/pivotpath-server
+2) Brag 数据：隔离库原本没有 brag。按测试数据准备插入 30 条 work_events
+   （account_id=r61-std-1 账号，status=active，sensitive_level=normal，dedup_hash 唯一，
+   occurred_at/captured_at/created_at 齐全），再 POST /api/brag/digests：
+   → bdg_4e5b57dc734c58924262 / done / 30 notes / 16.7s（DeepSeek 真实调用）。
+3) iOS 构建 + 跑测：
+   xcodebuild build-for-testing -project ios/PivotPath.xcodeproj -scheme PivotPath \
+     -destination 'id=F108B06C-C63C-4D92-8C9C-E1B2B93D459C' -derivedDataPath /tmp/pp-dd-r61
+   xcodebuild test-without-building -xctestrun <...>.xctestrun -destination 'id=F108B06C-…' \
+     -only-testing:PivotPathUITests/R63VerifyUITests/testA_BragDigestSavedVersionAndReviewImport
+   （testB / testC 同理）
+   日志：/tmp/r63-A.log、/tmp/r63-B2.log、/tmp/r63-C.log；xcresult：/tmp/r63-A.xcresult、/tmp/r63-B2.xcresult、/tmp/r63-C.xcresult
+
+--------------------------------------------------------------------------------
+脱敏
+--------------------------------------------------------------------------------
+本文不含 admin token / API key / access token；账号 ID 中段省略。
+B 的 curl 使用账号登录 token，仅在命令行环境变量中传递，未打印。
+================================================================================
+
+================================================================================
+追加（2026-11-21 23:22）：B2 断言补强 + 修复后最终复验
+================================================================================
+测试：R63VerifyUITests.testB_ProfileEmailOnlyPatch
+结果：**PASS**（100.509s，0 failures，xcresult /tmp/r63-B5.xcresult，日志 /tmp/r63-B5.log）
+
+断言方式（补强后）：
+  - 保存前、保存后各 GET /api/resume/profile（服务端读 resume_profiles 同一行）；
+  - 测试内逐条断言，任一不符打印完整 BEFORE/AFTER JSON（B2_BEFORE_JSON / B2_AFTER_JSON）；
+  - 宿主机 SQL 独立复核（见下），两边结果一致。
+  - 说明：UI 测试进程读不到宿主机 /tmp 的 sqlite 文件，所以测试内用服务端 GET 读同一行；
+    宿主机 SQL 复核命令已写进下面的「执行步骤」。
+
+前置：profile 预置（SQL 见下）— email=shovonhalder00@gmail.com、phone=+91-9800567487、
+      contacts 3 条、links 4 条（micro 项目仓库 + GitHub 主页 + LinkedIn + portfolio）、
+      location=Kolkata, West Bengal, India、headline_override=Backend Engineer (QA)、
+      work_authorization=f1_opt。
+
+BEFORE / AFTER（最终复验，DB 行）
+  字段                 BEFORE                                  AFTER                                   结果
+  email                shovonhalder00@gmail.com                r63.mergepatch@example.com              ✅ 改为新值
+  phone                +91-9800567487                          +91-9800567487                          ✅ 不变
+  links（4 条 URL）     LinkedIn / GitHub / portfolio / micro    LinkedIn / GitHub / portfolio / micro    ✅ 4 条，逐条 URL 不变
+  contacts[0] email    shovonhalder00@gmail.com                r63.mergepatch@example.com              ✅ 仅 email 更新
+  contacts[1] phone    +91-9800567487                          +91-9800567487                          ✅ 顺序/内容不变
+  contacts[2] location Kolkata, West Bengal, India             Kolkata, West Bengal, India              ✅ 顺序/内容不变
+  location 列          Kolkata, West Bengal, India             Kolkata, West Bengal, India              ✅ 逐字精确
+  name                 Shovon Halder                           Shovon Halder                           ✅ 不变
+  headline_override    Backend Engineer (QA)                   Backend Engineer (QA)                   ✅ 不变（非空也能保留）
+  work_authorization   f1_opt                                  f1_opt                                  ✅ 不变
+
+逐条期望核对：
+  1) email = 新值                                                        PASS
+  2) links 仍 4 条；micro 在、GitHub 主页在、LinkedIn/portfolio 不变       PASS
+  3) contacts 仅 email 更新，phone/location 顺序与内容不变                 PASS
+  4) location 精确等于 Kolkata, West Bengal, India                        PASS
+  5) name / headline_override / work_authorization 不变                    PASS
+
+宿主机 SQL 独立复核（/tmp/pp-r61/data/pivotpath.db，23:22:32Z）：
+  email_new            = True
+  links_count_4        = True（micro_present=True, github_home=True, required_urls_all=True）
+  contacts             = [email r63.mergepatch@example.com, phone +91-9800567487, location Kolkata, West Bengal, India]
+  location_exact       = True；contact_location = ['Kolkata, West Bengal, India']
+  headline/work_auth   = 'Backend Engineer (QA)' / 'f1_opt'（不变）
+截图：qa/evidence/r61/r63-B1-profile-saved.png（本次复跑）
+修复文件（工作树，未提交）：ios/PivotPath/Features/Resume/ReviewFlowV71View.swift、
+                           ios/PivotPath/Features/Resume/V71ProfileMerge.swift
+
+--------------------------------------------------------------------------------
+B2 复验执行步骤（命令 + 前置 SQL，供修复代理自测复用）
+--------------------------------------------------------------------------------
+# 0) 前置 SQL（隔离库；账号 r61-std-1）
+sqlite3 /tmp/pp-r61/data/pivotpath.db <<'SQL'
+PRAGMA busy_timeout=5000;
+UPDATE resume_profiles SET
+  name='Shovon Halder',
+  email='shovonhalder00@gmail.com',
+  phone='+91-9800567487',
+  contacts_json='[{"type":"email","value":"shovonhalder00@gmail.com"},{"type":"phone","value":"+91-9800567487"},{"type":"location","value":"Kolkata, West Bengal, India"}]',
+  links_json='[{"label":"link","url":"https://www.linkedin.com/in/shovon-halder-5ab775266"},{"label":"link","url":"https://github.com/Shovon004"},{"label":"link","url":"https://adhyayan-ai.vercel.app"},{"label":"link","url":"https://github.com/Shovon004/micro"}]',
+  location='Kolkata, West Bengal, India',
+  headline_override='Backend Engineer (QA)',
+  work_authorization='f1_opt',
+  updated_at='2026-11-21T15:18:00Z'
+WHERE account_id=(SELECT id FROM accounts WHERE device_id='r61-std-1');
+SQL
+
+# 1) 服务端健康检查（B2 不需要改服务端；18082 保持运行）
+curl -s http://127.0.0.1:18082/api/health
+
+# 2) 构建（iOS 改动后必须重新 build-for-testing）
+cd ios
+xcodebuild build-for-testing -project PivotPath.xcodeproj -scheme PivotPath \
+  -destination 'id=F108B06C-C63C-4D92-8C9C-E1B2B93D459C' \
+  -derivedDataPath /tmp/pp-dd-r61 CODE_SIGNING_ALLOWED=NO
+
+# 3) 只跑 B2
+xcodebuild test-without-building \
+  -xctestrun /tmp/pp-dd-r61/Build/Products/PivotPath_PivotPath_iphonesimulator27.2-arm64.xctestrun \
+  -destination 'id=F108B06C-C63C-4D92-8C9C-E1B2B93D459C' \
+  -only-testing:PivotPathUITests/R63VerifyUITests/testB_ProfileEmailOnlyPatch \
+  -resultBundlePath /tmp/r63-B2.xcresult
+
+# 4) 宿主机 SQL 复核（测试进程读不到宿主 sqlite，这是独立校验）
+sqlite3 -header -line /tmp/pp-r61/data/pivotpath.db \
+  "SELECT name,email,phone,contacts_json,links_json,headline_override,work_authorization,location
+     FROM resume_profiles
+    WHERE account_id=(SELECT id FROM accounts WHERE device_id='r61-std-1');"
+
+# 通过标准：
+#   - 测试 PASSED，日志含 B2_DB_ASSERT_DONE；
+#   - DB：email=r63.mergepatch@example.com；links 4 条（含 micro + GitHub 主页 + LinkedIn + portfolio）；
+#         contacts 仅 email 变、phone/location 顺序内容不变；location=Kolkata, West Bengal, India；
+#         name/headline_override/work_authorization 不变。
+#   - 失败时日志里 B2_BEFORE_JSON / B2_AFTER_JSON 是完整前后字段。
+================================================================================

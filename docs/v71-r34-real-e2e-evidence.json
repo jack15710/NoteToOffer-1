@@ -1,0 +1,111 @@
+{
+  "date": "2026-11-18",
+  "environment": "local /tmp clean DB / 127.0.0.1:18182",
+  "model": {
+    "provider": "deepseek",
+    "model": "deepseek-chat",
+    "global_default": "wm_DeepSeek___Chat",
+    "p1_p2_node_bindings": "wm_DeepSeek___Chat"
+  },
+  "p1": {
+    "review_id": "rv_4d3f9841d1ef4909",
+    "status": "done",
+    "prompt_version": "pv_p1_review_en_v1",
+    "prompt_checksum": "2df1a45b26e88b5a",
+    "prompt_schema": "4.3",
+    "prompt_lines": 793,
+    "prompt_bytes": 54098,
+    "elapsed_seconds": 66,
+    "p1_output_chars": 61062,
+    "findings": 16,
+    "questions": 14,
+    "operations": 13,
+    "operation_status": {
+      "ready_to_apply": 2,
+      "requires_confirmation": 11
+    },
+    "tokens_in": 11847,
+    "tokens_out": 14556,
+    "cost_usd": 0.054709,
+    "latency_ms": 66240,
+    "observed_wall_seconds": 70
+  },
+  "submit": {
+    "submission_id": "rs_67d4ba97fd0f58c8",
+    "approved_count": 3,
+    "needs_info_count": 1,
+    "approved_ids": [
+      "E001",
+      "E002",
+      "E011"
+    ],
+    "answer_ids": [
+      "Q004"
+    ]
+  },
+  "p2": {
+    "rewrite_id": "rw_cf80ecb45241ef94",
+    "status": "done",
+    "prompt_version": "pv_p2_rewrite_en_v1",
+    "prompt_checksum": "bd1ac5b8939c2168",
+    "prompt_lines": 198,
+    "prompt_bytes": 20534,
+    "elapsed_seconds": 3,
+    "tokens_in": 6147,
+    "tokens_out": 678,
+    "cost_usd": 0.004149,
+    "latency_ms": 3231,
+    "applied_count": 3,
+    "skipped_count": 0,
+    "full_text_chars": 617,
+    "full_text_lines": 19,
+    "full_text_sha256_16": "60935b27714c8bd9",
+    "validation": {
+      "errors": [],
+      "number_warnings": [],
+      "resume_language": "en",
+      "warnings": []
+    },
+    "warnings": [],
+    "number_warnings": [],
+    "observed_wall_seconds": 8
+  },
+  "history": {
+    "new_history_id": "ver_00117859ec583304",
+    "versions_count": 2,
+    "new_version": {
+      "id": "ver_00117859ec583304",
+      "source": "review_rewrite",
+      "template_id": "modern",
+      "position": "Backend Engineer"
+    }
+  },
+  "review_asset": {
+    "id": "ra_fda8ca236c56e9ba",
+    "review_id": "rv_4d3f9841d1ef4909",
+    "history_id": "ver_00117859ec583304",
+    "source": "review"
+  },
+  "export": {
+    "json_bytes": 3598,
+    "text_bytes": 623,
+    "pdf_bytes": 2592,
+    "pdf_header": "%PDF-1.4",
+    "pdf_file_type": "PDF 1.4, 1 page"
+  },
+  "template": {
+    "selected": "modern",
+    "requires_llm": false,
+    "rerender": true
+  },
+  "total_cost_usd": 0.058858,
+  "preflight": {
+    "note": "first attempt used existing per-node bindings to zhipu and failed before any successful model output; rebound P1/P2 to DeepSeek via admin flow binding, then reran. Not counted as a model success.",
+    "p1_p2_binding_before": "wm_智谱___GLM-5.3",
+    "p1_p2_binding_after": "wm_DeepSeek___Chat",
+    "first_attempt_review_id": "rv_da3ecd4c87f734b9",
+    "first_attempt_error": "llm: 供应商 zhipu 缺少密钥（环境变量 ZHIPU_API_KEY 未设置）",
+    "root_cause": "wf_node_models P1/P2 仍绑定 zhipu；仅设全局默认不会覆盖逐节点绑定"
+  },
+  "observed_total_seconds": 108
+}

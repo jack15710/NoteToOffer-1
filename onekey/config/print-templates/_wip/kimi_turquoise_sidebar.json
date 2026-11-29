@@ -1,0 +1,53 @@
+{
+  "id": "kimi_turquoise_sidebar",
+  "name_en": "Turquoise CV",
+  "name_zh": "青绿横带",
+  "group": "academic",
+  "lineage": "Continental CV: a turquoise band across the head of the sheet, then two columns — the record on the left, education and skills kept in the right column. Redrawn from scratch for PivotPath (no third-party code).",
+  "slots": {
+    "rail": {
+      "width": "32%",
+      "page": []
+    },
+    "spine": {
+      "width": "0mm",
+      "page": []
+    },
+    "header": "main"
+  },
+  "map": {
+    "summary": "main",
+    "highlights": "main",
+    "experience": "main",
+    "projects": "main",
+    "education": "main",
+    "skills": "main",
+    "certs": "main",
+    "awards": "main",
+    "other": "main"
+  },
+  "palette": {
+    "accent": "#1F6F6B",
+    "ink": "#11201F",
+    "muted": "#5A6E6C",
+    "line": "#C6DCD9",
+    "soft": "#F0F7F6"
+  },
+  "density": {
+    "body": "10pt",
+    "lead": 1.44,
+    "sec_gap": "6.8mm",
+    "entry_gap": "4.2mm",
+    "margin": "14mm",
+    "pages": {
+      "1": {
+        "body": "10.2pt",
+        "lead": 1.48,
+        "sec_gap": "8mm",
+        "entry_gap": "5mm",
+        "margin": "15mm"
+      }
+    },
+    "pack": 0.93
+  }
+}

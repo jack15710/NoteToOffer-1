@@ -1,0 +1,40 @@
+# student_direction.yaml — Maestro 动线 2：onboarding → Home 主 CTA「找方向」→ 方向页（4 卡/专业预设/本校样本区）
+# → 选方向 → 回 Home → 学期路径 → 加入我的计划
+# 说明：flow 自带 onboarding（clearState），保证每次从干净账号出发（不消耗旧账号的方向额度）。
+appId: com.pivotpath.app
+---
+- runFlow:
+    file: student_onboarding.yaml
+# Home 主 CTA：无方向 → 找方向
+- tapOn: "找方向"
+- extendedWaitUntil:
+    visible: "专业常见方向"
+    timeout: 20000
+# 本校样本区必须存在（无学校/样本不足时给兜底文案，且不出现「本校 X%」）
+- assertVisible: "本校样本"
+- takeScreenshot: student_directions
+# 选第一张方向卡（回 Home，主 CTA 变为「记一条」）
+- tapOn:
+    text: "选这个方向"
+    index: 0
+- extendedWaitUntil:
+    visible: "学生模式"
+    timeout: 20000
+- takeScreenshot: student_home_after_direction
+# 学期路径（首页「更多」区，需下滑）
+- scrollUntilVisible:
+    element:
+      text: "学期路径"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "学期路径"
+- scrollUntilVisible:
+    element:
+      text: "加入我的计划"
+    direction: DOWN
+    timeout: 20000
+- takeScreenshot: student_path
+- tapOn:
+    text: "加入我的计划"
+    index: 0
+- takeScreenshot: student_plan_added

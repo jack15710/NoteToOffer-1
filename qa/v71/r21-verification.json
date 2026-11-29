@@ -1,0 +1,359 @@
+{
+  "round": "r21",
+  "date": "2026-11-17",
+  "scope": "岗位发现 MVP + USCIS H-1B 公开历史 + 后台 /admin/product/jobs + LLM 岗位源自动推荐",
+  "schema": {
+    "version": 58,
+    "migrations": [
+      57,
+      58
+    ],
+    "job_postings": 2851,
+    "job_postings_active": 2851,
+    "h1b_employers": 31873,
+    "job_saves": 1,
+    "accounts_temp_db": 1,
+    "config_items": 86
+  },
+  "sources": {
+    "enabled_default": 9,
+    "unavailable_not_default": [
+      {
+        "type": "greenhouse",
+        "token": "notion",
+        "http": 404,
+        "note": "实测 404，未放进默认启用源"
+      }
+    ],
+    "last_ingest": {
+      "total_fetched": 2851,
+      "inserted": 0,
+      "updated": 2851,
+      "skipped": 0,
+      "deactivated": 0,
+      "visa_signals_updated": 2851,
+      "duration_ms": 16530
+    },
+    "per_source": [
+      {
+        "type": "greenhouse",
+        "token": "stripe",
+        "company": "Stripe",
+        "status": "ok",
+        "fetched": 790,
+        "active": 790
+      },
+      {
+        "type": "greenhouse",
+        "token": "figma",
+        "company": "Figma",
+        "status": "ok",
+        "fetched": 140,
+        "active": 140
+      },
+      {
+        "type": "greenhouse",
+        "token": "datadog",
+        "company": "Datadog",
+        "status": "ok",
+        "fetched": 382,
+        "active": 382
+      },
+      {
+        "type": "greenhouse",
+        "token": "duolingo",
+        "company": "Duolingo",
+        "status": "ok",
+        "fetched": 59,
+        "active": 59
+      },
+      {
+        "type": "greenhouse",
+        "token": "airbnb",
+        "company": "Airbnb",
+        "status": "ok",
+        "fetched": 208,
+        "active": 208
+      },
+      {
+        "type": "greenhouse",
+        "token": "coinbase",
+        "company": "Coinbase",
+        "status": "ok",
+        "fetched": 262,
+        "active": 262
+      },
+      {
+        "type": "greenhouse",
+        "token": "reddit",
+        "company": "Reddit",
+        "status": "ok",
+        "fetched": 148,
+        "active": 148
+      },
+      {
+        "type": "lever",
+        "token": "spotify",
+        "company": "Spotify",
+        "status": "ok",
+        "fetched": 88,
+        "active": 88
+      },
+      {
+        "type": "lever",
+        "token": "gopuff",
+        "company": "Gopuff",
+        "status": "ok",
+        "fetched": 774,
+        "active": 774
+      }
+    ]
+  },
+  "h1b": {
+    "rows": 33332,
+    "parsed": 33331,
+    "skipped": 1,
+    "employers": 27907,
+    "imported": 31873,
+    "fiscal_years": [
+      2023
+    ],
+    "visa_signals_updated": 2851,
+    "duration_ms": 2542,
+    "source_url": "https://www.uscis.gov/sites/default/files/document/data/h1b_datahubexport-2023.csv"
+  },
+  "api_checks": [
+    {
+      "request": "GET /api/jobs?q=backend&limit=3",
+      "total": 255,
+      "items": 3,
+      "next_cursor": true
+    },
+    {
+      "request": "GET /api/jobs?q=backend&location=United%20States&limit=3",
+      "total": 152,
+      "items": 3
+    },
+    {
+      "request": "GET /api/jobs?q=backend&remote=1&limit=3",
+      "total": 117,
+      "items": 3
+    },
+    {
+      "request": "GET /api/jobs?q=backend&visa=history&limit=3",
+      "total": 255,
+      "items": 3
+    },
+    {
+      "request": "GET /api/jobs?visa=unknown&limit=3",
+      "total": 0,
+      "items": 0
+    },
+    {
+      "request": "GET /api/jobs?resume_id=<owned>&limit=3",
+      "total": 2851,
+      "items": 3,
+      "resume_skills": [
+        "AWS",
+        "Distributed Systems",
+        "Go",
+        "Kubernetes",
+        "PostgreSQL",
+        "Redis"
+      ]
+    },
+    {
+      "request": "GET /api/jobs/{id}?q=backend&resume_id=<owned>",
+      "jd_chars": 2426,
+      "visa_signal": "history",
+      "h1b_approvals": 64,
+      "h1b_fy": 2023,
+      "match_reason": true
+    },
+    {
+      "request": "POST /api/jobs/{id}/save x2",
+      "first_created": true,
+      "second_created": false,
+      "rows": 1
+    },
+    {
+      "request": "GET /api/jobs/job_does_not_exist",
+      "http": 404
+    },
+    {
+      "request": "GET /api/jobs?resume_id=<other>",
+      "http": 404
+    }
+  ],
+  "h1b_signal": {
+    "all_default_companies_history": true,
+    "unknown_example": "Robinhood（FY2023 无记录，166 个 active 岗位 → unknown）",
+    "never_no_sponsor": true,
+    "note": "历史获批记录，不代表保证 sponsor；未命中永远 unknown"
+  },
+  "recommend": {
+    "slot": "JOB_SOURCE_DISCOVERY_EN",
+    "prompt": "server/internal/jobs/prompts/job_source_discovery_en.txt",
+    "model_bound": "wm_智谱___GLM-5.3",
+    "real_calls": 1,
+    "request": {
+      "direction": "software engineering / backend",
+      "role": "Backend Engineer",
+      "count": 5
+    },
+    "generated": 5,
+    "verified": 4,
+    "rejected": 1,
+    "added": 4,
+    "items": [
+      {
+        "company": "Dropbox",
+        "ats": "greenhouse",
+        "token": "dropbox",
+        "status": "verified",
+        "verified_job_count": 41,
+        "added": true,
+        "error": ""
+      },
+      {
+        "company": "Robinhood",
+        "ats": "greenhouse",
+        "token": "robinhood",
+        "status": "verified",
+        "verified_job_count": 166,
+        "added": true,
+        "error": ""
+      },
+      {
+        "company": "Lyft",
+        "ats": "greenhouse",
+        "token": "lyft",
+        "status": "verified",
+        "verified_job_count": 145,
+        "added": true,
+        "error": ""
+      },
+      {
+        "company": "Samsara",
+        "ats": "greenhouse",
+        "token": "samsara",
+        "status": "verified",
+        "verified_job_count": 315,
+        "added": true,
+        "error": ""
+      },
+      {
+        "company": "Plaid",
+        "ats": "greenhouse",
+        "token": "plaid",
+        "status": "rejected",
+        "verified_job_count": 0,
+        "added": false,
+        "error": "ATS 返回 HTTP 404（拒绝）"
+      }
+    ],
+    "ingest": {
+      "total_fetched": 3518,
+      "inserted": 3518
+    },
+    "duration_ms": 23073,
+    "honesty": "环境无 DEEPSEEK_API_KEY；真实调用使用临时库已有 Zhipu GLM-5.3，不是 DeepSeek；后台可改绑。"
+  },
+  "admin": {
+    "page": "/admin/product/jobs",
+    "entry": "/admin/product/skus 顶部 + 产品子导航",
+    "api": "requireAdmin",
+    "audit_actions": [
+      "jobs_source_upsert",
+      "jobs_source_delete",
+      "jobs_alias_upsert",
+      "jobs_alias_delete",
+      "jobs_ingest",
+      "jobs_h1b_ingest",
+      "job_deactivate",
+      "job_activate",
+      "jobs_visa_refresh",
+      "jobs_recommend_sources",
+      "jobs_recommend_sources_auto"
+    ]
+  },
+  "tests": {
+    "go": "go test ./... 全绿",
+    "jobs_unit_tests": 13,
+    "ios": "BUILD SUCCEEDED",
+    "ui": "V71JobsUITests 3/3 passed"
+  },
+  "screenshots": [
+    "docs/v71-jobs-home.png",
+    "docs/v71-jobs-list.png",
+    "docs/v71-jobs-list-scroll.png",
+    "docs/v71-jobs-detail.png",
+    "docs/v71-jobs-detail-bottom.png",
+    "docs/v71-jobs-admin.png"
+  ],
+  "limitations": [
+    "no LinkedIn/Indeed scraping",
+    "no auto-apply",
+    "no LLM job/JD generation",
+    "H-1B FY2023 only; unknown never no_sponsor",
+    "no legal advice",
+    "cross-source dedupe only indexed, not auto-merged",
+    "US location filter heuristic",
+    "requireAdmin returns 401 (existing) not 403",
+    "no DEEPSEEK_API_KEY; real recommend used GLM-5.3"
+  ],
+  "clean_db": {
+    "path": "onekey/data/pivotpath.db",
+    "schema": 58,
+    "accounts": 0,
+    "api_keys": 0,
+    "config_items": 95,
+    "prompt_versions": 55,
+    "job_postings": 0,
+    "h1b_employers": 0,
+    "note": "交付干净库不预置岗位/H-1B；admin 首次抓取后填充"
+  },
+  "temp_live_db": {
+    "path": "/tmp/v71r21data/pivotpath.db",
+    "schema": 58,
+    "accounts": 1,
+    "job_postings": 2851,
+    "h1b_employers": 31873,
+    "job_saves": 1,
+    "config_items": 95
+  },
+  "recommend_db": {
+    "path": "/tmp/v71r21rec/data/pivotpath.db",
+    "schema": 58,
+    "job_postings": 3518,
+    "h1b_employers": 31873,
+    "sources": 13,
+    "llm_recommended_sources": 4
+  },
+  "discovery": {
+    "config_keys": [
+      "jobs.discovery.provider",
+      "jobs.discovery.api_key_env",
+      "jobs.discovery.base_url",
+      "jobs.discovery.monthly_credit_limit",
+      "jobs.discovery.auto_recommend_enabled",
+      "jobs.discovery.min_sources",
+      "jobs.discovery.daily_limit"
+    ],
+    "providers": [
+      "tavily",
+      "brave",
+      "serpapi",
+      "none"
+    ],
+    "api": [
+      "GET /api/admin/jobs/discovery-config",
+      "PUT /api/admin/jobs/discovery-config",
+      "POST /api/admin/jobs/discovery-test"
+    ],
+    "key_storage": "env variable name only; no plaintext key in config/API/audit",
+    "tests": "fake Tavily/Brave/SerpAPI; no-key/limit/validation; HTTP API 200/302/401",
+    "real_external_call": false,
+    "deepseek_tool_calling": "interface ready, tool-call loop not wired"
+  }
+}

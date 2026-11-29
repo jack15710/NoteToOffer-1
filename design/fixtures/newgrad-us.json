@@ -1,0 +1,166 @@
+{
+ "header": {
+  "name": "Jack Anderson",
+  "headline": { "text": "", "ops": [], "src": [] },
+  "location": "Boston, MA",
+  "work_authorization": "",
+  "contacts": [
+   { "type": "email", "value": "jack.anderson@email.com" },
+   { "type": "phone", "value": "(123) 456-7890" }
+  ],
+  "links": ["linkedin.com/in/jackanderson"]
+ },
+ "sections": [
+  {
+   "id": "education",
+   "type": "education",
+   "title": "Education",
+   "src": ["R001"],
+   "entries": [
+    {
+     "institution": "Boston University",
+     "credential": "Bachelor of Science in Business Administration",
+     "period": "Expected May 2026",
+     "location": "Boston, MA",
+     "src": ["R002"],
+     "details": [
+      "Concentration: Business Analytics · Minor: Economics",
+      "GPA: 3.72/4.00 · Dean's List (Fall 2023, Spring 2024, Fall 2024)",
+      "Relevant Coursework: Business Analytics, Data Management & SQL, Operations & Supply Chain Management, Managerial Economics, Financial Accounting, Marketing Management, Regression Analysis, Machine Learning for Business"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skills",
+   "type": "skills",
+   "title": "Technical Skills",
+   "src": ["R010"],
+   "groups": [
+    {
+     "label": null,
+     "items": [
+      { "text": "Data & Programming: Python (pandas, NumPy, scikit-learn), R (ggplot2, dplyr), SQL, Excel (PivotTables, Solver, Power Query)", "ops": [], "src": ["R011"] },
+      { "text": "Visualization & BI: Tableau, Power BI, Google Analytics", "ops": [], "src": ["R012"] },
+      { "text": "Statistical Methods: regression modeling, A/B testing, hypothesis testing, time series forecasting, sampling design", "ops": [], "src": ["R013"] },
+      { "text": "Business Tools: Salesforce, SAP (basic), Git/GitHub", "ops": [], "src": ["R014"] },
+      { "text": "Languages: English (native), Mandarin (professional working proficiency)", "ops": [], "src": ["R015"] }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "experience",
+   "type": "experience",
+   "title": "Professional Experience",
+   "src": ["R020"],
+   "entries": [
+    {
+     "organization": "Northeast Retail Group",
+     "role": "Business Analytics Intern",
+     "period": "Jun 2025 – Aug 2025",
+     "location": "Boston, MA",
+     "summary": [],
+     "bullets": [
+      { "text": "Cleaned and merged 12 months of transaction data (~450K records) in SQL and Python, cutting duplicate entries by 18%.", "ops": [], "src": ["R021"] },
+      { "text": "Built a regression model in R to forecast weekly demand for 40 stores, reaching a MAPE of 9.4% and informing inventory reorder decisions.", "ops": [], "src": ["R022"] },
+      { "text": "Designed a Tableau dashboard tracking 8 KPIs for regional managers, cutting weekly reporting time from 6 hours to 1.5 hours.", "ops": [], "src": ["R023"] },
+      { "text": "Ran A/B tests on two promotional campaigns and presented findings to a 10-person marketing team, contributing to a 7% lift in conversion.", "ops": [], "src": ["R024"] }
+     ]
+    },
+    {
+     "organization": "Harbor Consulting Partners",
+     "role": "Business Analytics Intern",
+     "period": "May 2024 – Aug 2024",
+     "location": "Remote",
+     "summary": [],
+     "bullets": [
+      { "text": "Automated the monthly client reporting workflow in Excel VBA and Power Query, saving the team ~12 hours per month.", "ops": [], "src": ["R025"] },
+      { "text": "Conducted market sizing for a healthcare client using public census data and stratified sampling methods.", "ops": [], "src": ["R026"] },
+      { "text": "Summarised survey results (n=1,200) with cross-tabulations and chi-square tests, feeding a client-facing deck.", "ops": [], "src": ["R027"] }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "projects",
+   "type": "projects",
+   "title": "Academic Projects",
+   "src": ["R030"],
+   "entries": [
+    {
+     "organization": "Customer Churn Prediction for a Subscription Business",
+     "role": "Business Analytics Capstone · Boston, MA",
+     "period": "Spring 2025",
+     "location": "",
+     "summary": [],
+     "bullets": [
+      { "text": "Built logistic regression and random forest models in Python on a 5,000-customer dataset; lifted AUC from 0.74 to 0.85 through feature engineering.", "ops": [], "src": ["R031"] },
+      { "text": "Turned model output into retention recommendations and identified the two segments with the highest churn risk.", "ops": [], "src": ["R032"] }
+     ]
+    },
+    {
+     "organization": "Inventory Optimisation Simulation",
+     "role": "Operations & Supply Chain Management · Boston, MA",
+     "period": "Fall 2024",
+     "location": "",
+     "summary": [],
+     "bullets": [
+      { "text": "Simulated 10,000 demand scenarios in Python (Monte Carlo) to compare reorder policies for a retail chain.", "ops": [], "src": ["R033"] },
+      { "text": "Recommended a policy that cut simulated holding costs by 14% while holding a 95% service level.", "ops": [], "src": ["R034"] }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leadership",
+   "type": "leadership",
+   "title": "Leadership & Campus Involvement",
+   "src": ["R040"],
+   "entries": [
+    {
+     "organization": "Business Analytics Club, Boston University Questrom",
+     "role": "Vice President",
+     "period": "Sep 2024 – Present",
+     "location": "Boston, MA",
+     "summary": [],
+     "bullets": [
+      { "text": "Organised 6 workshops on SQL, Tableau and Python for business students, with 150+ attendees.", "ops": [], "src": ["R041"] },
+      { "text": "Coordinated a semester-long analytics case competition with 20 teams and 3 industry judges.", "ops": [], "src": ["R042"] }
+     ]
+    },
+    {
+     "organization": "Questrom Academic Support Center",
+     "role": "Peer Tutor",
+     "period": "Jan 2024 – Present",
+     "location": "Boston, MA",
+     "summary": [],
+     "bullets": [
+      { "text": "Tutor 8–10 students weekly in business statistics, operations management and introductory Python.", "ops": [], "src": ["R043"] }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "awards",
+   "type": "list",
+   "title": "Honors & Awards",
+   "src": ["R050"],
+   "items": [
+    { "ops": [], "src": ["R051"], "text": "Dean's List, Questrom School of Business, 3 semesters · 2023 – 2024" },
+    { "ops": [], "src": ["R052"], "text": "Second Place, BU Business Analytics Case Competition · 2024" },
+    { "ops": [], "src": ["R053"], "text": "Questrom Merit Scholarship, $8,000 per year · 2022 – 2026" }
+   ]
+  },
+  {
+   "id": "certs",
+   "type": "certifications",
+   "title": "Certifications",
+   "src": ["R060"],
+   "items": [
+    { "ops": [], "src": ["R061"], "text": "Google Data Analytics Professional Certificate · 2024" },
+    { "ops": [], "src": ["R062"], "text": "Microsoft Power BI Data Analyst Associate (PL-300) · 2025" }
+   ]
+  }
+ ]
+}

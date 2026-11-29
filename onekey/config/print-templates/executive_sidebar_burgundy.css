@@ -1,0 +1,421 @@
+/* ============================================================================
+   executive_sidebar_burgundy.css — "Burgundy Ledger" · executive family #2
+   ----------------------------------------------------------------------------
+   Contract: docs/design/00-PRINT-CONTRACT.md (appearance only).  Matrix row 2,
+   palette P2 Burgundy, type S1.  Same family as executive_sidebar, deliberately
+   different construction:
+     · the rail moves to the RIGHT (28 %) and the body column ends on the rail's
+       left edge — one continuous vertical axis, on p1 AND p2;
+     · each experience entry is a ledger row: a 0.5 pt rule over the entry, the
+       date set flush to the axis, the role under the organisation;
+     · p2 keeps the axis and closes it with a burgundy spine in the rail's place
+       (the "ledger margin" of the second sheet);
+     · section numbers are hung at the LEFT of the head, not at the right.
+
+   SIGNATURE  the entry rule runs the full measure and stops exactly on the
+   burgundy axis that the dates and the second sheet's spine share.
+   ---------------------------------------------------------------------------- */
+
+/* ---- 0. tokens ----------------------------------------------------------- */
+.doc[data-tpl="executive_sidebar_burgundy"] {
+  --rail-gap: 5mm;
+  --rail-col: calc((100% - var(--ml) - var(--mr)) * .28);
+  --rail-fs: 8.6pt;
+  --rail-lead: 1.38;
+  --rail-top: 12mm;
+  --rail-row-pt: 2.8mm;
+  --name-h: 104mm;
+  --meta-fs: 8.6pt;
+  --link-fs: 8.4pt;
+  --gk: 1;
+  --rule: .5pt;
+  --rail-text: #FFFFFF;
+  --rail-dim: #E4CBD2;
+  --rail-rule: #8C5566;
+  --rail-bg: #F8F3F4;
+  --tab-w: 18mm;
+  --tab-h: 5mm;
+  font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "kern" 1;
+}
+
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="1"] {
+  --rail-fs: 8.9pt;
+  --rail-lead: 1.46;
+  --rail-top: 13mm;
+  --rail-row-pt: 3.1mm;
+  --name-h: 78mm;
+  --meta-fs: 8.8pt;
+  --link-fs: 8.6pt;
+}
+
+/* ---- 1. p1 grid: main | rail --------------------------------------------- */
+.doc[data-tpl="executive_sidebar_burgundy"] .pg1:has(>.rail) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--rail-w);
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: var(--rail-gap);
+  align-content: start;
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .pg1:has(>.rail)>.main {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  min-width: 0;
+}
+
+/* ---- 2. nameplate: burgundy tab, flush to the top-right paper corner ----- */
+.doc[data-tpl="executive_sidebar_burgundy"] .pg1:has(>.rail)>.hdr {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--name-h);
+  margin: calc(-1 * var(--mt)) calc(-1 * var(--mr)) 0 0;
+  padding: var(--mt) var(--mr) 6mm 6mm;
+  background: var(--accent);
+  color: var(--rail-text);
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .pg1:has(>.rail) .hdr-name {
+  font-size: 2.35em;
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -.015em;
+  color: var(--rail-text);
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .pg1:has(>.rail) .hdr-title {
+  margin-top: 3mm;
+  text-wrap: balance;
+  font-size: .96em;
+  line-height: 1.32;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--rail-dim);
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .pg1:has(>.rail) .hdr-contact {
+  margin: auto 0 0;
+  padding-top: 3mm;
+  border-top: var(--rule) solid var(--rail-rule);
+  font-size: 0;
+  line-height: 0;
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .pg1:has(>.rail) .hdr-contact .c {
+  display: block;
+  font-size: var(--meta-fs);
+  line-height: 1.55;
+  letter-spacing: .012em;
+  color: var(--rail-dim);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .pg1:has(>.rail) .hdr-links {
+  margin: 2mm 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0;
+  line-height: 0;
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .pg1:has(>.rail) .hdr-links li {
+  display: inline;
+  margin: 0;
+  font-size: var(--link-fs);
+  line-height: 1.6;
+  letter-spacing: .005em;
+  color: var(--rail-dim);
+  white-space: nowrap;
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .pg1:has(>.rail) .hdr-links li + li::before {
+  content: "·";
+  margin: 0 1.4mm;
+  color: #A87A88;
+}
+
+/* ---- 3. the right rail: ledger column ------------------------------------ */
+.doc[data-tpl="executive_sidebar_burgundy"] .pg1:has(>.rail)>.rail {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0 calc(-1 * var(--mr)) calc(-1 * var(--mb)) 0;
+  padding: var(--rail-top) var(--mr) 22mm 6mm;
+  background: var(--rail-bg);
+  font-size: var(--rail-fs);
+  line-height: var(--rail-lead);
+  color: var(--ink);
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+/* the tab tongue drops from the nameplate, on the axis side */
+.doc[data-tpl="executive_sidebar_burgundy"] .pg1:has(>.rail)>.rail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: var(--mr);
+  width: var(--tab-w);
+  height: var(--tab-h);
+  background: var(--accent);
+}
+/* the axis: a 0.5 pt burgundy hairline, the spine of the whole document */
+.doc[data-tpl="executive_sidebar_burgundy"] .pg1:has(>.rail)>.rail::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--rule);
+  background: var(--accent);
+}
+
+/* skills arrive in 4-row chunks: flatten so the ruled rhythm never resets */
+.doc[data-tpl="executive_sidebar_burgundy"] .rail>.blk[data-kind="skills"] { display: contents; }
+.doc[data-tpl="executive_sidebar_burgundy"] .rail .blk[data-kind="skills"]>.blk-t {
+  order: -1;
+  margin: 0 0 0;
+  padding: 0 0 2mm;
+  border: 0;
+  font-size: 8.4pt;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .rail .blk-row {
+  margin: 0;
+  padding: var(--rail-row-pt) 0 0;
+  border-top: var(--rule) solid var(--line);
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .rail .blk-l {
+  font-weight: 700;
+  color: var(--accent);
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .rail .blk-l::after { content: ":"; }
+.doc[data-tpl="executive_sidebar_burgundy"] .rail .blk-v { color: var(--ink); text-wrap: pretty; }
+
+/* credentials cluster: anchored at the foot of the column */
+.doc[data-tpl="executive_sidebar_burgundy"] .rail>.blk:not([data-kind="skills"]) {
+  margin: auto 0 0;
+  padding: 3.2mm 0 0;
+  border-top: var(--rule) solid var(--accent);
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .rail>.blk .blk-t {
+  margin: 0 0 2.2mm;
+  padding: 0;
+  border: 0;
+  font-size: 8.4pt;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .rail .blk-ul { list-style: none; margin: 0; padding: 0; }
+.doc[data-tpl="executive_sidebar_burgundy"] .rail .blk-ul li {
+  position: relative;
+  margin: 0 0 1.5mm;
+  padding-left: 3mm;
+  line-height: 1.38;
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .rail .blk-ul li:last-child { margin-bottom: 0; }
+.doc[data-tpl="executive_sidebar_burgundy"] .rail .blk-ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .68em;
+  width: 1.6mm;
+  height: var(--rule);
+  background: var(--accent);
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .rail .blk-e { margin: 0 0 2.4mm; }
+.doc[data-tpl="executive_sidebar_burgundy"] .rail .blk-e-t { display: block; font-weight: 700; line-height: 1.3; }
+.doc[data-tpl="executive_sidebar_burgundy"] .rail .blk-e-m { display: block; color: var(--muted); line-height: 1.36; }
+
+/* ---- 4. section heads: number hung at the LEFT --------------------------- */
+.doc[data-tpl="executive_sidebar_burgundy"] .sec {
+  margin: 0 0 max(0mm, calc(var(--sec-gap) * var(--fill, 1) * var(--gk)));
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .sec-t {
+  display: flex;
+  align-items: baseline;
+  gap: 3mm;
+  margin: 0 0 var(--sec-head-gap);
+  padding-bottom: 1.2mm;
+  border-bottom: var(--rule) solid var(--accent);
+  font-size: .92em;
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .sec-n {
+  order: -1;
+  display: block;
+  font-size: .82em;
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .sec-p {
+  margin: 0 0 1.4mm;
+  line-height: var(--lead);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .sec-p:last-child { margin-bottom: 0; }
+
+/* ---- 5. ledger rows ------------------------------------------------------ */
+.doc[data-tpl="executive_sidebar_burgundy"] .entry {
+  margin: 0 0 max(0mm, calc(var(--entry-gap) * var(--fill, 1) * var(--gk)));
+  padding-top: .9mm;
+  border-top: var(--rule) solid var(--line);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+/* the rule directly under a section head is the head's own rule */
+.doc[data-tpl="executive_sidebar_burgundy"] .sec-t + .entry {
+  padding-top: 0;
+  border-top: 0;
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .entry:last-child { margin-bottom: 0; }
+.doc[data-tpl="executive_sidebar_burgundy"] .e-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 2.6mm;
+  margin: 0 0 1.3mm;
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .e-org {
+  order: 1;
+  font-size: 1.06em;
+  line-height: 1.28;
+  font-weight: 700;
+  letter-spacing: -.003em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .e-meta {
+  order: 3;
+  margin-left: auto;
+  font-size: var(--meta-fs);
+  line-height: 1.3;
+  letter-spacing: .015em;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .e-role {
+  order: 2;
+  flex: 0 1 auto;
+  font-size: max(9.5pt, .98em);
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: .004em;
+  color: var(--accent);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .e-p {
+  margin: 0 0 1.2mm;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/* ---- 6. bullets ---------------------------------------------------------- */
+.doc[data-tpl="executive_sidebar_burgundy"] .bul {
+  margin: 1.3mm 0 0;
+  padding: 0;
+  list-style: none;
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .bul li {
+  position: relative;
+  margin: 0 0 max(0mm, calc(var(--li-gap) * var(--fill, 1) * var(--gk)));
+  padding-left: 3.4mm;
+  font-size: max(9.5pt, .98em);
+  line-height: 1.18;
+  color: var(--ink);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .bul li:last-child { margin-bottom: 0; }
+.doc[data-tpl="executive_sidebar_burgundy"] .bul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .72em;
+  width: 2.2mm;
+  height: var(--rule);
+  background: var(--accent);
+}
+
+/* ---- 7. page 2: the axis continues; a burgundy spine in the rail's place -- */
+.doc[data-tpl="executive_sidebar_burgundy"] .spine {
+  background: var(--accent);
+  left: auto;
+  right: 0;
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .rh {
+  right: calc(var(--mr) + var(--rail-col) + var(--rail-gap));
+  padding-bottom: 2.2mm;
+  border-bottom: var(--rule) solid var(--line);
+  font-size: 8.4pt;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: #8C8C8F;
+}
+.doc[data-tpl="executive_sidebar_burgundy"] .pf {
+  right: calc(var(--mr) + var(--rail-col) + var(--rail-gap));
+  padding-top: .9mm;
+  border-top: var(--rule) solid var(--line);
+  font-size: 7.6pt;
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: .08em;
+  color: #8C8C8F;
+  text-align: right;
+}
+/* p2 body column ends on p1's axis, so dates never jump between sheets */
+.doc[data-tpl="executive_sidebar_burgundy"] .pg2>.main {
+  margin-right: calc(var(--rail-w) + var(--rail-gap));
+}
+
+/* ---- 8. state guards ---------------------------------------------------- */
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="1"] .pf,
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="1"] .rh { display: none; }
+
+/* gap key: one number for every same-level gap (ratios can never drift) */
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="2"] .main { --gk: 1.28; }
+/* the continuation sheet is the ledger proper: its ruled rows do the separating,
+   so the gap key there is tighter than the opening sheet's. */
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="2"] .pg2 .main { --gk: .5; }
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="2"] .pg2 .bul li { line-height: 1.13; }
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="1"] .pg1 .main:not(:has(> .sec:nth-of-type(4))) { --gk: 1.76; }
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="1"] .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1.43; }
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="1"].dense .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: .74; }
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="1"].denser .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: .3; }
+
+/* emergency one-pager: narrower rail, 8.4 pt micro-type, measured floors */
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="1"].denser .pg1:has(>.rail) {
+  grid-template-columns: minmax(0, 1fr) 24%;
+  --rail-fs: 8.4pt;
+  --rail-lead: 1.28;
+  --rail-row-pt: 2mm;
+  --rail-gap: 4mm;
+}
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="1"].denser .pg1:has(>.rail)>.hdr { min-height: 70mm; }
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="1"].denser .hdr-name { font-size: 1.95em; }
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="1"].denser .bul li { line-height: 1.16; padding-left: 3mm; }
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="1"].denser .e-p { line-height: 1.15; margin-bottom: .6mm; }
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="1"].denser .e-head { flex-wrap: wrap; margin-bottom: .5mm; }
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="1"].denser .e-role { order: 2; flex: 0 1 auto; font-size: max(9.5pt, .96em); }
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="1"].denser .e-meta { order: 3; }
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="1"].denser .e-org { font-size: 1.02em; }
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="1"].denser .sec-t { font-size: .86em; line-height: 1.12; padding-bottom: .4mm; }
+.doc[data-tpl="executive_sidebar_burgundy"][data-pages="1"].denser .bul { margin-top: .9mm; }

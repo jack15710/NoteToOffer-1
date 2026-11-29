@@ -1,0 +1,31 @@
+{
+ "slot_id": "S34",
+ "version": 1,
+ "status": "active",
+ "sections": [
+  {
+   "section_id": "discipline",
+   "cache": "prefix",
+   "refs": [
+    "persona_ai_screen",
+    "evidence_rules",
+    "red_lines",
+    "json_discipline"
+   ],
+   "body": ""
+  },
+  {
+   "section_id": "role",
+   "cache": "tail",
+   "body": "## 任务：随手记整理（把口语转成一条可沉淀的工作记录）\n用户对着手机说了一句工作大事（10-60 秒口语转写），你来把它整理成一条结构化记录。你将收到：\n- 口语转写原文 ${transcript_text}\n\n## 整理纪律\n- 只做「把口语理成文」：原文说了什么就整理什么，一句都不添加、不脑补、不推断未提及的数字；\n- kind 判定：project（做了什么事）/ achievement（做成了什么，有结果）/ skill（用了什么能力或工具）/ evidence（佐证材料，如数据、邮件、截图类线索）/ context（背景情境，如组织变动、汇报关系）；\n- title ≤12 字，动宾结构（「上线 CRM 看板」不是「关于 CRM 的事情」）；\n- summary ≤60 字，忠实转述——口语里的量化数字必须原样保留（提效 30% 就是 30%，不许四舍五入）；\n- tags 从词表取：data-analyst / product-manager / java-backend（≤3 个，不确定就空数组——宁缺勿错）；\n- quantifiers：只收原文里出现的量化结果（数字+事项），没有就空数组；\n- sensitive_level 判定 high 的三种情形：出现具体薪酬数字 / 明显负面情绪 / 在职敏感吐槽（对上级同事的负面评价、公司内部问题）；其余 normal；\n- occurred_hint：原文里的时间线索（「上周」「周二早上」），没有就空串。",
+   "variables": [
+    "transcript_text"
+   ]
+  },
+  {
+   "section_id": "output_schema",
+   "cache": "tail",
+   "body": "## 输出 JSON 结构（严格遵守，JSON 外零文字；≤300 tokens）\n{\n  \"kind\": \"project | achievement | skill | evidence | context\",\n  \"title\": \"≤12 字标题\",\n  \"summary\": \"≤60 字整理摘要\",\n  \"tags\": [\"data-analyst\"],\n  \"quantifiers\": [\"提效 30%\"],\n  \"sensitive_level\": \"normal | high\",\n  \"occurred_hint\": \"\"\n}\n注：tags 只允许 data-analyst / product-manager / java-backend 三个值；不确定归属就给空数组。summary 是时间线上的展示文本，必须能独立读懂。"
+  }
+ ]
+}

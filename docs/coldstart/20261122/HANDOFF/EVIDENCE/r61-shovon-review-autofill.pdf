@@ -1,0 +1,69 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 3754 >>
+stream
+0.000 0.000 0.000 rg BT /F2 22.0 Tf 54.0 788.0 Td (Shovon Halder) Tj ET
+0.250 0.250 0.250 rg BT /F1 9.0 Tf 54.0 759.0 Td (shovonhalder00@gmail.com  |  +91-9800567487  |  Kolkata, West Bengal, India  |  LinkedIn:) Tj ET
+0.250 0.250 0.250 rg BT /F1 9.0 Tf 54.0 745.0 Td (https://www.linkedin.com/in/shovon-halder-5ab775266  |  GitHub: https://github.com/Shovon004  |  Adhyayan) Tj ET
+0.250 0.250 0.250 rg BT /F1 9.0 Tf 54.0 731.0 Td (AI: https://adhyayan-ai.vercel.app  |  Microservice Quiz App: https://github.com/Shovon004/micro) Tj ET
+0.000 0.000 0.000 rg BT /F2 11.5 Tf 54.0 711.0 Td (Profile Summary) Tj ET
+0.000 0.000 0.000 rg BT /F1 10.0 Tf 54.0 692.5 Td (Final-year Computer Science Engineering student skilled in Java, Python, Spring Boot, Node.js,) Tj ET
+0.000 0.000 0.000 rg BT /F1 10.0 Tf 54.0 677.5 Td (REST APIs, and SQL, with hands-on experience building full-stack applications, microservices, and) Tj ET
+0.000 0.000 0.000 rg BT /F1 10.0 Tf 54.0 662.5 Td (AI-powered platforms through projects, an internship, and hackathons.) Tj ET
+0.000 0.000 0.000 rg BT /F2 11.5 Tf 54.0 643.5 Td (Skills) Tj ET
+0.000 0.000 0.000 rg BT /F1 10.0 Tf 54.0 625.0 Td (Languages and Frameworks: Java, Python, Spring Boot, Node.js, REST APIs, SQL) Tj ET
+0.000 0.000 0.000 rg BT /F1 10.0 Tf 54.0 608.0 Td (AI and Integrations: AI/LLM integration, Gemini API, ElevenLabs API) Tj ET
+0.000 0.000 0.000 rg BT /F1 10.0 Tf 54.0 591.0 Td (Tools: Git, Jira, Slack, Eureka Server, OpenFeign) Tj ET
+0.000 0.000 0.000 rg BT /F2 11.5 Tf 54.0 572.0 Td (Experience) Tj ET
+0.000 0.000 0.000 rg BT /F2 10.0 Tf 54.0 553.5 Td (Software Development Intern | Roy Infosoft Private Limited) Tj ET
+0.250 0.250 0.250 rg BT /F1 9.0 Tf 54.0 537.5 Td (Mar 2026) Tj ET
+0.000 0.000 0.000 rg BT /F1 10.0 Tf 54.0 521.5 Td (Worked with the Software Development Group on web application projects during a one-month) Tj ET
+0.000 0.000 0.000 rg BT /F1 10.0 Tf 54.0 506.5 Td (internship.) Tj ET
+0.000 0.000 0.000 rg BT /F1 10.0 Tf 54.0 489.5 Td (- Worked on application development, API integration, database operations, testing, and debugging) Tj ET
+0.000 0.000 0.000 rg BT /F1 10.0 Tf 54.0 474.5 Td (  as part of project development) Tj ET
+0.000 0.000 0.000 rg BT /F1 10.0 Tf 54.0 458.5 Td (- Used Git for version control and Jira for issue tracking, collaborating with the development) Tj ET
+0.000 0.000 0.000 rg BT /F1 10.0 Tf 54.0 443.5 Td (  team through Slack) Tj ET
+0.000 0.000 0.000 rg BT /F2 11.5 Tf 54.0 425.5 Td (Projects) Tj ET
+0.000 0.000 0.000 rg BT /F2 10.0 Tf 54.0 407.0 Td (Adhyayan AI) Tj ET
+0.000 0.000 0.000 rg BT /F1 10.0 Tf 54.0 391.0 Td (- Developed an AI-powered learning platform that converts syllabus PDFs into mind maps,) Tj ET
+0.000 0.000 0.000 rg BT /F1 10.0 Tf 54.0 376.0 Td (  flashcards, quizzes, and podcasts) Tj ET
+0.000 0.000 0.000 rg BT /F1 10.0 Tf 54.0 360.0 Td (- Integrated Gemini API for AI-generated educational content and ElevenLabs API for automated) Tj ET
+0.000 0.000 0.000 rg BT /F1 10.0 Tf 54.0 345.0 Td (  text-to-speech generation) Tj ET
+0.000 0.000 0.000 rg BT /F2 10.0 Tf 54.0 329.0 Td (Microservice Quiz Application) Tj ET
+0.000 0.000 0.000 rg BT /F1 10.0 Tf 54.0 313.0 Td (- Designed a distributed quiz application using Spring Boot microservices architecture) Tj ET
+0.000 0.000 0.000 rg BT /F1 10.0 Tf 54.0 297.0 Td (- Implemented service discovery and inter-service communication using Eureka Server and OpenFeign) Tj ET
+0.000 0.000 0.000 rg BT /F2 11.5 Tf 54.0 279.0 Td (Education) Tj ET
+0.000 0.000 0.000 rg BT /F2 10.0 Tf 54.0 260.5 Td (Adamas University) Tj ET
+0.250 0.250 0.250 rg BT /F1 9.0 Tf 54.0 244.5 Td (B.Tech, Computer Science and Engineering \(2027\)) Tj ET
+0.450 0.450 0.450 rg BT /F1 8.0 Tf 275.5 27.0 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000314 00000 n 
+0000000450 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4255
+%%EOF

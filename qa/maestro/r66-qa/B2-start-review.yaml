@@ -1,0 +1,18 @@
+appId: com.notetooffer.app
+---
+- tapOn: "Start review"
+- extendedWaitUntil:
+    visible: "This resume has been reviewed before"
+    timeout: 12000
+    optional: true
+- tapOn:
+    text: "Review again \\(uses 1 credit\\)"
+    optional: true
+- extendedWaitUntil:
+    visible: "Five reviewers are reading"
+    timeout: 40000
+- takeScreenshot: B03-review-running
+- extendedWaitUntil:
+    visible: "View the full report"
+    timeout: 600000
+- takeScreenshot: B04-seats

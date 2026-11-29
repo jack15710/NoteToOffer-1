@@ -1,0 +1,69 @@
+/* bold_header.css — "Signal" · tech family #1
+   Oversized name, three signal chips, monospaced figures, one column. */
+.doc[data-tpl="bold_header"] {
+  --gk: 1; --eff: calc(1 + (var(--fill, 1) - 1) * .25); --rule: .5pt; --meta-fs: 8.4pt; --link-fs: 8.4pt;
+  font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
+}
+.doc[data-tpl="bold_header"] .hdr { margin: 0 0 6mm; padding-bottom: 3mm; border-bottom: 1.5pt solid var(--ink); }
+.doc[data-tpl="bold_header"] .hdr-name { font-size: 3.3em; line-height: .92; font-weight: 700; letter-spacing: -.035em; color: var(--ink); }
+.doc[data-tpl="bold_header"] .hdr-title { margin-top: 2.4mm; font-size: 1.04em; line-height: 1.3; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+/* the three signal chips: the contact spans are boxed, not set as a line */
+.doc[data-tpl="bold_header"] .hdr-contact { margin: 3.4mm 0 0; font-size: 0; line-height: 0; }
+.doc[data-tpl="bold_header"] .hdr-contact .c {
+  display: inline-block;
+  margin: 0 1.6mm 1.6mm 0;
+  padding: .9mm 2.2mm;
+  border: var(--rule) solid var(--line);
+  font-size: var(--meta-fs);
+  line-height: 1.35;
+  letter-spacing: .02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.doc[data-tpl="bold_header"] .hdr-links { margin: 1.4mm 0 0; padding: 0; list-style: none; font-size: 0; line-height: 0; }
+.doc[data-tpl="bold_header"] .hdr-links li { display: inline-block; margin: 0 1.6mm 0 0; padding: .9mm 2.2mm; border: var(--rule) solid var(--line); font-family: "SF Mono", Menlo, "Courier New", monospace; font-size: 7.6pt; color: var(--muted); }
+
+.doc[data-tpl="bold_header"] .sec { margin: 0 0 max(0mm, calc(var(--sec-gap) * var(--fill, 1) * var(--gk))); }
+.doc[data-tpl="bold_header"] .sec-t { display: flex; align-items: baseline; gap: 3mm; margin: 0 0 var(--sec-head-gap); font-size: .92em; line-height: 1.2; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.doc[data-tpl="bold_header"] .sec-t::before { content: ""; align-self: center; width: 5mm; height: 2mm; background: var(--accent); }
+.doc[data-tpl="bold_header"] .sec-n { order: 3; margin-left: auto; font-family: "SF Mono", Menlo, "Courier New", monospace; font-size: .8em; font-weight: 500; color: var(--muted); }
+.doc[data-tpl="bold_header"] .sec-p { margin: 0 0 1.6mm; line-height: var(--lead); text-wrap: pretty; overflow-wrap: break-word; }
+.doc[data-tpl="bold_header"] .sec-p:last-child { margin-bottom: 0; }
+.doc[data-tpl="bold_header"] .entry { margin: 0 0 max(0mm, calc(var(--entry-gap) * var(--fill, 1) * var(--gk))); break-inside: avoid; page-break-inside: avoid; }
+.doc[data-tpl="bold_header"] .entry:last-child { margin-bottom: 0; }
+.doc[data-tpl="bold_header"] .e-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 2.6mm; margin: 0 0 1.3mm; }
+.doc[data-tpl="bold_header"] .e-org { order: 1; font-size: 1.06em; line-height: 1.26; font-weight: 700; color: var(--ink); overflow-wrap: break-word; }
+.doc[data-tpl="bold_header"] .e-role { order: 2; flex: 0 1 auto; font-size: max(9.5pt, .97em); line-height: 1.3; font-weight: 500; color: var(--muted); overflow-wrap: break-word; }
+.doc[data-tpl="bold_header"] .e-meta { order: 3; margin-left: auto; font-family: "SF Mono", Menlo, "Courier New", monospace; font-size: var(--meta-fs); line-height: 1.3; color: var(--accent); text-align: right; white-space: nowrap; }
+.doc[data-tpl="bold_header"] .e-p { margin: 0 0 1.2mm; text-wrap: pretty; overflow-wrap: break-word; }
+.doc[data-tpl="bold_header"] .bul { margin: 1.3mm 0 0; padding: 0; list-style: none; }
+.doc[data-tpl="bold_header"] .bul li { position: relative; margin: 0 0 max(0mm, calc(var(--li-gap) * var(--fill, 1) * var(--gk))); padding-left: 4mm; font-size: max(9.5pt, .97em); line-height: 1.38; color: var(--ink); text-wrap: pretty; overflow-wrap: break-word; hyphens: manual; }
+.doc[data-tpl="bold_header"] .bul li:last-child { margin-bottom: 0; }
+.doc[data-tpl="bold_header"] .bul li::before { content: ""; position: absolute; left: 0; top: .62em; width: 2mm; height: 2mm; background: var(--accent); }
+.doc[data-tpl="bold_header"] .sk-l { font-weight: 700; color: var(--accent); }
+.doc[data-tpl="bold_header"] .sk-l::after { content: ":"; }
+.doc[data-tpl="bold_header"] .sk-v { color: var(--ink); }
+.doc[data-tpl="bold_header"] .rh { padding-bottom: 2mm; border-bottom: 1.5pt solid var(--ink); font-family: "SF Mono", Menlo, "Courier New", monospace; font-size: 8.2pt; line-height: 1.2; letter-spacing: .02em; color: var(--muted); }
+.doc[data-tpl="bold_header"] .pf { padding-top: 1.4mm; border-top: var(--rule) solid var(--line); font-size: 7.6pt; line-height: 1.05; letter-spacing: .08em; color: var(--muted); text-align: right; }
+.doc[data-tpl="bold_header"] .spine { background: transparent; }
+.doc[data-tpl="bold_header"][data-pages="1"] .pf, .doc[data-tpl="bold_header"][data-pages="1"] .rh { display: none; }
+.doc[data-tpl="bold_header"][data-pages="2"] .pg1 .main { --gk: .95; }
+.doc[data-tpl="bold_header"][data-pages="2"] .pg2 .main { --gk: .9; }
+.doc[data-tpl="bold_header"][data-pages="1"] .pg1 .main:not(:has(> .sec:nth-of-type(4))) { --gk: 1.02; }
+.doc[data-tpl="bold_header"][data-pages="1"] .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1; }
+.doc[data-tpl="bold_header"][data-pages="1"].dense .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: .8; }
+.doc[data-tpl="bold_header"][data-pages="1"].denser .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: .45; }
+.doc[data-tpl="bold_header"][data-pages="1"].denser .bul li { line-height: 1.2; }
+.doc[data-tpl="bold_header"][data-pages="1"].denser .e-p { line-height: 1.18; margin-bottom: .7mm; }
+.doc[data-tpl="bold_header"][data-pages="1"].denser .hdr-name { font-size: 2.6em; }
+.doc[data-tpl="bold_header"][data-pages="1"].denser .sec-t { font-size: .84em; }
+
+/* the engine clones a "（continued）" head when a section spills over:
+   keep it in ink, never in opacity (G8). */
+.doc[data-tpl="bold_header"] .sec[data-cont] .sec-cont { opacity: 1; color: var(--muted); font-style: italic; }
+.doc[data-tpl="bold_header"].dense .pg2 .bul li { line-height: 1.28; }
+.doc[data-tpl="bold_header"].denser .pg2 .bul li { line-height: 1.2; }
+.doc[data-tpl="bold_header"].denser .pg2 .e-p { line-height: 1.16; margin-bottom: .6mm; }
+.doc[data-tpl="bold_header"].denser .pg2 .e-head { margin-bottom: .5mm; }
+.doc[data-tpl="bold_header"].denser .pg2 .sec-t { margin-bottom: 1.4mm; }

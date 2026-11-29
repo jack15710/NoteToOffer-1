@@ -1,0 +1,33 @@
+{
+ "base_url": "http://127.0.0.1:18085",
+ "samples": 1,
+ "cases": [
+  {
+   "id": "zh-ai-pm-director",
+   "lang": "zh",
+   "models": {
+    "wm_DeepSeek___Chat": {
+     "valid_rate": 0.0,
+     "runs": [
+      {
+       "ok": false,
+       "errors": [
+        "must_have has 12 terms, need exactly 10",
+        "surface_zh missing CJK: 'RAG'",
+        "surface_zh missing CJK: 'Agent'",
+        "bad category: 'product strategy'",
+        "bad category: 'stakeholder management'",
+        "common has 20 terms, need exactly 10"
+       ],
+       "secs": 9.2,
+       "terms": 50,
+       "raw_chars": 7411
+      }
+     ],
+     "drift_mean_jaccard": null,
+     "avg_secs": 9.2
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "classic_serif",
+  "name_en": "Bookman",
+  "name_zh": "经典衬线",
+  "group": "editorial",
+  "lineage": "Harvard CV: centred serif masthead inside a double hairline frame, a single measured column, dates flush right, nothing decorative beyond the rules. Redrawn from scratch for PivotPath (no third-party code).",
+  "slots": { "rail": { "width": "34%", "page": [] }, "spine": { "width": "0mm", "page": [] }, "header": "main" },
+  "map": { "summary": "main", "highlights": "main", "experience": "main", "projects": "main", "education": "main", "skills": "main", "certs": "main", "awards": "main", "other": "main" },
+  "palette": { "accent": "#6E2437", "ink": "#1A1517", "muted": "#6B5B60", "line": "#D8C8CC", "soft": "#F8F3F4" },
+  "density": { "body": "10pt", "lead": 1.44, "sec_gap": "7.2mm", "entry_gap": "4.4mm", "margin": "15mm",
+    "pages": { "1": { "body": "10.2pt", "lead": 1.5, "sec_gap": "8.6mm", "entry_gap": "5.2mm", "margin": "16mm" } } }
+}

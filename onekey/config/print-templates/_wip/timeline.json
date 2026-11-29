@@ -1,0 +1,53 @@
+{
+  "id": "timeline",
+  "name_en": "Chronology",
+  "name_zh": "年表",
+  "group": "academic",
+  "lineage": "Academic CV: an 82 px year rail on the left with one continuous rule running from the first sheet into the second, dates hung in the rail, section heads never repeated on the continuation. Redrawn from scratch for PivotPath (no third-party code).",
+  "slots": {
+    "rail": {
+      "width": "32%",
+      "page": []
+    },
+    "spine": {
+      "width": "0mm",
+      "page": []
+    },
+    "header": "main"
+  },
+  "map": {
+    "summary": "main",
+    "highlights": "main",
+    "experience": "main",
+    "projects": "main",
+    "education": "main",
+    "skills": "main",
+    "certs": "main",
+    "awards": "main",
+    "other": "main"
+  },
+  "palette": {
+    "accent": "#1F3D2B",
+    "ink": "#121A15",
+    "muted": "#5C6B62",
+    "line": "#C9D6CC",
+    "soft": "#F3F7F4"
+  },
+  "density": {
+    "body": "10pt",
+    "lead": 1.44,
+    "sec_gap": "6.8mm",
+    "entry_gap": "4.2mm",
+    "margin": "14mm",
+    "pages": {
+      "1": {
+        "body": "10.2pt",
+        "lead": 1.48,
+        "sec_gap": "8mm",
+        "entry_gap": "5mm",
+        "margin": "15mm"
+      }
+    },
+    "pack": 0.93
+  }
+}

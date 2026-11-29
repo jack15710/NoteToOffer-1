@@ -1,0 +1,104 @@
+{
+  "round": "r20",
+  "date": "2026-11-17",
+  "scope": [
+    "server",
+    "ios/PaywallView.swift"
+  ],
+  "schema": 56,
+  "schema_changed": false,
+  "clean_db": {
+    "config_items": 84,
+    "accounts": 0,
+    "api_key": 0,
+    "invite_codes": 0
+  },
+  "catalog": {
+    "key": "catalog.skus",
+    "default_count": 9,
+    "subscriptions": 6,
+    "one_off": [
+      "interview_pack",
+      "review_single"
+    ],
+    "invite": "gray_invite",
+    "fallback": "configcatalog.DefaultCatalogSKUs() on missing/bad JSON"
+  },
+  "go_test": "go test -count=1 ./... => 27 packages ok, 0 fail",
+  "ios_build": "xcodebuild -project ios/PivotPath.xcodeproj -scheme PivotPath -configuration Debug -destination platform=iOS Simulator,id=D7E114DB-1CED-4FC2-9535-9EEABBACCFFC build CODE_SIGNING_ALLOWED=NO => BUILD SUCCEEDED",
+  "real_http": {
+    "base": "http://127.0.0.1:18128",
+    "temp_db": "/tmp/v71r20run2/data/pivotpath.db",
+    "functional_assertions": 44,
+    "functional_pass": 44,
+    "page_assertion_note": "脚本额外 1 项页面标题计数断言过严（页面合法出现 2 次），修正后 PASS",
+    "checks": [
+      "paywall payments=true/invite_mode=false/9 SKU; one_off=interview_pack+review_single; invite=gray_invite",
+      "admin GET /api/admin/skus count=9 source=config_items",
+      "admin create promo_pack -> paywall 10; copy promo_pack_copy -> 11; update price 3.33 -> paywall 3.33; archive -> 10",
+      "catalog edit std_monthly price 21.99/review 7/generate 9 -> paywall immediately changes",
+      "buy review_single -> review_pack +1, no subscription; buy interview_pack -> interview +5, /api/interview/pack left=5 credits=5",
+      "buy gray_invite -> 400 SKU_NOT_SELLABLE",
+      "quota.free.review_total=0 + review_pack=1 -> POST review 202; review_runs.quota_counted=2; quota_ledger review_pack spend exists",
+      "feature.payments=false -> purchase 403 PAYMENTS_DISABLED; paywall invite_mode=true",
+      "archive review_single -> absent from paywall; purchase 400 SKU_UNKNOWN",
+      "GET /admin/product/skus 200 with SKU table/edit/copy/archive forms",
+      "admin_audit: sku_create=2 sku_update=2 sku_archive=2"
+    ]
+  },
+  "files": {
+    "new": [
+      "server/internal/configcatalog/skus.go",
+      "server/internal/admin2/skus.go",
+      "server/internal/httpapi/admin_sku_routes.go",
+      "server/internal/httpapi/admin_sku_page.go",
+      "docs/v71-r20-sku-catalog.md"
+    ],
+    "modified": [
+      "server/internal/configcatalog/catalog.go",
+      "server/internal/configcatalog/gray_sku.go",
+      "server/internal/commerce/v71.go",
+      "server/internal/commerce/commerce.go",
+      "server/internal/entitlements/entitlements.go",
+      "server/internal/resume/review.go",
+      "server/internal/interview/interview.go",
+      "server/internal/httpapi/commerce_routes.go",
+      "server/internal/httpapi/resume_v71_routes.go",
+      "server/internal/httpapi/v51_routes.go",
+      "server/internal/httpapi/admin_routes.go",
+      "server/internal/httpapi/admin_final.go",
+      "server/internal/httpapi/admin_config_center_page.go",
+      "server/internal/httpapi/invite_routes.go",
+      "ios/PivotPath/Features/Me/PaywallView.swift"
+    ]
+  },
+  "boundaries": [
+    "real StoreKit not implemented; payments=true remains mock",
+    "subscription actual quota still quota.<tier>.*; SKU grants drive paywall copy only",
+    "one_off has no 60s dedupe (intentional repeat purchase), still rate limited 10/hour",
+    "archive does not revoke historical purchases/entitlements",
+    "no new tables/migrations; funnel/event tables untouched",
+    "go vet has 3 pre-existing growthos warnings unrelated to r20"
+  ],
+  "latest_post_refactor_smoke": {
+    "base": "http://127.0.0.1:18130",
+    "paywall_skus": 9,
+    "buy_review_single": {
+      "kind": "one_off",
+      "granted": {
+        "review": 1
+      }
+    },
+    "buy_interview_pack": {
+      "kind": "one_off",
+      "granted": {
+        "interview": 5
+      }
+    },
+    "review_quota_counted": 2,
+    "review_pack_spend_ledger": 1,
+    "invite_purchase": "SKU_NOT_SELLABLE",
+    "archived_purchase": "SKU_UNKNOWN",
+    "payments_false_purchase_http": 403
+  }
+}

@@ -1,0 +1,214 @@
+PivotPath v7.1 core package — r75 (ops-selectable production job sources)
+Build date: 2026-11-21 (Asia/Shanghai)
+Git: dfb72eb (r75) — see `git log -36`
+Schema: 71 (no migration)
+Default model: deepseek-chat (both server.json copies are byte-identical; s33/s34 no longer bind zhipu)
+
+Since r60 (32be639) — 9 commits, highlights:
+- llm: retry backoff int64 overflow fixed (network errors/429/5xx used to sleep ~49 years
+  → digest stuck queued, organize credit never refunded).
+- jsonout (new package): strict → structural repair → lenient → required-key field extraction;
+  re-request only when required keys really missing. Truncated output (Report.Truncated) is
+  retried for P2/variant/tailor (never ship half a bullet); P1 keeps cost-first policy.
+- zh prompts: removed leftover "write in English / no CJK" rules (the whole zh chain used to
+  output English); zh P2 output-schema language fixed to "zh".
+- profile round-trip: /api/resume/parse returns the merged account profile; reuse path also
+  backfills; PUT /api/resume/profile is now RFC7386 merge-patch (only sent keys update);
+  iOS save no longer clobbers work_authorization / email / phone / project links / location.
+- brag: POST /api/brag/digests/{id}/save-version (deterministic, [R001] line numbers, brag+ only,
+  no LLM, no quota); iOS "Save as direction version" + "Import saved brag materials" into context.
+- admin Prompt page grouped by product line (简历线/面试线/Brag 线/学生线/运营线/其它), each slot
+  rendered once; slots: 74 total, 0 duplicate DOM ids.
+- S51 discovery prompts split into S51_EN / S51_ZH with extensible S51_<LANG> selection.
+- student line: P1_STUDENT_ZH / P2_STUDENT_ZH + language routing (falls back to professional).
+- P2 education retention hard rule (retry once, then needs_attention + high-severity warning).
+- phone regex no longer captures date ranges; `(415) 555-0100` kept intact.
+- student roundtable shape gate; root-array JSON rejected; readback paths pass required keys.
+- legacy admin page lists REPAIR / REPAIR_EN / REPAIR_ZH.
+
+
+Since r64 (added):
+- home rebuilt: brand row (gradient N + wordmark + slogan) -> industry ticker (single line, hidden when empty)
+  -> 5-seat main card -> Resume variants / Direction discovery half cards -> Today -> jobs card -> floating tab bar.
+  Remaining-quota lines removed from home; quota now shows on the first screen of review/direction/interview flows.
+  Type hierarchy: main title 26 bold, half-card 16 semibold, section 15 medium mid, job 14 regular, body 13, meta 11.
+- app icon: gradient N (E85D2A -> 6D28D9) exported 1024x1024 opaque into AppIcon.appiconset.
+- keyword gap closing (r65): P1 output -> KEYWORD_GAP_EN/ZH slot -> REQUIRED_KEYWORDS into P2 and tailor;
+  deterministic coverage check + Skills append (no re-generation); "补齐缺口" page + PUT keyword-gaps API.
+- home UI tests rewritten to new anchors (4/4 green).
+
+
+Since r66 (added):
+- home v3: no greeting; taller main card (225pt); 3-item industry ticker; half cards with usage copy;
+  whole page scrolls under the floating island; jobs card = 380pt fixed with in-card search (300ms debounce
+  -> GET /api/jobs?q=) + 10 rows + inner scroll; no View all; adaptive heights.
+- boot: 8s total budget (health 4s, device login 5s), skeleton before gate, parallel post-gate loads;
+  stale-token detection + automatic device re-login; DEBUG PP_RESET_AUTH=1.
+- review entry no longer auto-loads the previous draft (explicit "Last draft available · Restore").
+- streaming: no total timeouts anywhere for LLM calls; own idle watchdog = 60s without any bytes.
+- keyword gap: every gap gets a statement (tolerant matching + one targeted backfill call for missing terms),
+  compound-term variants, partial status with explicit missing list; P2 coverage never silent.
+- QA fixes: variant text rendering (string skills / organization-role education), discovery 3-question reachability,
+  tab bar language refresh, review refund path verified.
+- QA evidence: qa/evidence/r66-qa/ (54 screenshots + PDF), replay scripts qa/maestro/r66-qa/*.yaml.
+
+
+Since r67 (added, this round):
+- DB schema 71 -> 72 (auto-migrates on startup, additive only): rewrite_runs gains
+  condense_attempts / condense_ratio / condensed_history_id. No data rewrite.
+- Language: the input picker is gone. Language is auto-detected from the resume text (CJK ratio >= 30% -> zh,
+  else en) and drives report/resume language; prompts stay English (configure per-slot in admin).
+- Keywords simplified: only keyword_plan.terms_not_to_claim_without_evidence is handled.
+  Review exposes no_evidence_terms + no_evidence_materials; the app asks the user to add real experience;
+  one pre-P2 call (KEYWORD_FAMILIAR_EN/ZH) writes a "familiar with" capability line only for terms still
+  lacking material. Requirement-gap derivation, coverage enforcement and the pending/partial state machine
+  were removed.
+- Page fitting: target pages come from P1 structure_recommendations.length_guidance (parsed, not configured).
+  The PDF export adapts margins (24pt floor), paragraph gap (0.40 floor), line height (0.90 floor) and body
+  font (9.5pt floor); if it still overflows, a strict condense pass (CONDENSE_EN/ZH, new history version
+  source=condensed, max 2 attempts) shrinks wording under invariant checks (keywords, numbers, companies,
+  schools, education count, skills groups, section order). Still overflowing -> lowest layout + over_length
+  flag (never silently drop content).
+- 1+1/tailor: UI entries removed; /api/resume/tailor* now returns 410 ENDPOINT_RETIRED; service code kept.
+- Keyboard: the floating tab bar no longer moves when the keyboard appears; one shared "Done" accessory
+  (ppKeyboardDone, v71.keyboard.done) is used app-wide.
+
+
+Since r68 (added, this round):
+- DB schema 72 -> 73 (auto-migrates, additive): interview_sessions gains last_activity_at (+ index) and
+  quota_counted / ended_reason columns for idle sweeping and charge-at-start.
+- Interview: idle timeout is configurable (interview.idle_prompt_seconds=20, idle_abandon_seconds=20);
+  the client prompts at 20s and auto-finishes after another 20s; a server sweeper (30s cadence) finishes
+  sessions idle beyond prompt+abandon+30s, marking ended_reason; POST /sessions/{sid}/heartbeat exists.
+  Entitlement is consumed when the session starts (refund only if session creation fails), so a zero-answer
+  session still produces a report. Sessions collapse to asking / reported / abandoned / expired with
+  "report exists" as the single truth; lists default to asking+reported, ?history=1 adds the rest.
+- Report: every question now carries question / full answer / score / reference_answer / growth_advice
+  (knowledge, skills, projects) from the new INTERVIEW_REPORT_EN/ZH slots; failures degrade to warnings.
+- Default TTS speed is 0.77.
+- Admin: new page /admin/platform/interview — 46 interview parameters in 5 groups (voice, flow/VAD/idle,
+  lengths, report, quotas), each with current value, default, range, Chinese explanation and the function or
+  endpoint that reads it; saving hot-reloads server.json and is audited. SKU grants stay the single source
+  for interview_full / interview_quick / interview_pack; gray_invite defaults to 1 full + 1 quick.
+- iOS: scrollable pages get a 68pt tab-bar content inset so bottom buttons (e.g. Skip this question) are
+  reachable; Brag timeline only shows captures; saving a capture keeps the sheet open and expands the coach
+  inline; interview report shows the new fields; list distinguishes report_pending.
+
+
+Since r69 (added, this round):
+- Registration: email verification before setting credentials (6-digit code, 10 min, 5 attempts, single use),
+  username (unique, lower-case), strong password (>=8 with upper+lower+digit). Unverified accounts can browse but
+  cannot review/generate/export. Bind upgrades a device account in place (same account_id and data).
+  Schema 74 (accounts.username, accounts.email_verified_at, email_verifications). Resend via RESEND_API_KEY +
+  NOTIFY_FROM (falls back to server log when unset).
+- Model policy per SKU: catalog.skus[].model_policy {p1,p2,keyword_familiar,interview_report}; resolution
+  SKU policy -> node binding -> global default -> server.json; unavailable model falls back and records
+  model_fallback in validation; standard defaults to Claude Sonnet for P1/P2, free/brag/invite to DeepSeek.
+  Admin SKU page edits the policy (4 dropdowns per SKU); /api/admin/llm/routes shows per-tier resolution.
+- IAP plumbing (hidden): StoreKit 2 client, POST /api/iap/verify (ES256 JWS, idempotent per transaction),
+  /api/iap/notify (Server Notifications V2), /api/iap/products; purchase UI stays hidden until iap.enabled.
+  Schema 75 (iap_transactions). Env: APPLE_BUNDLE_ID, APPLE_ROOT_CERTS_PEM, APPLE_ISSUER_ID, APPLE_KEY_ID,
+  APPLE_PRIVATE_KEY (or _FILE).
+- Legal: public /legal/privacy and /legal/terms (English, versioned, editable via config/legal/*.json), linked from
+  Me -> Data & privacy; account deletion now offers export-first, states backups purge within 30 days, purges
+  tokens/Keychain/URLCache, and records an audit row. docs/APPSTORE-READINESS.md added.
+- Visual resume (print/interview): GET /api/resume/rewrites/{id}/visual?template=&paper= returns self-contained
+  HTML in six layouts (classic serif, executive sidebar, editorial, timeline, bold header, modern grid),
+  A4/Letter @page, grayscale-safe, numbered sections, break-inside avoid. iOS: swipeable template carousel +
+  WKWebView preview + PDF share/print. ATS export unchanged.
+
+
+Since r70 (added, this round):
+- Visual resume now ships 20 templates: the original six layouts, four palette variants of them
+  (classic_serif_navy, executive_sidebar_burgundy, bold_header_burgundy, modern_grid_navy), and ten
+  designs inspired by the reference set (kimi_teal_sidebar, kimi_indigo_sidebar, kimi_warmgray_sidebar,
+  kimi_orange_sidebar, kimi_turquoise_sidebar, kimi_rose_block, kimi_navy_copper_sidebar, kimi_plum_band,
+  kimi_coral_lines, kimi_brown_gold). Seven of the Kimi set are true two-column sidebars (34% panel).
+- GET /api/resume/visuals lists all 20 id/name; GET /api/resume/rewrites/{id}/visual?template=&paper=
+  renders any of them (A4 or Letter); the iOS visual picker swipes through all 20.
+- All templates: self-contained HTML, no external fonts/images/JS, @page margin 14mm, line-height 1.4,
+  break-inside: avoid; grayscale spot checks in docs/screenshots/visual4-kimi-gray.png.
+
+
+Since r71 (added, this round):
+- Interview no longer requires a reviewed resume: POST /api/interview/resumes accepts pasted text or a file
+  (PDF/DOCX/TXT), parses it into resume_history with source interview_paste / interview_upload, and the session
+  can start from it with the same entitlements (it can also be reviewed/applied like any other resume).
+- Rounds replace seats: hr / r1 / r2 / final, each with fixed persona, focus and an avoid list, bank sizes
+  20/40/30/15 and mainline counts 8/10/8/5-6. Question banks are cached per (resume version, round, position),
+  generated lazily, each question is used at most twice, and a bank is regenerated after two full passes.
+  Schema 77 (interview_question_bank).
+- Follow-ups are deterministic: answered questions ranked by stored difficulty, top N where N = 1 / 4 / 6 for
+  basic / gentle / strict; one follow-up per question; each follow-up occupies a real question slot
+  (planned_questions). S22 mid-session evaluation is retired; per-answer score, comment, reference answer and
+  growth advice are produced once at Finish by INTERVIEW_REPORT_EN/ZH.
+- Entitlements are half-credit units (schema 76): a full interview costs 2 units (1.0 credit), gentle 3 (1.5),
+  strict 4 (2.0); charged when the session starts, refunded only if creation fails.
+- Idle handling: heartbeat no longer refreshes session activity; only real input does. The sweeper hard-stops at
+  idle_prompt + idle_abandon + hard_stop (120s), and a 40-minute session cap stops follow-ups and closes.
+  Finish now accepts reason=idle_timeout|completed and records it on the session and the report.
+- iOS: four round cards, resume source picker (version / paste / upload), settings always visible (the old
+  versions-empty condition is gone), follow-up tier picker with credit cost, progress including follow-ups,
+  report with score rationale, difficulty, dimension, reference answer and growth advice, and ASR echo fixes
+  (mute during TTS/fillers, tail-echo guard on barge-in, drop finals matching recently played lines).
+
+
+Since r72 (added, this round):
+- Admin /admin/platform/interview now edits the four rounds (bank size, mainline count, difficulty range, role brief,
+  focus, avoid) and the three follow-up tiers (follow-ups, half-credit units, default tier) with validation and audit.
+- S14 is split into S14_EN and S14_ZH slots (s14_en.json / s14_zh.json, identical copies in server and onekey).
+- Interview language is derived once at session creation and stored (schema 78: interview_sessions.question_language):
+  resume text (CJK >= 30% -> zh) for full interviews and quick interviews with a resume; position/company text for
+  quick interviews without a resume. S14 slot, report language and TTS voice all follow it.
+- TTS voice follows the question language: zh keeps tts.voice (tongtong), en uses the new tts.voice_en
+  (default en-US-AriaNeural); catalog exposes voice/voice_en and question_language.
+- iOS: QuestionVoice and FillerVoice pick the system voice by question language (catalog voice_en first, then
+  Samantha/Ava/etc, then en-US default) and log the chosen voice.
+
+
+Since r73 (added, this round):
+- Home A7: brand row, hero review card, two taller secondary cards, three stat tiles, and "Jobs for you"
+  (2 items mixed across directions + View all). The layout fills the space above the tab island on tall
+  phones (8pt bottom gap) and falls back to scrolling on small phones. Migrations 79-83 untouched by this.
+- Jobs: GET /api/jobs/by-direction returns up to five direction cards with 5 items each; GET /api/jobs?mixed=1&limit=2
+  powers the home rows. Direction cards support company_filter (fuzzy, max 10), position_filter and a push toggle
+  (stored only; no APNs yet) plus new_count. POST/DELETE /api/jobs/directions enforces the 5-card limit.
+- Defaults: 技术 / 市场营销 / 行政 when the user has no directions; user-created directions auto-create cards.
+- ATS sourcing: Greenhouse and Lever public boards; seed ships a 44-company real sample (server/config/jobs/),
+  a configurable jobs.public_list_url for the full catalogue, automated candidate probing (>=3 live jobs,
+  staffing filter, US ratio) that auto-publishes, and an ops review queue for the grey list. Daily ingest,
+  stale close after jobs.stale_days, and health counters.
+- Ops pages under 运营: /admin/content/jobs (sources, pending candidates, failures, manual add, ingest now,
+  sync list) and /admin/content/jobs/review (suspicious postings, hide/restore, whitelist). 产品 → 岗位发现
+  exposes the sourcing parameters.
+
+
+Since r74 (added, this round):
+- 运营 → 岗位源 now has a "生产种子清单" section backed by server/config/jobs/seed_companies.full.json
+  (490 live-verified Greenhouse/Lever boards, staffing agencies filtered, sorted by open roles). Ops can load
+  all 490, the current page (50), or a checked subset. Loads are idempotent, written as enabled sources with an
+  admin audit row, and the new companies are ingested in the background (8-way concurrency, per-source timeout).
+- The default seed stays small for testing: seed_companies.json has 44 real companies and is what a fresh
+  instance imports at startup. Production switches by loading the full list from the ops page.
+
+Key file digests (sha256):
+510fd0e24f489a3e2f6ca3e3bb2e084f8e9e0a2949c820824236d83c06f028bf  onekey/pivotpath-server-darwin-arm64
+058814770de9042cf50fee1ded6502b603f2b06cd22905c7fbc612fc2cf0c9b3  onekey/pivotpath-server-linux-amd64
+
+Verification at build time:
+- cd server && GOCACHE=/tmp/gocache go test -count=1 ./...   → EXIT=0 (34 packages ok)
+- xcodebuild ... -scheme PivotPath ... build               → BUILD SUCCEEDED
+- Simulator E2E (real DeepSeek): resume review → 5-seat panel → report → template → generate
+  → export PDF; contacts auto-filled (4/4) without typing them.
+- Admin prompt page: 74 slots, 0 duplicates; lang=en hides ZH slots.
+
+Contents note:
+- SOURCE + SERVER BINARY package; no prebuilt iOS .app.
+- Excludes .git, onekey/data (DB / admin token / secret.key), docs/, old stage docs.
+- Not deployed, not pushed.
+
+Open items:
+- Brag tier still cannot merge into review (feature.merge_requires_standard) — by design; the path
+  is digest → save direction version → (upgrade) import into review context.
+- Prompt bodies are cached in-process: editing prompt_versions requires 后台发布/恢复默认 or restart.
+- growthos has 3 pre-existing go vet warnings (untouched).

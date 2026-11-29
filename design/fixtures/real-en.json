@@ -1,0 +1,161 @@
+{
+ "header": {
+  "name": "Jie He",
+  "headline": { "text": "Director of Product, AI Platform", "ops": [], "src": [] },
+  "location": "San Francisco Bay Area, CA",
+  "work_authorization": "",
+  "contacts": [
+   { "type": "email", "value": "jie.he@example.com" },
+   { "type": "phone", "value": "+1 (415) 555-0142" }
+  ],
+  "links": [ "linkedin.com/in/jiehe", "github.com/jiehe" ]
+ },
+ "sections": [
+  {
+   "id": "summary",
+   "type": "paragraphs",
+   "title": "Professional Summary",
+   "src": ["R001"],
+   "items": [
+    { "ops": [], "src": ["R002"], "text": "Product leader with 10+ years building AI platforms for large enterprises. Led group-level AI strategy and a unified AI platform spanning search, recommendations, generative BI, customer service, AIGC and agent management, scaled to nearly 40 projects across four regions. Previously product lead for digital humans at Tencent CSIG (T12 expert researcher) and head of the commercial platform lab at Sogou. Strong at taking AI products from strategy and POC to multi-region rollout with measurable business outcomes." }
+   ]
+  },
+  {
+   "id": "highlights",
+   "type": "list",
+   "title": "Selected Results",
+   "src": ["R003"],
+   "items": [
+    { "ops": [], "src": ["R004"], "text": "AI products scaled to 40+ projects across four regions" },
+    { "ops": [], "src": ["R005"], "text": "Customer service platform serving 50K+ requests per day" },
+    { "ops": [], "src": ["R006"], "text": "Search and recommendation satisfaction lifted from 48% to 92%" },
+    { "ops": [], "src": ["R007"], "text": "Sogou news recommendation revenue up nearly 3x" },
+    { "ops": [], "src": ["R008"], "text": "Financial risk-control delinquency held under 1.5%" },
+    { "ops": [], "src": ["R009"], "text": "4 national and group-level innovation awards as project owner" }
+   ]
+  },
+  {
+   "id": "experience",
+   "type": "experience",
+   "title": "Experience",
+   "src": ["R010"],
+   "entries": [
+    {
+     "organization": "China Resources Mixc Lifestyle",
+     "role": "Director of Product, AI",
+     "period": "2022 – 2025",
+     "location": "Shenzhen, China",
+     "src": ["R011"],
+     "summary": [],
+     "bullets": [
+      { "text": "Owned the AI product line end to end: built and led a 15-person product team, introduced a requirements review process and a career ladder, and supported delivery across nearly 40 projects in four regions.", "ops": [], "src": ["R012"] },
+      { "text": "Led the group's enterprise AI strategy, driving AI transformation across internal operations, consumer apps and core data foundations; the program won the SASAC national SOE digital innovation award (second prize) and two China Resources innovation awards as project owner.", "ops": [], "src": ["R013"] },
+      { "text": "Presented product progress to the executive committee every quarter and shaped the annual AI budget and resourcing decisions across the group.", "ops": [], "src": ["R014"] },
+      { "text": "Built the Mixc AI platform from zero: a single stack for search, recommendation, generative BI, OCR, customer service, AIGC content generation and agent lifecycle management, cutting integration cost and lifting resource utilization.", "ops": [], "src": ["R015"] },
+      { "text": "Drove the generative BI upgrade, combining LLM semantic understanding with text2sql and automated charting; single-turn accuracy reached 96.3% and multi-turn 99.9%, saving roughly 2 FTE per region and 0.5 FTE per mall.", "ops": [], "src": ["R016"] },
+      { "text": "Shipped the consumer AI assistant and service routing under a tight engineering budget: 70 concurrent sessions per route, 98% answer accuracy with a live knowledge base, 50K+ requests per day across four regions.", "ops": [], "src": ["R017"] },
+      { "text": "Led the brand and campaign recommendation engine (BI + RAG + multi-vector retrieval); user satisfaction rose from 48% to 92% and recommendation conversion reached 5% through a repeatable research, POC, pilot, iteration and rollout model.", "ops": [], "src": ["R018"] },
+      { "text": "Ran quarterly competitive and market analysis for the recommendation program, turning user research into product bets that lifted satisfaction to 92%.", "ops": [], "src": ["R019"] },
+      { "text": "Launched immersive retail service and operations dashboards (Kinect + Unity3D + digital human): 500+ daily visitors per device during pilot, 98% wake-word accuracy and 96% conversation satisfaction, converting 20+ tenants into paid pilots.", "ops": [], "src": ["R020"] }
+     ]
+    },
+    {
+     "organization": "Tencent CSIG",
+     "role": "Product Lead, Digital Human (T12 Expert Researcher)",
+     "period": "2020 – 2022",
+     "location": "Shenzhen, China",
+     "src": ["R021"],
+     "summary": [],
+     "bullets": [
+      { "text": "Proposed the 2D/3D talking-head driving framework and built the full production pipeline from asset capture and motion driving to video generation, integrating conversational AI across broadcast and interactive scenarios.", "ops": [], "src": ["R022"] },
+      { "text": "Led the photorealistic 3D digital human driving framework, fusing TTS, ASR and Unity3D/UE rendering with Mandarin-specific lip and expression modeling; reduced customisation cost with 2D-video-trained 3D driving parameters.", "ops": [], "src": ["R023"] },
+      { "text": "Delivered a FastSpeech2 + HiFiGAN TTS pipeline and a BiLSTM-CTC ASR system that supported rapid voice customisation and speed control.", "ops": [], "src": ["R024"] },
+      { "text": "Shipped scenarios including scenic-area guides, news anchors, in-car assistants and financial-review agents.", "ops": [], "src": ["R025"] }
+     ]
+    },
+    {
+     "organization": "Sogou",
+     "role": "Head of Commercial Platform Lab",
+     "period": "2017 – 2020",
+     "location": "Beijing, China",
+     "src": ["R026"],
+     "summary": [],
+     "bullets": [
+      { "text": "Rebuilt monetisation strategy and ranking algorithms for news recommendation: average CTR up 2.8x, revenue up nearly 3x, and eCPM up 30%+ across mobile assistant and navigation channels.", "ops": [], "src": ["R027"] },
+      { "text": "Designed the auction and eCPM optimisation system for news feed ads, scaling revenue nearly 3x.", "ops": [], "src": ["R028"] },
+      { "text": "Designed and built the Prophet real-time risk-control system and decision engine, covering pre-loan, in-loan and post-loan models and holding delinquency under 1.5%.", "ops": [], "src": ["R029"] },
+      { "text": "Led the AI2B multi-turn dialogue platform (multi-model NLP + knowledge graph + multimodal interaction) for government, telecom, banking and education clients.", "ops": [], "src": ["R030"] },
+      { "text": "Rebuilt anti-fraud systems across product lines with alerting, detection, automated blocking and settlement, and brought real-time financial data into the big-data centre.", "ops": [], "src": ["R031"] },
+      { "text": "Recognised with the company outstanding employee award and the data and algorithms team award during tenure.", "ops": [], "src": ["R032"] }
+     ]
+    },
+    {
+     "organization": "Huli Financial (Sohu Finance)",
+     "role": "Data and Algorithm Architect",
+     "period": "2016 – 2017",
+     "location": "Beijing, China",
+     "src": ["R033"],
+     "summary": [],
+     "bullets": [
+      { "text": "Built credit scoring and risk early-warning models with statistical and machine learning methods, and planned the Hadoop/Hive risk data warehouse from zero.", "ops": [], "src": ["R034"] },
+      { "text": "Partnered with product, engineering and marketing to ship anti-fraud and credit products on top of large-scale data and AI.", "ops": [], "src": ["R035"] }
+     ]
+    },
+    {
+     "organization": "Early Career",
+     "role": "Engineering and management roles",
+     "period": "1995 – 2016",
+     "location": "",
+     "src": ["R036"],
+     "summary": [
+      { "text": "R&D engineer, project manager and staff roles across embedded systems, smart hardware and engineering delivery.", "ops": [], "src": ["R037"] }
+     ],
+     "bullets": []
+    }
+   ]
+  },
+  {
+   "id": "skills",
+   "type": "skills",
+   "title": "Skills",
+   "src": ["R040"],
+   "groups": [
+    {
+     "label": null,
+     "items": [
+      { "text": "AI Strategy: enterprise AI roadmap, product portfolio design, business model and rollout path", "ops": [], "src": ["R041"] },
+      { "text": "AI Platforms: AI middle office, customer service, generative BI, search and recommendation, AIGC operations, digital human, agent management", "ops": [], "src": ["R042"] },
+      { "text": "Commercialisation: recommendation conversion, precision marketing, outbound marketing, ad monetisation, cost efficiency", "ops": [], "src": ["R043"] },
+      { "text": "Data: user research, POC validation, pilot iteration, A/B testing, metrics and data-driven operations", "ops": [], "src": ["R044"] },
+      { "text": "Technical Judgement: LLM application boundaries (RAG, agents, fine-tuning), build-vs-buy and R&D investment decisions", "ops": [], "src": ["R045"] },
+      { "text": "Cross-functional Leadership: business, engineering, algorithm and operations alignment; complex program delivery at scale", "ops": [], "src": ["R046"] }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "education",
+   "type": "education",
+   "title": "Education",
+   "src": ["R050"],
+   "entries": [
+    { "institution": "Peking University", "credential": "MBA, Business Administration", "period": "1998 – 2000", "details": [], "src": ["R051"] },
+    { "institution": "Chinese Academy of Sciences", "credential": "PhD coursework, Automation (left to found a startup)", "period": "2006 – 2008", "details": [], "src": ["R052"] },
+    { "institution": "Huazhong University of Science and Technology", "credential": "BEng, Civil Engineering", "period": "1991 – 1995", "details": [], "src": ["R053"] }
+   ]
+  },
+  {
+   "id": "awards",
+   "type": "list",
+   "title": "Awards",
+   "src": ["R060"],
+   "items": [
+    { "ops": [], "src": ["R061"], "text": "SASAC National SOE Digital Scenario Innovation Competition, Second Prize (project owner) · 2023" },
+    { "ops": [], "src": ["R062"], "text": "China Resources Group AI Innovation Competition, Second Prize (project owner) · 2024" },
+    { "ops": [], "src": ["R063"], "text": "China Resources Property Innovation Competition, Third Prize (project owner) · 2023" },
+    { "ops": [], "src": ["R064"], "text": "China Resources Property Innovation Competition, Future Award (project owner) · 2022" },
+    { "ops": [], "src": ["R065"], "text": "Sogou Outstanding Employee and Data & Algorithms Team Award · 2017 – 2020" }
+   ]
+  }
+ ]
+}

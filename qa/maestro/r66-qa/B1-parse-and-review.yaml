@@ -1,0 +1,47 @@
+appId: com.notetooffer.app
+---
+# 前提：App 以 QA env 启动（PP_BASE_URL / PP_DEVICE_ID=r61-std-1 / PP_LANGUAGE=en，
+#       并用 DEBUG PP_V71_PREFILL_TEXT 预填英文简历全文 + PP_V71_PREFILL_ROLE）。
+# 从 Resume Tab 进入评审输入页。
+- tapOn: "Resume"
+- extendedWaitUntil:
+    visible: "Start your first roundtable review"
+    timeout: 20000
+- tapOn: "Start your first roundtable review"
+- extendedWaitUntil:
+    visible: "Upload or paste your resume"
+    timeout: 15000
+- scrollUntilVisible:
+    element:
+      text: "Continue to parse"
+    direction: DOWN
+    timeout: 30000
+- takeScreenshot: B01-input-filled
+- tapOn: "Continue to parse"
+- extendedWaitUntil:
+    visible: "Check the parsed modules"
+    timeout: 180000
+- takeScreenshot: B02-parsed
+# 解析页很长，TextEditor 会吞掉中间滑动：沿左边缘滑动到「Start review」。
+- swipe:
+    start: "5%,80%"
+    end: "5%,30%"
+- swipe:
+    start: "5%,80%"
+    end: "5%,30%"
+- extendedWaitUntil:
+    visible: "Start review"
+    timeout: 15000
+- takeScreenshot: B02b-parse-bottom
+- tapOn: "Start review"
+- extendedWaitUntil:
+    visible: "This resume has been reviewed before"
+    timeout: 8000
+    optional: true
+- tapOn:
+    text: "Review again \\(uses 1 credit\\)"
+    optional: true
+- extendedWaitUntil:
+    visible: "Five reviewers are reading"
+    timeout: 40000
+- takeScreenshot: B03-review-running

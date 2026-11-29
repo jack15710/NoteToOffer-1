@@ -1,0 +1,6 @@
+/* v7.1 r31 — 简体中文 Info.plist 文案 */
+"CFBundleDisplayName" = "NoteToOffer";
+"NSLocalNetworkUsageDescription" = "连接你 Mac 上运行的 NoteToOffer 服务（同一 Wi-Fi 局域网直连）需要访问本地网络。";
+"NSMicrophoneUsageDescription" = "面试语音作答与随手记语音笔记需要麦克风";
+"NSSpeechRecognitionUsageDescription" = "面试作答与随手记的语音转成文字";
+"NSCameraUsageDescription" = "面试舱视频轨（可选功能）";

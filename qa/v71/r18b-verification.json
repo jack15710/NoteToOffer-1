@@ -1,0 +1,208 @@
+{
+  "round": "r18b",
+  "date": "2026-11-17",
+  "theme": "r18 复核修复：匿名机构不得具体化 + 结果页不暴露 ver_ 内部 ID + 周敏 replacement_text 重跑",
+  "based_on": "qa/v71/r18-verification.json",
+  "contract": "docs/v71-r18-zh-to-en.md §8",
+  "test_report_section": "TEST-REPORT-v7.1.md §20",
+  "schema": {
+    "before": 56,
+    "after": 56,
+    "migration": "none（只改 prompt/校验/iOS 展示）"
+  },
+  "prompt": {
+    "P1_REVIEW_EN": {
+      "checksum": "2df1a45b26e88b5a",
+      "added": "ANONYMIZED ORGANIZATIONS 规则 + 最终校验项",
+      "old_checksums_supported": [
+        "3101630cd721f72e",
+        "91db2c620acad1c8"
+      ]
+    },
+    "P2_REWRITE_EN": {
+      "checksum": "bd1ac5b8939c2168",
+      "added": "匿名机构操作规则 + §4.4 泛化规则 + 自检 + warning code anonymized_entity_rewritten",
+      "old_checksums_supported": [
+        "9c6354bdbf306b9f",
+        "ac6fd9fa9f010172"
+      ]
+    },
+    "upgrade": "UpgradeRuntimePromptDefaults 支持多历史 checksum；后台编辑正文不动"
+  },
+  "anonymized_entity": {
+    "markers": [
+      "某高校",
+      "某大学",
+      "某公司",
+      "某集团",
+      "某银行",
+      "某医院",
+      "某单位",
+      "某学校",
+      "某企业",
+      "（虚构）",
+      "(虚构)",
+      "虚构"
+    ],
+    "p1_validation": "ValidateAnonymizedOperations -> validation.anonymized_entity_warnings（warning，不失败）",
+    "p2_validation": "ValidateAnonymizedEntities -> needs_attention + high warning anonymized_entity_specific（不硬失败/不退款）",
+    "p2_safety_net": "GenericizeAnonymizedEntities（只改匿名 unit 的 organization/institution 与文本中的具体机构名；公司→a company in <city>，学校→a university/college/institute in <city>；保留日期/职位/学历/数字/项目；不调模型）",
+    "p1_warning_evidence": {
+      "note": "r18 陈宇旧 P1 草稿 E001/E002 含 Hangzhou University / Shanghai Beichen...，新校验会命中（单测 TestValidateAnonymizedOperations 覆盖）；本次未重跑陈宇 P1（保留旧报告用于验证 P2 安全网）"
+    },
+    "chenyu_p2_rerun": {
+      "first_attempt_before_safety_net": {
+        "rewrite_id": "rw_27172c6b127767ea",
+        "status": "needs_attention",
+        "warnings": [
+          "anonymized_entity_specific: Hangzhou Yunhe Software Co., Ltd.; Shanghai Beichen Supply Chain Technology Co., Ltd.; Shanghai Haiyue E-commerce SaaS Co., Ltd."
+        ],
+        "meaning": "检测生效（模型只泛化了学历，未泛化 3 家公司）"
+      },
+      "final_after_safety_net": {
+        "rewrite_id": "rw_408dad1e5a2f2d9a",
+        "review_id": "rv_ac6940516656f9f2",
+        "submission_id": "rs_89374bf5b10a8cab",
+        "status": "done",
+        "approved": 7,
+        "applied": 6,
+        "skipped": 1,
+        "genericized": [
+          "R005: Shanghai Beichen Supply Chain Technology Co., Ltd. -> a company in Shanghai",
+          "R005: Shanghai Haiyue E-commerce SaaS Co., Ltd. -> a company in Shanghai",
+          "R005: Hangzhou Yunhe Software Co., Ltd. -> a company in Hangzhou"
+        ],
+        "education": "a university in Hangzhou（模型输出，未具体化）",
+        "specific_names_remaining": [],
+        "cjk_residue": 0,
+        "numbers": {
+          "50,000": true,
+          "Sep 2023": true,
+          "Present": true,
+          "Sep 2015": true
+        },
+        "projects_in_full_text": true,
+        "warnings": [
+          "anonymized_entity_rewritten(info)",
+          "structure_uncertain(info)",
+          "anonymized_entity_genericized(info)"
+        ],
+        "pdf": {
+          "bytes": 8122,
+          "pages": 2,
+          "cjk": false,
+          "specific_names": false,
+          "has_50000": true,
+          "has_sep2023": true,
+          "has_projects": true
+        },
+        "docx": {
+          "bytes": 3758,
+          "cjk": false,
+          "specific_names": false,
+          "opens": true
+        },
+        "user_facing_warning": "匿名机构已按泛化名称输出（未编造校名/公司名）"
+      }
+    }
+  },
+  "zhoumin_p1_rerun": {
+    "review_id": "rv_fa6ad47ec5f393fe",
+    "status": "done",
+    "panel": 5,
+    "expert_assessments": 5,
+    "findings": 15,
+    "questions": 10,
+    "operations": 14,
+    "ready_requires_blocked": [
+      8,
+      6,
+      0
+    ],
+    "interview_preparation": 3,
+    "replacement_text_cjk_ops": 0,
+    "r18_original_cjk_ops": 11,
+    "report_text_cjk_ratio": "111/111",
+    "target_text_head_chinese": "12/14",
+    "score": "68.5 -> 74.8",
+    "note": "新 prompt 重跑 1 次 P1；r18 原始 11 条中文 replacement_text 保留在 r18-verification.json 作为历史"
+  },
+  "ios": {
+    "build": "BUILD SUCCEEDED",
+    "ui_tests": {
+      "suite": "V71ZhToEnUITests",
+      "passed": 3,
+      "failed": 0,
+      "cases": [
+        "testChineseInputMode",
+        "testChineseReport",
+        "testEnglishResult"
+      ],
+      "new_assertion": "结果页不含 ver_ 文本；显示「完整简历已生成」/「新版本 vN」",
+      "last_run": "2026-11-17 00:13 /tmp/v71r18bui2.xcresult"
+    },
+    "screenshots": [
+      "docs/v71-zh-input.png",
+      "docs/v71-zh-report.png",
+      "docs/v71-en-result.png"
+    ],
+    "version_label": "完整简历已生成 · 新版本 v3（history review_rewrite 计数；无 ver_ 文本）"
+  },
+  "llm_usage": {
+    "P1_REVIEW_EN": {
+      "calls": 20,
+      "tokens_in": 147523,
+      "tokens_out": 152738,
+      "cost_usd": 0.5789
+    },
+    "P2_REWRITE_EN": {
+      "calls": 4,
+      "tokens_in": 28755,
+      "tokens_out": 7319,
+      "cost_usd": 0.04
+    },
+    "total": {
+      "calls": 24,
+      "cost_usd": 0.6189
+    },
+    "note": "含 r18 的 20 calls（4 中文样本 + 1 英文回归 + 失败/repair）+ r18b 陈宇 P2 2 次 + 周敏 P1 1 次（repair 1 次）"
+  },
+  "clean_db": {
+    "schema": 56,
+    "accounts": 0,
+    "nonempty_api_key": 0,
+    "config_items": 83,
+    "prompt_versions": 54,
+    "invite_codes": 0
+  },
+  "package": {
+    "path": "work/PivotPath-v7.1-core-20261116-r18b.zip",
+    "sha256_file": "work/PivotPath-v7.1-core-20261116-r18b.zip.sha256",
+    "unzip_verified": {
+      "schema": 56,
+      "accounts": 0,
+      "nonempty_api_key": 0,
+      "config_items": 83,
+      "prompt_versions": 54,
+      "invite_codes": 0,
+      "prompt_checksums": {
+        "P1_REVIEW_EN": "2df1a45b26e88b5a",
+        "P2_REWRITE_EN": "bd1ac5b8939c2168"
+      },
+      "qa_evidence_excluded": true,
+      "admin_token_secret_excluded": true,
+      "wal_shm_excluded": true
+    }
+  },
+  "honest_limits": [
+    "由于 P2 生成配额只剩 2 次，陈宇 P2 重跑用了 2 次（第一次证明检测，第二次证明安全网）；不是 1 次。",
+    "P1 匿名机构校验是 warning，不硬失败；旧 P1 草稿的具体名靠 P2 安全网兜底。",
+    "安全网只覆盖匿名 unit；真实公司/学校（无某/虚构）不替换。",
+    "泛化公司名统一为 a company in <city>，不保留行业描述；如需保留行业需产品确认。"
+  ],
+  "unit_tests": {
+    "new_file": "internal/resume/anonymize_test.go",
+    "test_functions": 6,
+    "suite": "go test ./... pass"
+  }
+}

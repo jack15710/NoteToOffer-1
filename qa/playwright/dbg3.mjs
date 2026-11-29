@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const B='http://127.0.0.1:18090', T='testtok';
+const br=await chromium.launch({channel:'chrome',headless:true});
+const ctx=await br.newContext({viewport:{width:1280,height:900},extraHTTPHeaders:{Authorization:'Bearer '+T}});
+const p=await ctx.newPage();
+p.on('response', async r=>{ if(r.request().method()==='POST'){ const t=await r.text().catch(()=> ''); const m=t.match(/(✅|❌)[^<]{0,120}/); console.log('RESP',r.status(),m?m[0]:''); } });
+await p.goto(B+'/admin/platform/ai',{waitUntil:'networkidle'});
+const row=p.locator('.pp-card table tr').nth(1);
+await row.locator('input[name=api_key_env]').fill('sk-live-TESTONLY0000000000000000.deadbeef0000000000000000000000');
+await row.locator('button.pp-btn').first().click();
+await p.waitForTimeout(1500);
+await br.close();

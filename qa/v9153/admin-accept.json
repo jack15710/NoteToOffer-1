@@ -1,0 +1,176 @@
+{
+  "pass": 34,
+  "fail": 0,
+  "rows": [
+    [
+      true,
+      "总览页 200",
+      "200"
+    ],
+    [
+      true,
+      "一级导航恰好 6 个入口",
+      "/admin/content,/admin/data,/admin/os/overview,/admin/platform/ai,/admin/product/skus,/admin/system/team"
+    ],
+    [
+      true,
+      "/admin → 302 /admin/os/overview",
+      ""
+    ],
+    [
+      true,
+      "/admin/os → 302 /admin/os/overview",
+      ""
+    ],
+    [
+      true,
+      "/admin/legacy → 200 ",
+      ""
+    ],
+    [
+      true,
+      "/admin/content/radar → 301 /admin/content?tab=trends",
+      ""
+    ],
+    [
+      true,
+      "/admin/os/growth → 301 /admin/content?tab=candidates",
+      ""
+    ],
+    [
+      true,
+      "/admin/os/settings → 301 /admin/platform/ai",
+      ""
+    ],
+    [
+      true,
+      "/admin/os/config → 301 /admin/product/skus",
+      ""
+    ],
+    [
+      true,
+      "/admin/os/llm → 301 /admin/platform/ai",
+      ""
+    ],
+    [
+      true,
+      "/admin/os/experiments → 301 /admin/product/experiments",
+      ""
+    ],
+    [
+      true,
+      "/admin/os/metrics → 301 /admin/data",
+      ""
+    ],
+    [
+      true,
+      "/admin/os/payments → 301 /admin/product/skus?tab=revenue",
+      ""
+    ],
+    [
+      true,
+      "/admin/os/workflow → 301 /admin/platform/flow",
+      ""
+    ],
+    [
+      true,
+      "/admin/os/workflow/models → 301 /admin/platform/ai",
+      ""
+    ],
+    [
+      true,
+      "/admin/growth/accounts → 301 /admin/platform/channels",
+      ""
+    ],
+    [
+      true,
+      "/admin/config/any → 301 /admin/product/skus",
+      ""
+    ],
+    [
+      true,
+      "/api/assets/anything → 410 ",
+      ""
+    ],
+    [
+      true,
+      "8 个渠道模板",
+      "tpl_reddit,tpl_x,tpl_email,tpl_linkedin,tpl_instagram,tpl_tiktok,tpl_facebook,tpl_discord"
+    ],
+    [
+      true,
+      "/admin/os/overview 200",
+      "200"
+    ],
+    [
+      true,
+      "/admin/os/plans 200",
+      "200"
+    ],
+    [
+      true,
+      "/admin/data 200",
+      "200"
+    ],
+    [
+      true,
+      "/admin/product/skus 200",
+      "200"
+    ],
+    [
+      true,
+      "/admin/platform/ai 200",
+      "200"
+    ],
+    [
+      true,
+      "/admin/system/team 200",
+      "200"
+    ],
+    [
+      true,
+      "/admin/content 200",
+      "200"
+    ],
+    [
+      true,
+      "后台 HTML 无外网 CDN/脚本引用",
+      ""
+    ],
+    [
+      true,
+      "学生线泳道数 = 4",
+      "['简历线', '面试线', '运营线', '全局']"
+    ],
+    [
+      true,
+      "学生线节点数 ≥ 20",
+      "45"
+    ],
+    [
+      true,
+      "批量 20 条 accepted=20",
+      "{\"data\":{\"accepted\":20,\"failed\":[]},\"ok\":true}\n"
+    ],
+    [
+      true,
+      "同 event_id 重放幂等（行数不增）",
+      "34->34"
+    ],
+    [
+      true,
+      "白名单外事件被拒且不阻塞整批",
+      "{\"data\":{\"accepted\":5,\"failed\":[\"not_whitelisted: analytics: 未知事件 \\\"not_whitelisted\\\"\"]},\"ok\":true}\n"
+    ],
+    [
+      true,
+      "数据页 200",
+      "200"
+    ],
+    [
+      true,
+      "数据页引用 agg 表",
+      ""
+    ]
+  ]
+}

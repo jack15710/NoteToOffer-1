@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --paper: #faf8f5;
+    --ink: #1c1917;
+    --accent: #c2410c;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper text-ink antialiased;
+    font-feature-settings: "kern", "liga", "calt";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #fbe4d8;
+    color: #7c2d12;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c2410c;
+    outline-offset: 2px;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
+  }
+
+  .display {
+    @apply font-serif tracking-[-0.02em];
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent;
+  }
+
+  .card-surface {
+    @apply rounded-card border border-line bg-paper-card shadow-card;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+
+  .help {
+    @apply mt-1.5 text-xs leading-relaxed text-ink-low;
+  }
+
+  .input {
+    @apply block w-full rounded-tile border border-line-strong bg-white px-3.5 py-2.5 text-[15px] text-ink shadow-none transition placeholder:text-ink-faint hover:border-ink-faint/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15 disabled:cursor-not-allowed disabled:bg-paper-sunk disabled:text-ink-low;
+  }
+
+  .textarea {
+    @apply input min-h-[132px] leading-relaxed;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-2.5 py-1 text-xs font-medium text-ink-mid;
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-full text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent px-5 py-2.5 text-white shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_8px_20px_-10px_rgba(194,65,12,0.55)] hover:bg-accent-ink;
+  }
+
+  .btn-secondary {
+    @apply btn border border-line-strong bg-white px-5 py-2.5 text-ink hover:border-ink-faint hover:bg-paper;
+  }
+
+  .btn-ghost {
+    @apply btn px-3 py-2 text-ink-mid hover:bg-paper-sunk hover:text-ink;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger px-5 py-2.5 text-white hover:bg-[#8f1c13];
+  }
+
+  .link {
+    @apply font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent;
+  }
+
+  .skeleton {
+    @apply animate-pulse-soft rounded-tile bg-paper-deep;
+  }
+
+  .section-rule {
+    @apply border-t border-line;
+  }
+
+  .resume-paper {
+    @apply mx-auto w-full max-w-[760px] bg-white px-8 py-10 text-[13px] leading-relaxed text-[#1c1917] shadow-card sm:px-12;
+  }
+
+  .watermark {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .watermark::after {
+    content: "PREVIEW · NOT FOR DISTRIBUTION";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    transform: rotate(-28deg);
+    font-size: clamp(22px, 4vw, 42px);
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: rgba(194, 65, 12, 0.16);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .prose-copy {
+    @apply text-[15px] leading-7 text-ink-mid;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .grid-paper {
+    background-image:
+      linear-gradient(to right, rgba(28, 25, 23, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(28, 25, 23, 0.035) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .resume-paper {
+    max-width: none;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .watermark::after {
+    color: rgba(194, 65, 12, 0.2);
+  }
+}

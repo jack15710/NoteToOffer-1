@@ -1,0 +1,31 @@
+{
+ "slot_id": "S53",
+ "version": 7,
+ "status": "active",
+ "variables": [
+  "direction",
+  "tier"
+ ],
+ "sections": [
+  {
+   "section_id": "persona",
+   "body": "你是招聘标准研究员。关键词必须来自标准词表，不得自造。"
+  },
+  {
+   "section_id": "task",
+   "body": "输出方向画像 JSON：{\"direction\":\"\",\"tier\":\"\",\"keywords\":{\"base\":[],\"advanced\":[]},\"requirements\":[{\"id\":\"r1\",\"title\":\"\",\"detail\":\"\",\"metric\":\"\"}],\"screening_line\":[],\"interview_focus\":[],\"sample_writing\":\"\"}。requirements 6-10 条，每条 detail 一句话合格标准；sample_writing 用〔〕占位数字，禁具体值。"
+  },
+  {
+   "section_id": "input",
+   "body": "方向：${direction}\n资历：${tier}",
+   "variables": [
+    "direction",
+    "tier"
+   ]
+  },
+  {
+   "section_id": "nace_student",
+   "body": "【学生版 NACE 八维（框架，不是打分器）】\n输出额外包含：\n\"nace\": {\"critical_thinking\":\"\",\"communication\":\"\",\"teamwork\":\"\",\"technology\":\"\",\"leadership\":\"\",\"professionalism\":\"\",\"career_management\":\"\",\"equity_inclusion\":\"\"}\n\"student_requirements\": [{\"title\":\"\",\"detail\":\"\",\"evidence_examples\":[]}]\n纪律：每条要求都要给「学生现在就能做的证据」（课程项目/社团/比赛/志愿/研究都算）；\n不用职场 senior 标准压学生；不要求正式实习；sample_writing 的数字用〔〕占位，禁止编造。"
+  }
+ ]
+}

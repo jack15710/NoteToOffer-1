@@ -1,0 +1,52 @@
+# student_resume.yaml — Maestro 动线 3：onboarding → 简历 Tab → 保存教育 → GPA 展示 → 课程建议（确认后应用）
+# → Activities 新增保存 → 导出（Free 1/月，429 行内提示）
+appId: com.pivotpath.app
+---
+- runFlow:
+    file: student_onboarding.yaml
+- tapOn: "简历"
+- extendedWaitUntil:
+    visible: "保存教育信息"
+    timeout: 20000
+- takeScreenshot: student_resume
+# 教育：保存（学校可空；专业/毕业年份来自 onboarding）
+- tapOn: "保存教育信息"
+# GPA 展示开关（<3.5 只给建议、不自动隐藏；数据仍在）
+- tapOn:
+    text: "在简历里展示 GPA"
+    optional: true
+# 课程建议在 GPA 区块下方（需下滑）；只建议不覆盖，点「应用」才写入（confirm=true）
+- scrollUntilVisible:
+    element:
+      text: "应用（会覆盖当前课程）"
+    direction: DOWN
+    timeout: 25000
+- takeScreenshot: student_course_suggestion
+- tapOn: "应用（会覆盖当前课程）"
+# Activities & Leadership
+- scrollUntilVisible:
+    element:
+      text: "加一条 Activity"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "加一条 Activity"
+- tapOn:
+    text: "Data Club"
+    optional: true
+- inputText: "Data Club"
+- tapOn:
+    text: "保存 Activities"
+    optional: true
+- takeScreenshot: student_activities
+# 导出
+- scrollUntilVisible:
+    element:
+      text: "导出学生简历"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "导出学生简历"
+- extendedWaitUntil:
+    visible: "导出中…"
+    timeout: 15000
+    optional: true
+- takeScreenshot: student_export

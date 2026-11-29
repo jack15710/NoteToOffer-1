@@ -1,0 +1,177 @@
+{
+  "round": "r13",
+  "date": "2026-11-16",
+  "time_zone": "Asia/Shanghai",
+  "version": "v7.1.0",
+  "schema_version": 54,
+  "package": null,
+  "package_note": "按用户追加要求本轮不打 r13 包；等首页 agent 完成后统一打 r14。",
+  "scope": [
+    "P2 版本线：同事务清旧 is_master 再插新 master",
+    "生成扣权益：quota.<tier>.generate_per_month + entitlements.Consume/Refund",
+    "history API 下发 is_master/variant_of/variant_mode/template_id 与 is_current",
+    "模板切换/重渲染/导出不扣费",
+    "ResumeHub 版本线最小可见改造"
+  ],
+  "audit_doc": "AUDIT-version-line-v7.1.md",
+  "config": {
+    "catalog_keys": 81,
+    "catalog_keys_before": 78,
+    "seeded_config_items": 77,
+    "seeded_config_items_before": 74,
+    "new_keys": {
+      "quota.free.generate_per_month": 0,
+      "quota.brag.generate_per_month": 0,
+      "quota.std.generate_per_month": 13
+    }
+  },
+  "pre_fix_evidence": {
+    "main_test_db_readonly": "/tmp/v71run/data/pivotpath.db",
+    "multi_master_account": "acct_e32316708a60d0015e882e74",
+    "multi_master_rows": [
+      "ver_49feb7b54c279967",
+      "ver_ee0db1283f99137e",
+      "ver_4bfa08292b20a7ca"
+    ],
+    "multi_master_count": 3,
+    "old_rewrite_runs": [
+      {
+        "id": "rw_98cb976ce8588bef",
+        "submission_id": "rs_85b250a82f90fa30",
+        "quota_counted": 0
+      },
+      {
+        "id": "rw_40ad69012c8a05b6",
+        "submission_id": "rs_081e398a3d41a01b",
+        "quota_counted": 0
+      },
+      {
+        "id": "rw_c89f8cd593130cab",
+        "submission_id": "rs_8a85600f4adc0f1b",
+        "quota_counted": 0
+      }
+    ],
+    "history_api_missing_fields": [
+      "is_master",
+      "variant_of",
+      "variant_mode",
+      "template_id"
+    ],
+    "template_switch_already_free": true
+  },
+  "real_test": {
+    "temp_copy": "/tmp/v71r13run/data/pivotpath.db",
+    "source_test_db": "/tmp/v71run/data/pivotpath.db",
+    "server": "127.0.0.1:18124",
+    "same_submission_retry": {
+      "submission_id": "rs_8a85600f4adc0f1b",
+      "rewrite_id": "rw_c89f8cd593130cab",
+      "status": "done",
+      "quota_counted": false,
+      "remaining_before": 13,
+      "remaining_after": 13
+    },
+    "new_submission_p2": {
+      "review_id": "rv_d6814c1a378806ca",
+      "submission_id": "rs_1e0ef9e562678acc",
+      "rewrite_id": "rw_0931477551948367",
+      "status": "done",
+      "quota_counted": true,
+      "remaining_before": 13,
+      "remaining_after": 12,
+      "applied_count": 3,
+      "skipped_count": 0,
+      "full_text_chars": 1523,
+      "new_history_id": "ver_be4875797bd56151",
+      "old_master_id": "ver_4bfa08292b20a7ca",
+      "masters_after": 1,
+      "llm_calls_p2_before": 3,
+      "llm_calls_p2_after": 4,
+      "deepseek": {
+        "provider": "deepseek",
+        "model": "deepseek-chat",
+        "tokens_in": 5781,
+        "tokens_out": 1053,
+        "cost_usd": 0.0059448,
+        "created_at": "2026-11-16T13:03:10Z"
+      }
+    },
+    "history_api_after": {
+      "versions": 14,
+      "current": [
+        "ver_be4875797bd56151"
+      ],
+      "masters": [
+        "ver_be4875797bd56151"
+      ],
+      "new_version_template_id": "professional_01"
+    },
+    "template_switch": {
+      "rewrite_id": "rw_0931477551948367",
+      "template_id": "modern",
+      "requires_llm": false,
+      "rerender": true,
+      "history_rows_before": 14,
+      "history_rows_after": 14,
+      "llm_calls_before": 30,
+      "llm_calls_after": 30,
+      "remaining_before": 12,
+      "remaining_after": 12
+    },
+    "quota_exceeded_http": {
+      "submission_id": "rs_24bff7ed04c8c981",
+      "http_status": 429,
+      "error_code": "QUOTA_EXCEEDED",
+      "note": "临时副本把 generate 钱包 balance 置 0 后发起；无 rewrite_runs 插入；随后恢复副本余额 12。"
+    }
+  },
+  "tests": {
+    "go_test": "go test ./... 全部 ok（0 FAIL）",
+    "new_cases": [
+      "resume.TestStartRewriteChargesNewSubmissionOnly",
+      "resume.TestStartRewriteQuotaExceededAndPaywall",
+      "resume.TestStartRewriteFailedRetryIsFree",
+      "resume.TestRunRewriteFailureRefunds",
+      "resume.TestFinalizeRewriteKeepsSingleMaster",
+      "deepdig.TestResumeHistoryVersionLine"
+    ],
+    "ios_build": "BUILD SUCCEEDED（模拟器 D7E114DB-1CED-4FC2-9535-9EEABBACCFFC）",
+    "ios_ui_tests": "未跑（本轮只改 ResumeHub 展示；主流程/首页 agent 仍在改）"
+  },
+  "main_db_readonly": {
+    "db": "/tmp/v71run/data/pivotpath.db",
+    "schema_version": 54,
+    "config_items": 74,
+    "llm_calls": 29,
+    "llm_calls_last_created_at": "2026-11-16T12:25:25Z",
+    "resume_history": 18,
+    "db_file_mtime": "2026-11-16 20:21",
+    "note": "真实 P2/模板/超限全部写 /tmp/v71r13run；主库只读/backup 读取，业务行未变。",
+    "integrity_snapshot": "/tmp/v71r13run/integrity_main.json",
+    "accounts": 3,
+    "table_hash_diffs_main_vs_copy": [
+      "config_items",
+      "event_dictionary",
+      "fact_event",
+      "llm_calls",
+      "rewrite_runs"
+    ],
+    "diff_reasons": {
+      "config_items": "副本启动 seed 3 个 generate 键（74→77）",
+      "event_dictionary": "服务启动刷新 updated_at（历史行为）",
+      "fact_event": "副本 1 次 DeepSeek P2 的既有事件账本",
+      "llm_calls": "副本 1 次 DeepSeek P2（29→30）",
+      "rewrite_runs": "副本新增 r13 测试 rewrite 行"
+    },
+    "funnel_tables_unchanged": true
+  },
+  "clean_db": {
+    "path": "onekey/data/pivotpath.db",
+    "schema_version": 54,
+    "accounts": 0,
+    "nonempty_wf_models_api_key": 0,
+    "config_items": 77,
+    "prompt_versions": 53,
+    "note": "r13 未打包；干净库已幂等 seed 3 个 generate 键，可作为 r14 基线。"
+  }
+}

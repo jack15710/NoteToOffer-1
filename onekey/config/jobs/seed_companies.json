@@ -1,0 +1,266 @@
+[
+ {
+  "name": "Stripe",
+  "ats": "greenhouse",
+  "token": "stripe",
+  "industry": "tech"
+ },
+ {
+  "name": "Airbnb",
+  "ats": "greenhouse",
+  "token": "airbnb",
+  "industry": "tech"
+ },
+ {
+  "name": "Doordash",
+  "ats": "greenhouse",
+  "token": "doordash",
+  "industry": "tech"
+ },
+ {
+  "name": "Instacart",
+  "ats": "greenhouse",
+  "token": "instacart",
+  "industry": "tech"
+ },
+ {
+  "name": "Reddit",
+  "ats": "greenhouse",
+  "token": "reddit",
+  "industry": "tech"
+ },
+ {
+  "name": "Coinbase",
+  "ats": "greenhouse",
+  "token": "coinbase",
+  "industry": "tech"
+ },
+ {
+  "name": "Databricks",
+  "ats": "greenhouse",
+  "token": "databricks",
+  "industry": "tech"
+ },
+ {
+  "name": "Figma",
+  "ats": "greenhouse",
+  "token": "figma",
+  "industry": "tech"
+ },
+ {
+  "name": "Notion",
+  "ats": "greenhouse",
+  "token": "notion",
+  "industry": "tech"
+ },
+ {
+  "name": "Ramp",
+  "ats": "greenhouse",
+  "token": "ramp",
+  "industry": "tech"
+ },
+ {
+  "name": "Vercel",
+  "ats": "greenhouse",
+  "token": "vercel",
+  "industry": "tech"
+ },
+ {
+  "name": "Robinhood",
+  "ats": "greenhouse",
+  "token": "robinhood",
+  "industry": "tech"
+ },
+ {
+  "name": "Brex",
+  "ats": "greenhouse",
+  "token": "brex",
+  "industry": "tech"
+ },
+ {
+  "name": "Plaid",
+  "ats": "greenhouse",
+  "token": "plaid",
+  "industry": "tech"
+ },
+ {
+  "name": "Chime",
+  "ats": "greenhouse",
+  "token": "chime",
+  "industry": "tech"
+ },
+ {
+  "name": "Affirm",
+  "ats": "greenhouse",
+  "token": "affirm",
+  "industry": "tech"
+ },
+ {
+  "name": "Discord",
+  "ats": "greenhouse",
+  "token": "discord",
+  "industry": "tech"
+ },
+ {
+  "name": "Pinterest",
+  "ats": "greenhouse",
+  "token": "pinterest",
+  "industry": "tech"
+ },
+ {
+  "name": "Dropbox",
+  "ats": "greenhouse",
+  "token": "dropbox",
+  "industry": "tech"
+ },
+ {
+  "name": "Asana",
+  "ats": "greenhouse",
+  "token": "asana",
+  "industry": "tech"
+ },
+ {
+  "name": "Zoom",
+  "ats": "greenhouse",
+  "token": "zoom",
+  "industry": "tech"
+ },
+ {
+  "name": "Flexport",
+  "ats": "greenhouse",
+  "token": "flexport",
+  "industry": "tech"
+ },
+ {
+  "name": "Samsara",
+  "ats": "greenhouse",
+  "token": "samsara",
+  "industry": "tech"
+ },
+ {
+  "name": "Benchling",
+  "ats": "greenhouse",
+  "token": "benchling",
+  "industry": "tech"
+ },
+ {
+  "name": "Gusto",
+  "ats": "greenhouse",
+  "token": "gusto",
+  "industry": "tech"
+ },
+ {
+  "name": "Rippling",
+  "ats": "greenhouse",
+  "token": "rippling",
+  "industry": "tech"
+ },
+ {
+  "name": "Duolingo",
+  "ats": "greenhouse",
+  "token": "duolingo",
+  "industry": "tech"
+ },
+ {
+  "name": "Grammarly",
+  "ats": "greenhouse",
+  "token": "grammarly",
+  "industry": "tech"
+ },
+ {
+  "name": "Openai",
+  "ats": "greenhouse",
+  "token": "openai",
+  "industry": "tech"
+ },
+ {
+  "name": "Anthropic",
+  "ats": "greenhouse",
+  "token": "anthropic",
+  "industry": "tech"
+ },
+ {
+  "name": "Cloudflare",
+  "ats": "greenhouse",
+  "token": "cloudflare",
+  "industry": "tech"
+ },
+ {
+  "name": "Datadog",
+  "ats": "greenhouse",
+  "token": "datadog",
+  "industry": "tech"
+ },
+ {
+  "name": "Mongodb",
+  "ats": "greenhouse",
+  "token": "mongodb",
+  "industry": "tech"
+ },
+ {
+  "name": "Snowflake",
+  "ats": "greenhouse",
+  "token": "snowflake",
+  "industry": "tech"
+ },
+ {
+  "name": "Twilio",
+  "ats": "greenhouse",
+  "token": "twilio",
+  "industry": "tech"
+ },
+ {
+  "name": "Hashicorp",
+  "ats": "greenhouse",
+  "token": "hashicorp",
+  "industry": "tech"
+ },
+ {
+  "name": "Gitlab",
+  "ats": "greenhouse",
+  "token": "gitlab",
+  "industry": "tech"
+ },
+ {
+  "name": "Roblox",
+  "ats": "greenhouse",
+  "token": "roblox",
+  "industry": "tech"
+ },
+ {
+  "name": "Lyft",
+  "ats": "greenhouse",
+  "token": "lyft",
+  "industry": "tech"
+ },
+ {
+  "name": "Spotify",
+  "ats": "lever",
+  "token": "spotify",
+  "industry": "tech"
+ },
+ {
+  "name": "Shopify",
+  "ats": "lever",
+  "token": "shopify",
+  "industry": "tech"
+ },
+ {
+  "name": "Palantir",
+  "ats": "lever",
+  "token": "palantir",
+  "industry": "tech"
+ },
+ {
+  "name": "Eventbrite",
+  "ats": "lever",
+  "token": "eventbrite",
+  "industry": "tech"
+ },
+ {
+  "name": "Kraken",
+  "ats": "lever",
+  "token": "kraken",
+  "industry": "tech"
+ }
+]

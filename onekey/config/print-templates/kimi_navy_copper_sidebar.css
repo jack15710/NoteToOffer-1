@@ -1,0 +1,442 @@
+/* ============================================================================
+   kimi_navy_copper_sidebar.css — "Navy & Copper" · executive family #4
+   ----------------------------------------------------------------------------
+   Contract: docs/design/00-PRINT-CONTRACT.md (appearance only).  Matrix row 4.
+   Palette: navy ground + copper rules (P6 accent, P1 ink).  Type: S2 title /
+   S1 body — Georgia for the name and the section heads, Helvetica for text.
+
+   COMPOSITION (three bands, both sheets)
+     1  the name plate: a navy block that fills the top 52 % of the left rail —
+        name and title at its top, contacts pinned to its foot, closed by a
+        copper double rule (the "drawer line");
+     2  the rail below it: white, capability groups separated by the same
+        copper double rule; credentials at the foot of the column;
+     3  the body column: every entry is a DRAWER — a copper 0.5 pt line with a
+        2.6 mm copper pull square hanging in the gutter.  Section heads carry
+        the same double rule, so heads and entries speak one language.
+     p2 is pure white: no plate, no tint — only the drawer lines and the
+     running head.
+
+   SIGNATURE  the copper drawer line + pull square: one per entry, both pages.
+   ---------------------------------------------------------------------------- */
+
+/* ---- 0. tokens ----------------------------------------------------------- */
+.doc[data-tpl="kimi_navy_copper_sidebar"] {
+  --rail-gap: 5mm;
+  --rail-pad-r: 6mm;
+  --rail-col: calc((100% - var(--ml) - var(--mr)) * .33);
+  --rail-fs: 8.7pt;
+  --rail-lead: 1.4;
+  --rail-top: 12mm;
+  --rail-row-pt: 2.2mm;
+  --name-h: 86mm;              /* navy plate: the upper block of the rail    */
+  --meta-fs: 8.6pt;
+  --link-fs: 8.4pt;
+  --gk: 1;
+  --rule: .5pt;
+  --copper: #8A5A2B;
+  --copper-dim: #C79A6B;
+  --navy: #1F2A44;
+  --rail-text: #FFFFFF;
+  --rail-dim: #C9D2E2;
+  --rail-rule: #5A6280;
+  font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "kern" 1;
+}
+
+.doc[data-tpl="kimi_navy_copper_sidebar"][data-pages="1"] {
+  --rail-fs: 8.9pt;
+  --rail-lead: 1.44;
+  --rail-top: 12mm;
+  --rail-row-pt: 2.4mm;
+  --name-h: 84mm;              /* a one-pager carries a lower plate          */
+  --meta-fs: 8.8pt;
+  --link-fs: 8.6pt;
+}
+
+/* ---- 1. p1 grid: rail | main --------------------------------------------- */
+.doc[data-tpl="kimi_navy_copper_sidebar"] .pg1:has(>.rail) {
+  display: grid;
+  grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: var(--rail-gap);
+  align-content: start;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .pg1:has(>.rail)>.main {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  min-width: 0;
+}
+
+/* ---- 2. the navy plate --------------------------------------------------- */
+.doc[data-tpl="kimi_navy_copper_sidebar"] .pg1:has(>.rail)>.hdr {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--name-h);
+  margin: calc(-1 * var(--mt)) 0 0 calc(-1 * var(--ml));
+  padding: var(--mt) var(--rail-pad-r) 8mm var(--ml);
+  background: var(--navy);
+  color: var(--rail-text);
+}
+/* the plate's foot: a copper double rule, not a hairline */
+.doc[data-tpl="kimi_navy_copper_sidebar"] .pg1:has(>.rail)>.hdr::after {
+  content: "";
+  position: absolute;
+  left: var(--ml);
+  right: 0;
+  bottom: 0;
+  height: 2.2mm;
+  border-top: 1px solid var(--copper);
+  border-bottom: 1px solid var(--copper);
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .pg1:has(>.rail) .hdr-name {
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: 2.75em;
+  line-height: 1.02;
+  font-weight: 400;
+  letter-spacing: -.012em;
+  color: #FFFFFF;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .pg1:has(>.rail) .hdr-title {
+  margin-top: 3.2mm;
+  text-wrap: balance;
+  font-size: .95em;
+  line-height: 1.32;
+  font-weight: 500;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--copper-dim);
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .pg1:has(>.rail) .hdr-contact {
+  margin: auto 0 0;
+  padding-top: 3.4mm;
+  border-top: var(--rule) solid var(--rail-rule);
+  font-size: 0;
+  line-height: 0;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .pg1:has(>.rail) .hdr-contact .c {
+  display: block;
+  font-size: var(--meta-fs);
+  line-height: 1.55;
+  letter-spacing: .012em;
+  color: var(--rail-dim);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .pg1:has(>.rail) .hdr-links {
+  margin: 2.2mm 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0;
+  line-height: 0;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .pg1:has(>.rail) .hdr-links li {
+  display: block;
+  font-size: var(--link-fs);
+  line-height: 1.55;
+  color: var(--rail-dim);
+  white-space: nowrap;
+}
+
+/* ---- 3. the white rail under the plate ---------------------------------- */
+.doc[data-tpl="kimi_navy_copper_sidebar"] .pg1:has(>.rail)>.rail {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 calc(-1 * var(--mb)) calc(-1 * var(--ml));
+  padding: var(--rail-top) 0 22mm var(--ml);
+  background: #FFFFFF;
+  font-size: var(--rail-fs);
+  line-height: var(--rail-lead);
+  color: var(--ink);
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .pg1:has(>.rail)>.rail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: var(--rule);
+  background: var(--line);
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .rail>.blk[data-kind="skills"] { display: contents; }
+.doc[data-tpl="kimi_navy_copper_sidebar"] .rail .blk[data-kind="skills"]>.blk-t {
+  order: -1;
+  margin: 0 var(--rail-pad-r) 0 0;
+  padding: 0 0 2.2mm;
+  border: 0;
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: 8.6pt;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+/* one drawer-double-rule per capability group, identical air above each */
+.doc[data-tpl="kimi_navy_copper_sidebar"] .rail .blk-row {
+  margin: 0;
+  padding: var(--rail-row-pt) var(--rail-pad-r) 0 0;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .rail .blk-row::before {
+  content: "";
+  display: block;
+  height: 1.1mm;
+  margin-bottom: 1.6mm;
+  border-top: 1px solid var(--copper);
+  border-bottom: 1px solid var(--copper);
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .rail .blk-l {
+  display: block;
+  margin: 0 0 1.2mm;
+  font-size: 8.4pt;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .rail .blk-l::after { content: ""; }
+.doc[data-tpl="kimi_navy_copper_sidebar"] .rail .blk-v { display: block; color: var(--ink); text-wrap: pretty; }
+
+.doc[data-tpl="kimi_navy_copper_sidebar"] .rail>.blk:not([data-kind="skills"]) {
+  margin: auto 0 0;
+  padding: 4mm var(--rail-pad-r) 0 0;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .rail>.blk:not([data-kind="skills"])::before {
+  content: "";
+  display: block;
+  height: 1.6mm;
+  margin-bottom: 2.6mm;
+  border-top: 1px solid var(--copper);
+  border-bottom: 1px solid var(--copper);
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .rail>.blk .blk-t {
+  margin: 0 0 2.2mm;
+  padding: 0;
+  border: 0;
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: 8.6pt;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .rail .blk-ul { list-style: none; margin: 0; padding: 0; }
+.doc[data-tpl="kimi_navy_copper_sidebar"] .rail .blk-ul li {
+  position: relative;
+  margin: 0 0 1.6mm;
+  padding-left: 3mm;
+  line-height: 1.38;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .rail .blk-ul li:last-child { margin-bottom: 0; }
+.doc[data-tpl="kimi_navy_copper_sidebar"] .rail .blk-ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .68em;
+  width: 1.6mm;
+  height: var(--rule);
+  background: var(--copper);
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .rail .blk-e { margin: 0 0 2.4mm; }
+.doc[data-tpl="kimi_navy_copper_sidebar"] .rail .blk-e-t { display: block; font-weight: 700; line-height: 1.3; }
+.doc[data-tpl="kimi_navy_copper_sidebar"] .rail .blk-e-m { display: block; color: var(--muted); line-height: 1.36; }
+
+/* ---- 4. section heads: copper double rule, serif label ------------------- */
+.doc[data-tpl="kimi_navy_copper_sidebar"] .sec {
+  margin: 0 0 max(0mm, calc(var(--sec-gap) * var(--fill, 1) * var(--gk)));
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .sec-t {
+  display: flex;
+  align-items: baseline;
+  gap: 3mm;
+  margin: 0 0 var(--sec-head-gap);
+  padding: 1.2mm 0 .9mm;
+  border-top: 1px solid var(--copper);
+  border-bottom: 1px solid var(--copper);
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: .96em;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .sec-n {
+  order: 3;
+  margin-left: auto;
+  display: block;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: .78em;
+  font-weight: 500;
+  letter-spacing: .08em;
+  color: var(--copper);
+  font-variant-numeric: tabular-nums;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .sec-p {
+  margin: 0 0 1.4mm;
+  line-height: var(--lead);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .sec-p:last-child { margin-bottom: 0; }
+
+/* ---- 5. drawers: copper line + pull square per entry -------------------- */
+.doc[data-tpl="kimi_navy_copper_sidebar"] .entry {
+  position: relative;
+  margin: 0 0 max(0mm, calc(var(--entry-gap) * var(--fill, 1) * var(--gk)));
+  padding-top: 1.8mm;
+  border-top: var(--rule) solid var(--copper);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .sec-t + .entry {
+  padding-top: 0;
+  border-top: 0;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .sec-t + .entry::before { display: none; }
+.doc[data-tpl="kimi_navy_copper_sidebar"] .entry::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1.2mm;
+  width: 2.6mm;
+  height: 2.2mm;
+  background: var(--copper);
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .entry:last-child { margin-bottom: 0; }
+.doc[data-tpl="kimi_navy_copper_sidebar"] .e-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 2.6mm;
+  margin: 0 0 1.3mm;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .e-org {
+  order: 1;
+  font-size: 1.06em;
+  line-height: 1.26;
+  font-weight: 700;
+  letter-spacing: -.003em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .e-role {
+  order: 2;
+  flex: 0 1 auto;
+  font-size: max(9.5pt, .97em);
+  line-height: 1.28;
+  font-weight: 500;
+  letter-spacing: .004em;
+  color: var(--copper);
+  overflow-wrap: break-word;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .e-meta {
+  order: 3;
+  margin-left: auto;
+  font-size: var(--meta-fs);
+  line-height: 1.3;
+  letter-spacing: .015em;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .e-p {
+  margin: 0 0 1.2mm;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/* ---- 6. bullets ---------------------------------------------------------- */
+.doc[data-tpl="kimi_navy_copper_sidebar"] .bul {
+  margin: 1.3mm 0 0;
+  padding: 0;
+  list-style: none;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .bul li {
+  position: relative;
+  margin: 0 0 max(0mm, calc(var(--li-gap) * var(--fill, 1) * var(--gk)));
+  padding-left: 3.4mm;
+  font-size: max(9.5pt, .97em);
+  line-height: 1.32;
+  color: var(--ink);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .bul li:last-child { margin-bottom: 0; }
+.doc[data-tpl="kimi_navy_copper_sidebar"] .bul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .72em;
+  width: 2.2mm;
+  height: var(--rule);
+  background: var(--copper);
+}
+
+/* ---- 7. page 2: pure white, drawers only -------------------------------- */
+.doc[data-tpl="kimi_navy_copper_sidebar"] .spine { background: var(--copper); }
+.doc[data-tpl="kimi_navy_copper_sidebar"] .rh {
+  padding-bottom: 2.2mm;
+  border-bottom: 1px solid var(--copper);
+  font-size: 8.4pt;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: .07em;
+  color: #8C8C8F;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .pf {
+  padding-top: 1.4mm;
+  border-top: var(--rule) solid var(--line);
+  font-size: 7.6pt;
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: .08em;
+  color: #8C8C8F;
+  text-align: right;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"] .pg1:has(>.rail)>.pf {
+  left: calc(var(--ml) + var(--rail-col) + var(--rail-gap));
+}
+
+/* ---- 8. state guards ---------------------------------------------------- */
+.doc[data-tpl="kimi_navy_copper_sidebar"][data-pages="1"] .pf,
+.doc[data-tpl="kimi_navy_copper_sidebar"][data-pages="1"] .rh { display: none; }
+
+/* gap keys: one number for every same-level gap */
+.doc[data-tpl="kimi_navy_copper_sidebar"][data-pages="2"] .pg1 .main { --gk: .66; }
+.doc[data-tpl="kimi_navy_copper_sidebar"][data-pages="2"] .pg2 .main { --gk: .58; }
+.doc[data-tpl="kimi_navy_copper_sidebar"][data-pages="1"] .pg1 .main:not(:has(> .sec:nth-of-type(4))) { --gk: 1.36; }
+.doc[data-tpl="kimi_navy_copper_sidebar"][data-pages="1"] .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1.06; }
+.doc[data-tpl="kimi_navy_copper_sidebar"][data-pages="1"].dense .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: .86; }
+.doc[data-tpl="kimi_navy_copper_sidebar"][data-pages="1"].denser .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: .04; }
+
+/* the emergency one-sheet: narrower rail, 8.4 pt micro-type, floors */
+.doc[data-tpl="kimi_navy_copper_sidebar"][data-pages="1"].denser .pg1:has(>.rail) {
+  grid-template-columns: 29% minmax(0, 1fr);
+  --rail-fs: 8.4pt;
+  --rail-lead: 1.28;
+  --rail-row-pt: 2mm;
+  --rail-gap: 4mm;
+  --rail-pad-r: 5mm;
+}
+.doc[data-tpl="kimi_navy_copper_sidebar"][data-pages="1"].denser .pg1:has(>.rail)>.hdr { min-height: 84mm; }
+.doc[data-tpl="kimi_navy_copper_sidebar"][data-pages="1"].denser .hdr-name { font-size: 2.2em; }
+.doc[data-tpl="kimi_navy_copper_sidebar"][data-pages="1"].denser .bul li { line-height: 1.14; padding-left: 2.9mm; }
+.doc[data-tpl="kimi_navy_copper_sidebar"][data-pages="1"].denser .e-p { line-height: 1.15; margin-bottom: .6mm; }
+.doc[data-tpl="kimi_navy_copper_sidebar"][data-pages="1"].denser .e-head { margin-bottom: .5mm; }
+.doc[data-tpl="kimi_navy_copper_sidebar"][data-pages="1"].denser .sec-t { font-size: .86em; padding: 1.2mm 0 .8mm; }
+.doc[data-tpl="kimi_navy_copper_sidebar"][data-pages="1"].denser .bul { margin-top: .9mm; }

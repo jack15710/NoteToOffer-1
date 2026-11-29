@@ -1,0 +1,37 @@
+{
+ "slot_id": "S32",
+ "version": 1,
+ "status": "active",
+ "sections": [
+  {
+   "section_id": "discipline",
+   "cache": "prefix",
+   "refs": [
+    "roundtable_rubric",
+    "industry_band_rules",
+    "tone_curve_rules",
+    "template_slot_rules",
+    "evidence_quote_gate",
+    "red_lines",
+    "json_discipline"
+   ],
+   "body": ""
+  },
+  {
+   "section_id": "role",
+   "cache": "tail",
+   "body": "## 任务：方向重评（换一个方向，录用标准就换了）\n用户要按新方向重新评审同一份素材（不重新深挖）。输入：\n- 方向名：${direction_title}\n- 方向权重（同方向重跑时回传落库值；首跑为空——由你生成）：${direction_weights}\n- 冻结快照事实（已含用户已落地修改）：${frozen_snapshot_facts}\n- 主评审意见摘要：${main_review_digest}\n\n## 纪律\n- 只输出与主评审有差异或反转的意见（delta_opinions，每条 relation ∈ reversed|new|stronger|weaker + vs_main 一句对比说明）；无差异的维度不出意见；\n- 全 8 维 dimension_scores 按新方向重算（机器与 HR 的 D1-D3 也按新方向重算分数，但不生成全文意见）；\n- direction_weights：D1-D8 每维一个 0.5-2.0 的权重（该方向用人标准的相对侧重），附 weight_rationale（一句话）；\n- top_focus：该方向重点看的 Top2 维度；\n- 素材复用，不重新深挖；计分零 LLM（权重乘加由服务端纯函数完成）。",
+   "variables": [
+    "direction_title",
+    "direction_weights",
+    "frozen_snapshot_facts",
+    "main_review_digest"
+   ]
+  },
+  {
+   "section_id": "output_schema",
+   "cache": "tail",
+   "body": "## 输出 JSON 结构（严格遵守，JSON 外零文字）\n{\n  \"direction_weights\": { \"D1\": 1.0, \"D2\": 0.8, \"D3\": 1.2, \"D4\": 1.0, \"D5\": 2.0, \"D6\": 1.0, \"D7\": 0.8, \"D8\": 1.2 },\n  \"weight_rationale\": \"技术专家方向：D5×2.0 …（一句话）\",\n  \"dimension_scores\": { \"D1\": …, … \"D8\": … },\n  \"industry_bands\": { \"D1\": {\"band\": \"…\", \"range\": [.., ..]}, … \"D8\": {…} },\n  \"delta_opinions\": [\n    { \"id\": \"dop_0001\", \"seq\": 1, \"role\": \"junior_interviewer\", \"type\": \"disadvantage\", \"dimension\": \"D5\",\n      \"content\": \"…\", \"evidence_quote\": \"逐字引自快照事实\", \"resume_line_ref\": \"…\",\n      \"industry_band\": \"…\", \"impact\": \"high\",\n      \"relation\": \"reversed\", \"vs_main\": \"在专家方向，这条不再是问题\",\n      \"template\": { \"pattern\": \"…\", \"slots_hint\": […], \"example_filled\": \"…\" } }\n  ],\n  \"top_focus\": [\"D5\", \"D8\"]\n}\n注：delta_opinions 可为空数组（新方向与主评审无差异时）；evidence_quote 逐字命中 frozen_snapshot_facts 中的原文。"
+  }
+ ]
+}

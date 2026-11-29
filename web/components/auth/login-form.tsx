@@ -1,0 +1,143 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useAuth } from "./auth-provider";
+import { ApiError } from "@/lib/api";
+import { safeNextPath } from "@/lib/format";
+import { Button } from "@/components/ui/button";
+import { Field, Input } from "@/components/ui/field";
+import { Turnstile, turnstileEnabled } from "./turnstile";
+import { AlertTriangle, Eye, EyeOff, Lock, Mail } from "@/components/icons";
+
+export function LoginForm() {
+  const { signIn, account, loading: authLoading } = useAuth();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const next = safeNextPath(searchParams.get("next"));
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
+
+  useEffect(() => {
+    if (!authLoading && account) router.replace(next);
+  }, [account, authLoading, next, router]);
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+    if (!email.trim() || !password) {
+      setError("Enter your email and password.");
+      return;
+    }
+    if (turnstileEnabled() && !turnstileToken) {
+      setError("Complete the human check before signing in.");
+      return;
+    }
+    setLoading(true);
+    try {
+      await signIn({ email: email.trim(), password, cfToken: turnstileToken });
+      router.replace(next);
+    } catch (loginError) {
+      if (loginError instanceof ApiError) {
+        if (loginError.status === 429) {
+          setError("Too many attempts. Wait a minute and try again.");
+        } else if (loginError.code === "UNAUTHORIZED" || loginError.status === 401) {
+          setError("Email or password is incorrect.");
+        } else {
+          setError(loginError.message);
+        }
+      } else {
+        setError("Sign-in failed. Please try again.");
+      }
+      setTurnstileToken("");
+      setTurnstileReset((value) => value + 1);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <form onSubmit={submit} className="space-y-4" noValidate>
+      <Field label="Email" htmlFor="login-email">
+        <div className="relative">
+          <Mail size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-faint" />
+          <Input
+            id="login-email"
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="you@example.com"
+            className="pl-10"
+            required
+          />
+        </div>
+      </Field>
+
+      <Field
+        label="Password"
+        htmlFor="login-password"
+        hint={
+          <span className="flex items-center justify-between gap-2">
+            <span>Use the password you set when you registered.</span>
+            <a href="mailto:support@notetooffer.com?subject=Password%20help" className="font-medium text-accent hover:underline">
+              Forgot?
+            </a>
+          </span>
+        }
+      >
+        <div className="relative">
+          <Lock size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-faint" />
+          <Input
+            id="login-password"
+            type={showPassword ? "text" : "password"}
+            autoComplete="current-password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            placeholder="Your password"
+            className="px-10"
+            required
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((value) => !value)}
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-2 text-ink-faint hover:text-ink"
+            aria-label={showPassword ? "Hide password" : "Show password"}
+          >
+            {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+          </button>
+        </div>
+      </Field>
+
+      <Turnstile onToken={setTurnstileToken} resetKey={turnstileReset} />
+
+      {error ? (
+        <div className="flex items-start gap-2.5 rounded-tile border border-danger/20 bg-danger-soft px-3.5 py-3 text-sm text-danger" role="alert">
+          <AlertTriangle size={17} className="mt-0.5 shrink-0" />
+          <p>{error}</p>
+        </div>
+      ) : null}
+
+      <Button type="submit" loading={loading} fullWidth size="lg">
+        {loading ? "Signing in…" : "Sign in"}
+      </Button>
+
+      <p className="text-center text-xs leading-5 text-ink-low">
+        New here?{" "}
+        <Link
+          href={`/register${next !== "/app" ? `?next=${encodeURIComponent(next)}` : ""}`}
+          className="font-semibold text-accent hover:underline"
+        >
+          Create a free account
+        </Link>
+      </p>
+    </form>
+  );
+}

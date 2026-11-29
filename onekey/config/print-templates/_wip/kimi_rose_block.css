@@ -1,0 +1,80 @@
+
+/* kimi_rose_block.css — "Rose Block" · tech family #4
+   The standfirst lives inside a rose block; p2 keeps only a small rose block per head. */
+.doc[data-tpl="kimi_rose_block"] {
+  --gk: 1; --eff: calc(1 + (var(--fill, 1) - 1) * .3); --rule: .5pt; --meta-fs: 8.6pt; --link-fs: 8.4pt;
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
+}
+.doc[data-tpl="kimi_rose_block"][data-pages="1"] { --meta-fs: 8.8pt; --link-fs: 8.6pt; }
+.doc[data-tpl="kimi_rose_block"] .hdr { margin: 0 0 6mm; }
+.doc[data-tpl="kimi_rose_block"] .hdr-name { font-size: 2.85em; line-height: 1; font-weight: 700; letter-spacing: -.015em; color: var(--ink); }
+.doc[data-tpl="kimi_rose_block"] .hdr-title { margin-top: 2.2mm; font-size: 1.04em; line-height: 1.3; font-style: italic; color: var(--accent); }
+.doc[data-tpl="kimi_rose_block"] .hdr-contact { margin: 2.6mm 0 0; font-size: 0; line-height: 0; }
+.doc[data-tpl="kimi_rose_block"] .hdr-contact .c { display: inline; font-size: var(--meta-fs); line-height: 1.6; color: var(--muted); }
+.doc[data-tpl="kimi_rose_block"] .hdr-contact .c + .c::before { content: "  ·  "; color: var(--line); }
+.doc[data-tpl="kimi_rose_block"] .hdr-links { margin: 1mm 0 0; padding: 0; list-style: none; font-size: 0; line-height: 0; }
+.doc[data-tpl="kimi_rose_block"] .hdr-links li { display: inline; font-size: var(--link-fs); color: var(--muted); }
+.doc[data-tpl="kimi_rose_block"] .hdr-links li + li::before { content: "·"; margin: 0 1.6mm; color: var(--line); }
+.doc[data-tpl="kimi_rose_block"] .sec { margin: 0 0 max(0mm, calc(var(--sec-gap) * var(--fill, 1) * var(--gk))); }
+.doc[data-tpl="kimi_rose_block"] .sec-t { display: flex; align-items: baseline; gap: 2.8mm; margin: 0 0 var(--sec-head-gap); font-size: .94em; line-height: 1.2; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.doc[data-tpl="kimi_rose_block"] .sec-t::before { content: ""; align-self: center; width: 4.5mm; height: 3.4mm; background: var(--accent); }
+.doc[data-tpl="kimi_rose_block"] .sec-n { order: 3; margin-left: auto; font-size: .78em; font-weight: 400; color: var(--accent); }
+.doc[data-tpl="kimi_rose_block"] .sec-p { margin: 0 0 1.6mm; line-height: var(--lead); text-wrap: pretty; overflow-wrap: break-word; }
+.doc[data-tpl="kimi_rose_block"] .sec-p:last-child { margin-bottom: 0; }
+/* the standfirst block */
+.doc[data-tpl="kimi_rose_block"] .pg1 .sec[data-type="summary"] .sec-p {
+  padding: 4mm 4.5mm;
+  background: #F6E7EB;
+  border-left: 2.6mm solid var(--accent);
+  font-size: 1.04em;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.doc[data-tpl="kimi_rose_block"] .pg1 .sec[data-type="summary"] .sec-t { border-bottom: var(--rule) solid var(--accent); padding-bottom: 1.2mm; }
+.doc[data-tpl="kimi_rose_block"] .entry { margin: 0 0 max(0mm, calc(var(--entry-gap) * var(--fill, 1) * var(--gk))); break-inside: avoid; page-break-inside: avoid; }
+.doc[data-tpl="kimi_rose_block"] .entry:last-child { margin-bottom: 0; }
+.doc[data-tpl="kimi_rose_block"] .e-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 2.6mm; margin: 0 0 1.3mm; }
+.doc[data-tpl="kimi_rose_block"] .e-org { order: 1; font-size: 1.05em; line-height: 1.28; font-weight: 700; color: var(--ink); overflow-wrap: break-word; }
+.doc[data-tpl="kimi_rose_block"] .e-role { order: 2; flex: 0 1 auto; font-size: max(9.5pt, .97em); line-height: 1.3; font-style: italic; color: var(--accent); overflow-wrap: break-word; }
+.doc[data-tpl="kimi_rose_block"] .e-meta { order: 3; margin-left: auto; font-size: var(--meta-fs); line-height: 1.3; color: var(--muted); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.doc[data-tpl="kimi_rose_block"] .e-p { margin: 0 0 1.2mm; text-wrap: pretty; overflow-wrap: break-word; }
+.doc[data-tpl="kimi_rose_block"] .bul { margin: 1.3mm 0 0; padding: 0; list-style: none; }
+.doc[data-tpl="kimi_rose_block"] .bul li { position: relative; margin: 0 0 max(0mm, calc(var(--li-gap) * var(--fill, 1) * var(--gk))); padding-left: 3.4mm; font-size: max(9.5pt, .97em); line-height: 1.38; color: var(--ink); text-wrap: pretty; overflow-wrap: break-word; hyphens: manual; }
+.doc[data-tpl="kimi_rose_block"] .bul li:last-child { margin-bottom: 0; }
+.doc[data-tpl="kimi_rose_block"] .bul li::before { content: ""; position: absolute; left: 0; top: .74em; width: 2mm; height: var(--rule); background: var(--accent); }
+.doc[data-tpl="kimi_rose_block"] .sk-l { font-weight: 700; color: var(--accent); }
+.doc[data-tpl="kimi_rose_block"] .sk-l::after { content: ":"; }
+.doc[data-tpl="kimi_rose_block"] .sk-v { color: var(--ink); }
+.doc[data-tpl="kimi_rose_block"] .rh { padding-bottom: 2mm; border-bottom: var(--rule) solid var(--line); font-size: 8.4pt; line-height: 1.2; font-style: italic; color: var(--muted); }
+.doc[data-tpl="kimi_rose_block"] .pf { padding-top: 1.4mm; border-top: var(--rule) solid var(--line); font-size: 7.6pt; line-height: 1.05; color: var(--muted); text-align: right; }
+.doc[data-tpl="kimi_rose_block"] .spine { background: transparent; }
+.doc[data-tpl="kimi_rose_block"][data-pages="1"] .pf, .doc[data-tpl="kimi_rose_block"][data-pages="1"] .rh { display: none; }
+.doc[data-tpl="kimi_rose_block"][data-pages="2"] .pg1 .main { --gk: .95; }
+.doc[data-tpl="kimi_rose_block"][data-pages="2"] .pg2 .main { --gk: .9; }
+.doc[data-tpl="kimi_rose_block"][data-pages="1"] .pg1 .main:not(:has(> .sec:nth-of-type(4))) { --gk: 1; }
+.doc[data-tpl="kimi_rose_block"][data-pages="1"] .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1; }
+.doc[data-tpl="kimi_rose_block"][data-pages="1"].dense .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1; }
+.doc[data-tpl="kimi_rose_block"][data-pages="1"].denser .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1; }
+.doc[data-tpl="kimi_rose_block"][data-pages="1"].denser .bul li { line-height: 1.18; }
+.doc[data-tpl="kimi_rose_block"][data-pages="1"].denser .e-p { line-height: 1.15; margin-bottom: .6mm; }
+.doc[data-tpl="kimi_rose_block"][data-pages="1"].denser .pg1 .sec[data-type="summary"] .sec-p { padding: 2.6mm 3mm; line-height: 1.2; }
+.doc[data-tpl="kimi_rose_block"][data-pages="1"].denser .hdr-name { font-size: 2.3em; }
+
+/* the engine clones a "（continued）" head when a section spills over:
+   keep it in ink, never in opacity (G8). */
+.doc[data-tpl="kimi_rose_block"] .sec[data-cont] .sec-cont { opacity: 1; color: var(--muted); font-style: italic; }
+.doc[data-tpl="kimi_rose_block"].dense .pg2 .bul li { line-height: 1.28; }
+.doc[data-tpl="kimi_rose_block"].denser .pg2 .bul li { line-height: 1.2; }
+.doc[data-tpl="kimi_rose_block"].denser .pg2 .e-p { line-height: 1.16; margin-bottom: .6mm; }
+.doc[data-tpl="kimi_rose_block"].denser .pg2 .e-head { margin-bottom: .5mm; }
+.doc[data-tpl="kimi_rose_block"].denser .pg2 .sec-t { margin-bottom: 1.4mm; }
+
+.doc[data-tpl="kimi_rose_block"][data-pages="1"] .main { font-size: .97em; }
+.doc[data-tpl="kimi_rose_block"][data-pages="1"] .e-head { margin-bottom: 1.1mm; }
+.doc[data-tpl="kimi_rose_block"][data-pages="1"].dense .pg1 .bul li { line-height: 1.26; }
+.doc[data-tpl="kimi_rose_block"][data-pages="1"].dense .pg1 .e-p { line-height: 1.2; margin-bottom: .8mm; }
+.doc[data-tpl="kimi_rose_block"][data-pages="1"].denser .pg1 .bul li { line-height: 1.2; }
+.doc[data-tpl="kimi_rose_block"][data-pages="1"].denser .pg1 .e-p { line-height: 1.16; margin-bottom: .6mm; }
+.doc[data-tpl="kimi_rose_block"][data-pages="1"].denser .pg1 .sec-t { margin-bottom: 1.4mm; }
+.doc[data-tpl="kimi_rose_block"][data-pages="1"].denser .pg1 .e-head { margin-bottom: .4mm; }

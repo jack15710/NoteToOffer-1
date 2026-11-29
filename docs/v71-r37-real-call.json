@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-18",
+  "environment": "local temp DB / 127.0.0.1:18187",
+  "env_DEEPSEEK_API_KEY": "unset",
+  "key_source": "entry:db",
+  "probe": {
+    "model": "deepseek/deepseek-chat",
+    "ok": true,
+    "latency_ms": 1366,
+    "tokens_in": 8,
+    "tokens_out": 1,
+    "cost_yuan": 1.1e-05,
+    "reply": "OK",
+    "route": "wf_models:wm_DeepSeek___Chat"
+  },
+  "student_prompt_slots": {
+    "P1_STUDENT_EN": "v1 active",
+    "P2_STUDENT_EN": "v1 active",
+    "ROUNDTABLE_STUDENT": "v1 active"
+  },
+  "key_values_recorded": false
+}

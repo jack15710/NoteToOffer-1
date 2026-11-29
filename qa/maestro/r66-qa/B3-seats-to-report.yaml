@@ -1,0 +1,22 @@
+appId: com.notetooffer.app
+---
+- tapOn: "View the full report"
+- extendedWaitUntil:
+    visible: "Review report"
+    timeout: 30000
+- takeScreenshot: B05-report-top
+- scrollUntilVisible:
+    element:
+      text: "Start editing · Answer questions / approve edits"
+    direction: DOWN
+    timeout: 60000
+    visibilityPercentage: 90
+- swipe:
+    start: "5%,75%"
+    end: "5%,45%"
+- takeScreenshot: B06-report-bottom
+- tapOn: "Start editing · Answer questions / approve edits"
+- extendedWaitUntil:
+    visible: "Close the keyword gaps"
+    timeout: 30000
+- takeScreenshot: B07-gaps-pending

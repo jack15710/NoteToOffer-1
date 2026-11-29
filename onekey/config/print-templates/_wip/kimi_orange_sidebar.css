@@ -1,0 +1,77 @@
+
+/* kimi_orange_sidebar.css — "Amber CV" · academic family #3
+   No sidebar: the dates live alone in a wide right margin. */
+.doc[data-tpl="kimi_orange_sidebar"] {
+  --gk: 1; --eff: calc(1 + (var(--fill, 1) - 1) * .3); --rule: .5pt; --meta-fs: 8.4pt; --link-fs: 8.4pt;
+  --dateCol: 34mm;
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
+}
+.doc[data-tpl="kimi_orange_sidebar"] .hdr { margin: 0 0 8mm; padding-bottom: 4mm; border-bottom: var(--rule) solid var(--accent); }
+.doc[data-tpl="kimi_orange_sidebar"] .hdr-name { font-size: 2.35em; line-height: 1.02; font-weight: 400; letter-spacing: .01em; color: var(--ink); }
+.doc[data-tpl="kimi_orange_sidebar"] .hdr-title { margin-top: 3mm; font-size: .96em; line-height: 1.4; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.doc[data-tpl="kimi_orange_sidebar"] .hdr-contact { margin: 4mm 0 0; font-size: 0; line-height: 0; }
+.doc[data-tpl="kimi_orange_sidebar"] .hdr-contact .c { display: block; font-size: var(--meta-fs); line-height: 1.8; color: var(--muted); }
+.doc[data-tpl="kimi_orange_sidebar"] .hdr-links { margin: 1.6mm 0 0; padding: 0; list-style: none; font-size: 0; line-height: 0; }
+.doc[data-tpl="kimi_orange_sidebar"] .hdr-links li { display: block; font-size: var(--link-fs); line-height: 1.7; color: var(--muted); }
+.doc[data-tpl="kimi_orange_sidebar"] .sec { margin: 0 0 max(0mm, calc(var(--sec-gap) * var(--fill, 1) * var(--gk))); }
+.doc[data-tpl="kimi_orange_sidebar"] .sec-t { margin: 0 0 var(--sec-head-gap); padding-bottom: 1.2mm; border-bottom: var(--rule) solid var(--line); font-size: .9em; line-height: 1.25; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); }
+.doc[data-tpl="kimi_orange_sidebar"] .sec-n { display: none; }
+.doc[data-tpl="kimi_orange_sidebar"] .sec-p { margin: 0 0 1.8mm; padding-right: calc(var(--dateCol) + 5mm); line-height: var(--lead); text-wrap: pretty; overflow-wrap: break-word; }
+.doc[data-tpl="kimi_orange_sidebar"] .sec-p:last-child { margin-bottom: 0; }
+/* the wide right margin: dates only */
+.doc[data-tpl="kimi_orange_sidebar"] .entry { margin: 0 0 max(0mm, calc(var(--entry-gap) * var(--fill, 1) * var(--gk))); break-inside: avoid; page-break-inside: avoid; }
+.doc[data-tpl="kimi_orange_sidebar"] .entry:last-child { margin-bottom: 0; }
+.doc[data-tpl="kimi_orange_sidebar"] .e-head { display: grid; grid-template-columns: minmax(0,1fr) var(--dateCol); column-gap: 5mm; margin: 0 0 1.4mm; }
+.doc[data-tpl="kimi_orange_sidebar"] .e-org { grid-column: 1; grid-row: 1; font-size: 1.04em; line-height: 1.3; font-weight: 700; color: var(--ink); overflow-wrap: break-word; }
+.doc[data-tpl="kimi_orange_sidebar"] .e-role { grid-column: 1; grid-row: 2; font-size: max(9.5pt, .97em); line-height: 1.4; font-style: italic; color: var(--accent); overflow-wrap: break-word; }
+.doc[data-tpl="kimi_orange_sidebar"] .e-meta {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: var(--meta-fs);
+  line-height: 1.45;
+  color: var(--muted);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+}
+.doc[data-tpl="kimi_orange_sidebar"] .e-p { margin: 0 0 1.4mm; text-wrap: pretty; overflow-wrap: break-word; }
+.doc[data-tpl="kimi_orange_sidebar"] .bul { margin: 1.4mm 0 0; padding: 0; list-style: none; }
+.doc[data-tpl="kimi_orange_sidebar"] .bul li { position: relative; margin: 0 0 max(0mm, calc(var(--li-gap) * var(--fill, 1) * var(--gk))); padding-left: 3.2mm; font-size: max(9.5pt, .97em); line-height: 1.4; color: var(--ink); text-wrap: pretty; overflow-wrap: break-word; hyphens: manual; }
+.doc[data-tpl="kimi_orange_sidebar"] .bul li:last-child { margin-bottom: 0; }
+.doc[data-tpl="kimi_orange_sidebar"] .bul li::before { content: ""; position: absolute; left: 0; top: .78em; width: 1.6mm; height: var(--rule); background: var(--accent); }
+.doc[data-tpl="kimi_orange_sidebar"] .sk-l { font-weight: 700; color: var(--accent); }
+.doc[data-tpl="kimi_orange_sidebar"] .sk-l::after { content: ":"; }
+.doc[data-tpl="kimi_orange_sidebar"] .sk-v { color: var(--ink); }
+.doc[data-tpl="kimi_orange_sidebar"] .rh { padding-bottom: 2mm; border-bottom: var(--rule) solid var(--accent); font-size: 8.4pt; line-height: 1.2; letter-spacing: .1em; color: var(--muted); }
+.doc[data-tpl="kimi_orange_sidebar"] .pf { padding-top: 1.4mm; border-top: var(--rule) solid var(--line); font-size: 7.6pt; line-height: 1.05; letter-spacing: .06em; color: var(--muted); text-align: right; }
+.doc[data-tpl="kimi_orange_sidebar"] .spine { background: transparent; }
+.doc[data-tpl="kimi_orange_sidebar"][data-pages="1"] .pf, .doc[data-tpl="kimi_orange_sidebar"][data-pages="1"] .rh { display: none; }
+.doc[data-tpl="kimi_orange_sidebar"][data-pages="2"] .pg1 .main { --gk: .95; }
+.doc[data-tpl="kimi_orange_sidebar"][data-pages="2"] .pg2 .main { --gk: .9; }
+.doc[data-tpl="kimi_orange_sidebar"][data-pages="1"] .pg1 .main:not(:has(> .sec:nth-of-type(4))) { --gk: 1; }
+.doc[data-tpl="kimi_orange_sidebar"][data-pages="1"] .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1; }
+.doc[data-tpl="kimi_orange_sidebar"][data-pages="1"].dense .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1; }
+.doc[data-tpl="kimi_orange_sidebar"][data-pages="1"].denser .pg1 .main:has(> .sec:nth-of-type(4)) { --gk: 1; }
+.doc[data-tpl="kimi_orange_sidebar"][data-pages="1"].denser .bul li { line-height: 1.2; }
+.doc[data-tpl="kimi_orange_sidebar"][data-pages="1"].denser .e-p { line-height: 1.16; margin-bottom: .7mm; }
+.doc[data-tpl="kimi_orange_sidebar"][data-pages="1"].denser { --dateCol: 27mm; }
+.doc[data-tpl="kimi_orange_sidebar"][data-pages="1"].denser .hdr-name { font-size: 2.1em; }
+
+/* the engine clones a "（continued）" head when a section spills over:
+   keep it in ink, never in opacity (G8). */
+.doc[data-tpl="kimi_orange_sidebar"] .sec[data-cont] .sec-cont { opacity: 1; color: var(--muted); font-style: italic; }
+.doc[data-tpl="kimi_orange_sidebar"].dense .pg2 .bul li { line-height: 1.28; }
+.doc[data-tpl="kimi_orange_sidebar"].denser .pg2 .bul li { line-height: 1.2; }
+.doc[data-tpl="kimi_orange_sidebar"].denser .pg2 .e-p { line-height: 1.16; margin-bottom: .6mm; }
+.doc[data-tpl="kimi_orange_sidebar"].denser .pg2 .e-head { margin-bottom: .5mm; }
+.doc[data-tpl="kimi_orange_sidebar"].denser .pg2 .sec-t { margin-bottom: 1.4mm; }
+
+.doc[data-tpl="kimi_orange_sidebar"][data-pages="1"] .main { font-size: .97em; }
+.doc[data-tpl="kimi_orange_sidebar"][data-pages="1"] .e-head { margin-bottom: 1.1mm; }
+.doc[data-tpl="kimi_orange_sidebar"][data-pages="1"].dense .pg1 .bul li { line-height: 1.26; }
+.doc[data-tpl="kimi_orange_sidebar"][data-pages="1"].dense .pg1 .e-p { line-height: 1.2; margin-bottom: .8mm; }
+.doc[data-tpl="kimi_orange_sidebar"][data-pages="1"].denser .pg1 .bul li { line-height: 1.2; }
+.doc[data-tpl="kimi_orange_sidebar"][data-pages="1"].denser .pg1 .e-p { line-height: 1.16; margin-bottom: .6mm; }
+.doc[data-tpl="kimi_orange_sidebar"][data-pages="1"].denser .pg1 .sec-t { margin-bottom: 1.4mm; }
+.doc[data-tpl="kimi_orange_sidebar"][data-pages="1"].denser .pg1 .e-head { margin-bottom: .4mm; }

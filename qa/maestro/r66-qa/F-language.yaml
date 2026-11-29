@@ -1,0 +1,51 @@
+appId: com.notetooffer.app
+---
+# 入口：我的根页 → Language 行（点右侧当前值「English」，不要点分节标题）。
+- tapOn: "Me"
+- scrollUntilVisible:
+    element:
+      text: "English"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "English"
+- extendedWaitUntil:
+    visible: "App language"
+    timeout: 15000
+- takeScreenshot: F01-language-settings-en
+- tapOn: "English"
+# iOS 系统 Picker 菜单不在 accessibility 树里：按坐标点「中文（简体）」。
+- tapOn:
+    point: "38%,34%"
+- extendedWaitUntil:
+    visible: "职业方向"
+    timeout: 20000
+- takeScreenshot: F02-me-zh
+- tapOn: "首页"
+- extendedWaitUntil:
+    visible: "今天"
+    timeout: 20000
+- assertVisible: "五席评审"
+- takeScreenshot: F03-home-zh
+# 切回英文：我的 → 语言 → 中文（简体）→ 系统菜单点 English。
+- tapOn: "我的"
+- scrollUntilVisible:
+    element:
+      text: "中文（简体）"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "中文（简体）"
+- extendedWaitUntil:
+    visible: "应用语言"
+    timeout: 15000
+- tapOn: "中文（简体）"
+- tapOn:
+    point: "50%,28%"
+- extendedWaitUntil:
+    visible: "Career direction"
+    timeout: 20000
+- tapOn: "Home"
+- extendedWaitUntil:
+    visible: "Today"
+    timeout: 20000
+- assertVisible: "Me"
+- takeScreenshot: F05-home-en-restored

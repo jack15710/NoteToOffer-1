@@ -1,0 +1,233 @@
+{
+  "round": "r17",
+  "date": "2026-11-16",
+  "theme": "邀请制灰度闭环：邀请码 + feature.payments=false 不收费 + 可配置灰度 SKU + 权益时间/次数",
+  "contract": "docs/v71-r17-invite-gray.md",
+  "test_report_section": "TEST-REPORT-v7.1.md §18",
+  "schema": {
+    "before": 54,
+    "after": 55,
+    "migration": "invite_codes",
+    "old_tables_dropped": 0
+  },
+  "config": {
+    "catalog_defs": 87,
+    "seeded": 83,
+    "legacy_defs": 5,
+    "new_keys": [
+      "catalog.gray_sku",
+      "feature.payments"
+    ]
+  },
+  "quota_std_defaults": {
+    "review": 3,
+    "generate": 3,
+    "align": 2,
+    "diag": 1,
+    "direction": 1,
+    "coach": 10,
+    "organize": 1,
+    "coach_per_day": 10
+  },
+  "clean_db": {
+    "schema": 55,
+    "accounts": 0,
+    "nonempty_api_key": 0,
+    "config_items": 83,
+    "prompt_versions": 54,
+    "invite_codes": 0,
+    "undefined_in_catalog": 0
+  },
+  "unit": {
+    "packages": [
+      "internal/invite",
+      "internal/httpapi",
+      "internal/configcatalog",
+      "internal/entitlements",
+      "internal/commerce",
+      "internal/resume"
+    ],
+    "new_cases": [
+      "invite: TestGenerateRedeem30DaysAndQuotas",
+      "invite: TestRedeemErrors",
+      "invite: TestGraySKUConfigDrivesDaysAndQuotas",
+      "invite: TestRedeemExtendsFromLatestExpiry",
+      "httpapi: TestPaymentsGateOnPurchaseMock",
+      "httpapi: TestInviteRedeemAndStatusHandler",
+      "httpapi: TestPaywallConfigInviteMode",
+      "httpapi: TestExistingMockEntitlementStillReadable"
+    ],
+    "full_suite": "go test ./... -> pass",
+    "updated_expectations": [
+      "quota.std.* default 13/10/... -> 3/3/2/1/1/10/1",
+      "config_items 81 -> 83"
+    ]
+  },
+  "e2e": {
+    "instance": "/tmp/v71r17run (port 18127), sqlite backup from clean work DB",
+    "llm": "local hanging gateway on 127.0.0.1:18132 only; no real model call",
+    "admin_generate": {
+      "request": {
+        "count": 3,
+        "days": 30,
+        "note": "r17-e2e"
+      },
+      "http": 200,
+      "codes": [
+        "PP-2PVY-GXJL",
+        "PP-VFES-LCTA",
+        "PP-646L-39ED"
+      ],
+      "grant_days": 30,
+      "audit": "admin_audit invite_generate"
+    },
+    "redeem": {
+      "device_id": "r17-e2e-device-1",
+      "account_id": "acct_59a42dbca49aa3262c2ffb4f",
+      "http": 200,
+      "tier": "standard",
+      "sku": "std_invite_30d",
+      "grant_days": 30,
+      "expires_at": "2026-12-16T15:22:30Z",
+      "days_remaining": 30,
+      "quotas": {
+        "review": {
+          "limit": 3,
+          "remaining": 3
+        },
+        "generate": {
+          "limit": 3,
+          "remaining": 3
+        },
+        "align": {
+          "limit": 2,
+          "remaining": 2
+        },
+        "diag": {
+          "limit": 1,
+          "remaining": 1
+        },
+        "direction": {
+          "limit": 1,
+          "remaining": 1
+        },
+        "coach": {
+          "limit": 10,
+          "remaining": 10
+        },
+        "organize": {
+          "limit": 1,
+          "remaining": 1
+        }
+      }
+    },
+    "purchases_after_redeem": 0,
+    "home_status": {
+      "tier": "standard",
+      "review_remaining": 3,
+      "generate_remaining": 3,
+      "payments_enabled": false,
+      "invite": {
+        "active": true,
+        "sku": "std_invite_30d",
+        "expires_at": "2026-12-16T15:22:30Z",
+        "days_remaining": 30,
+        "expiring_soon": false,
+        "expired": false
+      }
+    },
+    "invite_status": {
+      "payments_enabled": false,
+      "tier": "standard",
+      "invite_active": true,
+      "days_remaining": 30
+    },
+    "purchase_mock": {
+      "http": 403,
+      "error_code": "PAYMENTS_DISABLED"
+    },
+    "review_quota": {
+      "calls": 4,
+      "http": [
+        202,
+        202,
+        202,
+        429
+      ],
+      "fourth_error_code": "QUOTA_EXCEEDED",
+      "fourth_message": "标准会员完整评审额度已用完（每月 3/3，2026-12-01 00:00 UTC 重置）"
+    },
+    "repeat_redeem_same_account": {
+      "http": 200,
+      "already_active": true,
+      "entitlements_rows": 1
+    },
+    "second_account_same_code": {
+      "http": 409,
+      "error_code": "INVITE_USED"
+    },
+    "revoked_code": {
+      "http": 409,
+      "error_code": "INVITE_REVOKED",
+      "audit": "admin_audit invite_revoke"
+    },
+    "unknown_code": {
+      "http": 404,
+      "error_code": "INVITE_NOT_FOUND"
+    },
+    "admin_specified_days_7": {
+      "sku": "std_invite_7d",
+      "expires_in_days": 7
+    },
+    "invite_only_event_delta": {
+      "fact_event": 0,
+      "agg_funnel_daily": 0,
+      "llm_calls": 0,
+      "purchases": 0
+    },
+    "admin_list": {
+      "items": 3,
+      "statuses": {
+        "unused": 2,
+        "used": 1
+      }
+    }
+  },
+  "ios": {
+    "build": "BUILD SUCCEEDED",
+    "ui_tests": {
+      "suite": "V71InviteUITests",
+      "passed": 3,
+      "failed": 0,
+      "cases": [
+        "testInviteRedeem",
+        "testPaywallInviteMode",
+        "testInviteExpired"
+      ]
+    },
+    "instance": "/tmp/v71ui (port 18133)",
+    "deep_links": [
+      "PP_INVITE=1",
+      "PP_PAYWALL=1"
+    ],
+    "screenshots": [
+      "docs/v71-invite-before.png",
+      "docs/v71-invite-redeem.png",
+      "docs/v71-invite-expired.png",
+      "docs/v71-paywall-invite.png"
+    ],
+    "redeem_success_text": "标准权益 · 30 天 · 评审剩余 3/生成 3",
+    "purchase_buttons_in_paywall": 0
+  },
+  "package": {
+    "path": "work/PivotPath-v7.1-core-20261116-r17.zip",
+    "sha256_file": "work/PivotPath-v7.1-core-20261116-r17.zip.sha256"
+  },
+  "boundaries": [
+    "no real StoreKit",
+    "no one-off review pack",
+    "no full SKU admin",
+    "revoke does not reclaim active entitlement",
+    "student mode unchanged"
+  ]
+}

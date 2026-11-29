@@ -1,0 +1,54 @@
+{
+ "base_url": "http://127.0.0.1:18085",
+ "samples": 3,
+ "cases": [
+  {
+   "id": "zh-ai-pm-director",
+   "lang": "zh",
+   "models": {
+    "wm_DeepSeek___Chat": {
+     "valid_rate": 0.333,
+     "runs": [
+      {
+       "ok": false,
+       "errors": [
+        "'AI Platform / AI Middle Platform' has 4 variants",
+        "'LLM Application' has 4 variants",
+        "'Agent' has 4 variants",
+        "'AI Product Strategy' has 4 variants",
+        "'Enterprise-scale Rollout' has 4 variants",
+        "'Product Director' has 4 variants"
+       ],
+       "secs": 5.6,
+       "terms": 29,
+       "raw_chars": 4294
+      },
+      {
+       "ok": false,
+       "errors": [
+        "'AI Platform / AI Middle Platform' has 4 variants",
+        "'LLM Application' has 4 variants",
+        "'Agent' has 4 variants",
+        "'Generative BI' has 4 variants",
+        "'Intelligent Customer Service' has 4 variants",
+        "'Search & Recommendation' has 4 variants"
+       ],
+       "secs": 6.0,
+       "terms": 32,
+       "raw_chars": 4595
+      },
+      {
+       "ok": true,
+       "errors": [],
+       "secs": 5.7,
+       "terms": 30,
+       "raw_chars": 3987
+      }
+     ],
+     "drift_mean_jaccard": 0.229,
+     "avg_secs": 5.8
+    }
+   }
+  }
+ ]
+}

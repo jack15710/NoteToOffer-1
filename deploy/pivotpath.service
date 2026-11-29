@@ -1,0 +1,29 @@
+[Unit]
+Description=PivotPath v7.1 server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pivotpath
+Group=pivotpath
+WorkingDirectory=/opt/pivotpath
+EnvironmentFile=/etc/pivotpath/pivotpath.env
+ExecStart=/opt/pivotpath/bin/pivotpath-server-linux-amd64 \
+  -addr 127.0.0.1:18080 \
+  -config /opt/pivotpath/config \
+  -data /opt/pivotpath/data \
+  -seed off
+Restart=always
+RestartSec=3
+TimeoutStopSec=30
+KillSignal=SIGTERM
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/pivotpath/data
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

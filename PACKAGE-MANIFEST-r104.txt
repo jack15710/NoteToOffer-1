@@ -1,0 +1,68 @@
+PivotPath v7.1 · r104 包说明（2026-11-26 12:40）
+================================================
+
+基线 : work/PivotPath-v7.1-r98（git tag v7.1-r103 → 本版 v7.1-r104）
+包内顶层目录：PivotPath-v7.1-r104
+DB   : schema 不变；包内不含 onekey/data。
+
+────────────────────────────────────────
+一、英文提示词对齐（P1/P2 全量）
+────────────────────────────────────────
+英文 P1 现已与中文同一标准，覆盖前面几轮讨论的全部能力：
+
+1) 问题附带建议回答（默认采用、可弃用）
+   - suggested_answer：第一人称、完整可粘贴、贴合目标岗位/职级、含行业通例数字；
+   - suggested_numbers：拆出每个数字便于前端编辑；
+   - suggestion_note：一句依据；
+   - ≤60 词；证书/奖项名称、真实雇主/学校、学历专业、可背调核实的雇主内部事实
+     不生成建议（留空交用户填）；
+   - 明确写入「adopted by default, discardable」语义。
+
+2) 无证据关键词的项目锚点（keyword_suggestions）
+   - term / project_source_id（必须是 RESUME_UNITS 真实 ID）/ project_title /
+     rationale / draft_bullet（含 [suggest: number]）/ suggested_numbers；
+   - 不得改项目名/公司/时间/职位，不得虚构项目；没有合适项目则留空（退化为熟悉 X）。
+
+3) P2 的 P11 硬规则（英文版已有，本次确认保留）
+   - REQUIRED_KEYWORDS 带 project_source_id + project_bullet 时，必须插到对应项目条目下；
+   - 不得改写为技能、不得挪项目、不得升级动词、不得另造数字。
+
+4) 新增「建议数字例外」条款（zh/en 同步）
+   原文「绝不捏造数字」与建议回答冲突：现在明确例外——
+   suggested_answer / keyword_suggestions.draft_bullet 可写 [建议: 数字] / [suggest: number]，
+   revision_operations.replacement_text 仍必须用占位符。
+
+────────────────────────────────────────
+二、关键修复：提示词改了但 DB 不生效
+────────────────────────────────────────
+问题：运行时优先读 prompt_versions 的 active 正文；之前只在「缺少某个标记」时升级，
+所以把 keyword_suggestions 写进文件后，DB 里仍是旧版本 → 新功能悄悄不生效。
+
+修复（resume/prompt_slots.go · syncSeededPrompts）：
+· 启动时对所有运行时槽位做 checksum 对比：embed 正文 ≠ active 正文 → 自动发布
+  max(version)+1 且置为 active，旧版置 retired，promoted_by=embed-sync；
+· **只处理种子来源**（startup-embed / r100-upgrade / r101-upgrade / embed-sync）；
+· 后台自定义发布（promoted_by=admin 等）永不覆盖；
+· 幂等：正文一致时不再发版。
+
+本机验证：
+  [prompt] embed-sync P1_REVIEW_ZH → pv_p1_review_zh_v3（v3）
+  [prompt] embed-sync P1_REVIEW_EN → pv_p1_review_en_v3（v3）
+  P1_REVIEW_EN active 正文 56,631 字节，含 keyword_suggestions 与 Sole exception 条款。
+
+────────────────────────────────────────
+三、验证
+────────────────────────────────────────
+· go test ./...：36 个包全绿
+· 新增 2 个用例：
+  - 种子提示词正文变化 → 自动发新版，且重复同步不再发
+  - 后台自定义提示词（promoted_by=admin）→ 绝不覆盖
+· 英文/中文 P1 关键字段计数一致（suggested_answer / keyword_suggestions / project_bullet）
+· P2 中英文 P11 均存在
+
+────────────────────────────────────────
+四、你需要注意
+────────────────────────────────────────
+· 你当前 18080 跑的是 r100 目录；换成 r104 启动后，第一次启动日志里会出现
+  `[prompt] embed-sync P1_REVIEW_* → …`，这是正常的自动升级，不需要手动改 DB。
+· 升级只影响「种子来源」的提示词；如果你在后台手动发布过，保留你的版本。

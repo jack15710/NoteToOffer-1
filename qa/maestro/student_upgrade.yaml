@@ -1,0 +1,53 @@
+# student_upgrade.yaml — Maestro 动线 5：学生升级（套餐报价 / 开通 mock 通道 / 权益生效）
+appId: com.pivotpath.app
+---
+- runFlow:
+    file: student_onboarding.yaml
+# 学生价需要先验证学校邮箱（开发模式自动带出验证码）
+- tapOn:
+    point: "90%,95%"
+- scrollUntilVisible:
+    element:
+      text: "学生身份验证（学校邮箱）"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "学生身份验证（学校邮箱）"
+- extendedWaitUntil:
+    visible: "you@school.edu"
+    timeout: 15000
+- tapOn: "you@school.edu"
+- inputText: "student@demo.edu"
+- hideKeyboard
+- tapOn: "发送验证码"
+- extendedWaitUntil:
+    visible: "确认验证"
+    timeout: 15000
+- tapOn: "确认验证"
+- extendedWaitUntil:
+    visible: "已验证（学校邮箱）"
+    timeout: 15000
+- back
+- tapOn:
+    point: "10%,95%"
+- scrollUntilVisible:
+    element:
+      text: "升级投递季"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "升级投递季"
+- extendedWaitUntil:
+    visible: "当前套餐"
+    timeout: 20000
+- takeScreenshot: student_upgrade_plans
+# 选投递季 → 出现开通按钮（价格来自服务端报价）
+- tapOn: "投递季通行证"
+- extendedWaitUntil:
+    visible: ".*开通.*"
+    timeout: 15000
+- takeScreenshot: student_upgrade_quote
+# 开发通道（mock）：下单即支付
+- tapOn: ".*开通.*"
+- extendedWaitUntil:
+    visible: "投递季通行证"
+    timeout: 25000
+- takeScreenshot: student_upgrade_done

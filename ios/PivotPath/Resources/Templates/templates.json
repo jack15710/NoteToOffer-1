@@ -1,0 +1,611 @@
+{
+  "version": "1.0",
+  "notes": "v5.1.7 全量重做：20 套全部 ATS A 级单栏；标准节标题/无表格/无文本框/无照片；五系各 4 套。",
+  "families": {
+    "ats_classic": "ATS 经典系",
+    "modern": "现代设计系",
+    "two_col": "双栏系",
+    "creative": "创意行业系",
+    "student": "学生入门系"
+  },
+  "templates": [
+    {
+      "id": "t01",
+      "slug": "harvard",
+      "name": "哈佛经典",
+      "en": "Harvard Classic",
+      "family": "ats_classic",
+      "tier": "A",
+      "audience": "校招/社招通用 · 单栏标准逆年表",
+      "pair": "classic",
+      "theme_default": "navy",
+      "density_default": "standard",
+      "name_size": 24,
+      "layout": {
+        "type": "single",
+        "header": "centered",
+        "order": [
+          "summary",
+          "skills",
+          "experience",
+          "projects",
+          "education",
+          "certifications"
+        ]
+      },
+      "decor": [
+        "caps_rules"
+      ],
+      "docx": "姓名居中 Title；节标题 Heading 2 大写+细线；正文 Normal。"
+    },
+    {
+      "id": "t02",
+      "slug": "wharton",
+      "name": "沃顿简洁",
+      "en": "Wharton Clean",
+      "family": "ats_classic",
+      "tier": "A",
+      "audience": "咨询/金融 · 大留白单栏",
+      "pair": "classic",
+      "theme_default": "charcoal",
+      "density_default": "comfort",
+      "name_size": 26,
+      "layout": {
+        "type": "single",
+        "header": "left",
+        "order": [
+          "summary",
+          "skills",
+          "experience",
+          "projects",
+          "education",
+          "certifications"
+        ]
+      },
+      "decor": [
+        "spacious",
+        "caps_rules"
+      ],
+      "docx": "姓名左对齐 Title；节间距放大；无装饰。"
+    },
+    {
+      "id": "t03",
+      "slug": "yale",
+      "name": "耶鲁学术",
+      "en": "Yale Academic",
+      "family": "ats_classic",
+      "tier": "A",
+      "audience": "研究/学术/公共事务 · 教育优先",
+      "pair": "elegant",
+      "theme_default": "navy",
+      "density_default": "standard",
+      "name_size": 23,
+      "layout": {
+        "type": "single",
+        "header": "centered",
+        "order": [
+          "summary",
+          "education",
+          "experience",
+          "projects",
+          "skills",
+          "certifications"
+        ]
+      },
+      "decor": [
+        "double_rules",
+        "caps_rules"
+      ],
+      "docx": "教育经历前置；双细线节标题；标准 Heading。"
+    },
+    {
+      "id": "t04",
+      "slug": "wallst",
+      "name": "华尔街一页",
+      "en": "Wall Street One-Page",
+      "family": "ats_classic",
+      "tier": "A",
+      "audience": "投行/PE/咨询 · 一页高密度",
+      "pair": "classic",
+      "theme_default": "noir",
+      "density_default": "compact",
+      "name_size": 22,
+      "layout": {
+        "type": "single",
+        "header": "left",
+        "order": [
+          "summary",
+          "experience",
+          "skills",
+          "projects",
+          "education",
+          "certifications"
+        ]
+      },
+      "decor": [
+        "compact_grid",
+        "caps_rules"
+      ],
+      "docx": "紧凑行距；经验前置；标准 Heading。"
+    },
+    {
+      "id": "t05",
+      "slug": "modern",
+      "name": "现代留白",
+      "en": "Modern Whitespace",
+      "family": "modern",
+      "tier": "A",
+      "audience": "科技/互联网 · 清爽现代",
+      "pair": "inter",
+      "theme_default": "charcoal",
+      "density_default": "comfort",
+      "name_size": 26,
+      "layout": {
+        "type": "single",
+        "header": "left",
+        "order": [
+          "summary",
+          "skills",
+          "experience",
+          "projects",
+          "education",
+          "certifications"
+        ]
+      },
+      "decor": [
+        "spacious",
+        "caps_rules"
+      ],
+      "docx": "左对齐姓名；大留白；无表格。"
+    },
+    {
+      "id": "t06",
+      "slug": "swiss",
+      "name": "瑞士网格",
+      "en": "Swiss Grid",
+      "family": "modern",
+      "tier": "A",
+      "audience": "产品/设计/科技 · 网格秩序",
+      "pair": "swiss",
+      "theme_default": "slate",
+      "density_default": "standard",
+      "name_size": 25,
+      "layout": {
+        "type": "single",
+        "header": "left",
+        "order": [
+          "summary",
+          "skills",
+          "experience",
+          "projects",
+          "education",
+          "certifications"
+        ]
+      },
+      "decor": [
+        "grid_rules",
+        "caps_rules"
+      ],
+      "docx": "网格细线；技能前置；单栏文本流。"
+    },
+    {
+      "id": "t07",
+      "slug": "editorial",
+      "name": "编辑杂志",
+      "en": "Editorial",
+      "family": "modern",
+      "tier": "A",
+      "audience": "品牌/市场/内容 · 编辑感",
+      "pair": "editorial",
+      "theme_default": "warmbrown",
+      "density_default": "standard",
+      "name_size": 26,
+      "layout": {
+        "type": "single",
+        "header": "left",
+        "order": [
+          "summary",
+          "skills",
+          "experience",
+          "projects",
+          "education",
+          "certifications"
+        ]
+      },
+      "decor": [
+        "caps_rules"
+      ],
+      "docx": "衬线标题+无衬线正文；标准节标题。"
+    },
+    {
+      "id": "t08",
+      "slug": "luxury",
+      "name": "轻奢衬线",
+      "en": "Quiet Luxury",
+      "family": "modern",
+      "tier": "A",
+      "audience": "高端消费/咨询 · 克制高级",
+      "pair": "elegant",
+      "theme_default": "forest",
+      "density_default": "comfort",
+      "name_size": 25,
+      "layout": {
+        "type": "single",
+        "header": "centered",
+        "order": [
+          "summary",
+          "skills",
+          "experience",
+          "projects",
+          "education",
+          "certifications"
+        ]
+      },
+      "decor": [
+        "double_rules",
+        "spacious"
+      ],
+      "docx": "衬线姓名居中；双线；大留白。"
+    },
+    {
+      "id": "t09",
+      "slug": "exec",
+      "name": "高管摘要",
+      "en": "Executive Brief",
+      "family": "executive",
+      "tier": "A",
+      "audience": "总监/VP/C-level · 摘要先行",
+      "pair": "classic",
+      "theme_default": "navy",
+      "density_default": "standard",
+      "name_size": 25,
+      "layout": {
+        "type": "single",
+        "header": "band",
+        "order": [
+          "summary",
+          "experience",
+          "skills",
+          "projects",
+          "education",
+          "certifications"
+        ]
+      },
+      "decor": [
+        "header_band",
+        "caps_rules"
+      ],
+      "docx": "顶部深色横幅；摘要+经验；文本层完整。"
+    },
+    {
+      "id": "t10",
+      "slug": "board",
+      "name": "董事会",
+      "en": "Boardroom",
+      "family": "executive",
+      "tier": "A",
+      "audience": "董事会/合伙人 · 权威稳重",
+      "pair": "elegant",
+      "theme_default": "noir",
+      "density_default": "comfort",
+      "name_size": 26,
+      "layout": {
+        "type": "single",
+        "header": "left",
+        "order": [
+          "summary",
+          "skills",
+          "experience",
+          "projects",
+          "education",
+          "certifications"
+        ]
+      },
+      "decor": [
+        "double_rules",
+        "spacious"
+      ],
+      "docx": "衬线；双线；高管摘要。"
+    },
+    {
+      "id": "t11",
+      "slug": "pnl",
+      "name": "P&L 负责人",
+      "en": "P&L Leader",
+      "family": "executive",
+      "tier": "A",
+      "audience": "业务负责人/GM · 结果导向",
+      "pair": "inter",
+      "theme_default": "burgundy",
+      "density_default": "compact",
+      "name_size": 24,
+      "layout": {
+        "type": "single",
+        "header": "left",
+        "order": [
+          "summary",
+          "experience",
+          "skills",
+          "projects",
+          "education",
+          "certifications"
+        ]
+      },
+      "decor": [
+        "compact_grid",
+        "caps_rules"
+      ],
+      "docx": "经验前置；紧凑；标准 Heading。"
+    },
+    {
+      "id": "t12",
+      "slug": "transform",
+      "name": "转型领袖",
+      "en": "Transformation Leader",
+      "family": "executive",
+      "tier": "A",
+      "audience": "转型/变革 · 叙事型",
+      "pair": "swiss",
+      "theme_default": "plum",
+      "density_default": "standard",
+      "name_size": 24,
+      "layout": {
+        "type": "single",
+        "header": "band",
+        "order": [
+          "summary",
+          "skills",
+          "experience",
+          "projects",
+          "education",
+          "certifications"
+        ]
+      },
+      "decor": [
+        "header_band",
+        "accent_bar_left"
+      ],
+      "docx": "横幅+左侧色条；单栏文本流。"
+    },
+    {
+      "id": "t13",
+      "slug": "eng",
+      "name": "工程栈",
+      "en": "Engineering Stack",
+      "family": "technical",
+      "tier": "A",
+      "audience": "软件工程师 · 技能前置",
+      "pair": "inter",
+      "theme_default": "slate",
+      "density_default": "standard",
+      "name_size": 25,
+      "layout": {
+        "type": "single",
+        "header": "left",
+        "order": [
+          "summary",
+          "skills",
+          "experience",
+          "projects",
+          "education",
+          "certifications"
+        ]
+      },
+      "decor": [
+        "skills_groups",
+        "caps_rules"
+      ],
+      "docx": "技能分组；技能前置；标准标题。"
+    },
+    {
+      "id": "t14",
+      "slug": "data",
+      "name": "数据科学",
+      "en": "Data Science",
+      "family": "technical",
+      "tier": "A",
+      "audience": "数据/算法 · 证据密度",
+      "pair": "swiss",
+      "theme_default": "navy",
+      "density_default": "compact",
+      "name_size": 23,
+      "layout": {
+        "type": "single",
+        "header": "left",
+        "order": [
+          "summary",
+          "skills",
+          "experience",
+          "projects",
+          "education",
+          "certifications"
+        ]
+      },
+      "decor": [
+        "compact_grid",
+        "grid_rules"
+      ],
+      "docx": "紧凑；技能前置；网格线。"
+    },
+    {
+      "id": "t15",
+      "slug": "ai",
+      "name": "AI 产品",
+      "en": "AI Product",
+      "family": "technical",
+      "tier": "A",
+      "audience": "AI/产品 · 技术+业务",
+      "pair": "inter",
+      "theme_default": "charcoal",
+      "density_default": "standard",
+      "name_size": 25,
+      "layout": {
+        "type": "single",
+        "header": "left",
+        "order": [
+          "summary",
+          "skills",
+          "experience",
+          "projects",
+          "education",
+          "certifications"
+        ]
+      },
+      "decor": [
+        "accent_bar_left",
+        "caps_rules"
+      ],
+      "docx": "左侧色条；摘要+经验；单栏。"
+    },
+    {
+      "id": "t16",
+      "slug": "cloud",
+      "name": "云与安全",
+      "en": "Cloud & Security",
+      "family": "technical",
+      "tier": "A",
+      "audience": "云/安全/基础设施 · 认证前置",
+      "pair": "swiss",
+      "theme_default": "forest",
+      "density_default": "standard",
+      "name_size": 24,
+      "layout": {
+        "type": "single",
+        "header": "left",
+        "order": [
+          "summary",
+          "skills",
+          "experience",
+          "projects",
+          "education",
+          "certifications"
+        ]
+      },
+      "decor": [
+        "grid_rules",
+        "section_rules"
+      ],
+      "docx": "认证/技能前置；网格标题线。"
+    },
+    {
+      "id": "t17",
+      "slug": "first",
+      "name": "应届一页",
+      "en": "First-Round",
+      "family": "early",
+      "tier": "A",
+      "audience": "应届/校招 · 教育优先",
+      "pair": "inter",
+      "theme_default": "navy",
+      "density_default": "standard",
+      "name_size": 25,
+      "layout": {
+        "type": "single",
+        "header": "centered",
+        "order": [
+          "summary",
+          "education",
+          "experience",
+          "projects",
+          "skills",
+          "certifications"
+        ]
+      },
+      "decor": [
+        "section_rules",
+        "caps_rules"
+      ],
+      "docx": "教育前置；节标题线；一页。"
+    },
+    {
+      "id": "t18",
+      "slug": "intern",
+      "name": "实习直通",
+      "en": "Internship Track",
+      "family": "early",
+      "tier": "A",
+      "audience": "实习/暑期 · 课程与项目",
+      "pair": "classic",
+      "theme_default": "slate",
+      "density_default": "comfort",
+      "name_size": 24,
+      "layout": {
+        "type": "single",
+        "header": "centered",
+        "order": [
+          "summary",
+          "education",
+          "experience",
+          "projects",
+          "skills",
+          "certifications"
+        ]
+      },
+      "decor": [
+        "spacious",
+        "caps_rules"
+      ],
+      "docx": "教育+项目前置；大留白。"
+    },
+    {
+      "id": "t19",
+      "slug": "pivot",
+      "name": "转行叙事",
+      "en": "Career Pivot",
+      "family": "early",
+      "tier": "A",
+      "audience": "转行/跨职能 · 迁移能力",
+      "pair": "editorial",
+      "theme_default": "burgundy",
+      "density_default": "standard",
+      "name_size": 25,
+      "layout": {
+        "type": "single",
+        "header": "left",
+        "order": [
+          "summary",
+          "skills",
+          "experience",
+          "projects",
+          "education",
+          "certifications"
+        ]
+      },
+      "decor": [
+        "caps_rules"
+      ],
+      "docx": "摘要前置；迁移技能；单栏。"
+    },
+    {
+      "id": "t20",
+      "slug": "campus",
+      "name": "校园领导",
+      "en": "Campus Leader",
+      "family": "early",
+      "tier": "A",
+      "audience": "学生干部/社团 · 领导力",
+      "pair": "inter",
+      "theme_default": "forest",
+      "density_default": "standard",
+      "name_size": 24,
+      "layout": {
+        "type": "single",
+        "header": "centered",
+        "order": [
+          "summary",
+          "education",
+          "experience",
+          "projects",
+          "skills",
+          "certifications"
+        ]
+      },
+      "decor": [
+        "dot_skills",
+        "section_rules"
+      ],
+      "docx": "教育前置；技能圆点；单栏。"
+    }
+  ],
+  "decor_vocabulary_ref": "见 TEMPLATES-README.md §5（PDF 视觉 + DOCX 降级映射逐条）"
+}

@@ -1,0 +1,20 @@
+appId: com.notetooffer.app
+---
+- tapOn: "Interview"
+- extendedWaitUntil:
+    visible: "Interview lineup"
+    timeout: 15000
+- assertVisible:
+    text: "Interview credits.*"
+- takeScreenshot: E01-interview-quota
+- scrollUntilVisible:
+    element:
+      text: "Start a mock interview"
+    direction: DOWN
+    timeout: 30000
+- takeScreenshot: E02-interview-practice
+- tapOn: "Start a mock interview"
+- extendedWaitUntil:
+    visible: "Four interviewers. Pick one to lead this session."
+    timeout: 20000
+- takeScreenshot: E03-interview-seat-picker

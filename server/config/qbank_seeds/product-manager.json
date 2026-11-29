@@ -1,0 +1,2879 @@
+[
+ {
+  "text": "讲一个你从零到一负责的功能：怎么验证它该做？上线后第一组数据怎么样？",
+  "intent": "考察产品方法论全流程",
+  "test_points": [
+   "需求验证",
+   "上线节奏",
+   "数据回收"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你做的最重要的一次需求砍单：砍了什么？靠什么说服的对方？",
+  "intent": "考察优先级判断与推动力",
+  "test_points": [
+   "价值评估",
+   "说服策略",
+   "结果"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "collaboration"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "核心指标连续三周下滑，老板要你解释——你的排查框架是什么？",
+  "intent": "考察归因分析框架",
+  "test_points": [
+   "指标拆解",
+   "假设排序",
+   "验证路径"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你和研发的严重分歧：争的到底是什么？最后怎么收场的？",
+  "intent": "考察跨职能协作与冲突处理",
+  "test_points": [
+   "分歧本质",
+   "对齐方式",
+   "关系善后"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "composure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你怎么理解这个岗位的用户？讲一个你洞察到、别人没发现的用户需求。",
+  "intent": "考察用户洞察能力",
+  "test_points": [
+   "洞察来源",
+   "验证过程",
+   "落地结果"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "一个功能上线后数据没变化——你会怎么处理？什么情况下选择下线它？",
+  "intent": "考察数据驱动的决策纪律",
+  "test_points": [
+   "归因分析",
+   "下线勇气",
+   "止损纪律"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你的需求文档被打回过几次？最狠的一次是因为什么问题？",
+  "intent": "考察文档质量与接受反馈",
+  "test_points": [
+   "文档完备性",
+   "反馈吸收",
+   "迭代速度"
+  ],
+  "dimension_hints": [
+   "structure",
+   "composure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "资源只够做三件事，你面前有七件——你怎么排序？讲一个真实例子。",
+  "intent": "考察优先级框架的实战",
+  "test_points": [
+   "价值排序",
+   "取舍沟通",
+   "向上管理"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "collaboration"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一个你做砸了的需求：错在哪一步？后来你怎么改的工作方式？",
+  "intent": "考察复盘深度与成长性",
+  "test_points": [
+   "责任承担",
+   "归因深度",
+   "行为改变"
+  ],
+  "dimension_hints": [
+   "composure",
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "老板的直接指令和你的用户判断冲突——你怎么办？举真实例子。",
+  "intent": "考察职业判断与向上管理",
+  "test_points": [
+   "冲突处理",
+   "论证方式",
+   "边界感"
+  ],
+  "dimension_hints": [
+   "composure",
+   "collaboration"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你怎么写一份让研发不打回来、测试看得懂的需求文档？说说你的结构。",
+  "intent": "考察结构化表达",
+  "test_points": [
+   "文档结构",
+   "边界定义",
+   "异常流"
+  ],
+  "dimension_hints": [
+   "structure",
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "竞品上了个新功能，老板问你跟不跟——你的判断流程是什么？",
+  "intent": "考察竞品分析框架",
+  "test_points": [
+   "竞品分析",
+   "场景判断",
+   "决策依据"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "direction_alignment"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你通过运营手段（而非开发新功能）解决问题的案例。",
+  "intent": "考察低成本解决思维",
+  "test_points": [
+   "手段多样性",
+   "成本意识",
+   "效果量化"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "reasoning_agility"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你的产品北极星指标是什么？为什么是它而不是别的？",
+  "intent": "考察指标体系认知",
+  "test_points": [
+   "北极星选择",
+   "权衡逻辑",
+   "反例意识"
+  ],
+  "dimension_hints": [
+   "structure",
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "跨三个部门推一件事，卡在第二个部门两个月——你怎么破的局？",
+  "intent": "考察复杂推动力",
+  "test_points": [
+   "利益分析",
+   "破局手段",
+   "结果与代价"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "用户调研你一般怎么做？讲一次调研结论和实际数据打架的经历。",
+  "intent": "考察定性与定量的整合",
+  "test_points": [
+   "调研方法",
+   "信度判断",
+   "打架处理"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "reasoning_agility"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你手上最成功的一个功能，如果让你说它成功的真因——你会归因给什么？",
+  "intent": "考察归因诚实度",
+  "test_points": [
+   "归因方式",
+   "运气承认",
+   "可复制性"
+  ],
+  "dimension_hints": [
+   "composure",
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "新入职前三个月你一般怎么规划？第一个月结束时你交付什么？",
+  "intent": "考察上手方法论",
+  "test_points": [
+   "上手路径",
+   "早期交付",
+   "节奏感"
+  ],
+  "dimension_hints": [
+   "structure",
+   "delivery"
+  ],
+  "difficulty": "L1",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "说一个你坚持了很久但最终放弃的产品判断——为什么放弃？",
+  "intent": "考察认知迭代与止损",
+  "test_points": [
+   "坚持成本",
+   "放弃信号",
+   "心态"
+  ],
+  "dimension_hints": [
+   "composure",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "给你一条用户投诉的原始记录，你从里面能读出什么？现场读给我听。",
+  "intent": "考察现场信息提炼能力",
+  "test_points": [
+   "信息提取",
+   "共情能力",
+   "行动转化"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "structure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "需求文档里你认为必不可少的三个部分是什么？为什么是它们？",
+  "intent": "考察文档基本功",
+  "test_points": [
+   "文档结构",
+   "必要性论证",
+   "协作对象"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L1",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "用户故事和功能列表的区别是什么？各适合什么场景？",
+  "intent": "考察需求表达基础",
+  "test_points": [
+   "用户故事",
+   "叙事价值",
+   "场景适配"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L1",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "什么是 MVP？举一个你们做过的最小可用版本说说是怎么砍的。",
+  "intent": "考察 MVP 理解落地",
+  "test_points": [
+   "MVP定义",
+   "裁剪标准",
+   "真实例子"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L1",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "北极星指标和过程指标的区别是什么？各举一个你们产品的例子。",
+  "intent": "考察指标基础",
+  "test_points": [
+   "指标分层",
+   "例子映射",
+   "概念清晰"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L1",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "功能优先级你们常用什么方法排？说说它的适用和失效场景。",
+  "intent": "考察优先级方法基础",
+  "test_points": [
+   "常用方法",
+   "适用边界",
+   "失效识别"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L1",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "定性访谈和定量问卷各回答什么问题？你们怎么配合使用？",
+  "intent": "考察调研方法基础",
+  "test_points": [
+   "定性定量",
+   "问题适配",
+   "组合使用"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L1",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "什么是用户画像？它什么时候有用、什么时候是摆设？",
+  "intent": "考察画像认知",
+  "test_points": [
+   "画像价值",
+   "失效场景",
+   "使用纪律"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L1",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "DAU 和 MAU 的比值说明什么？你们产品是什么水平、为什么？",
+  "intent": "考察活跃指标理解",
+  "test_points": [
+   "粘性比值",
+   "产品水平",
+   "归因解释"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L1",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "需求评审前你自己会做哪些准备？列一个你的检查清单。",
+  "intent": "考察评审准备习惯",
+  "test_points": [
+   "检查清单",
+   "准备意识",
+   "评审效率"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L1",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "什么是功能可用性测试？你们做过最简单的一次是什么样的？",
+  "intent": "考察用测基础",
+  "test_points": [
+   "可用性测试",
+   "轻量做法",
+   "结论应用"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L1",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "竞品分析你们分析哪几个维度？说一个你必看的维度和原因。",
+  "intent": "考察竞品框架基础",
+  "test_points": [
+   "分析维度",
+   "必看项",
+   "选择理由"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L1",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "灰度发布和全量发布的区别是什么？产品经理在灰度期关注什么？",
+  "intent": "考察发布基础认知",
+  "test_points": [
+   "灰度语义",
+   "关注指标",
+   "决策节点"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L1",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "需求池你们怎么组织？讲一次从池里捞出高价值需求的经历。",
+  "intent": "考察需求池治理",
+  "test_points": [
+   "池子组织",
+   "打捞过程",
+   "价值判断"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "用户说他想要更快的马，你们怎么挖掘到真实需求？举真实例子。",
+  "intent": "考察需求本质挖掘",
+  "test_points": [
+   "表面诉求",
+   "深层动机",
+   "转化实例"
+  ],
+  "dimension_hints": [
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "两个部门提出冲突的需求，你怎么裁决和平衡？讲一次经历。",
+  "intent": "考察需求冲突仲裁",
+  "test_points": [
+   "冲突识别",
+   "仲裁依据",
+   "关系平衡"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你怎么判断一个需求是伪需求？讲一次你否掉的需求和证据。",
+  "intent": "考察伪需求识别",
+  "test_points": [
+   "识别信号",
+   "证据收集",
+   "否决沟通"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "老板直接丢来一个需求让你排进本迭代，你怎么处理？",
+  "intent": "考察插入需求管理",
+  "test_points": [
+   "评估动作",
+   "沟通策略",
+   "节奏保护"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "composure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你把大需求拆成可独立交付的小需求的过程。",
+  "intent": "考察需求拆解能力",
+  "test_points": [
+   "拆解粒度",
+   "独立交付",
+   "价值前置"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "需求的价值你们怎么量化？讲一次你用数字为需求定级。",
+  "intent": "考察价值量化",
+  "test_points": [
+   "量化框架",
+   "数字定级",
+   "验证闭环"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "用户反馈很多但都很碎，你们怎么聚类和沉淀？",
+  "intent": "考察反馈治理",
+  "test_points": [
+   "聚类方法",
+   "沉淀机制",
+   "驱动迭代"
+  ],
+  "dimension_hints": [
+   "structure",
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "什么需求该做进平台、什么该做成可配置？你们怎么划线？",
+  "intent": "考察通用性判断",
+  "test_points": [
+   "平台化",
+   "可配置",
+   "划线依据"
+  ],
+  "dimension_hints": [
+   "structure",
+   "reasoning_agility"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你主动砍掉自己之前力推的需求的经历。",
+  "intent": "考察自我否定",
+  "test_points": [
+   "否决自己",
+   "证据驱动",
+   "心态成熟"
+  ],
+  "dimension_hints": [
+   "composure",
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "需求文档写完到开发完，需求变了三次，你们怎么管理变更？",
+  "intent": "考察变更管理",
+  "test_points": [
+   "变更流程",
+   "影响评估",
+   "沟通机制"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "怎么判断一个需求该外包给第三方还是自研？",
+  "intent": "考察自研外购决策",
+  "test_points": [
+   "决策框架",
+   "成本权衡",
+   "长期考量"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你从客服工单里挖出产品改进的经历。",
+  "intent": "考察工单挖掘",
+  "test_points": [
+   "工单信号",
+   "归因分析",
+   "改进落地"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "需求优先级和公司战略强绑定时你怎么排？讲一个战略需求的落地。",
+  "intent": "考察战略对齐",
+  "test_points": [
+   "战略对齐",
+   "落地拆解",
+   "节奏设计"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你识别出需求背后是一个更大的机会的经历。",
+  "intent": "考察机会洞察",
+  "test_points": [
+   "信号识别",
+   "放大论证",
+   "推动立项"
+  ],
+  "dimension_hints": [
+   "reasoning_agility"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "同一功能免费版和付费版的边界你们怎么划？讲一次调整边界的决策。",
+  "intent": "考察商业化边界",
+  "test_points": [
+   "边界设计",
+   "调整依据",
+   "用户反馈"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "用户访谈你们怎么设计问题避免诱导？举一个你改过的坏问题。",
+  "intent": "考察访谈设计",
+  "test_points": [
+   "诱导陷阱",
+   "问题改写",
+   "中立提问"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次访谈结论和后台数据完全相反的经历，最后信了谁？",
+  "intent": "考察多源冲突裁决",
+  "test_points": [
+   "访谈数据",
+   "冲突裁决",
+   "综合方法"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你们怎么找目标用户做访谈？冷启动渠道讲一次。",
+  "intent": "考察招募渠道",
+  "test_points": [
+   "招募渠道",
+   "筛选标准",
+   "激励设计"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "访谈里用户说的和做的不一样，你们怎么设计和应对？",
+  "intent": "考察言行差异",
+  "test_points": [
+   "观察设计",
+   "现场应对",
+   "归因分析"
+  ],
+  "dimension_hints": [
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "可用性测试你们做到什么深度？讲一次测试改变了设计的案例。",
+  "intent": "考察用测深度",
+  "test_points": [
+   "测试设计",
+   "设计改变",
+   "验证效果"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "问卷回收率很低，你们的提升手段和偏差控制怎么做？",
+  "intent": "考察问卷工程",
+  "test_points": [
+   "回收提升",
+   "偏差控制",
+   "样本代表性"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你陪着用户走完全程（影子跟随）的洞察收获。",
+  "intent": "考察实地研究",
+  "test_points": [
+   "跟随方法",
+   "洞察提炼",
+   "产品影响"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "怎么在预算只有几千块的情况下做一次靠谱的调研？",
+  "intent": "考察低成本调研",
+  "test_points": [
+   "预算分配",
+   "方法取舍",
+   "结论质量"
+  ],
+  "dimension_hints": [
+   "structure",
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "用户分层的访谈你们怎么做？讲一次分层带来不同结论的案例。",
+  "intent": "考察分层调研",
+  "test_points": [
+   "分层设计",
+   "差异结论",
+   "综合策略"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "竞品用户你们访谈过吗？讲一次从竞品用户身上得到的启发。",
+  "intent": "考察竞品用户研究",
+  "test_points": [
+   "竞品用户",
+   "访谈设计",
+   "启发落地"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "调研样本量小被质疑代表性，你怎么回应和补救？",
+  "intent": "考察样本质疑应对",
+  "test_points": [
+   "样本局限",
+   "回应策略",
+   "补充验证"
+  ],
+  "dimension_hints": [
+   "composure",
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你从用户的一个抱怨出发最终改掉一个流程的经历。",
+  "intent": "考察抱怨到流程",
+  "test_points": [
+   "抱怨洞察",
+   "流程重构",
+   "效果验证"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你们的信息架构多久改一次？讲一次重构信息架构的决策过程。",
+  "intent": "考察信息架构治理",
+  "test_points": [
+   "架构演进",
+   "重构依据",
+   "迁移设计"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你和设计师的严重分歧：争的本质是什么？怎么收场？",
+  "intent": "考察设计协作冲突",
+  "test_points": [
+   "分歧本质",
+   "评判标准",
+   "收场方式"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "一个流程从五步减到三步，你们怎么确认没有伤害别的指标？",
+  "intent": "考察简化验证",
+  "test_points": [
+   "流程简化",
+   "护栏指标",
+   "验证设计"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "空态、加载态、错误态的设计你们有规范吗？讲一个细节打动用户的例子。",
+  "intent": "考察细节体验",
+  "test_points": [
+   "三态规范",
+   "细节价值",
+   "规范落地"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "改版怎么兼顾老用户习惯和新用户效率？讲一次你们的平衡方案。",
+  "intent": "考察改版平衡",
+  "test_points": [
+   "习惯迁移",
+   "新效率",
+   "平衡手段"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你靠文案改动带来明显提升的经历。",
+  "intent": "考察文案杠杆",
+  "test_points": [
+   "文案实验",
+   "提升量化",
+   "经验沉淀"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "无障碍或适老化你们考虑过吗？讲一次相关的取舍。",
+  "intent": "考察包容性设计",
+  "test_points": [
+   "无障碍意识",
+   "成本取舍",
+   "真实动作"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你们怎么发现用户在哪里流失？讲一次流失点定位和修复。",
+  "intent": "考察流失定位",
+  "test_points": [
+   "流失定位",
+   "归因分析",
+   "修复验证"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "首启体验你们打磨过几版？讲一版最有效的改动。",
+  "intent": "考察首启打磨",
+  "test_points": [
+   "首启漏斗",
+   "改动迭代",
+   "效果归因"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "产品里你们主动做减法的最近一次是什么？依据是什么？",
+  "intent": "考察减法纪律",
+  "test_points": [
+   "减法决策",
+   "依据论证",
+   "结果验证"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "多端体验不一致的问题你们怎么治理？讲一次统一体验的推动。",
+  "intent": "考察多端一致性",
+  "test_points": [
+   "不一致来源",
+   "统一推动",
+   "规范沉淀"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你把一个复杂功能做出「傻瓜感」的设计过程。",
+  "intent": "考察易用性功力",
+  "test_points": [
+   "复杂简化",
+   "设计过程",
+   "用户验证"
+  ],
+  "dimension_hints": [
+   "structure",
+   "reasoning_agility"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "产品语言（术语、口吻、按钮用词）你们有规范吗？怎么执行的？",
+  "intent": "考察语言规范",
+  "test_points": [
+   "语言规范",
+   "执行机制",
+   "一致性维护"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "用户说界面变丑了但数据在涨，你怎么判断和回应？",
+  "intent": "考察审美与数据权衡",
+  "test_points": [
+   "主观审美",
+   "数据权重",
+   "回应方式"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你们产品的核心漏斗是什么？讲一次你优化最下层转化率的经历。",
+  "intent": "考察漏斗掌控",
+  "test_points": [
+   "漏斗结构",
+   "下层优化",
+   "转化提升"
+  ],
+  "dimension_hints": [
+   "structure",
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "没有条件做 AB 实验的功能你怎么验证效果？",
+  "intent": "考察替代验证",
+  "test_points": [
+   "准实验",
+   "前后对照",
+   "替代方案"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你把实验做砸的经历（比如分流错了或指标定错了）。",
+  "intent": "考察实验事故反思",
+  "test_points": [
+   "事故细节",
+   "根因分析",
+   "流程改进"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "数据看板你们每天必看的是哪几个数？为什么是它们？",
+  "intent": "考察仪表盘纪律",
+  "test_points": [
+   "必看指标",
+   "选择依据",
+   "响应动作"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "功能上线三个月后你们怎么做复盘？讲一次复盘改变了决策。",
+  "intent": "考察长周期复盘",
+  "test_points": [
+   "复盘框架",
+   "决策改变",
+   "机制固化"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "留存和活跃你们更看哪个？为什么？说你们产品的具体阶段。",
+  "intent": "考察阶段化指标选择",
+  "test_points": [
+   "指标适配",
+   "阶段判断",
+   "选择理由"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次数据告诉你直觉错了的经历。",
+  "intent": "考察直觉与数据",
+  "test_points": [
+   "直觉误判",
+   "数据纠正",
+   "心态转变"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "埋点需求你们自己定还是数据团队定？讲一次配合出问题的教训。",
+  "intent": "考察埋点协作",
+  "test_points": [
+   "职责划分",
+   "配合教训",
+   "机制改进"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "同一个指标两个团队算出来不一样，你怎么处理？",
+  "intent": "考察口径冲突",
+  "test_points": [
+   "口径对齐",
+   "仲裁过程",
+   "机制沉淀"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你们怎么衡量一次运营活动的真实增量？",
+  "intent": "考察增量衡量",
+  "test_points": [
+   "基线设计",
+   "增量口径",
+   "活动复盘"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "新功能要不要默认开启，你们怎么决策？讲一次决策和验证。",
+  "intent": "考察默认值决策",
+  "test_points": [
+   "默认策略",
+   "决策依据",
+   "验证方式"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "怎么用数据判断一个功能到了该下线的时候？讲一次下线决策。",
+  "intent": "考察下线决策",
+  "test_points": [
+   "下线信号",
+   "决策过程",
+   "用户沟通"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "版本迭代的数据你们怎么沉淀和对比？讲一次靠历史对比发现问题。",
+  "intent": "考察数据资产化",
+  "test_points": [
+   "版本沉淀",
+   "历史对比",
+   "问题发现"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "数据不足的新产品你们怎么定指标和看效果？",
+  "intent": "考察冷启动度量",
+  "test_points": [
+   "代理指标",
+   "定性补充",
+   "迭代度量"
+  ],
+  "dimension_hints": [
+   "structure",
+   "reasoning_agility"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "定价你们怎么定的？讲一次调价实验的完整过程。",
+  "intent": "考察定价能力",
+  "test_points": [
+   "定价方法",
+   "调价实验",
+   "效果评估"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "direction_alignment"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "免费转付费的卡点你们怎么设计？讲一次转化率的提升。",
+  "intent": "考察付费转化",
+  "test_points": [
+   "卡点设计",
+   "转化优化",
+   "提升量化"
+  ],
+  "dimension_hints": [
+   "structure",
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "订阅和买断你们怎么选的？讲当时的论证过程。",
+  "intent": "考察商业模式选型",
+  "test_points": [
+   "模式对比",
+   "论证过程",
+   "长期影响"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "涨价前你们做哪些准备？讲一次涨价用户反应和预案的差距。",
+  "intent": "考察涨价管理",
+  "test_points": [
+   "涨价预案",
+   "用户反应",
+   "差距复盘"
+  ],
+  "dimension_hints": [
+   "composure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "拉新渠道你们怎么评估质量？讲一次砍掉一个渠道的经历。",
+  "intent": "考察渠道质量评估",
+  "test_points": [
+   "质量指标",
+   "渠道对比",
+   "砍断决策"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "分享裂变你们做过吗？讲一次裂变系数的测算和优化。",
+  "intent": "考察裂变增长",
+  "test_points": [
+   "裂变系数",
+   "测算方法",
+   "优化动作"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "生命周期价值你们怎么算？它怎么影响你的获客预算？",
+  "intent": "考察 LTV 应用",
+  "test_points": [
+   "LTV口径",
+   "预算联动",
+   "回本周期"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "direction_alignment"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "留存换增长的取舍你们遇到过吗？讲一次你们的选择。",
+  "intent": "考察增长伦理",
+  "test_points": [
+   "增长质量",
+   "取舍框架",
+   "选择结果"
+  ],
+  "dimension_hints": [
+   "direction_alignment",
+   "composure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "付费点设计你们怎么测试？讲一次付费点位置改动的实验。",
+  "intent": "考察付费点打磨",
+  "test_points": [
+   "付费点设计",
+   "实验验证",
+   "收入变化"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "优惠券的发放策略你们怎么定？讲一次羊毛党反制的经历。",
+  "intent": "考察补贴风控",
+  "test_points": [
+   "发放策略",
+   "风控识别",
+   "反制措施"
+  ],
+  "dimension_hints": [
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "商业化指标和用户体验指标打架，你们的仲裁机制是什么？",
+  "intent": "考察商业与体验平衡",
+  "test_points": [
+   "指标冲突",
+   "仲裁机制",
+   "长期主义"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你从数据里发现新的收入机会的经历。",
+  "intent": "考察收入洞察",
+  "test_points": [
+   "机会识别",
+   "论证过程",
+   "落地收入"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "reasoning_agility"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "新用户前七天你们怎么设计成长和转化路径？",
+  "intent": "考察新客路径设计",
+  "test_points": [
+   "路径设计",
+   "转化节奏",
+   "实验验证"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "停用付费的用户你们怎么挽回？讲一次挽回策略和效果。",
+  "intent": "考察付费挽回",
+  "test_points": [
+   "流失归因",
+   "挽回策略",
+   "效果量化"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "竞品突然降价，你们的第一反应和完整应对是什么？",
+  "intent": "考察竞争应对",
+  "test_points": [
+   "第一反应",
+   "应对框架",
+   "执行节奏"
+  ],
+  "dimension_hints": [
+   "composure",
+   "structure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你们怎么做竞品的动态监控？讲一次靠监控抢到先手。",
+  "intent": "考察竞情体系",
+  "test_points": [
+   "监控体系",
+   "先手案例",
+   "响应机制"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你深入使用竞品后发现自家产品盲区的经历。",
+  "intent": "考察竞品深用",
+  "test_points": [
+   "深度体验",
+   "盲区发现",
+   "转化改进"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "竞品抄袭你们的功能，你们怎么应对？讲一次实际应对。",
+  "intent": "考察被抄应对",
+  "test_points": [
+   "护城河评估",
+   "应对策略",
+   "结果复盘"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "怎么判断一个行业趋势是真风口还是伪需求？举一个你判断对或错的例子。",
+  "intent": "考察行业判断力",
+  "test_points": [
+   "趋势判别",
+   "证据框架",
+   "判断复盘"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "direction_alignment"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你们和竞品的差异化到底在哪个点上站住了？你怎么验证的？",
+  "intent": "考察差异化验证",
+  "test_points": [
+   "差异定位",
+   "验证方式",
+   "用户认知"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "出海产品你们了解吗？讲一个国内直觉在海外出错的例子。",
+  "intent": "考察跨文化认知",
+  "test_points": [
+   "出海差异",
+   "直觉失效",
+   "本地化"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "行业报告你们怎么读？讲一次从报告里读出和结论相反的东西。",
+  "intent": "考察报告批判",
+  "test_points": [
+   "报告解读",
+   "批判分析",
+   "独立结论"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "巨头入场你们的市场，你们怎么想怎么办的？讲真实过程。",
+  "intent": "考察巨头应对",
+  "test_points": [
+   "威胁评估",
+   "策略选择",
+   "生存结果"
+  ],
+  "dimension_hints": [
+   "composure",
+   "direction_alignment"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你们怎么从供应链或生态角度建立别人抄不走的优势？",
+  "intent": "考察生态思维",
+  "test_points": [
+   "生态位",
+   "壁垒设计",
+   "长期布局"
+  ],
+  "dimension_hints": [
+   "direction_alignment",
+   "structure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "B 端和 C 端产品方法论最大的三个差异是什么？各举你的例子。",
+  "intent": "考察 B/C 认知框架",
+  "test_points": [
+   "决策链差异",
+   "价值逻辑",
+   "例子支撑"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "大客户定制和标准化产品你们怎么平衡？讲一次拒绝定制的经历。",
+  "intent": "考察标准化纪律",
+  "test_points": [
+   "定制诱惑",
+   "拒绝依据",
+   "替代方案"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "客户的老板和实际使用者需求相反，你们怎么取舍？",
+  "intent": "考察角色冲突",
+  "test_points": [
+   "决策者用户",
+   "冲突识别",
+   "取舍框架"
+  ],
+  "dimension_hints": [
+   "reasoning_agility"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "B 端产品的成功你们怎么定义和衡量？讲你们的客户健康度设计。",
+  "intent": "考察 B 端指标",
+  "test_points": [
+   "成功定义",
+   "健康度设计",
+   "续约联动"
+  ],
+  "dimension_hints": [
+   "structure",
+   "evidence"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "实施交付拖累产品迭代，你们怎么解这个结？",
+  "intent": "考察交付平衡",
+  "test_points": [
+   "交付负担",
+   "解耦手段",
+   "迭代保护"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你陪销售打单学到的产品教训。",
+  "intent": "考察一线 learning",
+  "test_points": [
+   "打单观察",
+   "教训提炼",
+   "产品改变"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "客户成功团队反馈的流失信号你们怎么进入产品迭代？",
+  "intent": "考察流失信号闭环",
+  "test_points": [
+   "信号收集",
+   "优先级判断",
+   "迭代验证"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "多租户的权限体系你们怎么设计？讲一次权限需求打脸的经历。",
+  "intent": "考察权限设计",
+  "test_points": [
+   "权限模型",
+   "需求变化",
+   "设计弹性"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "B 端定价按席位还是按用量？你们的方案怎么演进的？",
+  "intent": "考察 B 端定价",
+  "test_points": [
+   "定价模式",
+   "演进过程",
+   "客户反应"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你把复杂的后台流程做成向导式体验的经历。",
+  "intent": "考察 B 端体验",
+  "test_points": [
+   "流程简化",
+   "向导设计",
+   "效率提升"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "客户要的数据看板你们做成通用报表还是定制？讲一次选择。",
+  "intent": "考察报表取舍",
+  "test_points": [
+   "通用定制",
+   "选择依据",
+   "后续演进"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你们怎么做 B 端用户培训或帮助体系？效果怎么衡量？",
+  "intent": "考察赋能体系",
+  "test_points": [
+   "培训设计",
+   "帮助体系",
+   "效果度量"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "续约率下滑你们怎么归因和行动？讲一次真实经历。",
+  "intent": "考察续约治理",
+  "test_points": [
+   "归因框架",
+   "行动方案",
+   "结果验证"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "B 端产品你们怎么处理版本碎片（老版本客户不升级）？",
+  "intent": "考察版本碎片治理",
+  "test_points": [
+   "碎片成因",
+   "治理手段",
+   "升级推动"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "技术方案评审你们参加到什么程度？讲一次你听懂并提出的质疑。",
+  "intent": "考察技术理解力",
+  "test_points": [
+   "参与深度",
+   "有效质疑",
+   "边界意识"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "研发说做不了或成本极高，你怎么判断真伪？",
+  "intent": "考察技术沟通判断",
+  "test_points": [
+   "成本判断",
+   "追问技巧",
+   "替代路径"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你们为技术债争取到还债时间的经历。",
+  "intent": "考察技术债翻译",
+  "test_points": [
+   "债的量化",
+   "翻译表达",
+   "争取结果"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你们怎么写需求里的非功能要求（性能、兼容、安全）？举实例。",
+  "intent": "考察需求完备性",
+  "test_points": [
+   "非功能意识",
+   "实例支撑",
+   "验收设计"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "上线延期一周，你的处理动作按顺序说。",
+  "intent": "考察延期处置",
+  "test_points": [
+   "信息同步",
+   "重排取舍",
+   "预期管理"
+  ],
+  "dimension_hints": [
+   "composure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你们怎么做技术选型的表态？讲一次你支持或反对的论证。",
+  "intent": "考察选型参与",
+  "test_points": [
+   "选型理解",
+   "论证结构",
+   "结果复盘"
+  ],
+  "dimension_hints": [
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "紧急线上问题你们产品在场的职责是什么？讲一次复盘。",
+  "intent": "考察事故协同",
+  "test_points": [
+   "到场职责",
+   "用户沟通",
+   "复盘贡献"
+  ],
+  "dimension_hints": [
+   "composure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "接口协议或数据格式变更影响产品功能，你们怎么提前知道？",
+  "intent": "考察变更感知",
+  "test_points": [
+   "感知机制",
+   "影响评估",
+   "联动设计"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你们怎么评估一个需求的开发成本？误差能控制在多少？",
+  "intent": "考察估算能力",
+  "test_points": [
+   "估算方法",
+   "误差控制",
+   "校准机制"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你学会一项技术概念后需求质量明显提升的经历。",
+  "intent": "考察学习转化",
+  "test_points": [
+   "概念学习",
+   "需求改进",
+   "持续学习"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你的项目周会和日会的议程设计有什么讲究？讲一个高效会议的做法。",
+  "intent": "考察会议设计",
+  "test_points": [
+   "议程设计",
+   "信息流",
+   "决策效率"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "项目黑盒风险（没人汇报的问题）你们怎么防？讲一次踩雷。",
+  "intent": "考察风险探查",
+  "test_points": [
+   "黑盒风险",
+   "踩雷复盘",
+   "探查机制"
+  ],
+  "dimension_hints": [
+   "composure",
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "跨部门推一件事你的开场动作是什么？讲一次成功破冰。",
+  "intent": "考察推动起步",
+  "test_points": [
+   "利益梳理",
+   "破冰动作",
+   "共识建立"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "对方部门阳奉阴违（会上答应会后不动），你怎么推进？",
+  "intent": "考察隐性阻力应对",
+  "test_points": [
+   "阻力识别",
+   "推进策略",
+   "升级时机"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "composure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你在没有职权的情况下调动了三个团队的经历。",
+  "intent": "考察无职权领导",
+  "test_points": [
+   "影响力构建",
+   "多方联动",
+   "结果交付"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "项目中途资源被抽走一半，你怎么重排和兜底？",
+  "intent": "考察资源突变应对",
+  "test_points": [
+   "重排框架",
+   "范围取舍",
+   "兜底设计"
+  ],
+  "dimension_hints": [
+   "composure",
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你们的需求交付节奏（双周还是月）怎么定的？改过吗？",
+  "intent": "考察节奏设计",
+  "test_points": [
+   "节奏依据",
+   "适配调整",
+   "效果评估"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你提前三个月识别到项目必然延期并提前处理的经历。",
+  "intent": "考察前瞻预警",
+  "test_points": [
+   "预警信号",
+   "提前动作",
+   "结果对比"
+  ],
+  "dimension_hints": [
+   "evidence",
+   "structure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "法务、财务、安全这些关卡你们怎么提前纳入流程？",
+  "intent": "考察流程关卡设计",
+  "test_points": [
+   "关卡前置",
+   "流程设计",
+   "效率平衡"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "两个项目共享一个团队，你们怎么排冲突？",
+  "intent": "考察资源冲突仲裁",
+  "test_points": [
+   "冲突来源",
+   "仲裁机制",
+   "透明沟通"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你把一个口头共识变成可执行文档的经历。",
+  "intent": "考察共识固化",
+  "test_points": [
+   "共识文档",
+   "责任明确",
+   "执行跟踪"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "外包团队交付质量不稳定，你们怎么治理？",
+  "intent": "考察外包治理",
+  "test_points": [
+   "质量标准",
+   "验收机制",
+   "治理手段"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "项目成功但团队筋疲力尽，你怎么做项目后的恢复和沉淀？",
+  "intent": "考察团队可持续性",
+  "test_points": [
+   "疲惫信号",
+   "恢复安排",
+   "沉淀动作"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你们怎么做项目的风险登记和跟踪？讲一个真实风险条目的生命周期。",
+  "intent": "考察风险管理",
+  "test_points": [
+   "风险登记",
+   "跟踪机制",
+   "闭环案例"
+  ],
+  "dimension_hints": [
+   "structure",
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你们的季度规划怎么做出来的？讲一次推翻重来的经历。",
+  "intent": "考察规划能力",
+  "test_points": [
+   "规划方法",
+   "推翻诱因",
+   "重来过程"
+  ],
+  "dimension_hints": [
+   "structure",
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "老板只给你一句方向（比如发力年轻人），你怎么变成可执行规划？",
+  "intent": "考察方向解码",
+  "test_points": [
+   "方向解码",
+   "规划拆解",
+   "对齐验证"
+  ],
+  "dimension_hints": [
+   "structure",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "产品路线图你们做多长周期？怎么应对频繁变化？",
+  "intent": "考察路线图治理",
+  "test_points": [
+   "周期选择",
+   "变化应对",
+   "承诺管理"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你在两个战略方向间的取舍论证。",
+  "intent": "考察战略取舍",
+  "test_points": [
+   "方向对比",
+   "论证框架",
+   "决策复盘"
+  ],
+  "dimension_hints": [
+   "direction_alignment",
+   "reasoning_agility"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你们的年度目标怎么分解到季度和团队？讲分解的漏斗。",
+  "intent": "考察目标分解",
+  "test_points": [
+   "目标分解",
+   "指标承接",
+   "节奏对齐"
+  ],
+  "dimension_hints": [
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "怎么判断一个方向该坚持多久再放弃？讲一次你的判断。",
+  "intent": "考察坚持与放弃",
+  "test_points": [
+   "时间框架",
+   "信号设计",
+   "放弃执行"
+  ],
+  "dimension_hints": [
+   "direction_alignment",
+   "composure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你们怎么平衡短期收入动作和长期产品建设？讲一次实际配比。",
+  "intent": "考察长短期平衡",
+  "test_points": [
+   "配比设计",
+   "实际取舍",
+   "结果复盘"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "新机会出现时你们怎么评估要不要分兵？",
+  "intent": "考察机会评估",
+  "test_points": [
+   "分兵决策",
+   "资源评估",
+   "止损设计"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "direction_alignment"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你们的规划被市场事件打断后的重排过程。",
+  "intent": "考察规划韧性",
+  "test_points": [
+   "事件冲击",
+   "重排过程",
+   "经验沉淀"
+  ],
+  "dimension_hints": [
+   "composure",
+   "structure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你们的竞争策略多久复盘一次？讲一次复盘后的打法调整。",
+  "intent": "考察策略复盘",
+  "test_points": [
+   "复盘节奏",
+   "打法调整",
+   "效果验证"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "产品愿景你们真的用它做决策吗？讲一次愿景起作用的时刻。",
+  "intent": "考察愿景落地",
+  "test_points": [
+   "愿景使用",
+   "决策时刻",
+   "团队对齐"
+  ],
+  "dimension_hints": [
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "如果明年预算砍一半，你的产品计划怎么改？现场说个框架。",
+  "intent": "考察极端约束规划",
+  "test_points": [
+   "约束应对",
+   "优先级重构",
+   "取舍框架"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "structure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "上线前夜发现严重问题，你的决策过程说一遍。",
+  "intent": "考察上线决策压力",
+  "test_points": [
+   "决策框架",
+   "信息不完备",
+   "责任承担"
+  ],
+  "dimension_hints": [
+   "composure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你的功能被高管公开批评，你当场和事后各怎么做？",
+  "intent": "考察公开批评应对",
+  "test_points": [
+   "当场应对",
+   "事后跟进",
+   "心态管理"
+  ],
+  "dimension_hints": [
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "数据造假或夸大的指控出现在团队周报里，你怎么处理？",
+  "intent": "考察诚信危机",
+  "test_points": [
+   "指控核实",
+   "处理流程",
+   "机制修复"
+  ],
+  "dimension_hints": [
+   "composure",
+   "evidence"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "老板要求两周上线一个三个月的项目，你怎么谈？",
+  "intent": "考察范围谈判",
+  "test_points": [
+   "谈判策略",
+   "范围裁剪",
+   "承诺管理"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你的下属或组员在会上被公开羞辱，你怎么处理？",
+  "intent": "考察团队保护",
+  "test_points": [
+   "当场干预",
+   "事后处理",
+   "边界维护"
+  ],
+  "dimension_hints": [
+   "composure",
+   "collaboration"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "产品事故上了热搜，你的第一天怎么过？按时间线说。",
+  "intent": "考察危机公关",
+  "test_points": [
+   "时间线管理",
+   "内外沟通",
+   "止损动作"
+  ],
+  "dimension_hints": [
+   "composure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "连续两个版本数据都很差，你怎么维持团队和自己的信心？",
+  "intent": "考察逆境领导",
+  "test_points": [
+   "逆境归因",
+   "信心管理",
+   "调整动作"
+  ],
+  "dimension_hints": [
+   "composure",
+   "collaboration"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你的重要决策被更高层推翻，你怎么消化和执行？",
+  "intent": "考察执行与坚持",
+  "test_points": [
+   "情绪消化",
+   "执行质量",
+   "异议保留"
+  ],
+  "dimension_hints": [
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "两个创始人的意见相反，你夹在中间怎么推进？",
+  "intent": "考察多方博弈",
+  "test_points": [
+   "博弈结构",
+   "推进策略",
+   "风险控制"
+  ],
+  "dimension_hints": [
+   "composure",
+   "collaboration"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "用户在社交媒体上骂你的设计，你看到后第一小时做什么？",
+  "intent": "考察舆情响应",
+  "test_points": [
+   "响应优先级",
+   "信息核实",
+   "沟通策略"
+  ],
+  "dimension_hints": [
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你的产品决策造成了资损，你怎么面对和补救？",
+  "intent": "考察资损担责",
+  "test_points": [
+   "资损应对",
+   "担责方式",
+   "补救闭环"
+  ],
+  "dimension_hints": [
+   "composure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "面试官角色扮演：我就是那个愤怒的大客户，你现场安抚我。",
+  "intent": "考察现场安抚演练",
+  "test_points": [
+   "情绪处理",
+   "需求澄清",
+   "承诺边界"
+  ],
+  "dimension_hints": [
+   "composure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "团队里有人消极执行你的方案，你怎么识别和处理？",
+  "intent": "考察隐性抵制",
+  "test_points": [
+   "抵制识别",
+   "沟通方式",
+   "处理闭环"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你的产品被公司战略放弃，你怎么安排它的退场？",
+  "intent": "考察退场管理",
+  "test_points": [
+   "退场设计",
+   "用户安置",
+   "团队去向"
+  ],
+  "dimension_hints": [
+   "direction_alignment",
+   "composure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你们怎么培养产品新人？讲一个你带出来的人的成长路径。",
+  "intent": "考察培养体系",
+  "test_points": [
+   "培养方法",
+   "成长路径",
+   "放手节奏"
+  ],
+  "dimension_hints": [
+   "collaboration"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你招产品经理最看重的三个信号是什么？为什么？",
+  "intent": "考察招聘判断",
+  "test_points": [
+   "信号选择",
+   "权重理由",
+   "实证支撑"
+  ],
+  "dimension_hints": [
+   "evidence"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "团队意见分裂成两派等你拍板，你的决策流程是什么？",
+  "intent": "考察决策机制",
+  "test_points": [
+   "决策流程",
+   "信息补齐",
+   "承诺一致"
+  ],
+  "dimension_hints": [
+   "structure",
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你怎么给自己的产品团队定 OKR 或目标？讲一次校准过程。",
+  "intent": "考察目标管理",
+  "test_points": [
+   "目标设计",
+   "校准机制",
+   "结果评估"
+  ],
+  "dimension_hints": [
+   "delivery"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "讲一次你从失败的搭档关系里学到的东西。",
+  "intent": "考察协作反思",
+  "test_points": [
+   "失败关系",
+   "反思深度",
+   "行为改变"
+  ],
+  "dimension_hints": [
+   "collaboration",
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你的管理风格是什么？讲一次风格失灵的场景。",
+  "intent": "考察自我认知",
+  "test_points": [
+   "风格认知",
+   "失灵场景",
+   "调整能力"
+  ],
+  "dimension_hints": [
+   "composure"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "你最近用的一个让你惊艳的产品是什么？拆解它好在哪。",
+  "intent": "考察产品品味",
+  "test_points": [
+   "体验拆解",
+   "价值洞察",
+   "迁移思考"
+  ],
+  "dimension_hints": [
+   "reasoning_agility"
+  ],
+  "difficulty": "L2",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "去掉你们产品的一个核心功能，你会去掉哪个？为什么？",
+  "intent": "考察产品解剖",
+  "test_points": [
+   "核心审视",
+   "取舍论证",
+   "风险预判"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "direction_alignment"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "如果把你们产品卖给一个完全不同的行业，你会怎么改造？",
+  "intent": "考察迁移想象力",
+  "test_points": [
+   "需求重估",
+   "改造方案",
+   "风险识别"
+  ],
+  "dimension_hints": [
+   "reasoning_agility",
+   "structure"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "十年后你这个岗位会消失吗？你的判断和依据是什么？",
+  "intent": "考察行业前瞻",
+  "test_points": [
+   "趋势判断",
+   "依据论证",
+   "自我定位"
+  ],
+  "dimension_hints": [
+   "direction_alignment",
+   "reasoning_agility"
+  ],
+  "difficulty": "L3",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ },
+ {
+  "text": "给你一支笔和一个白板，现场画你们的业务闭环并讲三分钟。",
+  "intent": "考察结构化表达",
+  "test_points": [
+   "业务建模",
+   "口头表达",
+   "临场组织"
+  ],
+  "dimension_hints": [
+   "structure",
+   "reasoning_agility"
+  ],
+  "difficulty": "L4",
+  "direction_id": "product_ops",
+  "role_family": "product-manager"
+ }
+]

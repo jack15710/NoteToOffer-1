@@ -1,0 +1,112 @@
+PivotPath v7.1 core package — r61 (P0 acceptance + LLM JSON repair ladder)
+Build date: 2026-11-21 (Asia/Shanghai)
+Git base: r60 32be639 → r61 (this package; see `git log -1`)
+Schema: 71 (no migration in r61)
+
+What changed vs r60:
+- server/internal/llm/openai_compat.go
+    FIX: retry backoff slept ~49 years (backoff was already []time.Duration and got
+    multiplied by time.Second again → int64 overflow). Any network error / 429 / 5xx
+    never retried: brag digest stayed `queued` forever, the organize credit was
+    consumed and never refunded. Also fixed the decision log (%ds printed ns).
+- server/internal/llm/llm_test.go
+    NEW TestBackoffSleepHonoursConfiguredDuration / TestBackoffSleepCancellable
+- server/internal/jsonout/ (NEW package)
+    Unified LLM-output parse ladder: strict → deterministic structural repair →
+    lenient key/value re-extraction → required-key field extraction.
+    Only "required key truly missing" makes the caller re-request the model.
+- server/internal/resume/review.go, rewrite.go
+    P1/P2 parse through the ladder; retry is now gated on Report.NeedRetry.
+    P1 required = requiredP1Keys; P2 required = ["resume"] only.
+- server/internal/studentresume/{review,rewrite,roundtable}.go
+    The 4 bare json.Unmarshal(resp.Text) sites switched to the same ladder.
+- server/internal/resume/prompts/p2_rewrite_zh.txt
+    FIX: Chinese P2 output-schema example said "language": "en" (model followed it and
+    wrote English resumes). Now "zh"; locked by language_test.go.
+- server/internal/resume/prompts/{p1_review_zh,p2_rewrite_zh}.txt
+    FIX (root cause of "Chinese chain outputs English"): leftover rules copied from the
+    English templates told the model to write in English / forbade CJK:
+      P1_REVIEW_ZH: "…用英语撰写…此提示仅适用于英语简历"
+      P2_REWRITE_ZH: "最终简历用英语书写。输出不得包含 CJK 字符…" / "输出为英语…没有 CJK"
+    Replaced with Simplified-Chinese rules (proper nouns/tech terms stay verbatim).
+    Locked by TestChinesePromptsNeverAskForEnglishOutput (fails if any leftover returns).
+    Measured after fix (same Chinese resume): P1 finding title 100% CJK, P2 full_text 61%
+    CJK with language=zh.
+- server/internal/resume/{language_test,jsonout_wiring_test}.go (NEW tests)
+- ios/PivotPath/Features/Resume/V71ExportView.swift
+    FIX: Chinese-PDF branch decided by the model's self-reported `language`; now by
+    content CJK ratio (>0.30) OR language=="zh", so Chinese text never goes to the
+    Latin-only server renderer.
+- ios/PivotPathUITests/R61BragDigestUITests.swift (NEW, 3 tests)
+- ios/PivotPathUITests/R61P0IosAcceptanceUITests.swift (NEW, 3 tests)
+- qa/evidence/r61/ (NEW): UI screenshots, Chinese PDF/DOCX + check logs, API/ledger evidence
+- R61-REPORT.md + this manifest at package root
+- server/internal/llm/{llm.go,prompts_v36_test.go} + config/prompts/repair_{en,zh}.json
+    Repair directive is now language-aware: REPAIR_ZH / REPAIR_EN chosen by the slot's
+    language suffix, REPAIR kept as compat fallback; added English L1 fragment
+    json_discipline_en (the Chinese one said "all string fields in Chinese").
+- server/internal/httpapi/v51_routes.go
+    FIX: direction mining used the latest resume_history even when the user had just
+    parsed a different resume; now prefers the newest resume_snapshot (added test).
+- ios/PivotPath/Features/Resume/{V71API.swift,ReviewFlowV71View.swift}
+    FIX: saveProfile now sends email/phone (it dropped them on every save) and the review
+    start no longer overwrites the parsed profile with an empty one — the final PDF used
+    to lose all contact info.
+- ios/PivotPathUITests/R61ResumeFlowUITests.swift (NEW)
+    Simulator E2E: paste resume → parse → mine directions (Me → Re-scan) → review with the
+    first mined direction → confirm → generate → export PDF.
+- server/internal/httpapi/resume_v71_routes.go (+ r43b_test.go)
+    FIX: POST /api/resume/parse now returns the parsed profile (name/email/phone/links).
+    Without it the app overwrote the account profile with an empty one at review start,
+    so the exported resume lost all contact info (reproduced with the Shovon resume).
+- server/internal/httpapi/admin_prompt_lines.go (NEW) + admin_prompt_page.go
+    Prompt page is now grouped by PRODUCT LINE: 简历线 / 面试线 / Brag 线 / 学生线 /
+    运营线 / 其它; retired slots collapse inside their own line (the old "工具槽位" bucket
+    is gone — ALIGN/DIRECTION return to 简历线). Adds promptLineOf() with unit tests.
+- onekey/config/server.json + server/config/server.json
+    Default model switched to DeepSeek: workflow.defaults.llm = deepseek-chat and the
+    registry entry got endpoint {base_url: https://api.deepseek.com/v1,
+    api_key_env: DEEPSEEK_API_KEY}. Verified on a fresh empty DB (REPAIR_EN probe →
+    provider=deepseek model=deepseek-chat ok=1).
+- server/internal/config/config.go
+    Catalog entries for REPAIR_EN / REPAIR_ZH so they inherit the global default model.
+- onekey/pivotpath-server-darwin-arm64 / -linux-amd64 rebuilt from this source
+
+Key file digests (sha256):
+48c5dc4b31799e9936baf8b4338fa169cff439b48d03fa4856102b980fbebf08  server/internal/llm/openai_compat.go
+d82582351828d1c0f7abb2ed7f21f069320070ef751156049f3fa03594c097a8  server/internal/llm/llm_test.go
+8e0712c1146f631ff6ac2d3e51af17edcb566b79cee8ab32df80ba608845574a  ios/PivotPathUITests/R61BragDigestUITests.swift
+9c18db7d0352f38377f949b145e438cb81cd7ae63ac7cdc8e0a0e6454eb3c4e7  onekey/pivotpath-server-darwin-arm64
+f979bc6fb4af8175b2f63cd8d61b35c6a8471ffed04640c51f3bca11bc058563  onekey/pivotpath-server-linux-amd64
+
+Verification at build time:
+- cd server && GOCACHE=/tmp/gocache go test -count=1 ./...   → EXIT=0
+- xcodebuild ... -scheme PivotPath ... build               → BUILD SUCCEEDED
+- xcodebuild test ... R61BragDigestUITests (3) + R61P0IosAcceptanceUITests (3) → all passed
+- Real LLM (deepseek-chat): 5× BRAG_DIGEST_EN (150 brag notes), 1× P1_REVIEW_EN with B001,
+  1× P1_REVIEW_ZH, 2× P2_REWRITE_ZH
+
+Expected admin Prompt page (unchanged from r60): 7 Active runtime / 23 Active config /
+6 retired tool slots / 31 other retired. BRAG_DIGEST_EN/ZH stay Active.
+
+OPERATIONAL NOTE (existing DBs only):
+prompt_versions rows are registered at boot only when missing, so a database created
+before this build keeps the old P2_REWRITE_ZH body (schema example "en").
+After deploying, open 后台 → Prompt → P2_REWRITE_ZH → 恢复默认（DefaultRuntimePromptBody）
+or publish a new version, otherwise the old body keeps overriding the fixed embed.
+Fresh databases seed straight from the fixed embed.
+
+Contents note:
+- SOURCE + SERVER BINARY package; no prebuilt iOS .app.
+- Excludes .git, onekey/data (DB / admin token / secret.key), docs/, old stage docs.
+- Not deployed, not pushed.
+
+Open items (see R61-REPORT.md §5):
+- Brag member: digest works, merge still 402 (feature.merge_requires_standard). Proposed
+  two-step design (save digest result as a direction version; import it as review material)
+  awaits product confirmation.
+- Chinese P1/P2 used to produce English: root cause was a leftover "write in English / no CJK"
+  rule inside the Chinese templates (fixed; see above). Re-verified in Chinese on DeepSeek;
+  still worth one confirmation run on the production model (GLM-5.3-flash).
+- Prompt bodies are cached in-process (runtimecfg): editing prompt_versions directly does NOT
+  take effect until 后台发布/恢复默认 or a process restart.
