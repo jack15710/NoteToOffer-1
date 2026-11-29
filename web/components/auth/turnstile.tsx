@@ -78,6 +78,12 @@ export function Turnstile({ onToken, resetKey = 0, className }: TurnstileProps) 
   }, [onToken]);
 
   useEffect(() => {
+    if (!siteKey || status !== "loading") return;
+    const timer = window.setTimeout(() => setStatus("error"), 10_000);
+    return () => window.clearTimeout(timer);
+  }, [siteKey, status]);
+
+  useEffect(() => {
     if (!siteKey) return;
     let cancelled = false;
 
@@ -90,14 +96,16 @@ export function Turnstile({ onToken, resetKey = 0, className }: TurnstileProps) 
           sitekey: siteKey,
           theme: "light",
           size: "flexible",
-          callback: (token) => callbackRef.current(token),
+          callback: (token) => {
+            callbackRef.current(token);
+            if (token) setStatus("ready");
+          },
           "expired-callback": () => callbackRef.current(""),
           "error-callback": () => {
             callbackRef.current("");
             if (!cancelled) setStatus("error");
           },
         });
-        if (!cancelled) setStatus("ready");
       } catch {
         if (!cancelled) setStatus("error");
       }

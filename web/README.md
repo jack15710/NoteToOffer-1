@@ -160,8 +160,8 @@ See [docs/WEB-I18N.md](docs/WEB-I18N.md).
 - **Journal:** timeline + captures CRUD, 2,000-character limit, no audio.
 - **Jobs:** direction cards, search/location/remote/visa filters, `resume_id` personalization,
   detail + save. No APNs or push notifications.
-- **Promo:** invite code + credits; community post claim uploads 1–6 screenshots compressed to
-  max 1600px / JPEG 0.75; manual review.
+- **Promo:** invite code + credits; community post claim uploads 1–6 screenshots compressed so the *whole*
+  multipart body stays under 60 KB (JPEG, max 1600px); manual review.
 - **Creem:** DRAFT in the contract; pricing/account only show a placeholder/waitlist. No checkout
   call and no card fields.
 

@@ -1,17 +1,22 @@
 /**
  * Client-side image normalisation for promo screenshots.
- * Keeps uploads <=1600px on the long edge and JPEG quality 0.75, matching
- * the iOS pipeline (docs/API-CONTRACT.md §七.4).
+ *
+ * The API ingress currently rejects multipart bodies above 60 KB, so the Web
+ * client budgets the *whole claim* (all screenshots + multipart overhead) under
+ * 60 KB. One screenshot gets the full budget; adding more re-compresses all
+ * originals so the total stays below the limit.
  */
 export const MAX_PROMO_IMAGE_BYTES = 10 * 1024 * 1024;
 export const MAX_PROMO_IMAGES = 6;
+/** File-byte budget; leaves ~2 KB for multipart headers/fields under the 60 KB cap. */
+export const MAX_PROMO_TOTAL_BYTES = 56 * 1024;
 
 export async function compressImageFile(
   file: File,
-  options: { maxEdge?: number; quality?: number } = {},
+  options: { maxEdge?: number; quality?: number; maxBytes?: number } = {},
 ): Promise<File> {
   const maxEdge = options.maxEdge ?? 1600;
-  const quality = options.quality ?? 0.75;
+  const maxBytes = options.maxBytes ?? MAX_PROMO_TOTAL_BYTES;
 
   if (!file.type.startsWith("image/")) {
     throw new Error("Only image files can be uploaded.");
@@ -22,27 +27,46 @@ export async function compressImageFile(
 
   const bitmap = await loadBitmap(file);
   try {
-    const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height));
-    const width = Math.max(1, Math.round(bitmap.width * scale));
-    const height = Math.max(1, Math.round(bitmap.height * scale));
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
-    const context = canvas.getContext("2d");
-    if (!context) throw new Error("This browser cannot process the image.");
-    context.drawImage(bitmap.source, 0, 0, width, height);
-    const blob = await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob(
-        (result) => (result ? resolve(result) : reject(new Error("Image compression failed."))),
-        "image/jpeg",
-        quality,
-      );
-    });
-    const base = file.name.replace(/\.[^.]+$/, "") || "screenshot";
-    return new File([blob], `${base}.jpg`, {
-      type: "image/jpeg",
-      lastModified: Date.now(),
-    });
+    let scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height));
+    let width = Math.max(1, Math.round(bitmap.width * scale));
+    let height = Math.max(1, Math.round(bitmap.height * scale));
+    let quality = options.quality ?? 0.75;
+
+    for (let attempt = 0; attempt < 16; attempt += 1) {
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("This browser cannot process the image.");
+      context.drawImage(bitmap.source, 0, 0, width, height);
+
+      const blob = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob(
+          (result) => (result ? resolve(result) : reject(new Error("Image compression failed."))),
+          "image/jpeg",
+          quality,
+        );
+      });
+      if (blob.size <= maxBytes) {
+        const base = file.name.replace(/\.[^.]+$/, "") || "screenshot";
+        return new File([blob], `${base}.jpg`, {
+          type: "image/jpeg",
+          lastModified: Date.now(),
+        });
+      }
+
+      if (quality > 0.35) {
+        quality = Math.max(0.35, quality - 0.1);
+      } else {
+        width = Math.max(1, Math.round(width * 0.85));
+        height = Math.max(1, Math.round(height * 0.85));
+        quality = 0.65;
+      }
+    }
+
+    throw new Error(
+      "This screenshot is too detailed to fit within the 60 KB total limit. Crop it or use fewer images.",
+    );
   } finally {
     bitmap.close();
   }

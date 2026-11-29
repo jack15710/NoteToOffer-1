@@ -9,7 +9,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { useI18n } from "@/components/i18n/i18n-provider";
 import { ApiError, fetchPromoMe, submitPromoClaim } from "@/lib/api";
 import type { PromoMe } from "@/lib/types";
-import { compressImageFile, MAX_PROMO_IMAGES } from "@/lib/image";
+import { compressImageFile, MAX_PROMO_IMAGES, MAX_PROMO_TOTAL_BYTES } from "@/lib/image";
 import { formatFileSize } from "@/lib/extract";
 import { formatDate } from "@/lib/format";
 import {
@@ -34,6 +34,7 @@ const PLATFORMS = [
 ];
 
 interface StagedImage {
+  original: File;
   file: File;
   url: string;
 }
@@ -89,11 +90,16 @@ export function PromoView() {
     }
     setCompressing(true);
     try {
+      const originals = [
+        ...images.map((image) => image.original),
+        ...Array.from(fileList).slice(0, remaining),
+      ];
+      const perImageBudget = Math.max(1800, Math.floor(MAX_PROMO_TOTAL_BYTES / originals.length));
       const staged: StagedImage[] = [];
-      for (const file of Array.from(fileList).slice(0, remaining)) {
+      for (const original of originals) {
         try {
-          const compressed = await compressImageFile(file);
-          staged.push({ file: compressed, url: URL.createObjectURL(compressed) });
+          const compressed = await compressImageFile(original, { maxBytes: perImageBudget });
+          staged.push({ original, file: compressed, url: URL.createObjectURL(compressed) });
         } catch (compressError) {
           toast(
             compressError instanceof Error ? compressError.message : t("One image could not be processed."),
@@ -101,7 +107,12 @@ export function PromoView() {
           );
         }
       }
-      setImages((current) => [...current, ...staged].slice(0, MAX_PROMO_IMAGES));
+      if (staged.length === originals.length) {
+        images.forEach((image) => URL.revokeObjectURL(image.url));
+        setImages(staged.slice(0, MAX_PROMO_IMAGES));
+      } else {
+        staged.forEach((image) => URL.revokeObjectURL(image.url));
+      }
     } finally {
       setCompressing(false);
     }
@@ -254,7 +265,7 @@ export function PromoView() {
         <h2 className="text-sm font-semibold text-ink">{t("Submit a public post")}</h2>
         <p className="mt-1 text-xs leading-5 text-ink-low">
           {t(
-            "Images are compressed on this device to a max 1600px long edge and JPEG quality 0.75 before upload. Up to {0} screenshots.",
+            "Images are compressed on this device so the whole upload stays under 60 KB (JPEG, max 1600px). One screenshot gets the full budget; adding more re-compresses all. Up to {0} screenshots.",
             MAX_PROMO_IMAGES,
           )}
         </p>
@@ -333,6 +344,11 @@ export function PromoView() {
             }}
           />
 
+          {images.length ? (
+            <p className="mt-2 text-[11px] text-ink-low">
+              {t("Total: {0} KB / 60 KB", (images.reduce((sum, image) => sum + image.file.size, 0) / 1024).toFixed(0))}
+            </p>
+          ) : null}
           {images.length ? (
             <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {images.map((image, index) => (
