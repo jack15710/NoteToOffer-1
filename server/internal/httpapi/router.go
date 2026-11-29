@@ -123,15 +123,11 @@ func New(cfg *config.Manager, st *store.Store, adminToken string, cfgDir, dataDi
 	stamp := cfgVer.Stamp
 	llmM.VersionStamp = stamp // v3.5.1：每条 llm_calls 记账带生效配置版本 id（每场成本核算锚点）
 	bank := qbank.New(st.DB)
-	if n, err := bank.ImportSeeds(filepath.Join(cfgDir, "qbank_seeds")); err == nil && n > 0 {
-		log.Printf("[qbank] 导入种子 %d 题", n)
-	}
 	ttsSvc := tts.New(st.DB, cfg)
 	asrSvc := asr.New(st.DB, cfg)
 	ttsSvc.VersionStamp = stamp // 语音账本同锚点（冲刺包云轨按版本核算）
 	asrSvc.VersionStamp = stamp
 	indSvc := industry.New(st.DB, cfg, llmM)
-	indSvc.SeedIfEmpty()
 	digSvc := deepdig.New(st.DB, cfg, llmM) // v4.0：圆桌域内嵌于深挖服务（同 DB/配置/LLM 管理器）
 	bootMark("httpapi.construct")
 	s := &Server{
@@ -165,11 +161,11 @@ func New(cfg *config.Manager, st *store.Store, adminToken string, cfgDir, dataDi
 	s.Admin2 = admin2.New(st.DB)
 	// v9.15.3：模型库/绑定/全局默认表与列在启动时补齐（旧库升级后，第一次 LLM 调用前就要有 api_key 列，
 	// 否则 resolveRoute 的 SELECT 会失败并静默回退旧配置 → 用户绑定「看起来没生效」）。
-	s.ensureModelTables()
+	if !s.modelTablesReadyQuick() {
+		s.ensureModelTables()
+	}
 	bootMark("httpapi.model_tables")
-	// 启动自检：关键槽位实际路由（provider/model/source）。评审结果与以前不一致时，
-	// 先看这几行——source=db_global 且 provider 非 deepseek 就说明 DB 全局默认覆盖了 server.json。
-	llmM.LogRouteSelfCheck()
+	// 启动自检移到 listen 后（会按槽位查 DB，不应阻塞端口）。
 	// v9.15.2：5 张事实表回填 + 角色矩阵（best-effort，不阻塞启动）
 	bootMark("httpapi.analytics_seed")
 	s.GrowthOS = growthos.New(st.DB, llmM)
@@ -235,7 +231,9 @@ func New(cfg *config.Manager, st *store.Store, adminToken string, cfgDir, dataDi
 	s.Apple = applepay.New(appleCfg, s.Payment, st.DB)
 	s.CIE = contentintel.New(st.DB)
 	s.OSPlan = opsplan.New(st.DB)
-	_ = s.OSPlan.EnsureSchema() // 表结构必须同步；模板/默认计划移到 listen 后 warmup
+	if !s.opsPlanTablesReadyQuick() {
+		_ = s.OSPlan.EnsureSchema() // 新库必须同步建表；生产已有表时跳过 4 条 DDL
+	}
 	go func() {
 		t := time.NewTicker(60 * time.Second)
 		defer t.Stop()
@@ -267,39 +265,16 @@ func New(cfg *config.Manager, st *store.Store, adminToken string, cfgDir, dataDi
 	if err := studentresume.EnsureSchema(st.DB); err != nil {
 		log.Printf("[seed] studentresume schema: %v", err)
 	}
-	if n, err := studentresume.EnsurePromptSlots(st.DB); err != nil {
-		log.Printf("[seed] studentresume prompt slots: %v", err)
-	} else if n > 0 {
-		log.Printf("[seed] studentresume prompt slots 注册 %d 条", n)
-	} // 同一个配额服务实例（唯一入口）
 	bootMark("httpapi.student_resume_schema")
 	// r19：v7.1 服务端埋点——resume 域（快照/P1/P2/整理/变体/方向/体检）在真实业务成功/失败点
 	// 通过钩子上报；事件白名单见 analytics.EventNames，属性只放 ID/枚举/计数/时长。
 	s.Resume.Emit = func(name, accountID string, props map[string]any) {
 		_ = analytics.Record(st.DB, accountID, "", name, props, time.Now())
 	}
-	if n := s.Resume.EnsureV71Config(); n > 0 {
-		log.Printf("[seed] config_items 新增 %d 个默认键（configcatalog 唯一来源）", n)
-	}
 	bootMark("httpapi.ensure_v71_config")
 	// v7.1 r28：旧库评审资产安全回填（rewrite_runs.new_history_id + review_runs P1；
 	// variant 继承父资产）。幂等、不覆盖已有；失败只告警，不阻塞启动。
 	bootMark("httpapi.review_assets_backfill")
-	// r10：把 P1/P2/ALIGN/DIRECTION 这 5 个运行时槽位 + 配置目录里尚未注册的槽位幂等注册进
-	// prompt_versions（v1，body=embed / 文件原文，notes 记录来源）。只补缺失 slot；已有 48 条
-	// S* 行与后台发布的正文完全不动。
-	if n, err := s.Resume.EnsureRuntimePromptSlots(); err != nil {
-		log.Printf("[seed] prompt 槽位注册失败（运行时仍回退 embed/文件）: %v", err)
-	} else if n > 0 {
-		log.Printf("[seed] prompt 槽位注册 %d 条（v1；运行时槽位 source=embed，配置槽位 source=config）", n)
-	}
-	// r18：语言拆分改了 P1/P2 默认正文；只升级“仍逐字等于 r17 默认正文”的 active 行，
-	// 后台编辑过的正文不动（见 resume.UpgradeRuntimePromptDefaults）。
-	if n, err := s.Resume.UpgradeRuntimePromptDefaults(); err != nil {
-		log.Printf("[seed] prompt 默认正文升级失败（运行时仍用旧正文，语言规则会追加）: %v", err)
-	} else if n > 0 {
-		log.Printf("[seed] prompt 默认正文升级 r18b：%d 条（P1/P2 语言变量 + 匿名机构规则）", n)
-	}
 	bootMark("httpapi.runtime_prompt_slots")
 	// r72：岗位公司种子（500 家）文件；后台导入不阻塞启动。
 	s.Jobs.SeedFile = filepath.Join(cfgDir, "jobs", "seed_companies.json")
@@ -364,6 +339,20 @@ func New(cfg *config.Manager, st *store.Store, adminToken string, cfgDir, dataDi
 	return s
 }
 
+func (s *Server) opsPlanTablesReadyQuick() bool {
+	var n int
+	return s.Store.DB.QueryRow(`SELECT COUNT(*) FROM ops_plans`).Scan(&n) == nil
+}
+
+// modelTablesReadyQuick 只判断模型表/全局默认是否已存在；存在就把完整 seed 推迟到 warmup。
+func (s *Server) modelTablesReadyQuick() bool {
+	var models, global int
+	err := s.Admin2.DB.QueryRow(`SELECT
+		(SELECT COUNT(*) FROM wf_models),
+		(SELECT COUNT(*) FROM wf_global_default)`).Scan(&models, &global)
+	return err == nil && models > 0 && global > 0
+}
+
 // StartPostListenWarmup 把非关键、可重复的种子/回填放到 listen 之后异步执行。
 // 安全前提：
 //   - DB schema / 运行时 config / prompt 槽位 / 学生线 schema 已在 New 内同步完成；
@@ -379,6 +368,46 @@ func (s *Server) StartPostListenWarmup() {
 				log.Printf("[warmup] %s: %v", label, err)
 			}
 		}
+		warm("industry_seed", func() error {
+			s.Industry.SeedIfEmpty()
+			return nil
+		})
+		warm("opsplan_schema", func() error {
+			return s.OSPlan.EnsureSchema()
+		})
+		warm("model_tables", func() error {
+			s.ensureModelTables()
+			return nil
+		})
+		warm("student_prompt_slots", func() error {
+			_, err := studentresume.EnsurePromptSlots(s.Store.DB)
+			return err
+		})
+		warm("v71_config", func() error {
+			s.Resume.EnsureV71Config()
+			return nil
+		})
+		warm("runtime_prompt_slots", func() error {
+			if _, err := s.Resume.EnsureRuntimePromptSlots(); err != nil {
+				return err
+			}
+			_, err := s.Resume.UpgradeRuntimePromptDefaults()
+			return err
+		})
+		warm("billing_tables", func() error {
+			s.ensureBillingTables()
+			return nil
+		})
+		warm("llm_route_selfcheck", func() error {
+			if s.LLM != nil {
+				s.LLM.LogRouteSelfCheck()
+			}
+			return nil
+		})
+		warm("qbank_seeds", func() error {
+			_, err := s.Bank.ImportSeeds(filepath.Join(s.CfgDir, "qbank_seeds"))
+			return err
+		})
 		warm("analytics_backfill", func() error {
 			if err := analytics.Backfill(s.Store.DB); err != nil {
 				return err
@@ -394,6 +423,9 @@ func (s *Server) StartPostListenWarmup() {
 			return err
 		})
 		warm("admin2_seed", func() error {
+			if _, err := s.Admin2.SeedPromptVersions(filepath.Join(s.CfgDir, "prompts")); err != nil {
+				return err
+			}
 			s.Admin2.EnsureP2InputMapSeed()
 			_, err := s.Admin2.BackfillPromptBodies(filepath.Join(s.CfgDir, "prompts"))
 			return err
