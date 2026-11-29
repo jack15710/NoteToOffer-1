@@ -126,7 +126,7 @@ These are outside the `web/` boundary and are documented in `docs/API-CONTRACT.m
 3. `Authenticate` does not load `email_verified_at` / `username`, so email accounts are treated as unverified by `requireVerifiedAuth` and review creation returns `403 EMAIL_NOT_VERIFIED`. The Web UI surfaces a clear support message.
 4. `GET /api/resume/history/{id}/export` is text-only. PDF/DOCX must use the rewrites chain: submit → generate → `GET /api/resume/rewrites/{id}/export`; non-members get 402.
 5. Backend CORS is absent; the next-on-pages worker rewrite is the current workaround.
-6. Creem checkout/webhook is not implemented; contract §9.6 is DRAFT. Web only shows the waitlist placeholder.
+6. Creem server checkout/webhook are live (`POST /api/billing/creem/checkout`, `POST /api/webhook/creem`); the Web checkout button is still a placeholder, but the payment success page is live at `https://app.notetooffer.com/success`.
 7. Interview and AVA coach consume server-side credits. On a fresh local account those balances can be 0, so the UI disables the action and points to Promo/Account rather than bypassing the backend.
 
 ## Multilingual (aligned with iOS)
@@ -162,7 +162,7 @@ See [docs/WEB-I18N.md](docs/WEB-I18N.md).
   detail + save. No APNs or push notifications.
 - **Promo:** invite code + credits; community post claim uploads 1–6 screenshots compressed so the *whole*
   multipart body stays under 60 KB (JPEG, max 1600px); manual review.
-- **Creem:** DRAFT in the contract; pricing/account only show a placeholder/waitlist. No checkout
+- **Creem:** server checkout/webhook are live; Web pricing/account still show a placeholder/waitlist. The success page confirms entitlements from `/api/paywall/entitlements`; no card fields.
   call and no card fields.
 
 ## Tests

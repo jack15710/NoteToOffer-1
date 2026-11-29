@@ -605,23 +605,26 @@ GET  /api/resume/rewrites/{id}/export?format=pdf|docx&template_id=tXX
 - res: `{data:{ok,status:"queued",claim_id}}`；人工审核后通过后台发放权益。
 - Web 在上传前用 canvas 压到长边 ≤1600px、JPEG 0.75。
 
-## 9.6 Creem 订阅（DRAFT，未实现）
+## 9.6 Creem 订阅（server STABLE；Web checkout UI 待接）
 
 ### POST /api/billing/creem/checkout
-- **status**: DRAFT
+- **status**: STABLE
 - auth: Bearer
-- req: `{plan_id, success_url, cancel_url}`
-- res: `{data:{checkout_url, session_id}}`
-- 说明：Creem Merchant of Record，订阅优先；成功后由 webhook 写 entitlements。
+- req: `{"plan":"standard_monthly"}`
+- res 200: `{data:{checkout_url, checkout_id}}`
+- 服务端 env：`CREEM_API_KEY`、`CREEM_PRODUCT_ID`；success URL 默认 `https://app.notetooffer.com/success`（`CREEM_SUCCESS_URL` 可覆盖）。
+- Web 现状：checkout 按钮尚未接；接入时调用此端点并跳转 `checkout_url`。
 
-### POST /api/billing/creem/webhook
-- **status**: DRAFT
-- auth: Creem 签名头（具体头名待后端定）
-- req: Creem 事件 JSON
-- res: `{ok:true}`
-- 幂等：按 Creem event id 去重；按邮箱关联账号；失败重试。
+### POST /api/webhook/creem
+- **status**: STABLE
+- 线上 URL：`https://api.notetooffer.com/api/webhook/creem`
+- auth: **无 Bearer**；`creem-signature`（兼容 `X-Creem-Signature`）HMAC-SHA256 原始 body；`CREEM_WEBHOOK_SECRET` 配置。
+- req: Creem 事件 JSON（`id`、`eventType`、`object`）
+- res 200: 成功处理；401 `INVALID_SIGNATURE`；503 `BILLING_NOT_CONFIGURED`；413 body >1MB。
+- 说明：按 Creem event id / subscription id 幂等；写 `billing_subscriptions` + entitlements（`std_creem_monthly`, source=`creem`）。
+- **不要用** `POST /api/payments/webhook/creem`（旧通用支付层，返回 `未知支付通道: creem`）。
 
-> Web P1 只做占位：pricing/account 显示“Creem checkout coming soon / waitlist”，不调用未实现端点、不收集卡号。
+> Web 仅做 success 页 `/success` 与权益确认；未接 checkout 按钮，不收集卡号。
 
 ## 9.7 Web P1 实现记录（2026-11-30）
 
