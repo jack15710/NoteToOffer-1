@@ -104,7 +104,11 @@ func TestLegacyOpinionsBackfillNoResumeHistory(t *testing.T) {
 		VALUES('op_1','dig_no_version','acc_x',1,'ver','opinion','structure','c','q','r','中位','m',?)`, now); err != nil {
 		t.Fatal(err)
 	}
-	// 模拟重启：回填事务重跑（旧实现此处返回 NOT NULL constraint failed）
+	// 模拟重启：回填事务重跑（旧实现此处返回 NOT NULL constraint failed）。
+	// Open 已在空库上打过一次性 marker；这里删掉 marker 以真正重跑。
+	if _, err := st.DB.Exec(`DELETE FROM kv WHERE key=?`, legacyMigrationMarker); err != nil {
+		t.Fatal(err)
+	}
 	if err := st.migrateLegacyData(); err != nil {
 		t.Fatalf("回填无版本的旧意见不得报错: %v", err)
 	}
