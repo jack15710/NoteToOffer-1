@@ -1,0 +1,46 @@
+{
+  "id": "timeline_dots",
+  "name_en": "Timeline Dots",
+  "name_zh": "时间轴圆点",
+  "group": "modern",
+  "lineage": "Chronological product resume: a compact two-part masthead, one hairline under it, then a single column where every record hangs off a dotted timeline; skills are set as small rounded chips. The dot-and-rule grammar repeats in the section heads so the sheet reads as one continuous ledger. Drawn from scratch for PivotPath (no third-party code, no pixel replication).",
+  "slots": {
+    "rail": null,
+    "spine": null,
+    "header": "main"
+  },
+  "map": {
+    "summary": "main",
+    "highlights": "main",
+    "experience": "main",
+    "projects": "main",
+    "education": "main",
+    "skills": "main",
+    "certs": "main",
+    "awards": "main",
+    "other": "main"
+  },
+  "palette": {
+    "accent": "#9C4A33",
+    "ink": "#1C1512",
+    "muted": "#6F605A",
+    "line": "#E2D2CA",
+    "soft": "#FAF3EF"
+  },
+  "density": {
+    "body": "10pt",
+    "lead": 1.44,
+    "sec_gap": "7.2mm",
+    "entry_gap": "4.4mm",
+    "margin": "15mm",
+    "pages": {
+      "1": {
+        "body": "10.1pt",
+        "lead": 1.48,
+        "sec_gap": "8.8mm",
+        "entry_gap": "5.6mm",
+        "margin": "15mm"
+      }
+    }
+  }
+}
