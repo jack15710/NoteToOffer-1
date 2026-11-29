@@ -8,6 +8,7 @@ import (
 	"encoding/hex"
 	"flag"
 	"log"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -36,10 +37,23 @@ func main() {
 
 	log.Printf("[pivotpath-server] %s starting: addr=%s config=%s data=%s db_driver=%s", version.Version, *addr, *cfgDir, *dataDir, *dbDriver)
 
+	bootTrace := os.Getenv("PIVOTPATH_BOOT_TRACE") == "1"
+	bootStart := time.Now()
+	lastMark := bootStart
+	bootMark := func(label string) {
+		if !bootTrace {
+			return
+		}
+		now := time.Now()
+		log.Printf("[boot] %s %dms", label, now.Sub(lastMark).Milliseconds())
+		lastMark = now
+	}
+
 	cfg, err := config.New(*cfgDir)
 	if err != nil {
 		log.Fatalf("config load: %v", err)
 	}
+	bootMark("config.load")
 	log.Printf("[config] loaded: slots=%d fragments=%d etag=%.12s",
 		len(cfg.Slots()), len(cfg.Fragments()), cfg.ETag())
 	// r117：嵌入 CJK 字体（Noto Sans SC）。缺失时退回 STSong-Light（不阻塞启动）。
@@ -54,6 +68,7 @@ func main() {
 	} else {
 		log.Printf("[pdf] CJK 字体已加载: Noto Sans SC（子集嵌入，%.1fMB）", float64(17772300)/1024/1024)
 	}
+	bootMark("pdf.font")
 
 	// DB_DRIVER=sqlite（默认，现有行为不变）| postgres（Neon：DATABASE_URL + sslmode=require）。
 	st, err := store.Open(*dataDir+"/pivotpath.db",
@@ -64,6 +79,7 @@ func main() {
 		log.Fatalf("store open: %v", err)
 	}
 	defer st.Close()
+	bootMark("store.open")
 	log.Printf("[store] driver=%s", st.Driver())
 
 	// v9.15.2：demo 种子默认关闭（demo 数据不许混生产）；需演示时显式 PIVOTPATH_SEED_DEMO=1。
@@ -80,6 +96,8 @@ func main() {
 		}
 	}
 
+	bootMark("seed.demo")
+
 	// v6.0 Sprint 0：后台 2.0 契约种子（配置参数/指标与事件字典/LLM 档案/示例实验），幂等
 	adminSvc := admin2.New(st.DB)
 	if seeded, serr := adminSvc.SeedAll(); serr != nil {
@@ -88,6 +106,8 @@ func main() {
 		log.Printf("[seed] admin2: params=%v metrics=%v events=%v profiles=%v experiments=%v",
 			seeded["params"], seeded["metrics"], seeded["events"], seeded["llm_profiles"], seeded["experiments"])
 	}
+
+	bootMark("seed.admin2")
 
 	// v6.0 Sprint 0：Growth OS demo 种子（仅演示模式；生产默认不种）
 	if seedDemo {
@@ -108,6 +128,8 @@ func main() {
 		}
 	}
 
+	bootMark("seed.growth")
+
 	// v6.0 Sprint 0：prompt 版本注册（槽位/版本/校验和；改一处必须同步两处）
 	if n, perr := adminSvc.SeedPromptVersions(filepath.Join(*cfgDir, "prompts")); perr != nil {
 		log.Printf("[seed] prompt 版本注册失败: %v", perr)
@@ -115,28 +137,17 @@ func main() {
 		log.Printf("[seed] prompt 版本注册 %d 条", n)
 	}
 
+	bootMark("seed.prompts")
+
 	adminToken, err := loadOrCreateAdminToken(*dataDir)
 	if err != nil {
 		log.Fatalf("admin token: %v", err)
 	}
 
+	bootMark("admin.token")
+
 	srv := httpapi.New(cfg, st, adminToken, *cfgDir, *dataDir)
-	// r69：面试沉默超时后台兜底（last_activity_at 超窗口 → 自动结束出报告）。
-	srv.IV.StartIdleSweeper()
-	// r72：岗位源每日抓取 + stale_days 下架。
-	srv.Jobs.StartDailyIngest()
-	srv.Resume.StartInterruptedSweep() // r133：重启后 running 僵尸清理（启动 + 每 2 分钟）
-	// r72：500 家种子后台导入 + 每 6 小时探测（不阻塞启动）。
-	srv.Jobs.StartSeedImport()
-	srv.Jobs.StartProbeScheduler()
-	// r72：上次进程残留的 running 投递批次标记 interrupted（需用户 resume）。
-	srv.Jobs.InterruptRunningBatches()
-	// r72：方向标签表为空时后台回填一次（不阻塞启动）。
-	srv.Jobs.StartDirectionTagBackfill()
-	// r72：空库时后台导入随包岗位库瘦身种子（不阻塞启动）。
-	srv.Jobs.StartCatalogImport()
-	// r72：岗位列表缓存每日刷新；空表启动后台跑一次。
-	srv.Jobs.StartDailyCacheRefresh()
+	bootMark("httpapi.new")
 
 	httpSrv := &http.Server{
 		Addr:              *addr,
@@ -144,12 +155,33 @@ func main() {
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 
+	ln, lerr := net.Listen("tcp", *addr)
+	if lerr != nil {
+		log.Fatalf("listen: %v", lerr)
+	}
+	bootMark("listen")
 	go func() {
-		if err := httpSrv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+		if err := httpSrv.Serve(ln); err != nil && err != http.ErrServerClosed {
 			log.Fatalf("listen: %v", err)
 		}
 	}()
 	log.Printf("[listen] http://%s (health: /api/health)", *addr)
+	if bootTrace {
+		log.Printf("[boot] total %dms", time.Since(bootStart).Milliseconds())
+	}
+
+	// listen 之后才启动后台任务/预热，确保端口先可用；这些任务只做抓取、清理、历史回填或后台页面数据。
+	srv.IV.StartIdleSweeper()
+	srv.Jobs.StartDailyIngest()
+	srv.Resume.StartInterruptedSweep()
+	srv.Jobs.StartSeedImport()
+	srv.Jobs.StartProbeScheduler()
+	srv.Jobs.InterruptRunningBatches()
+	srv.Jobs.StartDirectionTagBackfill()
+	srv.Jobs.StartCatalogImport()
+	srv.Jobs.StartDailyCacheRefresh()
+	srv.StartPostListenWarmup()
+	bootMark("background.start")
 
 	// 优雅退出
 	stop := make(chan os.Signal, 1)
