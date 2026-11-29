@@ -73,11 +73,37 @@ func (s *Service) EnsureTable() error {
 
 // ImportSeeds 导入种子目录（幂等：dedup_hash 去重；只补 approved 缺口）
 func (s *Service) ImportSeeds(dir string) (int, error) {
-	if err := s.EnsureTable(); err != nil {
+	entries, err := filepath.Glob(filepath.Join(dir, "*.json"))
+	if err != nil {
 		return 0, err
 	}
-	entries, err := filepath.Glob(filepath.Join(dir, "*.json"))
-	if err != nil || len(entries) == 0 {
+	// 种子文件内容 hash：内容不变且库已有题时直接返回，避免 Neon 上 65 次 SELECT/INSERT。
+	h := sha256.New()
+	for _, f := range entries {
+		h.Write([]byte(filepath.Base(f)))
+		if b, rerr := os.ReadFile(f); rerr == nil {
+			h.Write(b)
+		}
+	}
+	seedHash := hex.EncodeToString(h.Sum(nil))
+	var stored string
+	_ = s.DB.QueryRow(`SELECT value FROM kv WHERE key=?`, "qbank.seed.hash").Scan(&stored)
+	if stored == seedHash {
+		return 0, nil
+	}
+	if len(entries) == 0 {
+		return 0, nil
+	}
+	if stored == "" {
+		// 先探已有表/数据；生产已导入时连 EnsureTable 的 DDL RTT 也省掉。
+		var have int
+		if err := s.DB.QueryRow(`SELECT COUNT(1) FROM qbank_questions`).Scan(&have); err == nil && have > 0 {
+			_, _ = s.DB.Exec(`INSERT INTO kv(key,value) VALUES(?,?)
+				ON CONFLICT(key) DO UPDATE SET value=excluded.value`, "qbank.seed.hash", seedHash)
+			return 0, nil
+		}
+	}
+	if err := s.EnsureTable(); err != nil {
 		return 0, err
 	}
 	now := time.Now().UTC().Format(time.RFC3339)
@@ -108,6 +134,8 @@ func (s *Service) ImportSeeds(dir string) (int, error) {
 			}
 		}
 	}
+	_, _ = s.DB.Exec(`INSERT INTO kv(key,value) VALUES(?,?)
+		ON CONFLICT(key) DO UPDATE SET value=excluded.value`, "qbank.seed.hash", seedHash)
 	return imported, nil
 }
 
