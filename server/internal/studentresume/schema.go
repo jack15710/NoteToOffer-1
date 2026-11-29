@@ -1,6 +1,10 @@
 package studentresume
 
-import "database/sql"
+import (
+	"crypto/sha256"
+	"database/sql"
+	"encoding/hex"
+)
 
 // SchemaDDL 学生评审/重写独立表；与普通 review_runs/rewrite_runs/resume_history 完全分离。
 // 保持 schema_migrations 版本不变（59），用 IF NOT EXISTS 幂等创建。
@@ -70,7 +74,117 @@ CREATE TABLE IF NOT EXISTS student_variant_runs (
 );
 `
 
+const studentSchemaMarkerKey = "studentresume.schema.hash"
+
+var studentSchemaRequiredColumns = [][2]string{
+	{"student_resume_snapshots", "parse_json"},
+	{"student_resume_snapshots", "text_hash"},
+	{"student_review_runs", "input_language"},
+	{"student_review_runs", "idempotency_key"},
+	{"student_review_runs", "report_language"},
+	{"student_review_runs", "resume_language"},
+	{"student_resume_history", "resume_json"},
+}
+
+func studentSchemaHash() string {
+	h := sha256.New()
+	h.Write([]byte(SchemaDDL))
+	for _, c := range studentSchemaRequiredColumns {
+		h.Write([]byte("|" + c[0] + "." + c[1]))
+	}
+	return hex.EncodeToString(h.Sum(nil))
+}
+
+// pgSchemaState 用一条 information_schema 查询检查 8 张学生表 + 7 个关键列。
+// SQLite 会返回 error，调用方回退到原 pragma/DDL 路径。
+func pgSchemaState(db *sql.DB) (tables, columns int, err error) {
+	tableNames := []string{
+		"student_resume_snapshots", "student_review_runs", "student_review_submissions",
+		"student_rewrite_runs", "student_resume_history", "student_review_assets",
+		"student_roundtable_runs", "student_variant_runs",
+	}
+	tph := make([]string, len(tableNames))
+	for i := range tableNames {
+		tph[i] = "?"
+	}
+	colPairs := make([]string, len(studentSchemaRequiredColumns))
+	args := make([]any, 0, len(tableNames)+len(studentSchemaRequiredColumns)*2)
+	for _, t := range tableNames {
+		args = append(args, t)
+	}
+	for i, c := range studentSchemaRequiredColumns {
+		colPairs[i] = "(?,?)"
+		args = append(args, c[0], c[1])
+	}
+	err = db.QueryRow(`SELECT
+		(SELECT COUNT(*) FROM information_schema.tables
+		 WHERE table_schema = ANY(current_schemas(false)) AND table_name IN (`+stringsJoin(tph, ",")+`)),
+		(SELECT COUNT(*) FROM information_schema.columns
+		 WHERE table_schema = ANY(current_schemas(false)) AND (table_name,column_name) IN (`+stringsJoin(colPairs, ",")+`))`,
+		args...).Scan(&tables, &columns)
+	return
+}
+
+func stringsJoin(parts []string, sep string) string {
+	out := ""
+	for i, p := range parts {
+		if i > 0 {
+			out += sep
+		}
+		out += p
+	}
+	return out
+}
+
+func writeStudentSchemaMarker(db *sql.DB, hash string) {
+	_, _ = db.Exec(`INSERT INTO kv(key,value) VALUES(?,?)
+		ON CONFLICT(key) DO UPDATE SET value=excluded.value`, studentSchemaMarkerKey, hash)
+}
+
+func pgEnsureStudentColumns(db *sql.DB) {
+	for _, c := range studentSchemaRequiredColumns {
+		ddl := `ALTER TABLE ` + c[0] + ` ADD COLUMN IF NOT EXISTS `
+		switch c[1] {
+		case "parse_json":
+			ddl += `parse_json TEXT NOT NULL DEFAULT '{}'`
+		case "text_hash":
+			ddl += `text_hash TEXT NOT NULL DEFAULT ''`
+		case "input_language":
+			ddl += `input_language TEXT NOT NULL DEFAULT 'en'`
+		case "idempotency_key":
+			ddl += `idempotency_key TEXT NOT NULL DEFAULT ''`
+		case "report_language":
+			ddl += `report_language TEXT NOT NULL DEFAULT 'en'`
+		case "resume_language":
+			ddl += `resume_language TEXT NOT NULL DEFAULT 'en'`
+		case "resume_json":
+			ddl += `resume_json TEXT NOT NULL DEFAULT '{}'`
+		default:
+			continue
+		}
+		_, _ = db.Exec(ddl)
+	}
+	_, _ = db.Exec(`CREATE INDEX IF NOT EXISTS idx_srs_snap_hash ON student_resume_snapshots(account_id, text_hash)`)
+	_, _ = db.Exec(`CREATE UNIQUE INDEX IF NOT EXISTS idx_srr_idem ON student_review_runs(account_id, idempotency_key) WHERE idempotency_key<>''`)
+}
+
 func EnsureSchema(db *sql.DB) error {
+	hash := studentSchemaHash()
+	var stored string
+	_ = db.QueryRow(`SELECT value FROM kv WHERE key=?`, studentSchemaMarkerKey).Scan(&stored)
+	if stored == hash {
+		return nil
+	}
+	pgTables, pgCols, pgErr := pgSchemaState(db)
+	if pgErr == nil && pgTables >= 8 && pgCols >= len(studentSchemaRequiredColumns) {
+		writeStudentSchemaMarker(db, hash)
+		return nil
+	}
+	if pgErr == nil && pgTables >= 8 {
+		pgEnsureStudentColumns(db)
+		writeStudentSchemaMarker(db, hash)
+		return nil
+	}
 	if _, err := db.Exec(SchemaDDL); err != nil {
 		return err
 	}
@@ -103,5 +217,9 @@ func EnsureSchema(db *sql.DB) error {
 	ensureCol("student_review_runs", "report_language", `report_language TEXT NOT NULL DEFAULT 'en'`)
 	ensureCol("student_review_runs", "resume_language", `resume_language TEXT NOT NULL DEFAULT 'en'`)
 	_, _ = db.Exec(`CREATE UNIQUE INDEX IF NOT EXISTS idx_srr_idem ON student_review_runs(account_id, idempotency_key) WHERE idempotency_key<>''`)
+	if pgErr == nil {
+		pgEnsureStudentColumns(db)
+	}
+	writeStudentSchemaMarker(db, hash)
 	return nil
 }
