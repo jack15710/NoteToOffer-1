@@ -8,6 +8,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { Field, Textarea } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
 import { useI18n } from "@/components/i18n/i18n-provider";
+import { ListSkeleton, PageSkeleton } from "@/components/ui/skeleton";
 import {
   ApiError,
   askCoach,
@@ -186,8 +187,8 @@ export function CoachView() {
             {t("AVA needs a source note. Pick one from your journal, or create a new entry first.")}
           </p>
           {loading ? (
-            <div className="mt-5 flex items-center gap-2 text-sm text-ink-mid">
-              <Spinner size={16} /> {t("Loading entries…")}
+            <div className="mt-5">
+              <ListSkeleton rows={3} />
             </div>
           ) : captures.length ? (
             <ul className="mt-4 space-y-2">
@@ -217,9 +218,7 @@ export function CoachView() {
           )}
         </div>
       ) : loading ? (
-        <div className="flex min-h-[40vh] items-center justify-center gap-2 text-sm text-ink-mid">
-          <Spinner /> {t("Loading AVA thread…")}
-        </div>
+        <PageSkeleton rows={2} />
       ) : !note ? (
         <div className="card-surface p-6 text-center">
           <AlertTriangle size={24} className="mx-auto text-warning" />

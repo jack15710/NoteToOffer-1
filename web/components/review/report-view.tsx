@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useI18n } from "@/components/i18n/i18n-provider";
+import { PageSkeleton } from "@/components/ui/skeleton";
 import { useReview } from "@/lib/use-review";
 import { ReportContent } from "./report-content";
 import { ReviewProgress } from "./review-progress";
@@ -41,16 +42,7 @@ export function ReportView() {
   }
 
   if (loading && !review) {
-    return (
-      <div className="mx-auto max-w-4xl">
-        <div className="skeleton h-8 w-56" />
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <div className="skeleton h-48" />
-          <div className="skeleton h-48" />
-        </div>
-        <div className="skeleton mt-4 h-64" />
-      </div>
-    );
+    return <PageSkeleton rows={3} />;
   }
 
   if (error) {

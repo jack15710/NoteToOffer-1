@@ -30,6 +30,7 @@ import { cn } from "@/lib/cn";
 import { formatDateTime } from "@/lib/format";
 import { useToast } from "@/components/ui/toast";
 import { useI18n } from "@/components/i18n/i18n-provider";
+import { EditorSkeleton } from "@/components/ui/skeleton";
 import {
   ApiError,
   exportRewrite,
@@ -155,16 +156,7 @@ export function ReviewEditor() {
   }
 
   if (loading && !review) {
-    return (
-      <div className="space-y-4">
-        <div className="skeleton h-10 w-72" />
-        <div className="grid gap-4 lg:grid-cols-[320px_1fr_340px]">
-          <div className="skeleton h-[520px]" />
-          <div className="skeleton h-[520px]" />
-          <div className="skeleton h-[520px]" />
-        </div>
-      </div>
-    );
+    return <EditorSkeleton />;
   }
 
   if (error) {

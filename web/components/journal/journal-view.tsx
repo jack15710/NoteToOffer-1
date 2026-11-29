@@ -8,6 +8,7 @@ import { Field, Input, Textarea } from "@/components/ui/field";
 import { Modal } from "@/components/ui/modal";
 import { Spinner } from "@/components/ui/spinner";
 import { useI18n } from "@/components/i18n/i18n-provider";
+import { ListSkeleton } from "@/components/ui/skeleton";
 import {
   createCapture,
   deleteCapture,
@@ -270,8 +271,8 @@ export function JournalView() {
         </div>
 
         {loading ? (
-          <div className="flex items-center gap-2 py-10 text-sm text-ink-mid">
-            <Spinner size={16} /> {t("Loading your journal…")}
+          <div className="mt-4">
+            <ListSkeleton rows={3} />
           </div>
         ) : events.length ? (
           <ol className="mt-4 space-y-3">

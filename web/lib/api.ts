@@ -62,6 +62,39 @@ export function apiUrl(path: string): string {
   return `${API_ORIGIN}${normalized}`;
 }
 
+/* ------------------------- request activity ------------------------- */
+
+let activeApiRequests = 0;
+const apiActivityListeners = new Set<() => void>();
+
+export function subscribeApiActivity(listener: () => void): () => void {
+  apiActivityListeners.add(listener);
+  return () => apiActivityListeners.delete(listener);
+}
+
+export function getApiActivitySnapshot(): number {
+  return activeApiRequests;
+}
+
+function notifyApiActivity(): void {
+  for (const listener of apiActivityListeners) listener();
+}
+
+/**
+ * All API traffic goes through this one wrapper. Browser fetch already keeps
+ * HTTP/2 connections alive; do not set a forbidden `Connection` header.
+ */
+async function apiFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  activeApiRequests += 1;
+  notifyApiActivity();
+  try {
+    return await fetch(input, init);
+  } finally {
+    activeApiRequests -= 1;
+    notifyApiActivity();
+  }
+}
+
 export class ApiError extends Error {
   status: number;
   code: string;
@@ -127,7 +160,7 @@ export async function refreshTokens(): Promise<AuthTokens> {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 20_000);
     try {
-      const response = await fetch(apiUrl("/api/auth/refresh"), {
+      const response = await apiFetch(apiUrl("/api/auth/refresh"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ refresh_token: refreshToken, device: "web" }),
@@ -194,7 +227,7 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
   }
 
   try {
-    const response = await fetch(apiUrl(path), {
+    const response = await apiFetch(apiUrl(path), {
       method,
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
@@ -576,7 +609,7 @@ async function postMultipart<T>(path: string, formData: FormData, timeoutMs = 90
     const headers: Record<string, string> = { Accept: "application/json" };
     const token = getAccessToken();
     if (token) headers.Authorization = `Bearer ${token}`;
-    const response = await fetch(apiUrl(path), {
+    const response = await apiFetch(apiUrl(path), {
       method: "POST",
       headers,
       body: formData,
@@ -696,7 +729,7 @@ async function requestBlob(
     const headers: Record<string, string> = {};
     const token = getAccessToken();
     if (token) headers.Authorization = `Bearer ${token}`;
-    const response = await fetch(apiUrl(path), {
+    const response = await apiFetch(apiUrl(path), {
       method: "GET",
       headers,
       cache: "no-store",

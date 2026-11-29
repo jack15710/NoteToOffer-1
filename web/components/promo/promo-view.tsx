@@ -7,6 +7,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
 import { useI18n } from "@/components/i18n/i18n-provider";
+import { ListSkeleton } from "@/components/ui/skeleton";
 import { ApiError, fetchPromoMe, submitPromoClaim } from "@/lib/api";
 import type { PromoMe } from "@/lib/types";
 import { compressImageFile, MAX_PROMO_IMAGES, MAX_PROMO_TOTAL_BYTES } from "@/lib/image";
@@ -390,8 +391,8 @@ export function PromoView() {
           </button>
         </div>
         {loading ? (
-          <div className="mt-4 flex items-center gap-2 text-sm text-ink-mid">
-            <Spinner size={16} /> {t("Loading grants…")}
+          <div className="mt-4">
+            <ListSkeleton rows={2} />
           </div>
         ) : promo?.grants?.length ? (
           <ul className="mt-3 divide-y divide-line">

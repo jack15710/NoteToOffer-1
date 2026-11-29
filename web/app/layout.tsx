@@ -3,6 +3,7 @@ import "./globals.css";
 import { I18nProvider } from "@/components/i18n/i18n-provider";
 import { SkipLink } from "@/components/i18n/skip-link";
 import { DocumentTitle } from "@/components/i18n/document-title";
+import { ApiActivityNotice } from "@/components/api/api-activity";
 
 const siteUrl = "https://app.notetooffer.com";
 
@@ -100,6 +101,10 @@ const organizationJsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://api.notetooffer.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://api.notetooffer.com" />
+      </head>
       <body className="min-h-screen bg-paper font-sans text-ink">
         <script
           type="application/ld+json"
@@ -108,6 +113,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <I18nProvider>
           <DocumentTitle />
           <SkipLink />
+          <ApiActivityNotice />
           {children}
         </I18nProvider>
       </body>

@@ -8,6 +8,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
 import { useI18n } from "@/components/i18n/i18n-provider";
+import { ListSkeleton } from "@/components/ui/skeleton";
 import {
   ApiError,
   createInterviewSession,
@@ -370,8 +371,8 @@ export function InterviewHome() {
           </button>
         </div>
         {loading ? (
-          <div className="mt-5 flex items-center gap-2 text-sm text-ink-mid">
-            <Spinner size={16} /> {t("Loading sessions…")}
+          <div className="mt-5">
+            <ListSkeleton rows={2} />
           </div>
         ) : sessions.length ? (
           <ul className="mt-4 space-y-2">
