@@ -106,21 +106,22 @@ set DATABASE_URL to your Neon connection string, e.g.
 	db.SetConnMaxLifetime(30 * time.Minute)
 	db.SetConnMaxIdleTime(5 * time.Minute)
 
-	if err := pingPostgres(db); err != nil {
-		db.Close()
-		return nil, err
-	}
-	storeBootMark("ping", bootStart)
-
 	s := &Store{DB: db, driver: DriverPostgres}
-	log.Printf("[store] postgres connected: %s", DescribeDSN(dsn))
+	// 稳定态：fast_ready 查询本身会建立 Neon 连接；命中时省掉单独的 ping RTT。
 	if s.pgFastBootReady() {
+		log.Printf("[store] postgres connected: %s", DescribeDSN(dsn))
 		storeBootMark("fast_ready", bootStart)
 		if os.Getenv("PIVOTPATH_BOOT_TRACE") == "1" {
 			log.Printf("[boot] store.open skipped (compat+schema+legacy markers ready)")
 		}
 		return s, nil
 	}
+	if err := pingPostgres(db); err != nil {
+		db.Close()
+		return nil, err
+	}
+	storeBootMark("ping", bootStart)
+	log.Printf("[store] postgres connected: %s", DescribeDSN(dsn))
 
 	compatStart := time.Now()
 	if err := bootstrapCompat(db); err != nil {
