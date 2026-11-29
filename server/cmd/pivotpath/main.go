@@ -18,9 +18,9 @@ import (
 
 	"pivotpath/server/internal/admin2"
 	"pivotpath/server/internal/config"
-	"pivotpath/server/internal/pdfdoc"
 	"pivotpath/server/internal/growthos"
 	"pivotpath/server/internal/httpapi"
+	"pivotpath/server/internal/pdfdoc"
 	"pivotpath/server/internal/store"
 	"pivotpath/server/internal/student"
 	"pivotpath/server/internal/version"
@@ -125,6 +125,7 @@ func main() {
 	srv.IV.StartIdleSweeper()
 	// r72：岗位源每日抓取 + stale_days 下架。
 	srv.Jobs.StartDailyIngest()
+	srv.Resume.StartInterruptedSweep() // r133：重启后 running 僵尸清理（启动 + 每 2 分钟）
 	// r72：500 家种子后台导入 + 每 6 小时探测（不阻塞启动）。
 	srv.Jobs.StartSeedImport()
 	srv.Jobs.StartProbeScheduler()
