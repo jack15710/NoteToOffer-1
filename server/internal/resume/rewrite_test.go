@@ -83,6 +83,14 @@ func TestStartRewriteChargesNewSubmissionOnly(t *testing.T) {
 	if got := svc.Remaining("a1", entitlements.FeatureGenerate); got != 2 {
 		t.Fatalf("同 submission 重试后剩余 = %d，期望仍 2（免费）", got)
 	}
+	// done 同 submission 仍幂等返回同一条。
+	if _, err := svc.DB.Exec(`UPDATE rewrite_runs SET status='done' WHERE id=?`, rw1.ID); err != nil {
+		t.Fatal(err)
+	}
+	rwDone, err := svc.StartRewrite("a1", reviewID, "sub_1", "modern", "en")
+	if err != nil || rwDone.ID != rw1.ID || rwDone.Status != "done" {
+		t.Fatalf("done 幂等失败: rw=%+v err=%v", rwDone, err)
+	}
 	// 新 submission = 新版本：再扣 1 次。
 	rw3, err := svc.StartRewrite("a1", reviewID, "sub_2", "executive", "en")
 	if err != nil || rw3.ID == rw1.ID {
@@ -149,13 +157,18 @@ func TestStartRewriteFailedRetryIsFree(t *testing.T) {
 	if got := svc.Remaining("a1", entitlements.FeatureGenerate); got != 3 {
 		t.Fatalf("失败退款后剩余 = %d，期望 3", got)
 	}
-	// 同 submission 重试：重新入队、不扣费、quota_counted 归零。
+	// 同 submission 重试：failed 行不能复用，必须新建 row；仍不扣费（quota_counted=0）。
 	retry, err := svc.StartRewrite("a1", reviewID, "sub_1", "modern", "en")
 	if err != nil {
 		t.Fatalf("失败重试失败: %v", err)
 	}
-	if retry.ID != rw.ID || retry.Status != "queued" || retry.QuotaCounted != 0 {
-		t.Fatalf("失败重试应复用同 id/queued/quota_counted=0，实际 %+v", retry)
+	if retry.ID == rw.ID || retry.Status != "queued" || retry.QuotaCounted != 0 {
+		t.Fatalf("失败重试应新建 queued/quota_counted=0 的 rewrite，实际 %+v（旧 id=%s）", retry, rw.ID)
+	}
+	var n int
+	_ = svc.DB.QueryRow(`SELECT COUNT(*) FROM rewrite_runs WHERE review_id=? AND submission_id='sub_1'`, reviewID).Scan(&n)
+	if n != 1 {
+		t.Fatalf("失败重试后 rewrite_runs=%d，期望 1（failed 旧行被新 row 替换）", n)
 	}
 	if got := svc.Remaining("a1", entitlements.FeatureGenerate); got != 3 {
 		t.Fatalf("失败重试后剩余 = %d，期望仍 3（不重复扣）", got)
