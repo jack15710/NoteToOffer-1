@@ -30,6 +30,7 @@ import type {
   JobPage,
   JobSaveResult,
   PromoClaimResult,
+  PaywallEntitlements,
   PromoMe,
   ReviewSubmission,
   RewriteData,
@@ -724,4 +725,11 @@ async function requestBlob(
   } finally {
     clearTimeout(timer);
   }
+}
+
+
+/* ----------------------------- billing ------------------------------ */
+
+export async function fetchPaywallEntitlements(): Promise<PaywallEntitlements> {
+  return request<PaywallEntitlements>("/api/paywall/entitlements", { timeoutMs: 10_000 });
 }

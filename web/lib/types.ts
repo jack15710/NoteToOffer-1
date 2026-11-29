@@ -555,3 +555,20 @@ export interface RewriteExport {
   blob: Blob;
   filename: string;
 }
+
+export interface PaywallEntitlements {
+  tier?: string;
+  v71_tier?: string;
+  entitlements?: Array<{
+    sku?: string;
+    source?: string;
+    expires_at?: string;
+  }>;
+  subscription?: {
+    sku?: string;
+    period_end?: string;
+    auto_renew?: boolean;
+    locked_price?: number | null;
+  } | null;
+  [key: string]: unknown;
+}
