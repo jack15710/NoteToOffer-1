@@ -132,13 +132,11 @@ func (s *Server) handleCreemCheckout(w http.ResponseWriter, r *http.Request, acc
 	}
 	base := strings.TrimRight(envOr("CREEM_API_BASE", "https://api.creem.io"), "/")
 	successURL := envOr("CREEM_SUCCESS_URL", creemSuccessURL)
-	cancelURL := envOr("CREEM_CANCEL_URL", creemCancelURL)
 
 	body := map[string]any{
 		"product_id":  productID,
 		"request_id":  acc.ID,
 		"success_url": successURL,
-		"cancel_url":  cancelURL,
 		"metadata": map[string]string{
 			"account_id":   acc.ID,
 			"reference_id": acc.ID,
