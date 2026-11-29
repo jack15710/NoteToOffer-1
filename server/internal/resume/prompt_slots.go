@@ -5,6 +5,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"sort"
 	"strconv"
 	"strings"
 
@@ -106,9 +107,85 @@ func DefaultRuntimePromptBody(slot string) (string, bool) {
 //   - 注册后让 runtimecfg 进程内 prompt 缓存失效，下一次 P1/P2/align/direction 直接读 DB 正文
 //     （日志 source=db:pv_...）。
 //   - 只写 prompt_versions（配置表），不写任何事件/漏斗表。
+func (s *Service) runtimePromptSlotsHash() string {
+	var b strings.Builder
+	for _, sl := range EmbeddedRuntimePromptSlots() {
+		b.WriteString(strings.ToUpper(sl.Slot))
+		b.WriteString("|")
+		b.WriteString(sl.Body)
+		b.WriteString("\n")
+	}
+	if s.Cfg != nil {
+		slots := s.Cfg.Slots()
+		keys := make([]string, 0, len(slots))
+		for slot := range slots {
+			keys = append(keys, slot)
+		}
+		sort.Strings(keys)
+		for _, slot := range keys {
+			raw, ok := s.Cfg.SlotRaw(slot)
+			if !ok || len(raw) == 0 {
+				continue
+			}
+			status := "active"
+			if cfgSlot := slots[slot]; cfgSlot != nil && strings.TrimSpace(cfgSlot.Status) != "" {
+				status = cfgSlot.Status
+			}
+			b.WriteString(strings.ToUpper(slot))
+			b.WriteString("|")
+			b.WriteString(status)
+			b.WriteString("|")
+			b.Write(raw)
+			b.WriteString("\n")
+		}
+	}
+	return sha256Hex(b.String())
+}
+
+func (s *Service) requiredRuntimeSlots() []string {
+	seen := map[string]bool{}
+	for _, sl := range EmbeddedRuntimePromptSlots() {
+		seen[strings.ToUpper(sl.Slot)] = true
+	}
+	if s.Cfg != nil {
+		for slot := range s.Cfg.Slots() {
+			if raw, ok := s.Cfg.SlotRaw(slot); ok && len(raw) > 0 {
+				seen[strings.ToUpper(slot)] = true
+			}
+		}
+	}
+	out := make([]string, 0, len(seen))
+	for slot := range seen {
+		out = append(out, slot)
+	}
+	sort.Strings(out)
+	return out
+}
+
 func (s *Service) EnsureRuntimePromptSlots() (int, error) {
 	if s.DB == nil {
 		return 0, errf("db unavailable")
+	}
+	seedHash := s.runtimePromptSlotsHash()
+	var stored string
+	_ = s.DB.QueryRow(`SELECT value FROM kv WHERE key=?`, "prompt.runtime.slots.hash").Scan(&stored)
+	if stored == seedHash {
+		return 0, nil
+	}
+	if stored == "" {
+		slots := s.requiredRuntimeSlots()
+		ph := make([]string, len(slots))
+		args := make([]any, len(slots))
+		for i, slot := range slots {
+			ph[i] = "?"
+			args[i] = slot
+		}
+		var have int
+		if err := s.DB.QueryRow(`SELECT COUNT(DISTINCT slot) FROM prompt_versions WHERE slot IN (`+strings.Join(ph, ",")+`)`, args...).Scan(&have); err == nil && have >= len(slots) {
+			_, _ = s.DB.Exec(`INSERT INTO kv(key,value) VALUES(?,?)
+				ON CONFLICT(key) DO UPDATE SET value=excluded.value`, "prompt.runtime.slots.hash", seedHash)
+			return 0, nil
+		}
 	}
 	created := 0
 	ensure := func(slot, body, notes, promotedBy, status string) error {
@@ -174,6 +251,8 @@ func (s *Service) EnsureRuntimePromptSlots() (int, error) {
 	if created > 0 {
 		runtimecfg.InvalidateAllPrompts()
 	}
+	_, _ = s.DB.Exec(`INSERT INTO kv(key,value) VALUES(?,?)
+		ON CONFLICT(key) DO UPDATE SET value=excluded.value`, "prompt.runtime.slots.hash", seedHash)
 	return created, nil
 }
 
@@ -209,6 +288,24 @@ func (s *Service) UpgradeRuntimePromptDefaults() (int, error) {
 	if s.DB == nil {
 		return 0, errf("db unavailable")
 	}
+	// 一次查询取全部 active 行（按 slot 内 version 倒序），避免 14 个 slot × 一条查询。
+	rows, err := s.DB.Query(`SELECT slot,id,checksum,COALESCE(body,''),COALESCE(notes,'')
+		FROM prompt_versions WHERE status='active' ORDER BY slot, version DESC`)
+	if err != nil {
+		return 0, err
+	}
+	type activeRow struct{ id, checksum, body, notes string }
+	active := map[string]activeRow{}
+	for rows.Next() {
+		var slot string
+		var r activeRow
+		if rows.Scan(&slot, &r.id, &r.checksum, &r.body, &r.notes) == nil {
+			if _, exists := active[slot]; !exists {
+				active[slot] = r
+			}
+		}
+	}
+	rows.Close()
 	upgraded := 0
 	for _, sl := range EmbeddedRuntimePromptSlots() {
 		slot := strings.ToUpper(sl.Slot)
@@ -217,32 +314,30 @@ func (s *Service) UpgradeRuntimePromptDefaults() (int, error) {
 			continue
 		}
 		newChecksum := sha256Hex(newBody)[:16]
-		var id, curChecksum, curBody, notes string
-		if err := s.DB.QueryRow(`SELECT id,checksum,body,COALESCE(notes,'') FROM prompt_versions
-			WHERE slot=? AND status='active' ORDER BY version DESC LIMIT 1`, slot).
-			Scan(&id, &curChecksum, &curBody, &notes); err != nil {
+		r, ok := active[slot]
+		if !ok {
 			continue // 无 active 行：交给 EnsureRuntimePromptSlots/后台
 		}
-		if curChecksum == newChecksum {
+		if r.checksum == newChecksum {
 			continue // 已是最新默认
 		}
 		// r121：后台发布/人工写入的版本（notes 以 admin: 开头）永不被内置默认覆盖，避免热更后重启回退。
-		if strings.HasPrefix(strings.TrimSpace(notes), "admin:") {
+		if strings.HasPrefix(strings.TrimSpace(r.notes), "admin:") {
 			continue
 		}
-		seeded := strings.HasPrefix(strings.TrimSpace(notes), "embed:")
+		seeded := strings.HasPrefix(strings.TrimSpace(r.notes), "embed:")
 		knownOld := false
 		for _, old := range defaultPromptUpgrades[slot] {
-			if curChecksum == old || sha256Hex(curBody)[:16] == old {
+			if r.checksum == old || sha256Hex(r.body)[:16] == old {
 				knownOld = true
 				break
 			}
 		}
 		if !seeded && !knownOld {
-			log.Printf("[seed] prompt 默认正文未升级（非 embed 种子/后台自定义）slot=%s id=%s checksum=%s", slot, id, curChecksum)
+			log.Printf("[seed] prompt 默认正文未升级（非 embed 种子/后台自定义）slot=%s id=%s checksum=%s", slot, r.id, r.checksum)
 			continue
 		}
-		upNotes := strings.TrimSpace(notes)
+		upNotes := strings.TrimSpace(r.notes)
 		if upNotes == "" {
 			upNotes = sl.Source
 		}
@@ -250,11 +345,11 @@ func (s *Service) UpgradeRuntimePromptDefaults() (int, error) {
 			upNotes += " | default-upgraded:" + newChecksum
 		}
 		if _, err := s.DB.Exec(`UPDATE prompt_versions SET body=?, checksum=?, notes=? WHERE id=?`,
-			newBody, newChecksum, upNotes, id); err != nil {
+			newBody, newChecksum, upNotes, r.id); err != nil {
 			return upgraded, err
 		}
 		upgraded++
-		log.Printf("[seed] prompt 默认正文升级 slot=%s id=%s old=%s new=%s source=%s", slot, id, curChecksum, newChecksum, sl.Source)
+		log.Printf("[seed] prompt 默认正文升级 slot=%s id=%s old=%s new=%s source=%s", slot, r.id, r.checksum, newChecksum, sl.Source)
 	}
 	if upgraded > 0 {
 		runtimecfg.InvalidateAllPrompts()
