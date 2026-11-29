@@ -20,7 +20,7 @@ function isActive(data: PaywallEntitlements | null): boolean {
   const tier = String(data.v71_tier || data.tier || "").toLowerCase();
   if (tier === "standard" || tier === "pro") return true;
   return (data.entitlements || []).some((item) =>
-    /standard|pro|export/i.test(String(item.sku || "")),
+    /standard|pro|export|std_|creem/i.test(String(item.sku || "")),
   );
 }
 
