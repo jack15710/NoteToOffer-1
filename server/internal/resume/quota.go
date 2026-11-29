@@ -55,5 +55,5 @@ func (s *Service) QuotaStatus(accountID, feature string) entitlements.Decision {
 // EnsureV71Config 写入 v7.1 默认配置（幂等；不覆盖已有值）。
 // 默认值/键目录唯一来源：internal/configcatalog（启动种子与缺省回退共用）。
 func (s *Service) EnsureV71Config() int {
-	return configcatalog.Seed(s.DB)
+	return configcatalog.SeedStartup(s.DB)
 }
