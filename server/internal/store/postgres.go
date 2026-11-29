@@ -6,7 +6,9 @@ package store
 
 import (
 	"context"
+	"crypto/sha256"
 	"database/sql"
+	"encoding/hex"
 	"fmt"
 	"log"
 	"net/url"
@@ -139,9 +141,31 @@ func bootstrapCompat(db *sql.DB) error {
 		tx.Rollback()
 		return fmt.Errorf("postgres compat functions: acquire advisory lock: %w", err)
 	}
+	// CompatDDL 是几十个 CREATE OR REPLACE FUNCTION：每次冷启动都执行会明显拖慢 Neon。
+	// 用 DDL 内容 hash 做版本标记；相同版本直接跳过（DDL 变更时 hash 自动变化，会重装）。
+	if _, err := tx.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS pg_compat_meta(
+		id INTEGER PRIMARY KEY, ddl_hash TEXT NOT NULL)`); err != nil {
+		tx.Rollback()
+		return fmt.Errorf("postgres compat meta: %w", err)
+	}
+	sum := sha256.Sum256([]byte(pgcompat.CompatDDL))
+	hash := hex.EncodeToString(sum[:])
+	var current string
+	_ = tx.QueryRowContext(ctx, `SELECT ddl_hash FROM pg_compat_meta WHERE id=1`).Scan(&current)
+	if current == hash {
+		if err := tx.Commit(); err != nil {
+			return fmt.Errorf("postgres compat functions: commit: %w", err)
+		}
+		return nil
+	}
 	if _, err := tx.ExecContext(ctx, pgcompat.CompatDDL); err != nil {
 		tx.Rollback()
 		return fmt.Errorf("postgres compat functions: %w", err)
+	}
+	if _, err := tx.ExecContext(ctx, `INSERT INTO pg_compat_meta(id,ddl_hash) VALUES(1,?)
+		ON CONFLICT(id) DO UPDATE SET ddl_hash=excluded.ddl_hash`, hash); err != nil {
+		tx.Rollback()
+		return fmt.Errorf("postgres compat meta: %w", err)
 	}
 	if err := tx.Commit(); err != nil {
 		return fmt.Errorf("postgres compat functions: commit: %w", err)
