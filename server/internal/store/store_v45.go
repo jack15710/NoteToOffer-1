@@ -9,6 +9,8 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"log"
+	"os"
 	"strings"
 	"time"
 )
@@ -49,6 +51,29 @@ func (s *Store) migrateLegacyData() error {
 	// 一次性数据迁移：首次成功后打 marker，之后冷启动不再扫描大表（interact_segments/career_facts）。
 	var done string
 	if err := s.DB.QueryRow(`SELECT value FROM kv WHERE key=?`, legacyMigrationMarker).Scan(&done); err == nil && done == "1" {
+		if os.Getenv("PIVOTPATH_BOOT_TRACE") == "1" {
+			log.Printf("[boot] store.legacy skipped (marker)")
+		}
+		return nil
+	}
+	// 旧库无 marker 时先用一条 anti-join 判断是否真的还有未导入行；没有则补 marker 直接跳过，
+	// 避免每次冷启动把 interact_segments/career_facts 全量读进 Go。
+	var factsPending, opinionsPending int
+	if err := s.DB.QueryRow(`SELECT
+		COALESCE((SELECT 1 FROM interact_segments s
+			WHERE s.status IN ('adopted','edited') AND s.dig_id<>''
+			  AND NOT EXISTS (SELECT 1 FROM career_facts c WHERE c.source='dig' AND c.source_ref=s.id)
+			LIMIT 1), 0),
+		COALESCE((SELECT 1 FROM roundtable_opinions o
+			WHERE o.history_id='' AND o.dig_id<>''
+			  AND EXISTS (SELECT 1 FROM resume_history rh WHERE rh.dig_id=o.dig_id)
+			LIMIT 1), 0)`).Scan(&factsPending, &opinionsPending); err == nil &&
+		factsPending == 0 && opinionsPending == 0 {
+		_, _ = s.DB.Exec(`INSERT INTO kv(key,value) VALUES(?,?)
+			ON CONFLICT(key) DO UPDATE SET value=excluded.value`, legacyMigrationMarker, "1")
+		if os.Getenv("PIVOTPATH_BOOT_TRACE") == "1" {
+			log.Printf("[boot] store.legacy skipped (no pending rows)")
+		}
 		return nil
 	}
 	// v4.5.0 QA2（F-A12）：三步回填包单事务——崩溃全有或全无（叠加幂等键双保险：
