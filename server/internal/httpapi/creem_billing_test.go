@@ -79,6 +79,14 @@ func TestCreemWebhookSignatureAndIdempotency(t *testing.T) {
 	if status != "active" || !strings.HasPrefix(end, "2030-01-01") || subID != "sub_creem_test_1" {
 		t.Fatalf("subscription=%s end=%s sub=%s", status, end, subID)
 	}
+	// r133：旧 tier 字段必须从 free 变为 pro（v71_tier 仍是 standard）。
+	view, verr := s.Commerce.View(acc.ID)
+	if verr != nil {
+		t.Fatal(verr)
+	}
+	if view.Tier != "pro" || view.V71Tier != "standard" {
+		t.Fatalf("legacy tier=%q v71_tier=%q，期望 pro/standard", view.Tier, view.V71Tier)
+	}
 	var orders, events, ents int
 	_ = s.Store.DB.QueryRow(`SELECT COUNT(*) FROM billing_orders WHERE account_id=?`, acc.ID).Scan(&orders)
 	_ = s.Store.DB.QueryRow(`SELECT COUNT(*) FROM billing_events WHERE id='evt_creem_test_1'`).Scan(&events)
