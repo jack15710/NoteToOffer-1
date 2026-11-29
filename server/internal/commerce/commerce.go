@@ -454,6 +454,10 @@ func (s *Service) View(accountID string) (*EntitlementsView, error) {
 		switch {
 		case strings.HasPrefix(sku, "pro"):
 			tier = "pro"
+		// r133：v7.1 标准订阅（std_*，含 Creem/邀请/mock）在旧商业口径里等同付费会员 pro；
+		// 原实现只认 pro*/basic，导致 v71_tier=standard 但 tier=free。
+		case strings.HasPrefix(sku, "std_"):
+			tier = "pro"
 		case sku == "basic" && tier == "free":
 			tier = "basic"
 		}
