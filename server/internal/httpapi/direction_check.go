@@ -44,11 +44,6 @@ func (s *Server) handleDirectionCheck(w http.ResponseWriter, r *http.Request, ac
 	resp, err := s.LLM.CompleteText(ctx, acc.ID, "DIRECTION_EXPLORE", directionCheckSystem,
 		"TARGET DIRECTION INPUT: "+text, 600, 0)
 	if err != nil {
-		// 模型不可用时用确定性规则兜底，避免把用户卡死在方向闸门
-		if out := directionHeuristic(text); out != nil {
-			WriteJSON(w, http.StatusOK, out)
-			return
-		}
 		// 模型不可用时不放行，也不崩：让前端走"重新描述/手动选择"兜底。
 		WriteJSON(w, http.StatusOK, map[string]any{
 			"kind": "unclear", "directions": []any{}, "needs_choice": true,
@@ -59,10 +54,6 @@ func (s *Server) handleDirectionCheck(w http.ResponseWriter, r *http.Request, ac
 	raw := resp.Text
 	i, j := strings.Index(raw, "{"), strings.LastIndex(raw, "}")
 	if i < 0 || j <= i {
-		if out := directionHeuristic(text); out != nil {
-			WriteJSON(w, http.StatusOK, out)
-			return
-		}
 		WriteJSON(w, http.StatusOK, map[string]any{
 			"kind": "unclear", "directions": []any{}, "needs_choice": true,
 			"normalized_title": "", "note": "无法解析方向，请重新描述",
@@ -87,13 +78,6 @@ func (s *Server) handleDirectionCheck(w http.ResponseWriter, r *http.Request, ac
 		})
 		return
 	}
-	// 模型给出 unclear/invalid 时，用确定性规则再判一次（避免误拦正常输入）
-	if out.Kind != "single" && out.Kind != "multiple" {
-		if h := directionHeuristic(text); h != nil && h["kind"] != nil {
-			WriteJSON(w, http.StatusOK, h)
-			return
-		}
-	}
 	normalized := ""
 	if out.Kind == "single" && len(out.Directions) == 1 {
 		normalized = out.Directions[0].NormalizedTitle
@@ -102,54 +86,4 @@ func (s *Server) handleDirectionCheck(w http.ResponseWriter, r *http.Request, ac
 		"kind": out.Kind, "directions": out.Directions, "needs_choice": out.NeedsChoice,
 		"normalized_title": normalized, "note": out.Note,
 	})
-}
-
-
-// directionHeuristic 模型不可用时的确定性兜底：
-// 明确多方向 → multiple；单一短语 → single；其余 unclear。永不返回 invalid（避免误拦）。
-func directionHeuristic(text string) map[string]any {
-	t := strings.TrimSpace(text)
-	if t == "" {
-		return nil
-	}
-	seps := []string{"、", "，", ",", "；", ";", " / ", "/", " and ", " or ", "或者", "以及", "同时"}
-	parts := []string{t}
-	for _, sep := range seps {
-		if strings.Contains(strings.ToLower(t), sep) {
-			raw := strings.FieldsFunc(t, func(r rune) bool {
-				return strings.ContainsRune("、，,；;/", r) || r == '\n'
-			})
-			if len(raw) >= 2 {
-				parts = nil
-				for _, p := range raw {
-					if v := strings.TrimSpace(p); v != "" {
-						parts = append(parts, v)
-					}
-				}
-			}
-			break
-		}
-	}
-	mk := func(raw string) map[string]any {
-		title := strings.TrimSpace(raw)
-		if title == "" {
-			title = t
-		}
-		return map[string]any{"raw": raw, "normalized_title": title, "level": "mid", "confidence": "low"}
-	}
-	if len(parts) > 1 {
-		dirs := []map[string]any{}
-		for _, p := range parts {
-			dirs = append(dirs, mk(p))
-		}
-		return map[string]any{"kind": "multiple", "directions": dirs, "needs_choice": true,
-			"normalized_title": "", "note": "请选择一个方向后再继续"}
-	}
-	// 单一短语：含字母或中文字符，词数不太多，视为单一方向
-	runes := []rune(t)
-	if len(runes) >= 2 && len(runes) <= 40 && !strings.ContainsAny(t, "?？!！") {
-		return map[string]any{"kind": "single", "directions": []map[string]any{mk(t)},
-			"needs_choice": false, "normalized_title": t, "note": ""}
-	}
-	return nil
 }
