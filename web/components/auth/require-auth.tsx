@@ -4,7 +4,7 @@ import { useEffect, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "./auth-provider";
 import { useI18n } from "@/components/i18n/i18n-provider";
-import { Spinner } from "@/components/ui/spinner";
+import { PageSkeleton } from "@/components/ui/skeleton";
 
 export function RequireAuth({ children }: { children: ReactNode }) {
   const { account, loading } = useAuth();
@@ -20,11 +20,8 @@ export function RequireAuth({ children }: { children: ReactNode }) {
 
   if (loading || !account) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center" role="status" aria-live="polite">
-        <div className="flex items-center gap-3 text-sm text-ink-mid">
-          <Spinner />
-          {t("Loading your workspace…")}
-        </div>
+      <div className="mx-auto w-full max-w-page px-5 py-8 sm:px-8" role="status" aria-live="polite">
+        <PageSkeleton />
       </div>
     );
   }

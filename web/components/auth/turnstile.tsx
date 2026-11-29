@@ -72,13 +72,36 @@ export function Turnstile({ onToken, resetKey = 0, className }: TurnstileProps) 
   const [status, setStatus] = useState<"loading" | "ready" | "error">(
     siteKey ? "loading" : "ready",
   );
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     callbackRef.current = onToken;
   }, [onToken]);
 
+  // Do not fetch the 1.8 MB Turnstile challenge on first paint when the widget
+  // is below the fold (notably the ATS tool page). Load it as it approaches view.
   useEffect(() => {
     if (!siteKey) return;
+    const node = containerRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "240px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [siteKey]);
+
+  useEffect(() => {
+    if (!siteKey || !visible) return;
     let cancelled = false;
 
     const render = async () => {
@@ -119,7 +142,7 @@ export function Turnstile({ onToken, resetKey = 0, className }: TurnstileProps) 
       }
       widgetRef.current = null;
     };
-  }, [siteKey]);
+  }, [siteKey, visible]);
 
   useEffect(() => {
     if (!siteKey || !widgetRef.current || !window.turnstile) return;

@@ -71,30 +71,36 @@ export function useReview(id: string | null, options: UseReviewOptions = {}): Us
 
     const tick = async () => {
       try {
-        const nextReview = await getReview(id);
+        // Review + units are independent once the review id is known; start both.
+        const shouldLoadUnits = withUnits && !unitsFetched;
+        if (shouldLoadUnits) unitsFetched = true;
+        const unitsPromise = shouldLoadUnits ? getReviewUnits(id) : null;
+
+        const [reviewResult, unitsResult] = await Promise.allSettled([
+          getReview(id),
+          unitsPromise ?? Promise.resolve(null),
+        ]);
+        if (reviewResult.status === "rejected") throw reviewResult.reason;
+        const nextReview = reviewResult.value;
         if (cancelled) return;
         setReview(nextReview);
         setError("");
 
-        if (withUnits && !unitsFetched) {
-          unitsFetched = true;
-          try {
-            const nextUnits = await getReviewUnits(id);
+        if (shouldLoadUnits) {
+          if (unitsResult.status === "fulfilled" && unitsResult.value) {
             if (!cancelled) {
-              setUnits(nextUnits);
+              setUnits(unitsResult.value);
               setUnitsError("");
             }
-          } catch (unitError) {
-            if (!cancelled) {
-              setUnitsError(
-                unitError instanceof ApiError
-                  ? unitError.message
-                  : "Resume blocks could not be loaded.",
-              );
-            }
-          } finally {
-            if (!cancelled) setUnitsLoaded(true);
+          } else if (unitsResult.status === "rejected" && !cancelled) {
+            const unitError = unitsResult.reason;
+            setUnitsError(
+              unitError instanceof ApiError
+                ? unitError.message
+                : "Resume blocks could not be loaded.",
+            );
           }
+          if (!cancelled) setUnitsLoaded(true);
         }
 
         const active = nextReview.status === "queued" || nextReview.status === "running";

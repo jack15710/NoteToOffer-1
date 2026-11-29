@@ -18,7 +18,7 @@ import {
   setStoredAccount,
   setTokens,
 } from "@/lib/auth-store";
-import { fetchMe, login, logout, register } from "@/lib/api";
+import { ApiError, fetchMe, login, logout, register } from "@/lib/api";
 import type { Account, AuthResult } from "@/lib/types";
 
 interface AuthContextValue {
@@ -84,10 +84,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const merged = mergeAccount(serverAccount, getStoredAccount());
         setAccount(merged);
         setStoredAccount(merged);
-      } catch {
+      } catch (error) {
         if (!alive) return;
-        clearAuth();
-        setAccount(null);
+        const stored = getStoredAccount();
+        if (error instanceof ApiError && error.status === 401) {
+          clearAuth();
+          setAccount(null);
+        } else if (stored) {
+          // A cold start / network timeout must not sign the user out.
+          setAccount(stored);
+        } else {
+          setAccount(null);
+        }
       } finally {
         if (alive) setLoading(false);
       }

@@ -7,7 +7,7 @@ Web client for NoteToOffer: anonymous ATS resume check, email auth, five-seat re
 - Next.js 15 (App Router) + TypeScript
 - Tailwind CSS 3 with the iOS-aligned warm-paper/coral tokens (`#C2410C` primary)
 - Cloudflare Pages (`notetooffer-web`) via `@cloudflare/next-on-pages` (Next server build + `_worker.js`)
-- Same-origin `/api/*` proxy (Next rewrite in the Pages worker) because the Go API does not send CORS headers
+- Direct browser calls to `https://api.notetooffer.com` (CORS enabled); `NEXT_PUBLIC_API_PROXY=0` keeps the legacy same-origin proxy fallback
 - `pdfjs-dist` for PDF text extraction in the browser; `mammoth` for DOCX
 - `node:test` + `tsx` for the pure-logic test suite
 
@@ -44,7 +44,7 @@ pnpm preview        # serve out/ on http://127.0.0.1:4173 (after build:static)
 | Variable | Required | Purpose |
 |---|---|---|
 | `NEXT_PUBLIC_API_BASE` | production | Canonical API origin (`https://api.notetooffer.com`) |
-| `NEXT_PUBLIC_API_PROXY` | no | `1` (default) → browser calls same-origin `/api/*`; `0` → direct API (requires CORS) |
+| `NEXT_PUBLIC_API_PROXY` | no | `0` (production) → direct `https://api.notetooffer.com`; `1` → legacy same-origin `/api/*` proxy |
 | `API_ORIGIN` | Pages Function / dev | Proxy target, e.g. `https://api.notetooffer.com` |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | production | Cloudflare Turnstile site key. Empty = no widget (local dev) |
 | `NEXT_PUBLIC_DEMO_MODE` | no | `1` exposes `/review?id=demo-full` fixture data. Never enable in production |
@@ -99,7 +99,7 @@ Environment variables in the Pages project:
 
 ```
 NEXT_PUBLIC_API_BASE=https://api.notetooffer.com
-NEXT_PUBLIC_API_PROXY=1
+NEXT_PUBLIC_API_PROXY=0
 API_ORIGIN=https://api.notetooffer.com
 NEXT_PUBLIC_TURNSTILE_SITE_KEY=<Turnstile site key; empty is allowed and degrades gracefully>
 ```
@@ -125,7 +125,7 @@ These are outside the `web/` boundary and are documented in `docs/API-CONTRACT.m
 2. Registration grant `signup:align:<account_id>` is not implemented in HEAD; `credits.align` stays 0. The Web UI shows the real balance and does not fake it.
 3. `Authenticate` does not load `email_verified_at` / `username`, so email accounts are treated as unverified by `requireVerifiedAuth` and review creation returns `403 EMAIL_NOT_VERIFIED`. The Web UI surfaces a clear support message.
 4. `GET /api/resume/history/{id}/export` is text-only. PDF/DOCX must use the rewrites chain: submit → generate → `GET /api/resume/rewrites/{id}/export`; non-members get 402.
-5. Backend CORS is absent; the next-on-pages worker rewrite is the current workaround.
+5. Backend CORS is enabled; Web calls `https://api.notetooffer.com` directly. The Pages proxy remains as a fallback (`NEXT_PUBLIC_API_PROXY=1`).
 6. Creem server checkout/webhook are live (`POST /api/billing/creem/checkout`, `POST /api/webhook/creem`); the Web checkout button is still a placeholder, but the payment success page is live at `https://app.notetooffer.com/success`.
 7. Interview and AVA coach consume server-side credits. On a fresh local account those balances can be 0, so the UI disables the action and points to Promo/Account rather than bypassing the backend.
 
@@ -141,6 +141,14 @@ These are outside the `web/` boundary and are documented in `docs/API-CONTRACT.m
 - **SEO note:** app routes are `noindex`; the static HTML/metadata remain English, and `/zh` is a client-applied locale URL. Fully locale-prefixed server-rendered marketing routes are the next step if SEO parity is required.
 
 See [docs/WEB-I18N.md](docs/WEB-I18N.md).
+
+## Payment success page
+
+- Canonical URL: **https://app.notetooffer.com/success**
+- Creem success URL: `https://app.notetooffer.com/success?checkout_id={checkout_id}` (also accepts `checkout_session_id`, `session_id`, `order_id`).
+- The page never marks an account paid from the query string. It polls `GET /api/paywall/entitlements` and only shows “Payment confirmed” when the server reports `standard`/`pro`.
+- If the webhook is late, it shows “Payment is still processing” with a refresh action; if the checkout is cancelled/failed, it says no charge was confirmed.
+- `https://notetooffer.com/success` should be a marketing-site/apex 301 to the app URL (marketing site is a separate deployment).
 
 ## P1 features
 

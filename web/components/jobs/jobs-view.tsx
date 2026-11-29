@@ -7,6 +7,7 @@ import { Field, Input, Select } from "@/components/ui/field";
 import { Modal } from "@/components/ui/modal";
 import { Spinner } from "@/components/ui/spinner";
 import { useI18n } from "@/components/i18n/i18n-provider";
+import { ListSkeleton } from "@/components/ui/skeleton";
 import {
   ApiError,
   fetchHistory,
@@ -290,9 +291,7 @@ export function JobsView() {
       ) : null}
 
       {loading ? (
-        <div className="flex min-h-[30vh] items-center justify-center gap-2 text-sm text-ink-mid">
-          <Spinner /> {t("Loading roles…")}
-        </div>
+        <ListSkeleton rows={4} />
       ) : items.length ? (
         <div className="space-y-2">
           <div className="flex items-center justify-between px-1">

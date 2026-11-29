@@ -5,6 +5,7 @@ import {
   setTokens,
 } from "./auth-store";
 import { getDeviceId } from "./device";
+import { beginApiActivity, endApiActivity } from "./api-activity";
 import type {
   Account,
   AuthResult,
@@ -55,11 +56,26 @@ function apiPath(path: string): string {
   return normalized.startsWith("/api/") ? normalized : `/api${normalized}`;
 }
 
-/** Absolute in SSR, same-origin `/api/*` in the browser (proxy default). */
+/** Absolute in SSR; direct API in the browser (CORS-enabled) unless `NEXT_PUBLIC_API_PROXY=1`. */
 export function apiUrl(path: string): string {
   const normalized = apiPath(path);
   if (typeof window !== "undefined" && USE_PROXY) return normalized;
   return `${API_ORIGIN}${normalized}`;
+}
+
+/* ------------------------- request activity ------------------------- */
+
+/**
+ * All API traffic goes through this one wrapper. Browser fetch already keeps
+ * HTTP/2 connections alive; do not set a forbidden `Connection` header.
+ */
+async function apiFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  beginApiActivity();
+  try {
+    return await fetch(input, init);
+  } finally {
+    endApiActivity();
+  }
 }
 
 export class ApiError extends Error {
@@ -127,7 +143,7 @@ export async function refreshTokens(): Promise<AuthTokens> {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 20_000);
     try {
-      const response = await fetch(apiUrl("/api/auth/refresh"), {
+      const response = await apiFetch(apiUrl("/api/auth/refresh"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ refresh_token: refreshToken, device: "web" }),
@@ -138,7 +154,7 @@ export async function refreshTokens(): Promise<AuthTokens> {
       const payload = await readResponseBody(response);
       if (!response.ok) {
         const parsed = parseErrorPayload(payload);
-        clearAuth();
+        if (response.status === 401) clearAuth();
         throw new ApiError(response.status, parsed.code, parsed.message, payload);
       }
       const data = (payload as { data?: { tokens?: AuthTokens } } | null)?.data;
@@ -150,8 +166,8 @@ export async function refreshTokens(): Promise<AuthTokens> {
       return data.tokens;
     } catch (error) {
       if (error instanceof ApiError) throw error;
-      clearAuth();
-      throw new ApiError(0, "NETWORK", "We couldn't refresh your session. Please sign in again.", error);
+      // Network/timeout: keep the tokens and let the caller retry after warm-up.
+      throw new ApiError(0, "NETWORK", "We couldn't reach the server. Please retry.", error);
     } finally {
       clearTimeout(timer);
       refreshInFlight = null;
@@ -194,7 +210,7 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
   }
 
   try {
-    const response = await fetch(apiUrl(path), {
+    const response = await apiFetch(apiUrl(path), {
       method,
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
@@ -576,7 +592,7 @@ async function postMultipart<T>(path: string, formData: FormData, timeoutMs = 90
     const headers: Record<string, string> = { Accept: "application/json" };
     const token = getAccessToken();
     if (token) headers.Authorization = `Bearer ${token}`;
-    const response = await fetch(apiUrl(path), {
+    const response = await apiFetch(apiUrl(path), {
       method: "POST",
       headers,
       body: formData,
@@ -696,7 +712,7 @@ async function requestBlob(
     const headers: Record<string, string> = {};
     const token = getAccessToken();
     if (token) headers.Authorization = `Bearer ${token}`;
-    const response = await fetch(apiUrl(path), {
+    const response = await apiFetch(apiUrl(path), {
       method: "GET",
       headers,
       cache: "no-store",

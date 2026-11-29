@@ -4,8 +4,7 @@ import { AppShell } from "@/components/app-shell";
 import { RequireAuth } from "@/components/auth/require-auth";
 import { AppProviders } from "@/components/app-providers";
 import { InterviewSessionView } from "@/components/interview/interview-session";
-import { Spinner } from "@/components/ui/spinner";
-import { LoadingLabel } from "@/components/i18n/loading-label";
+import { PageSkeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = {
   title: "Interview session",
@@ -19,9 +18,7 @@ export default function InterviewSessionPage() {
         <AppShell>
           <Suspense
             fallback={
-              <div className="flex min-h-[50vh] items-center justify-center gap-2 text-sm text-ink-mid">
-                <Spinner /> <LoadingLabel label="Loading interview…" />
-              </div>
+              <PageSkeleton />
             }
           >
             <InterviewSessionView />

@@ -8,6 +8,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { Field, Textarea } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
 import { useI18n } from "@/components/i18n/i18n-provider";
+import { ListSkeleton, PageSkeleton } from "@/components/ui/skeleton";
 import {
   ApiError,
   askCoach,
@@ -60,21 +61,37 @@ export function CoachView() {
     setLoading(true);
     setError("");
     try {
-      const timeline = await fetchTimeline({ limit: 50, kinds: "capture" });
-      setCaptures((timeline.events || []).filter((event) => event.kind === "capture"));
-      const promoResult = await fetchPromoMe().catch(() => null);
-      if (promoResult) setPromo(promoResult);
+      // Start all independent first-paint requests together instead of serial awaits.
+      const [timelineResult, promoResult, threadResult] = await Promise.allSettled([
+        fetchTimeline({ limit: 50, kinds: "capture" }),
+        fetchPromoMe(),
+        noteId
+          ? Promise.all([
+              getCapture(noteId),
+              getCoachState(noteId).catch((coachError) => {
+                if (
+                  coachError instanceof ApiError &&
+                  (coachError.status === 404 || coachError.code === "NOT_FOUND")
+                ) {
+                  return null;
+                }
+                throw coachError;
+              }),
+            ])
+          : Promise.resolve(null),
+      ]);
 
-      if (noteId) {
-        const [capture, coachState] = await Promise.all([
-          getCapture(noteId),
-          getCoachState(noteId).catch((coachError) => {
-            if (coachError instanceof ApiError && (coachError.status === 404 || coachError.code === "NOT_FOUND")) {
-              return null;
-            }
-            throw coachError;
-          }),
-        ]);
+      if (timelineResult.status === "fulfilled") {
+        setCaptures((timelineResult.value.events || []).filter((event) => event.kind === "capture"));
+      } else {
+        throw timelineResult.reason;
+      }
+      if (promoResult.status === "fulfilled") setPromo(promoResult.value);
+
+      if (threadResult.status === "rejected") throw threadResult.reason;
+      const thread = threadResult.value;
+      if (thread) {
+        const [capture, coachState] = thread;
         setNote(capture);
         setState(coachState);
         setEditedText(latestText(coachState?.latest));
@@ -186,8 +203,8 @@ export function CoachView() {
             {t("AVA needs a source note. Pick one from your journal, or create a new entry first.")}
           </p>
           {loading ? (
-            <div className="mt-5 flex items-center gap-2 text-sm text-ink-mid">
-              <Spinner size={16} /> {t("Loading entries…")}
+            <div className="mt-5">
+              <ListSkeleton rows={3} />
             </div>
           ) : captures.length ? (
             <ul className="mt-4 space-y-2">
@@ -217,9 +234,7 @@ export function CoachView() {
           )}
         </div>
       ) : loading ? (
-        <div className="flex min-h-[40vh] items-center justify-center gap-2 text-sm text-ink-mid">
-          <Spinner /> {t("Loading AVA thread…")}
-        </div>
+        <PageSkeleton rows={2} />
       ) : !note ? (
         <div className="card-surface p-6 text-center">
           <AlertTriangle size={24} className="mx-auto text-warning" />

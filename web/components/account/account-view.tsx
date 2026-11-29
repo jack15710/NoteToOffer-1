@@ -10,6 +10,7 @@ import { ApiError, deleteAccount, fetchHomeStatus, fetchPromoMe, redeemCode } fr
 import { formatDate, formatDateTime } from "@/lib/format";
 import { useToast } from "@/components/ui/toast";
 import { useI18n } from "@/components/i18n/i18n-provider";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
 import { Modal } from "@/components/ui/modal";
@@ -257,8 +258,10 @@ export function AccountView() {
             {t("Credits")}
           </p>
           {loading ? (
-            <div className="mt-4 flex items-center gap-2 text-sm text-ink-mid">
-              <Spinner size={16} /> {t("Loading credits…")}
+            <div className="mt-4 grid grid-cols-3 gap-2">
+              <Skeleton className="h-16" />
+              <Skeleton className="h-16" />
+              <Skeleton className="h-16" />
             </div>
           ) : (
             <>
