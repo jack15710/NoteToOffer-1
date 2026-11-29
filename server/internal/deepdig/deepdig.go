@@ -311,10 +311,16 @@ type Service struct {
 
 // New 构造
 func New(db *sql.DB, cfg *config.Manager, llmM *llm.Manager) *Service {
-	// v3.14.1 F5（自主研判带走）：服务启动即孤儿收敛——重启前 digging/fire1_done 的单
-	// 内存进度已丢（progTracker 进程态），永远不会再有终态：iOS 轮询 8 分钟超时跳空、
-	// 10 分钟开挖锁误伤复挖、1+1 侧永久转圈。启动时全部终态化为 failed（走 fail() 同款
-	// B3 回补——dig_free 行删除，失败不烧免费额度），D1 重试动线（空载荷 start 复用重启）接管。
+	return &Service{DB: db, Cfg: cfg, LLM: llmM, prog: newProgTracker(), Roundtable: roundtable.New(db, cfg, llmM)}
+}
+
+// RecoverOrphans 启动 warmup：把上次进程中断的 digging/fire1_done 终态化并回补免费额度。
+// 从构造函数里拆出，避免 Neon 冷启动每条 UPDATE/DELETE 阻塞 listen。
+func (s *Service) RecoverOrphans() {
+	if s == nil || s.DB == nil {
+		return
+	}
+	db := s.DB
 	if _, err := db.Exec(`UPDATE deep_digs SET state='failed', error='服务重启导致中断，请点重试（输入已保留）'
                 WHERE id IN (SELECT id FROM deep_digs WHERE state IN ('digging','fire1_done'))`); err == nil {
 		var refID string
@@ -328,7 +334,6 @@ func New(db *sql.DB, cfg *config.Manager, llmM *llm.Manager) *Service {
 			rows.Close()
 		}
 	}
-	return &Service{DB: db, Cfg: cfg, LLM: llmM, prog: newProgTracker(), Roundtable: roundtable.New(db, cfg, llmM)}
 }
 
 // Start 校验 → 幂等（进行中单直接复用）→ 扣额（事务）→ 建记录 → 后台跑两火。
